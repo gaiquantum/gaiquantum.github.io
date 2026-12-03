@@ -442,3 +442,17 @@ a.card:hover { transform: translateY(-4px); border-color: var(--gold-300); box-s
 /* ---------- 상단 로고 옆 황금 황소 ---------- */
 .brand__bull { width: auto; height: 62px; margin-left: 6px; filter: drop-shadow(0 0 10px rgba(243,210,122,.35)) brightness(1.08); }
 @media (max-width: 640px) { .brand__bull { display: none; } }
+/* ---------- 은빛 헤더 ---------- */
+.hero {
+  background:
+    radial-gradient(120% 90% at 22% 8%, #FFFFFF 0%, rgba(255,255,255,0) 46%),
+    radial-gradient(90% 80% at 85% 25%, rgba(240,244,250,.9) 0%, rgba(240,244,250,0) 55%),
+    radial-gradient(140% 120% at 50% 120%, #5F6670 0%, rgba(95,102,112,0) 60%),
+    linear-gradient(160deg, #EEF1F5 0%, #CDD3DB 34%, #AEB5BF 62%, #8A919B 100%);
+}
+.hero__shine { background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.75) 48%, rgba(255,255,255,0) 60%); mix-blend-mode: overlay; }
+.hero__lead { color: #1F2633; }
+.hero__title { text-shadow: 0 1px 0 rgba(255,255,255,.75), 0 12px 40px rgba(40,50,70,.22); }
+.hero__logo { box-shadow: 0 0 0 1px rgba(255,255,255,.8), 0 0 0 7px rgba(255,255,255,.3), 0 28px 60px rgba(20,28,45,.4); }
+.btn--ghost { background: rgba(255,255,255,.4); }
+.btn--ghost:hover { background: rgba(255,255,255,.75); }

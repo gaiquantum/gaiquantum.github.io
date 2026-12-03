@@ -50,15 +50,15 @@
 
     function drawMist(p, a) {
       var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size);
-      g.addColorStop(0, 'rgba(255,250,228,' + (a) + ')');
-      g.addColorStop(0.45, 'rgba(255,240,190,' + (a * 0.45) + ')');
-      g.addColorStop(1, 'rgba(255,236,170,0)');
+      g.addColorStop(0, 'rgba(248,251,255,' + (a) + ')');
+      g.addColorStop(0.45, 'rgba(225,232,242,' + (a * 0.45) + ')');
+      g.addColorStop(1, 'rgba(215,222,235,0)');
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, TAU); ctx.fill();
     }
 
     function drawDust(p, a) {
-      ctx.fillStyle = 'rgba(255,252,236,' + a + ')';
+      ctx.fillStyle = 'rgba(250,252,255,' + a + ')';
       ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, TAU); ctx.fill();
     }
 
@@ -67,8 +67,8 @@
       // 부드러운 광채
       var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, s * 5);
       g.addColorStop(0, 'rgba(255,255,255,' + (0.85 * a) + ')');
-      g.addColorStop(0.3, 'rgba(255,246,205,' + (0.35 * a) + ')');
-      g.addColorStop(1, 'rgba(255,240,190,0)');
+      g.addColorStop(0.3, 'rgba(235,241,250,' + (0.35 * a) + ')');
+      g.addColorStop(1, 'rgba(225,232,242,0)');
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(p.x, p.y, s * 5, 0, TAU); ctx.fill();
       // 다이아몬드 십자 광선 (반짝일 때 길어짐)
