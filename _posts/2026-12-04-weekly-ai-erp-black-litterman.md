@@ -16,7 +16,7 @@ summary_fr: "Nous construisons sur des données d’exemple un modèle d’IA qu
 ---
 지난 [12월 3일 학술 글](/posts/2026-12-03-equity-risk-premium.html)에서 "AI로 ERP를 예측해 블랙-리터만의 AI 전망으로 쓴다"고 소개했습니다. 이번 주간 리포트는 그 과정을 **예제 데이터로 처음부터 끝까지** 계산해 봅니다.
 
-> ⚠️ 이 글의 데이터는 방법을 설명하기 위해 만든 **가상(시뮬레이션) 데이터**입니다. 실제 시장 예측이나 투자 의견이 아닙니다. 계산 코드는 [tools/erp_bl_example.py](https://github.com/gaiquantum/gaiquantum.github.io/blob/main/tools/erp_bl_example.py)에 있어 누구나 같은 숫자를 재현할 수 있습니다.
+> ⚠️ 이 글의 데이터는 방법을 설명하기 위해 만든 **가상(시뮬레이션) 데이터**입니다. 실제 시장 예측이나 투자 의견이 아닙니다. 엑셀(셀 산출식 포함)과 파이썬 코드는 글 끝의 [부속자료](#부속자료-다운로드)에서 받을 수 있습니다.
 
 ## 한눈에 보는 결과
 
@@ -194,6 +194,17 @@ $$w^\ast=\arg\max_w\;w^{\top}\mu_{\text{BL}}-\frac{\delta}{2}\,w^{\top}\Sigma w\
 3. **\\(\Omega\\)는 검증 오차로 정한다** — 최근 36~60개월 롤링 예측오차를 쓰면 모형 성과가 나빠질 때 자동으로 전망 비중이 줄어듭니다.
 4. **훈련 범위 밖 입력을 경계한다** — 트리 모형(GBM)은 과거에 없던 수준(예: 매우 낮은 일드 갭)을 잘 외삽하지 못합니다. 선형 모형과의 앙상블이 이를 보완합니다.
 5. **틸트 한도를 둔다** — 블랙-리터만도 결국 평균-분산 최적화이므로 비중 한도나 추적오차 제약이 필요합니다.
+
+## 부속자료 다운로드
+
+[📦 ERP_BL_example 자료 내려받기 (zip, 약 100KB)](/downloads/erp-bl-example-2026-12-04.zip)
+
+- **ERP_BlackLitterman_Example.xlsx** — 요약·Data·OOS검증·Ridge·BL·민감도 6개 시트. 모든 계산이 셀 수식(MMULT·MINVERSE 배열수식 포함)으로 들어 있어 입력값을 바꾸면 다시 계산됩니다.
+- **erp_bl_example.py** — 데이터 생성부터 워크포워드 검증, 블랙-리터만, 제약 최적화까지 전체 파이썬 코드
+- **build_excel.py** — 분석을 실행해 위 엑셀을 다시 만드는 코드
+- **README.txt**, **requirements.txt**
+
+🔒 AES-256 암호가 걸린 압축 파일입니다. 비밀번호는 연구센터에 문의해 주세요. 윈도우 기본 압축 해제는 AES 암호를 지원하지 않으므로 **7-Zip**, **반디집**, **알집**(맥은 **Keka**)으로 여세요.
 
 ## 다음 주 예고
 
