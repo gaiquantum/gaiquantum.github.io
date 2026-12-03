@@ -23,7 +23,9 @@
     // 세 종류: mist(크고 흐릿한 물안개), dust(작은 금가루), gem(다이아몬드처럼 반짝이는 알갱이)
     function spawn(p, initial) {
       var r = Math.random();
-      p.kind = r < 0.16 ? 'mist' : (r < 0.62 ? 'dust' : 'gem');
+      p.kind = r < 0.14 ? 'mist' : (r < 0.56 ? 'dust' : 'gem');
+      p.hue = ['255,255,255', '214,236,255', '236,222,255', '255,228,240', '220,255,246'][Math.floor(Math.random() * 5)]; // 다이아몬드 분광
+      p.big = Math.random() < 0.12;
       p.x = rand(-0.05, 1.05) * W;
       p.y = initial ? rand(0.1, 1.1) * H : H + rand(0, 0.15) * H;
       if (p.kind === 'mist') {
@@ -33,7 +35,7 @@
         p.size = rand(0.6, 2.2);
         p.vy = rand(0.25, 0.9); p.alpha = rand(0.45, 0.9);
       } else {
-        p.size = rand(1.4, 3.6);
+        p.size = p.big ? rand(3.2, 5.2) : rand(1.5, 3.4);
         p.vy = rand(0.3, 0.8); p.alpha = 1;
       }
       p.vx = rand(-0.15, 0.15);
@@ -51,7 +53,7 @@
       W = Math.max(1, rect.width); H = Math.max(1, rect.height);
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var target = Math.round(Math.min(260, Math.max(70, W * H / 5200)));
+      var target = Math.round(Math.min(300, Math.max(80, W * H / 4600)));
       while (parts.length < target) parts.push(spawn({}, true));
       parts.length = target;
     }
@@ -66,12 +68,20 @@
     }
 
     function drawDust(p, a) {
-      ctx.fillStyle = 'rgba(250,252,255,' + a + ')';
+      ctx.fillStyle = 'rgba(70,82,104,' + (a * 0.22) + ')';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 2, 0, TAU); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,' + a + ')';
       ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, TAU); ctx.fill();
     }
 
     function drawGem(p, a, tw) {
       var s = p.size;
+      // 밝은 은빛 바탕에서도 보이도록 옅은 그림자 테
+      var sh = ctx.createRadialGradient(p.x, p.y, s * 0.6, p.x, p.y, s * 3.2);
+      sh.addColorStop(0, 'rgba(60,72,96,' + (0.32 * a) + ')');
+      sh.addColorStop(1, 'rgba(60,72,96,0)');
+      ctx.fillStyle = sh;
+      ctx.beginPath(); ctx.arc(p.x, p.y, s * 3.2, 0, TAU); ctx.fill();
       // 부드러운 광채
       var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, s * 5);
       g.addColorStop(0, 'rgba(255,255,255,' + (0.85 * a) + ')');
@@ -80,8 +90,8 @@
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(p.x, p.y, s * 5, 0, TAU); ctx.fill();
       // 다이아몬드 십자 광선 (반짝일 때 길어짐)
-      var L = s * (3 + 9 * tw * tw);
-      ctx.strokeStyle = 'rgba(255,255,255,' + (0.9 * a * tw) + ')';
+      var L = s * (3 + (p.big ? 14 : 9) * tw * tw);
+      ctx.strokeStyle = 'rgba(' + p.hue + ',' + (0.95 * a * tw) + ')';
       ctx.lineWidth = Math.max(0.6, s * 0.35);
       ctx.beginPath();
       ctx.moveTo(p.x - L, p.y); ctx.lineTo(p.x + L, p.y);
@@ -103,7 +113,6 @@
 
     function frame(dt) {
       ctx.clearRect(0, 0, W, H);
-      ctx.globalCompositeOperation = 'lighter';
       var step = dt * 60;
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
@@ -118,7 +127,9 @@
         var a = p.alpha * env;
         if (p.kind === 'mist') {
           p.size += 0.04 * step;        // 퍼지며 흩어지는 물안개
+          ctx.globalCompositeOperation = 'lighter';
           drawMist(p, a);
+          ctx.globalCompositeOperation = 'source-over';
         } else if (p.kind === 'dust') {
           var tw1 = 0.55 + 0.45 * Math.sin(t * p.tw + p.phase);
           drawDust(p, a * tw1);
@@ -246,6 +257,7 @@
       });
     });
   }
+  document.querySelectorAll('.hero__canvas').forEach(function (c) { try { GoldMist(c); } catch (e) { /* 정적 은빛 배경 유지 */ } });
   initNav(); initReveal(); initBoard(); initPhotoSwitch();
   if (document.readyState === 'complete') initMath(); else window.addEventListener('load', initMath);
 })();

@@ -500,3 +500,22 @@ html[lang="fr"] body, html[lang="en"] body { hyphens: auto; }
   .langs { order: 3; flex: 1 0 100%; justify-content: center; border: 0; background: none; margin: 2px 0 0; padding: 0 0 2px; gap: 6px; }
   .langs a { font-size: .74rem; padding: 3px 12px; }
 }
+/* ---------- 찬란한 은빛 헤더 (크롬 광택) ---------- */
+.hero {
+  background:
+    radial-gradient(60% 70% at 18% 12%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 60%),
+    radial-gradient(50% 60% at 82% 20%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 60%),
+    radial-gradient(120% 80% at 50% 115%, rgba(78,88,104,.55) 0%, rgba(78,88,104,0) 60%),
+    linear-gradient(162deg, #FDFEFF 0%, #DCE2EA 14%, #A9B2BE 28%, #F4F7FA 42%, #C3CBD5 55%, #8F99A6 70%, #E6EBF1 84%, #A3ACB8 100%);
+}
+.hero::before { /* 은박 결 */
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .35;
+  background: repeating-linear-gradient(100deg, rgba(255,255,255,0) 0 3px, rgba(255,255,255,.35) 3px 4px, rgba(120,130,145,.08) 4px 6px);
+}
+.hero__shine {
+  inset: -30%;
+  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.0) 42%, rgba(255,255,255,.95) 49%, rgba(235,245,255,.6) 51%, rgba(255,255,255,0) 58%);
+  mix-blend-mode: screen; animation-duration: 6.5s;
+}
+.hero__lead { color: #18202D; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
+.hero__eyebrow, .hero__title--page { text-shadow: 0 1px 0 rgba(255,255,255,.85); }
