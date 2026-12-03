@@ -11,10 +11,10 @@
   <canvas class="hero__canvas" aria-hidden="true"></canvas>
   <div class="hero__shine" aria-hidden="true"></div>
   <div class="hero__content container">
-    <img class="hero__emblem" src="{{ '/assets/img/emblem-plate.svg' | relative_url }}" alt="" width="132" height="132">
-    <p class="hero__eyebrow hero__eyebrow--ko">{{ site.focus }}</p>
-    <h1 class="hero__title">GLOBAL AIQUANTUM FINANCIAL<br><span>RESEARCH CENTER</span></h1>
-    <p class="hero__ko">{{ site.title_ko }}</p>
+    <h1 class="sr-only">{{ site.title }} · {{ site.title_ko }}</h1>
+    <figure class="hero__logo">
+      <img src="{{ '/assets/img/logo.gif' | relative_url }}" alt="{{ site.title }} 로고 — {{ site.title_ko }}, {{ site.focus }}" width="640" height="360">
+    </figure>
     <p class="hero__lead">{{ site.tagline }}</p>
     <div class="hero__actions">
       <a class="btn btn--dark" href="{{ '/research.html' | relative_url }}">주요 연구분야</a>
