@@ -483,7 +483,7 @@ a.card:hover { transform: translateY(-4px); border-color: var(--gold-300); box-s
 .langs a[aria-current="true"] { color: var(--navy-900); background: linear-gradient(135deg, var(--gold-100), var(--gold-400)); }
 @media (max-width: 900px) { .langs { margin-left: auto; } }
 @media (max-width: 520px) { .langs a { font-size: .68rem; padding: 3px 6px; letter-spacing: .02em; } .langs { gap: 0; padding: 2px; } }
-@media (max-width: 400px) { .brand__text em { display: none; } }
+
 
 /* ---------- Per-language typography ---------- */
 html[lang="ja"] { --serif-ko: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; --sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, sans-serif; }
@@ -530,3 +530,24 @@ html[lang="fr"] body, html[lang="en"] body { hyphens: auto; }
 .nm-h { font-family: var(--serif-en); font-weight: 700; font-size: 1.05rem; color: var(--navy-700); margin: 2px 0 10px; }
 .nm-card p { margin: 0; font-size: .95rem; color: var(--ink-2); }
 .nm-note { max-width: 820px; margin: 26px auto 0; text-align: center; color: var(--ink-2); font-size: 1rem; }
+/* ---------- 상단 로고: 모든 화면에서 두 줄 모두 표시 ---------- */
+.brand__text em { display: block !important; white-space: nowrap; }
+.brand__text strong { white-space: nowrap; }
+@media (max-width: 640px) {
+  .brand__text strong { font-size: .86rem; letter-spacing: .01em; }
+  .brand__text em { font-size: .7rem; letter-spacing: .2em; }
+}
+@media (max-width: 400px) {
+  .brand img { width: 34px; height: 34px; }
+  .brand { gap: 8px; }
+  .brand__text strong { font-size: .76rem; letter-spacing: 0; }
+  .brand__text em { font-size: .62rem; letter-spacing: .16em; }
+}
+@media (max-width: 350px) { .brand__text strong { font-size: .68rem; } .brand__text em { font-size: .56rem; letter-spacing: .12em; } }
+/* ---------- 헤더 글씨 볼드체 ---------- */
+.hero__lead { font-weight: 700 !important; }
+.hero__eyebrow { font-weight: 800; }
+.hero__title, .hero__title--page { font-weight: 800 !important; }
+html[lang="en"] .hero__lead, html[lang="fr"] .hero__lead { font-weight: 700 !important; }
+.hero .btn { font-weight: 800; }
+.nav a { font-weight: 700; } .langs a { font-weight: 800; }
