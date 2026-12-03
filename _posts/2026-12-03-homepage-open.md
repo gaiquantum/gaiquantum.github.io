@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "KOREA AI QUANTUM RESEARCH 홈페이지를 개설했습니다"
+title: "글로벌 AI 금융연구센터 홈페이지를 개설했습니다"
 categories: [board]
 tag: "공지사항"
 section: /board.html
 author: "리서치 센터"
 ---
-KOREA AI QUANTUM RESEARCH 공식 홈페이지를 개설했습니다.
+글로벌 AI 금융연구센터 공식 홈페이지를 개설했습니다.
 
 홈페이지에서는 센터의 **주요 연구분야**와 **분석방법론**, 개발 중인 **패키지 & 시스템**을 소개하고, 매주 **주간 리포트**를 발행할 예정입니다.
 

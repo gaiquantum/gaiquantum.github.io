@@ -1,4 +1,4 @@
-/* KOREA AI QUANTUM RESEARCH — site scripts */
+/* GLOBAL AI FINANCIAL RESEARCH CENTER — site scripts */
 (function () {
   'use strict';
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -1,29 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="KOREA AI QUANTUM RESEARCH emblem">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 120" role="img" aria-label="GLOBAL AI FINANCIAL RESEARCH CENTER emblem">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFF4C8"/>
-      <stop offset=".35" stop-color="#F0C75E"/>
-      <stop offset=".65" stop-color="#B8860B"/>
-      <stop offset="1" stop-color="#F7DC86"/>
+    <linearGradient id="gfGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBEBC0"/><stop offset=".35" stop-color="#D9B66E"/><stop offset=".6" stop-color="#A9823C"/><stop offset="1" stop-color="#E8CD8E"/>
     </linearGradient>
-    <radialGradient id="n" cx=".5" cy=".4" r=".7">
-      <stop offset="0" stop-color="#1B2C5C"/>
-      <stop offset="1" stop-color="#0A1430"/>
-    </radialGradient>
+    <linearGradient id="gfSilver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#C9CBCF"/><stop offset=".7" stop-color="#8E9196"/><stop offset="1" stop-color="#E6E7E9"/>
+    </linearGradient>
   </defs>
-  <!-- 다이아몬드 컷 육각형 -->
-  <polygon points="60,5 108,32.5 108,87.5 60,115 12,87.5 12,32.5" fill="url(#n)" stroke="url(#g)" stroke-width="4" stroke-linejoin="round"/>
-  <g stroke="#F0C75E" stroke-width=".8" opacity=".28">
-    <line x1="60" y1="5" x2="60" y2="115"/><line x1="12" y1="32.5" x2="108" y2="87.5"/><line x1="108" y1="32.5" x2="12" y2="87.5"/>
-  </g>
-  <!-- 양자 궤도 -->
-  <ellipse cx="60" cy="58" rx="44" ry="13" transform="rotate(-28 60 58)" fill="none" stroke="url(#g)" stroke-width="1.6" opacity=".8"/>
-  <!-- Q -->
-  <circle cx="60" cy="58" r="25" fill="none" stroke="url(#g)" stroke-width="6.5"/>
-  <line x1="73" y1="72" x2="91" y2="92" stroke="url(#g)" stroke-width="7" stroke-linecap="round"/>
-  <!-- 상승 차트 + 신경망 노드 -->
-  <polyline points="44,68 53,60 61,64 74,47" fill="none" stroke="#FFF4C8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <g fill="#FFF4C8"><circle cx="44" cy="68" r="2.8"/><circle cx="53" cy="60" r="2.8"/><circle cx="61" cy="64" r="2.8"/><circle cx="74" cy="47" r="3.4"/></g>
-  <!-- 반짝임 -->
-  <path d="M92 18 L94 25 L101 27 L94 29 L92 36 L90 29 L83 27 L90 25 Z" fill="#FFF8DC"/>
+  <!-- 큰 지붕 (골드) -->
+  <polyline points="6,56 46,20 70,41" fill="none" stroke="url(#gfGold)" stroke-width="8.5" stroke-linejoin="miter" stroke-linecap="square"/>
+  <line x1="10" y1="53" x2="10" y2="68" stroke="url(#gfGold)" stroke-width="8"/>
+  <!-- 작은 집 (실버) -->
+  <polyline points="66,62 91,40 116,62" fill="none" stroke="url(#gfSilver)" stroke-width="7.5" stroke-linejoin="miter" stroke-linecap="square"/>
+  <polyline points="73,58 73,99 99,99 99,58" fill="none" stroke="url(#gfSilver)" stroke-width="7" stroke-linejoin="miter"/>
+  <rect x="80" y="64" width="12" height="28" fill="none" stroke="url(#gfSilver)" stroke-width="2.2" opacity=".55"/>
+  <!-- 상승 화살표 (골드) -->
+  <polyline points="17,86 46,52 61,70 94,28" fill="none" stroke="url(#gfGold)" stroke-width="8" stroke-linejoin="miter" stroke-linecap="butt"/>
+  <polygon points="107,12 101,41 81,24" fill="url(#gfGold)"/>
+  <!-- G -->
+  <path d="M45 76 H27 V99 H45 V88 H37" fill="none" stroke="url(#gfGold)" stroke-width="6" stroke-linejoin="miter"/>
+  <!-- F -->
+  <path d="M66 76 H52 V99 M52 87 H63" fill="none" stroke="url(#gfGold)" stroke-width="6" stroke-linejoin="miter"/>
+  <!-- 받침 -->
+  <rect x="12" y="104" width="100" height="5" fill="url(#gfSilver)"/>
+  <rect x="4" y="112" width="116" height="4" fill="url(#gfGold)" opacity=".9"/>
 </svg>

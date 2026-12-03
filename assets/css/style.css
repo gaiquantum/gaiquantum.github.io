@@ -1,5 +1,5 @@
 /* ==========================================================
-   KOREA AI QUANTUM RESEARCH — main stylesheet
+   GLOBAL AI FINANCIAL RESEARCH CENTER — main stylesheet
    ========================================================== */
 :root {
   --navy-900: #070F24;
@@ -387,3 +387,14 @@ a.card:hover { transform: translateY(-4px); border-color: var(--gold-300); box-s
   .contact-card { padding: 26px 22px; }
   .contact-card .tel { font-size: 1.15rem; }
 }
+
+/* ---------- GFRC 로고 적용 ---------- */
+.brand__text strong { font-family: "Cinzel", var(--serif-en); font-size: .98rem; letter-spacing: .06em; }
+.brand__text em { font-family: "Cinzel", var(--serif-en); font-size: .72rem; letter-spacing: .28em; }
+.hero__title { font-family: "Cinzel", var(--serif-en); font-size: clamp(1.9rem, 5.2vw, 4.3rem); letter-spacing: .03em; }
+.hero__title span { font-size: .66em; letter-spacing: .32em; margin-right: -.32em; }
+.hero__ko { font-family: var(--sans); font-weight: 700; font-size: clamp(1.3rem, 2.6vw, 2rem); letter-spacing: .04em; color: var(--navy-900); margin: -6px 0 18px; }
+.hero__eyebrow--ko { font-family: var(--sans); letter-spacing: .12em; font-size: .95rem; }
+.hero__emblem { width: 132px; height: 132px; border-radius: 26px; }
+.footer__brand strong, .hero--page .hero__eyebrow { font-family: "Cinzel", var(--serif-en); }
+@media (max-width: 420px) { .brand__text strong { font-size: .86rem; } .brand__text em { font-size: .64rem; } }

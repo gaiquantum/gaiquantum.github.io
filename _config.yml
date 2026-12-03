@@ -1,11 +1,12 @@
 # ─────────────────────────────────────────────
-#  KOREA AI QUANTUM RESEARCH — 사이트 기본 설정
+#  GLOBAL AI FINANCIAL RESEARCH CENTER — 사이트 기본 설정
 #  아래 값만 바꾸면 전체 페이지에 반영됩니다.
 # ─────────────────────────────────────────────
-title: "KOREA AI QUANTUM RESEARCH"
-title_ko: "코리아 AI 퀀텀 리서치 센터"
+title: "GLOBAL AI FINANCIAL RESEARCH CENTER"
+title_ko: "글로벌 AI 금융연구센터"
+focus: "금융공학 · 리스크 측정 · 자산배분 · 자산운용"
 tagline: "인공지능과 계량금융의 융합으로 투자와 리스크관리의 새로운 기준을 연구합니다"
-description: "KOREA AI QUANTUM RESEARCH 센터 — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구"
+description: "글로벌 AI 금융연구센터(GLOBAL AI FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구"
 url: "https://gaiquantum.github.io"
 baseurl: ""
 lang: ko
