@@ -12,8 +12,10 @@ baseurl: ""
 lang: ko
 
 director:
-  name_ko: "이홍재"
-  name_en: "Lee Hong Jae (Charles)"
+  name_ko: "Ph.D. 이홍재"
+  name_en: "Ph.D. Lee Hong Jae (Charles)"
+  degree: "Ph.D. in Finance (Financial Engineering)"
+  degree_ko: "재무학(금융공학) 박사"
   title: "리서치 센터장"
   mobile: "010-5838-4938"
   mobile_tel: "+821058384938"
