@@ -21,7 +21,7 @@ GitHub Pages(Jekyll)로 동작하는 센터 홈페이지입니다. 빌드 도구
 
 `_posts/` 폴더에 `YYYY-MM-DD-제목.md` 파일을 추가합니다. `_drafts/weekly-template.md`를 복사해 쓰면 됩니다.
 
-- 게시판 글: `categories: [board]`, `tag: "공지사항" | "연구소식" | "세미나"`, `section: /board.html`
+- 게시판 글 (데일리): `categories: [board]`, `tag: "핫뉴스" | "거시변수" | "마켓데이터" | "지식·학술" | "공지사항"`, `section: /board.html`, 같은 날 순서는 `date: 2026-12-03 08:00:00 +0900`처럼 시간으로 정함. 게시판은 6개씩 페이지가 넘어감
 - 주간 리포트: `categories: [weekly]`, `tag: "주간 리포트"`, `section: /weekly.html`
 - 수식: `$$ ... $$` (KaTeX로 렌더링)
 

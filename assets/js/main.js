@@ -185,28 +185,47 @@
     if (!wrap) return;
     var input = wrap.querySelector('input[type="search"]');
     var tabs = wrap.querySelectorAll('[data-filter]');
-    var rows = wrap.querySelectorAll('[data-item]');
+    var rows = Array.prototype.slice.call(wrap.querySelectorAll('[data-item]'));
     var empty = wrap.querySelector('.empty-row');
-    var cat = 'all';
+    var pager = wrap.querySelector('.pager');
+    var size = parseInt(wrap.getAttribute('data-page-size'), 10) || 0;
+    var cat = 'all', page = 1;
     function apply() {
-      var q = (input && input.value || '').trim().toLowerCase(), n = 0;
-      rows.forEach(function (r) {
-        var ok = (cat === 'all' || r.getAttribute('data-cat') === cat) && (!q || r.textContent.toLowerCase().indexOf(q) > -1);
-        r.hidden = !ok; if (ok) n++;
+      var q = (input && input.value || '').trim().toLowerCase();
+      var match = rows.filter(function (r) {
+        return (cat === 'all' || r.getAttribute('data-cat') === cat) && (!q || r.textContent.toLowerCase().indexOf(q) > -1);
       });
-      if (empty) empty.hidden = n > 0;
+      var pages = size ? Math.max(1, Math.ceil(match.length / size)) : 1;
+      if (page > pages) page = pages;
+      rows.forEach(function (r) { r.hidden = true; });
+      match.forEach(function (r, i) { if (!size || (i >= (page - 1) * size && i < page * size)) r.hidden = false; });
+      if (empty) empty.hidden = match.length > 0;
+      if (pager) {
+        pager.innerHTML = '';
+        if (pages > 1) {
+          var mk = function (label, p, cur, dis) {
+            var b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+            if (cur) b.setAttribute('aria-current', 'page');
+            if (dis) b.disabled = true;
+            b.addEventListener('click', function () { page = p; apply(); wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+            pager.appendChild(b);
+          };
+          mk('‹ 이전', page - 1, false, page === 1);
+          for (var i = 1; i <= pages; i++) mk(String(i), i, i === page, false);
+          mk('다음 ›', page + 1, false, page === pages);
+        }
+      }
     }
-    if (input) input.addEventListener('input', apply);
+    if (input) input.addEventListener('input', function () { page = 1; apply(); });
     tabs.forEach(function (b) {
       b.addEventListener('click', function () {
         tabs.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-        b.setAttribute('aria-pressed', 'true'); cat = b.getAttribute('data-filter'); apply();
+        b.setAttribute('aria-pressed', 'true'); cat = b.getAttribute('data-filter'); page = 1; apply();
       });
     });
+    apply();
   }
 
-  document.documentElement.classList.remove('no-js');
-  document.querySelectorAll('.hero__canvas').forEach(function (c) { try { GoldMist(c); } catch (e) { /* 정적 금빛 배경 유지 */ } });
   function initPhotoSwitch() {
     var box = document.querySelector('[data-photo-switch]');
     if (!box) return;
