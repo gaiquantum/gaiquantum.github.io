@@ -561,3 +561,4 @@ html[lang="en"] .hero__lead, html[lang="fr"] .hero__lead { font-weight: 700 !imp
 @media (max-width: 640px) { .brand__text em { font-size: .98rem !important; } }
 @media (max-width: 400px) { .brand__text em { font-size: .86rem !important; } }
 @media (max-width: 350px) { .brand__text em { font-size: .76rem !important; } }
+.brand__text em { color: #FFE9A8 !important; text-shadow: 0 1px 0 rgba(0,0,0,.6); }
