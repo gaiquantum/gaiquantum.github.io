@@ -1,0 +1,28 @@
+---
+layout: default
+title: "주요 연구분야"
+eyebrow: "RESEARCH AREAS"
+lead: "AI 기술과 금융의 각 분야를 융합한 여덟 개의 핵심 연구 축"
+---
+<section class="section">
+  <div class="container">
+    <nav class="toc" aria-label="연구분야 바로가기">
+      {%- for a in site.data.research -%}<a href="#{{ a.id }}">{{ a.num }} {{ a.title }}</a>{%- endfor -%}
+    </nav>
+    {%- for a in site.data.research -%}
+    <article class="area reveal" id="{{ a.id }}">
+      <div class="area__label">
+        <div class="no">{{ a.num }}</div>
+        <div class="card__icon" style="margin-top:14px">{% include icon.html name=a.icon %}</div>
+        <h2>{{ a.title }}</h2>
+        <div class="en">{{ a.en }}</div>
+      </div>
+      <div class="area__body">
+        <p>{{ a.summary }}</p>
+        <ul class="chips">{%- for t in a.topics -%}<li>{{ t }}</li>{%- endfor -%}</ul>
+        <a class="card__more" href="{{ '/methodology.html' | relative_url }}#{{ a.id }}">분석방법론과 수식 보기 {% include icon.html name="arrow" %}</a>
+      </div>
+    </article>
+    {%- endfor -%}
+  </div>
+</section>

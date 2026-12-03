@@ -1,0 +1,212 @@
+/* KOREA AI QUANTUM RESEARCH — site scripts */
+(function () {
+  'use strict';
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Golden mist & diamond sparkle header ---------- */
+  function GoldMist(canvas) {
+    var ctx = canvas.getContext('2d');
+    var host = canvas.parentElement;
+    var W = 0, H = 0, dpr = 1, parts = [], running = false, visible = true, last = 0, t = 0;
+    var TAU = Math.PI * 2;
+
+    function rand(a, b) { return a + Math.random() * (b - a); }
+
+    // 세 종류: mist(크고 흐릿한 물안개), dust(작은 금가루), gem(다이아몬드처럼 반짝이는 알갱이)
+    function spawn(p, initial) {
+      var r = Math.random();
+      p.kind = r < 0.16 ? 'mist' : (r < 0.62 ? 'dust' : 'gem');
+      p.x = rand(-0.05, 1.05) * W;
+      p.y = initial ? rand(0.1, 1.1) * H : H + rand(0, 0.15) * H;
+      if (p.kind === 'mist') {
+        p.size = rand(28, 90) * (W < 640 ? 0.6 : 1);
+        p.vy = rand(0.12, 0.35); p.alpha = rand(0.14, 0.30);
+      } else if (p.kind === 'dust') {
+        p.size = rand(0.6, 2.2);
+        p.vy = rand(0.25, 0.9); p.alpha = rand(0.45, 0.9);
+      } else {
+        p.size = rand(1.4, 3.6);
+        p.vy = rand(0.3, 0.8); p.alpha = 1;
+      }
+      p.vx = rand(-0.15, 0.15);
+      p.wob = rand(0.4, 1.4); p.phase = rand(0, TAU);
+      p.tw = rand(1.5, 4.5);               // 반짝임 속도
+      p.life = 0;
+      p.maxLife = rand(0.45, 1.0) * (H / p.vy) / 60 * (p.kind === 'mist' ? 0.9 : 1); // 초 단위
+      if (initial) p.life = rand(0, p.maxLife * 0.8);
+      return p;
+    }
+
+    function resize() {
+      var rect = host.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(1, rect.width); H = Math.max(1, rect.height);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var target = Math.round(Math.min(260, Math.max(70, W * H / 5200)));
+      while (parts.length < target) parts.push(spawn({}, true));
+      parts.length = target;
+    }
+
+    function drawMist(p, a) {
+      var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size);
+      g.addColorStop(0, 'rgba(255,250,228,' + (a) + ')');
+      g.addColorStop(0.45, 'rgba(255,240,190,' + (a * 0.45) + ')');
+      g.addColorStop(1, 'rgba(255,236,170,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, TAU); ctx.fill();
+    }
+
+    function drawDust(p, a) {
+      ctx.fillStyle = 'rgba(255,252,236,' + a + ')';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, TAU); ctx.fill();
+    }
+
+    function drawGem(p, a, tw) {
+      var s = p.size;
+      // 부드러운 광채
+      var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, s * 5);
+      g.addColorStop(0, 'rgba(255,255,255,' + (0.85 * a) + ')');
+      g.addColorStop(0.3, 'rgba(255,246,205,' + (0.35 * a) + ')');
+      g.addColorStop(1, 'rgba(255,240,190,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(p.x, p.y, s * 5, 0, TAU); ctx.fill();
+      // 다이아몬드 십자 광선 (반짝일 때 길어짐)
+      var L = s * (3 + 9 * tw * tw);
+      ctx.strokeStyle = 'rgba(255,255,255,' + (0.9 * a * tw) + ')';
+      ctx.lineWidth = Math.max(0.6, s * 0.35);
+      ctx.beginPath();
+      ctx.moveTo(p.x - L, p.y); ctx.lineTo(p.x + L, p.y);
+      ctx.moveTo(p.x, p.y - L); ctx.lineTo(p.x, p.y + L);
+      ctx.stroke();
+      var l2 = L * 0.38;
+      ctx.lineWidth = Math.max(0.4, s * 0.2);
+      ctx.beginPath();
+      ctx.moveTo(p.x - l2, p.y - l2); ctx.lineTo(p.x + l2, p.y + l2);
+      ctx.moveTo(p.x + l2, p.y - l2); ctx.lineTo(p.x - l2, p.y + l2);
+      ctx.stroke();
+      // 다이아몬드 코어
+      ctx.fillStyle = 'rgba(255,255,255,' + a + ')';
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y - s * 1.3); ctx.lineTo(p.x + s * 0.8, p.y);
+      ctx.lineTo(p.x, p.y + s * 1.3); ctx.lineTo(p.x - s * 0.8, p.y);
+      ctx.closePath(); ctx.fill();
+    }
+
+    function frame(dt) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+      var step = dt * 60;
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.life += dt;
+        p.y -= p.vy * step;
+        p.x += (p.vx + Math.sin(t * p.wob + p.phase) * 0.25) * step;
+        var k = p.life / p.maxLife;
+        if (k >= 1 || p.y < -p.size * 2) { spawn(p, false); continue; }
+        // 피어올라(fade in) → 사라짐(fade out)
+        var env = Math.sin(Math.PI * Math.min(1, k));
+        env = env * env * (3 - 2 * env);
+        var a = p.alpha * env;
+        if (p.kind === 'mist') {
+          p.size += 0.04 * step;        // 퍼지며 흩어지는 물안개
+          drawMist(p, a);
+        } else if (p.kind === 'dust') {
+          var tw1 = 0.55 + 0.45 * Math.sin(t * p.tw + p.phase);
+          drawDust(p, a * tw1);
+        } else {
+          var s = Math.sin(t * p.tw + p.phase);
+          var tw = Math.pow(Math.max(0, s), 6);   // 짧고 강한 섬광
+          drawGem(p, a * (0.35 + 0.65 * tw), tw);
+        }
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    function loop(now) {
+      if (!running) return;
+      var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
+      last = now; t += dt;
+      frame(dt);
+      requestAnimationFrame(loop);
+    }
+    function start() { if (running || reduceMotion) return; running = true; last = 0; requestAnimationFrame(loop); }
+    function stop() { running = false; }
+
+    resize();
+    if (reduceMotion) { t = 1.3; frame(0); }
+    var ro;
+    if ('ResizeObserver' in window) { ro = new ResizeObserver(function () { resize(); if (reduceMotion) frame(0); }); ro.observe(host); }
+    else window.addEventListener('resize', resize);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; visible && !document.hidden ? start() : stop(); }).observe(host);
+    }
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : (visible && start()); });
+    start();
+  }
+
+  /* ---------- Nav toggle ---------- */
+  function initNav() {
+    var btn = document.querySelector('.nav-toggle'), nav = document.getElementById('site-nav');
+    if (!btn || !nav) return;
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    });
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  function initReveal() {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || reduceMotion) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  /* ---------- Math ---------- */
+  function initMath() {
+    if (typeof renderMathInElement !== 'function') return;
+    renderMathInElement(document.getElementById('main'), {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '\\(', right: '\\)', display: false }
+      ],
+      throwOnError: false
+    });
+  }
+
+  /* ---------- Board search / filter ---------- */
+  function initBoard() {
+    var wrap = document.querySelector('[data-board]');
+    if (!wrap) return;
+    var input = wrap.querySelector('input[type="search"]');
+    var tabs = wrap.querySelectorAll('[data-filter]');
+    var rows = wrap.querySelectorAll('[data-item]');
+    var empty = wrap.querySelector('.empty-row');
+    var cat = 'all';
+    function apply() {
+      var q = (input && input.value || '').trim().toLowerCase(), n = 0;
+      rows.forEach(function (r) {
+        var ok = (cat === 'all' || r.getAttribute('data-cat') === cat) && (!q || r.textContent.toLowerCase().indexOf(q) > -1);
+        r.hidden = !ok; if (ok) n++;
+      });
+      if (empty) empty.hidden = n > 0;
+    }
+    if (input) input.addEventListener('input', apply);
+    tabs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        tabs.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true'); cat = b.getAttribute('data-filter'); apply();
+      });
+    });
+  }
+
+  document.documentElement.classList.remove('no-js');
+  document.querySelectorAll('.hero__canvas').forEach(function (c) { try { GoldMist(c); } catch (e) { /* 정적 금빛 배경 유지 */ } });
+  initNav(); initReveal(); initBoard();
+  if (document.readyState === 'complete') initMath(); else window.addEventListener('load', initMath);
+})();

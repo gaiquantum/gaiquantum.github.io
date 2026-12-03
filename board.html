@@ -1,0 +1,35 @@
+---
+layout: default
+title: "게시판"
+eyebrow: "BOARD"
+lead: "센터 공지사항, 연구 소식, 세미나 안내를 전합니다."
+---
+{%- assign posts = site.categories.board -%}
+<section class="section">
+  <div class="container" data-board>
+    <div class="board-tools">
+      <div class="tabs" role="group" aria-label="분류">
+        <button type="button" data-filter="all" aria-pressed="true">전체</button>
+        <button type="button" data-filter="공지사항" aria-pressed="false">공지사항</button>
+        <button type="button" data-filter="연구소식" aria-pressed="false">연구소식</button>
+        <button type="button" data-filter="세미나" aria-pressed="false">세미나</button>
+      </div>
+      <label class="search"><span class="skip">검색</span><input type="search" placeholder="제목·내용 검색" aria-label="게시글 검색"></label>
+    </div>
+    <table class="board">
+      <thead><tr><th class="c-no">번호</th><th class="c-cat">분류</th><th>제목</th><th class="c-date">등록일</th></tr></thead>
+      <tbody>
+        {%- assign n = posts | size -%}
+        {%- for p in posts -%}
+        <tr data-item data-cat="{{ p.tag }}">
+          <td class="c-no">{{ n | minus: forloop.index0 }}</td>
+          <td class="c-cat">{{ p.tag }}</td>
+          <td><a href="{{ p.url | relative_url }}">{{ p.title }}</a><span hidden>{{ p.excerpt | strip_html | truncate: 160 }}</span></td>
+          <td class="c-date">{{ p.date | date: "%Y.%m.%d" }}</td>
+        </tr>
+        {%- endfor -%}
+        <tr class="empty-row"{% if n > 0 %} hidden{% endif %}><td colspan="4" class="empty">조건에 맞는 게시글이 없습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>

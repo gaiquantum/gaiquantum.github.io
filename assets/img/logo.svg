@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-label="KOREA AI QUANTUM RESEARCH">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF4C8"/><stop offset=".35" stop-color="#F0C75E"/><stop offset=".65" stop-color="#B8860B"/><stop offset="1" stop-color="#F7DC86"/>
+    </linearGradient>
+    <radialGradient id="n" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#1B2C5C"/><stop offset="1" stop-color="#0A1430"/></radialGradient>
+  </defs>
+  <polygon points="60,5 108,32.5 108,87.5 60,115 12,87.5 12,32.5" fill="url(#n)" stroke="url(#g)" stroke-width="4" stroke-linejoin="round"/>
+  <g stroke="#F0C75E" stroke-width=".8" opacity=".28"><line x1="60" y1="5" x2="60" y2="115"/><line x1="12" y1="32.5" x2="108" y2="87.5"/><line x1="108" y1="32.5" x2="12" y2="87.5"/></g>
+  <ellipse cx="60" cy="58" rx="44" ry="13" transform="rotate(-28 60 58)" fill="none" stroke="url(#g)" stroke-width="1.6" opacity=".8"/>
+  <circle cx="60" cy="58" r="25" fill="none" stroke="url(#g)" stroke-width="6.5"/>
+  <line x1="73" y1="72" x2="91" y2="92" stroke="url(#g)" stroke-width="7" stroke-linecap="round"/>
+  <polyline points="44,68 53,60 61,64 74,47" fill="none" stroke="#FFF4C8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#FFF4C8"><circle cx="44" cy="68" r="2.8"/><circle cx="53" cy="60" r="2.8"/><circle cx="61" cy="64" r="2.8"/><circle cx="74" cy="47" r="3.4"/></g>
+  <path d="M92 18 L94 25 L101 27 L94 29 L92 36 L90 29 L83 27 L90 25 Z" fill="#FFF8DC"/>
+  <text x="132" y="58" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" letter-spacing="3" fill="#0A1430">KOREA AI QUANTUM</text>
+  <text x="133" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="10.5" fill="#B8860B">RESEARCH</text>
+</svg>

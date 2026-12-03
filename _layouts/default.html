@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+{% include head.html %}
+</head>
+<body class="{{ page.body_class }}">
+<a class="skip" href="#main">본문 바로가기</a>
+{% include nav.html %}
+{% if page.layout == 'home' %}
+<section class="hero hero--home" aria-label="센터 소개">
+  <canvas class="hero__canvas" aria-hidden="true"></canvas>
+  <div class="hero__shine" aria-hidden="true"></div>
+  <div class="hero__content container">
+    <img class="hero__emblem" src="{{ '/assets/img/emblem.svg' | relative_url }}" alt="" width="132" height="132">
+    <p class="hero__eyebrow">AI · QUANT · FINANCE</p>
+    <h1 class="hero__title">KOREA AI QUANTUM<br><span>RESEARCH</span></h1>
+    <p class="hero__lead">{{ site.tagline }}</p>
+    <div class="hero__actions">
+      <a class="btn btn--dark" href="{{ '/research.html' | relative_url }}">주요 연구분야</a>
+      <a class="btn btn--ghost" href="{{ '/weekly.html' | relative_url }}">주간 리포팅</a>
+    </div>
+  </div>
+</section>
+{% else %}
+<section class="hero hero--page" aria-label="{{ page.title }}">
+  <canvas class="hero__canvas" aria-hidden="true"></canvas>
+  <div class="hero__shine" aria-hidden="true"></div>
+  <div class="hero__content container">
+    <p class="hero__eyebrow">{{ page.eyebrow | default: "KOREA AI QUANTUM RESEARCH" }}</p>
+    <h1 class="hero__title hero__title--page">{{ page.title }}</h1>
+    {% if page.lead %}<p class="hero__lead">{{ page.lead }}</p>{% endif %}
+  </div>
+</section>
+{% endif %}
+<main id="main">
+{{ content }}
+</main>
+{% include footer.html %}
+{% include scripts.html %}
+</body>
+</html>

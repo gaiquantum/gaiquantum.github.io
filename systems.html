@@ -1,0 +1,71 @@
+---
+layout: default
+title: "패키지 & 시스템"
+eyebrow: "PACKAGES & SYSTEMS"
+lead: "연구 성과를 실제로 쓸 수 있는 도구로 — 센터가 개발·운영하는 분석 패키지와 시스템"
+---
+<section class="section section--navy">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Architecture</span>
+      <h2>GAIQ 리서치 플랫폼 구조</h2>
+      <p class="lead">데이터 수집부터 모델, 의사결정, 산출물, 자동화까지 다섯 개 계층이 하나의 파이프라인으로 연결됩니다.</p>
+    </div>
+    <div class="arch reveal">
+      <div class="arch__layer"><b>LAYER 1</b><strong>데이터</strong><ul><li>시세·재무·공시</li><li>거시·금리·환율</li><li>뉴스·리포트 텍스트</li></ul></div>
+      <div class="arch__layer"><b>LAYER 2</b><strong>특성·모델</strong><ul><li>팩터·피처 스토어</li><li>ML/DL 모델 학습</li><li>워크포워드 검증</li></ul></div>
+      <div class="arch__layer"><b>LAYER 3</b><strong>의사결정</strong><ul><li>포트폴리오 최적화</li><li>리스크 한도 관리</li><li>가격결정·헤지</li></ul></div>
+      <div class="arch__layer"><b>LAYER 4</b><strong>아티팩트</strong><ul><li>주간 리포트</li><li>대시보드·차트</li><li>재현 가능한 노트북</li></ul></div>
+      <div class="arch__layer"><b>LAYER 5</b><strong>AI 비서</strong><ul><li>업무 자동화</li><li>알림·보고</li><li>사람 승인</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Packages</span>
+      <h2>분석 패키지</h2>
+      <p class="lead">각 패키지는 연구분야별 방법론을 구현하며, 공개 가능한 범위에서 순차적으로 배포할 예정입니다.</p>
+      <hr class="gold-rule">
+    </div>
+    <div class="grid grid--3">
+      {%- for p in site.data.packages -%}
+      {%- assign a = site.data.research | where: "id", p.area | first -%}
+      <div class="card pkg reveal">
+        <div class="pkg__top">
+          <div class="card__icon" style="margin:0">{% include icon.html name=a.icon %}</div>
+          <span class="badge{% if p.status == '개발 중' %} badge--dev{% elsif p.status == '계획' %} badge--plan{% endif %}">{{ p.status }}</span>
+        </div>
+        <div class="pkg__name">{{ p.name }}</div>
+        <h3 style="margin-top:4px">{{ p.title }}</h3>
+        <p>{{ p.desc }}</p>
+        <ul>{%- for f in p.features -%}<li>{{ f }}</li>{%- endfor -%}</ul>
+        <a class="card__more" href="{{ '/methodology.html' | relative_url }}#{{ p.area }}">관련 방법론 {% include icon.html name="arrow" %}</a>
+      </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container grid grid--2" style="gap:48px">
+    <div class="reveal">
+      <span class="kicker">Tech Stack</span>
+      <h2>기술 스택</h2>
+      <p class="lead">검증된 오픈소스 생태계 위에서 재현 가능하고 확장 가능한 연구 환경을 구축합니다.</p>
+      <div class="stack">
+        <span>Python</span><span>NumPy · pandas</span><span>PyTorch</span><span>scikit-learn</span><span>LightGBM · XGBoost</span><span>statsmodels · arch</span><span>CVXPY</span><span>QuantLib</span><span>LLM API · RAG</span><span>SQL · Parquet</span><span>GitHub Actions</span><span>Jupyter</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="kicker">Principles</span>
+      <h2>개발 원칙</h2>
+      <div class="steps">
+        <div class="step"><h4>재현성</h4><p>데이터 스냅샷, 코드 버전, 파라미터를 함께 기록합니다.</p></div>
+        <div class="step"><h4>검증 우선</h4><p>모든 모델은 표본 외 성과와 사후검증 리포트를 동반합니다.</p></div>
+        <div class="step"><h4>설명 가능성</h4><p>결과와 함께 근거(기여도, 수식, 데이터 출처)를 제공합니다.</p></div>
+      </div>
+    </div>
+  </div>
+</section>

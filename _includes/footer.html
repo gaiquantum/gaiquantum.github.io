@@ -1,0 +1,19 @@
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="{{ '/assets/img/emblem.svg' | relative_url }}" alt="" width="52" height="52">
+      <div>
+        <strong>{{ site.title }}</strong>
+        <span>{{ site.title_ko }}</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">{{ site.director.title }}</span> {{ site.director.name_ko }} · {{ site.director.name_en }}</p>
+      <p><span class="muted">Mobile</span> <a href="tel:{{ site.director.mobile_tel }}">{{ site.director.mobile }}</a></p>
+    </div>
+    <nav class="footer__nav" aria-label="하단 메뉴">
+      {%- for item in site.data.nav -%}<a href="{{ item.url | relative_url }}">{{ item.title }}</a>{%- endfor -%}
+    </nav>
+  </div>
+  <div class="container footer__copy">© {{ site.time | date: "%Y" }} {{ site.title }}. All rights reserved. 본 사이트의 연구 자료는 정보 제공 목적이며 투자 권유가 아닙니다.</div>
+</footer>

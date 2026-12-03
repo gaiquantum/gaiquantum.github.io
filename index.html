@@ -1,0 +1,97 @@
+---
+layout: home
+description: "KOREA AI QUANTUM RESEARCH — AI와 계량금융을 융합한 투자·리스크 리서치 센터"
+---
+<section class="section">
+  <div class="container intro">
+    <div class="reveal">
+      <span class="kicker">About the Center</span>
+      <h2>데이터와 수식, 그리고 인공지능으로<br>금융의 불확실성을 측정합니다</h2>
+      <p class="lead">KOREA AI QUANTUM RESEARCH는 금융공학과 계량경제학의 엄밀한 이론 위에 머신러닝, 딥러닝, 대규모 언어모델(LLM)을 결합하여 종목선택부터 자산배분, 리스크관리, 구조화상품 분석, 업무 자동화까지 투자 의사결정 전 과정을 연구하는 리서치 센터입니다.</p>
+      <p>우리는 “설명할 수 있는 모델만이 신뢰받는다”는 원칙 아래, 모든 분석에 수학적 근거와 검증 절차를 함께 제시합니다.</p>
+      <a class="card__more" href="/greeting.html">센터장 인사말 보기 {% include icon.html name="arrow" %}</a>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b>8</b><span>AI·금융 융합 핵심 연구분야</span></div>
+      <div class="stat"><b>4</b><span>전문 연구랩 체계</span></div>
+      <div class="stat"><b>Weekly</b><span>주간 시장·AI 시그널 리포팅</span></div>
+      <div class="stat"><b>Open</b><span>재현 가능한 분석 패키지 지향</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <span class="kicker">Research Areas</span>
+      <h2>주요 연구분야</h2>
+      <p class="lead">AI 기술과 금융의 각 분야를 하나로 엮은 여덟 개의 연구 축</p>
+      <hr class="gold-rule">
+    </div>
+    <div class="grid grid--4">
+      {%- for a in site.data.research -%}
+      <a class="card reveal" href="{{ '/research.html' | relative_url }}#{{ a.id }}">
+        <span class="card__no">{{ a.num }}</span>
+        <div class="card__icon">{% include icon.html name=a.icon %}</div>
+        <h3>{{ a.title }}</h3>
+        <div class="card__en">{{ a.en }}</div>
+        <p>{{ a.summary | truncate: 64 }}</p>
+      </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="section section--navy">
+  <div class="container formula-band">
+    <div class="reveal">
+      <span class="kicker">Methodology</span>
+      <h2>AI × 금융이론, 융합 방법론</h2>
+      <p class="lead">전통 금융모형이 제공하는 구조와 해석력에, 데이터로부터 학습하는 AI의 예측력을 결합합니다. 예를 들어 투자자의 균형 기대수익률에 AI가 산출한 전망과 그 불확실성을 베이지안 방식으로 결합해 포트폴리오를 구성합니다.</p>
+      <a class="btn btn--gold" href="/methodology.html">분석방법론 자세히 보기</a>
+    </div>
+    <div class="formula-box reveal">
+      $$\mu_{\text{BL}}=\Big[(\tau\Sigma)^{-1}+P^{\top}\Omega_{\text{AI}}^{-1}P\Big]^{-1}\Big[(\tau\Sigma)^{-1}\Pi+P^{\top}\Omega_{\text{AI}}^{-1}\,Q_{\text{AI}}\Big]$$
+      <small>AI 전망 \(Q_{\text{AI}}\)와 예측오차 공분산 \(\Omega_{\text{AI}}\)를 결합한 블랙-리터만 기대수익률</small>
+      $$\mathrm{IR}\;\approx\;\mathrm{IC}\times\sqrt{\mathrm{Breadth}}$$
+      <small>액티브 운용의 기본법칙 — AI 종목선택 모델의 정보계수(IC)와 독립적 베팅 수</small>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid grid--2">
+    <div class="panel reveal">
+      <div class="panel__head"><h3>주간 리포팅</h3><a href="/weekly.html">전체보기 →</a></div>
+      <ul class="list-plain">
+        {%- assign weekly = site.categories.weekly -%}
+        {%- for p in weekly limit:5 -%}
+        <li><a href="{{ p.url | relative_url }}"><span class="t">{{ p.title }}</span><span class="d">{{ p.date | date: "%Y.%m.%d" }}</span></a></li>
+        {%- else -%}<li class="muted" style="padding:15px 4px">등록된 리포트가 없습니다.</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    <div class="panel reveal">
+      <div class="panel__head"><h3>게시판</h3><a href="/board.html">전체보기 →</a></div>
+      <ul class="list-plain">
+        {%- assign board = site.categories.board -%}
+        {%- for p in board limit:5 -%}
+        <li><a href="{{ p.url | relative_url }}"><span class="t">{{ p.title }}</span><span class="d">{{ p.date | date: "%Y.%m.%d" }}</span></a></li>
+        {%- else -%}<li class="muted" style="padding:15px 4px">등록된 게시글이 없습니다.</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="contact-card reveal">
+      <div>
+        <h3>연구 협력 · 자문 문의</h3>
+        <p>{{ site.director.title }} {{ site.director.name_ko }} ({{ site.director.name_en }})</p>
+      </div>
+      <a class="tel" href="tel:{{ site.director.mobile_tel }}">{% include icon.html name="phone" %} {{ site.director.mobile }}</a>
+    </div>
+  </div>
+</section>

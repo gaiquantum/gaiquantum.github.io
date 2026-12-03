@@ -1,0 +1,25 @@
+# ─────────────────────────────────────────────
+# 조직구성 — ※ 초안(예시)입니다. 실제 조직으로 수정해 주세요.
+# ─────────────────────────────────────────────
+head:
+  title: "리서치 센터장"
+  name: "이홍재 (Lee Hong Jae, Charles)"
+advisory:
+  title: "자문위원회"
+  desc: "학계·업계 전문가 자문"
+office:
+  title: "연구지원실"
+  desc: "데이터·인프라·대외협력"
+labs:
+  - name: "AI 투자전략랩"
+    en: "AI Investment Strategy Lab"
+    areas: ["AI 기반 주식 종목선택", "자산배분 및 운용"]
+  - name: "리스크 & 금융공학랩"
+    en: "Risk & Financial Engineering Lab"
+    areas: ["시장 및 신용리스크", "금융공학", "구조화 상품분석"]
+  - name: "시계열 & 데이터랩"
+    en: "Time Series & Data Lab"
+    areas: ["시계열 분석", "금융 데이터 플랫폼"]
+  - name: "AI 시스템랩"
+    en: "AI Systems Lab"
+    areas: ["AI 금융 아티팩트", "AI 비서 업무 자동화"]

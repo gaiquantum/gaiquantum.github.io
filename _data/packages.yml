@@ -1,0 +1,49 @@
+# 패키지 & 시스템 — 이름·상태는 초안입니다. status: 운영 | 개발 중 | 계획
+- name: "gaiq-alpha"
+  title: "AI 종목선택 엔진"
+  area: stock
+  status: "개발 중"
+  desc: "팩터·텍스트 특성 생성부터 GBM/Transformer 학습, IC 검증, SHAP 리포트까지 한 번에 수행하는 횡단면 모델링 패키지"
+  features: ["Purged K-Fold·워크포워드 백테스트", "LLM 감성 팩터 파이프라인", "종목별 SHAP 설명 리포트"]
+- name: "gaiq-alloc"
+  title: "자산배분 최적화기"
+  area: allocation
+  status: "개발 중"
+  desc: "블랙-리터만(AI 전망), HRP, 강건 최적화, 강화학습 리밸런싱 전략을 동일한 인터페이스로 비교"
+  features: ["Ledoit-Wolf 공분산 축소", "AI 전망 불확실성 자동 추정", "거래비용 반영 리밸런싱"]
+- name: "gaiq-risk"
+  title: "리스크 엔진"
+  area: risk
+  status: "개발 중"
+  desc: "하이브리드 변동성 기반 VaR·ES 산출, 사후검증, 부도확률(PD)·기대손실(EL) 모니터링"
+  features: ["Kupiec·Christoffersen 사후검증", "머튼 DD + ML PD 스코어링", "생성형 스트레스 시나리오"]
+- name: "gaiq-hedge"
+  title: "딥 헤징 · PDE 솔버"
+  area: fineng
+  status: "계획"
+  desc: "PINN 기반 PDE 해법, 거래비용을 반영한 딥 헤징, 신경망 SDE 변동성 보정을 제공하는 금융공학 라이브러리"
+  features: ["PINN 가격결정", "CVaR 최소화 딥 헤징", "신경망 SDE 캘리브레이션"]
+- name: "gaiq-pricer"
+  title: "파생·구조화상품 가격결정기"
+  area: structured
+  status: "계획"
+  desc: "헤스턴/국소변동성 몬테카를로와 신경망 대리모형으로 ELS·DLS 가격과 그릭스를 실시간 산출"
+  features: ["AAD 그릭스", "신경망 대리모형 학습 파이프라인", "투자자 손실확률 리포트"]
+- name: "gaiq-ts"
+  title: "시계열 예측 툴킷"
+  area: timeseries
+  status: "개발 중"
+  desc: "ARIMA-GARCH, 칼만필터, HMM 국면전환, Transformer 예측과 컨포멀 구간을 통합"
+  features: ["하이브리드(계량+딥러닝) 예측", "시장 국면 신호", "분위수·컨포멀 예측구간"]
+- name: "gaiq-artifact"
+  title: "AI 리서치 아티팩트 생성기"
+  area: artifact
+  status: "계획"
+  desc: "RAG 기반 공시·리포트 요약과 차트·대시보드 자동 생성, 수치 정합성 자동 검증"
+  features: ["근거 인용 요약", "수치 검증·환각 탐지", "재현 가능한 아티팩트 버전관리"]
+- name: "gaiq-assistant"
+  title: "AI 리서치 비서"
+  area: assistant
+  status: "계획"
+  desc: "데이터 수집·주간 리포트 초안·리스크 알림을 자동화하고 사람 승인 단계를 관리하는 에이전트 시스템"
+  features: ["주간 리포트 자동 초안", "한도·이상징후 알림", "Human-in-the-loop 승인 워크플로"]
