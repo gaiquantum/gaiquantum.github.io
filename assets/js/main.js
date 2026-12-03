@@ -258,6 +258,18 @@
     });
   }
   document.querySelectorAll('.hero__canvas').forEach(function (c) { try { GoldMist(c); } catch (e) { /* 정적 은빛 배경 유지 */ } });
+  /* 상단 로고: RESEARCH CENTER 줄을 윗줄(GLOBAL AIQUANTUM FINANCIAL) 폭에 맞게 자간 조정 */
+  function fitBrand() {
+    var st = document.querySelector('.brand__text strong'), em = document.querySelector('.brand__text em');
+    if (!st || !em) return;
+    em.style.letterSpacing = '0px'; em.style.marginRight = '';
+    var tw = function (el) { var r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
+    var n = em.textContent.length, gap = (tw(st) - tw(em)) / Math.max(1, n - 1);
+    if (gap > 0) { em.style.letterSpacing = gap + 'px'; em.style.marginRight = (-gap) + 'px'; } else { em.style.letterSpacing = ''; em.style.marginRight = ''; }
+  }
+  fitBrand();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBrand);
+  window.addEventListener('resize', fitBrand);
   initNav(); initReveal(); initBoard(); initPhotoSwitch();
   if (document.readyState === 'complete') initMath(); else window.addEventListener('load', initMath);
 })();

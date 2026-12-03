@@ -551,3 +551,13 @@ html[lang="fr"] body, html[lang="en"] body { hyphens: auto; }
 html[lang="en"] .hero__lead, html[lang="fr"] .hero__lead { font-weight: 700 !important; }
 .hero .btn { font-weight: 800; }
 .nav a { font-weight: 700; } .langs a { font-weight: 800; }
+/* ---------- RESEARCH CENTER: 더 크고 넓게 (윗줄 폭에 맞춰 자간 자동 조정) ---------- */
+.brand__text { display: inline-flex; flex-direction: column; align-items: stretch; }
+.brand__text em { font-weight: 900 !important; font-size: 1.02rem !important; letter-spacing: .38em; line-height: 1.2; margin-top: 2px; }
+@media (max-width: 640px) { .brand__text em { font-size: .8rem !important; letter-spacing: .3em; } }
+@media (max-width: 400px) { .brand__text em { font-size: .7rem !important; letter-spacing: .26em; } }
+@media (max-width: 350px) { .brand__text em { font-size: .64rem !important; } }
+.brand__text em { font-size: 1.2rem !important; }
+@media (max-width: 640px) { .brand__text em { font-size: .98rem !important; } }
+@media (max-width: 400px) { .brand__text em { font-size: .86rem !important; } }
+@media (max-width: 350px) { .brand__text em { font-size: .76rem !important; } }
