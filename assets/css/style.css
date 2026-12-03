@@ -1,5 +1,5 @@
 /* ==========================================================
-   GLOBAL AI FINANCIAL RESEARCH CENTER — main stylesheet
+   GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — main stylesheet
    ========================================================== */
 :root {
   --navy-900: #070F24;
@@ -398,3 +398,6 @@ a.card:hover { transform: translateY(-4px); border-color: var(--gold-300); box-s
 .hero__emblem { width: 132px; height: 132px; border-radius: 26px; }
 .footer__brand strong, .hero--page .hero__eyebrow { font-family: "Cinzel", var(--serif-en); }
 @media (max-width: 420px) { .brand__text strong { font-size: .86rem; } .brand__text em { font-size: .64rem; } }
+.hero__title { font-size: clamp(1.6rem, 4.4vw, 3.7rem); }
+.brand__text strong { font-size: .9rem; letter-spacing: .04em; }
+@media (max-width: 420px) { .brand__text strong { font-size: .74rem; } .brand__text em { font-size: .6rem; } }

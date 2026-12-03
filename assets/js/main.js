@@ -1,4 +1,4 @@
-/* GLOBAL AI FINANCIAL RESEARCH CENTER — site scripts */
+/* GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — site scripts */
 (function () {
   'use strict';
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

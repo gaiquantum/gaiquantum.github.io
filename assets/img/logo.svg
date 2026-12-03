@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img" aria-label="GLOBAL AI FINANCIAL RESEARCH CENTER 글로벌 AI 금융연구센터">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 160" role="img" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER 글로벌 AIQUANTUM 금융연구센터">
   <defs>
     <linearGradient id="gfGold" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#FBEBC0"/><stop offset=".35" stop-color="#D9B66E"/><stop offset=".6" stop-color="#A9823C"/><stop offset="1" stop-color="#E8CD8E"/>
@@ -8,7 +8,7 @@
     </linearGradient>
   </defs>
   <defs><radialGradient id="bg" cx=".3" cy=".3" r="1"><stop offset="0" stop-color="#2A2D33"/><stop offset="1" stop-color="#0E0F12"/></radialGradient></defs>
-  <rect width="640" height="160" fill="url(#bg)"/>
+  <rect width="780" height="160" fill="url(#bg)"/>
   <g transform="translate(18 20)">
   <!-- 큰 지붕 (골드) -->
   <polyline points="6,56 46,20 70,41" fill="none" stroke="url(#gfGold)" stroke-width="8.5" stroke-linejoin="miter" stroke-linecap="square"/>
@@ -28,8 +28,8 @@
   <rect x="12" y="104" width="100" height="5" fill="url(#gfSilver)"/>
   <rect x="4" y="112" width="116" height="4" fill="url(#gfGold)" opacity=".9"/>
   </g>
-  <text x="166" y="54" font-family="'Cinzel', 'Trajan Pro', Georgia, serif" font-size="31" font-weight="700" letter-spacing="1.5" fill="url(#gfGold)">GLOBAL AI FINANCIAL</text>
-  <text x="166" y="88" font-family="'Cinzel', 'Trajan Pro', Georgia, serif" font-size="31" font-weight="700" letter-spacing="1.5" fill="url(#gfGold)">RESEARCH CENTER</text>
-  <text x="166" y="122" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="28" font-weight="700" letter-spacing="1" fill="url(#gfSilver)">글로벌 AI 금융연구센터</text>
+  <text x="166" y="54" font-family="'Cinzel', 'Trajan Pro', Georgia, serif" font-size="30" font-weight="700" letter-spacing="1.5" fill="url(#gfGold)">GLOBAL AIQUANTUM FINANCIAL</text>
+  <text x="166" y="88" font-family="'Cinzel', 'Trajan Pro', Georgia, serif" font-size="30" font-weight="700" letter-spacing="1.5" fill="url(#gfGold)">RESEARCH CENTER</text>
+  <text x="166" y="122" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="28" font-weight="700" letter-spacing="1" fill="url(#gfSilver)">글로벌 AIQUANTUM 금융연구센터</text>
   <text x="168" y="147" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" letter-spacing="1.5" fill="#D9B66E">금융공학 · 리스크 측정 · 자산배분 · 자산운용</text>
 </svg>

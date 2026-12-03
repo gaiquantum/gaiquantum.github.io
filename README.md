@@ -1,4 +1,4 @@
-# GLOBAL AI FINANCIAL RESEARCH CENTER (글로벌 AI 금융연구센터) — gaiquantum.github.io
+# GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER (글로벌 AIQUANTUM 금융연구센터) — gaiquantum.github.io
 
 GitHub Pages(Jekyll)로 동작하는 센터 홈페이지입니다. 빌드 도구 설치 없이 GitHub에 올리기만 하면 자동으로 게시됩니다.
 
