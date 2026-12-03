@@ -519,3 +519,14 @@ html[lang="fr"] body, html[lang="en"] body { hyphens: auto; }
 }
 .hero__lead { color: #18202D; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
 .hero__eyebrow, .hero__title--page { text-shadow: 0 1px 0 rgba(255,255,255,.85); }
+/* ---------- 센터 이름의 의미 ---------- */
+.name-meaning { padding-bottom: 8px; }
+.nm-word { text-align: center; font-family: "Cinzel", var(--serif-en); font-weight: 900; font-size: clamp(2.2rem, 7vw, 4.6rem); letter-spacing: .06em; line-height: 1; margin: 6px 0 30px; color: var(--navy-800); }
+.nm-word b { color: var(--gold-600); }
+.nm-word span { background: linear-gradient(135deg, #2B3E70, #0A1430); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nm-word em { font-style: normal; background: linear-gradient(170deg, #5E6773 0%, #B9C1CB 38%, #F2F5F8 50%, #9AA3AF 62%, #4E5763 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 rgba(10,20,48,.25)); }
+.nm-card { text-align: left; }
+.nm-k { font-family: "Cinzel", var(--serif-en); font-weight: 900; font-size: 1.7rem; color: var(--gold-600); line-height: 1.1; }
+.nm-h { font-family: var(--serif-en); font-weight: 700; font-size: 1.05rem; color: var(--navy-700); margin: 2px 0 10px; }
+.nm-card p { margin: 0; font-size: .95rem; color: var(--ink-2); }
+.nm-note { max-width: 820px; margin: 26px auto 0; text-align: center; color: var(--ink-2); font-size: 1rem; }

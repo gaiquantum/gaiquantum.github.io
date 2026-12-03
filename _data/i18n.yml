@@ -39,6 +39,16 @@ ko:
     weekly: "주간 리포팅"
   tags: { "핫뉴스": "핫뉴스", "거시변수": "거시변수", "마켓데이터": "마켓데이터", "지식·학술": "지식·학술", "공지사항": "공지사항", "주간 리포트": "주간 리포트", "안내": "안내" }
   status: { "운영": "운영", "개발 중": "개발 중", "계획": "계획" }
+  nm:
+    kicker: "Our Name"
+    title: "AIQUANTUM, 이름에 담은 뜻"
+    lead: "AI와 계량·양자 금융을 융합하는 글로벌 연구센터"
+    parts:
+      - { k: "G", h: "Global", d: "국경을 넘어 세계 금융시장을 연구 대상으로 삼고, 국내외 학계·업계와 함께 연구합니다." }
+      - { k: "AI", h: "Artificial Intelligence", d: "머신러닝, 딥러닝, 대규모 언어모델로 데이터에서 패턴을 배우고 리서치 업무를 자동화합니다." }
+      - { k: "QUANT", h: "Quantitative Finance", d: "수학과 통계로 시장을 측정하는 계량금융입니다. 금융공학, 리스크 측정, 시계열 분석, 자산배분 연구의 바탕이 됩니다." }
+      - { k: "QUANTUM", h: "Quantum", d: "더 나눌 수 없는 최소 단위이자 비약적 도약을 뜻합니다. 머지않아 금융에 쓰일 양자컴퓨팅까지 연구의 지평에 둡니다." }
+    note: "QUANTUM은 ‘퀀트(Quant)’와 ‘퀀텀(Quantum)’ 두 가지로 읽힙니다. 엄밀한 계량금융 위에서 AI와 양자 기술로 한 단계 도약하겠다는 뜻을 함께 담았습니다."
   board:
     all: "전체"
     tabs: ["핫뉴스", "거시변수", "마켓데이터", "지식·학술", "공지사항"]
@@ -91,6 +101,16 @@ en:
     weekly: "Weekly Reports"
   tags: { "핫뉴스": "Hot News", "거시변수": "Macro", "마켓데이터": "Market Data", "지식·학술": "Knowledge", "공지사항": "Notice", "주간 리포트": "Weekly Report", "안내": "Guide" }
   status: { "운영": "Live", "개발 중": "In development", "계획": "Planned" }
+  nm:
+    kicker: "Our Name"
+    title: "What AIQUANTUM stands for"
+    lead: "A global research center fusing AI with quantitative and quantum finance"
+    parts:
+      - { k: "G", h: "Global", d: "We study financial markets worldwide and work with academic and industry partners at home and abroad." }
+      - { k: "AI", h: "Artificial Intelligence", d: "Machine learning, deep learning and large language models that learn patterns from data and automate research work." }
+      - { k: "QUANT", h: "Quantitative Finance", d: "Measuring markets with mathematics and statistics. It underpins our work in financial engineering, risk measurement, time series and asset allocation." }
+      - { k: "QUANTUM", h: "Quantum", d: "The smallest indivisible unit, and a leap forward. Our horizon includes the quantum computing that finance will soon put to use." }
+    note: "QUANTUM reads two ways: Quant and Quantum. The name expresses our aim to build on rigorous quantitative finance and take a leap forward with AI and quantum technology."
   board:
     all: "All"
     tabs: ["핫뉴스", "거시변수", "마켓데이터", "지식·학술", "공지사항"]
@@ -145,6 +165,16 @@ ja:
     weekly: "週間レポート"
   tags: { "핫뉴스": "ホットニュース", "거시변수": "マクロ指標", "마켓데이터": "マーケットデータ", "지식·학술": "知識・学術", "공지사항": "お知らせ", "주간 리포트": "週間レポート", "안내": "案内" }
   status: { "운영": "運用中", "개발 중": "開発中", "계획": "計画" }
+  nm:
+    kicker: "Our Name"
+    title: "AIQUANTUM、名前に込めた意味"
+    lead: "AIと計量・量子ファイナンスを融合するグローバル研究センター"
+    parts:
+      - { k: "G", h: "Global", d: "国境を越えて世界の金融市場を研究対象とし、国内外の学界・業界とともに研究します。" }
+      - { k: "AI", h: "Artificial Intelligence", d: "機械学習、ディープラーニング、大規模言語モデルでデータからパターンを学び、リサーチ業務を自動化します。" }
+      - { k: "QUANT", h: "Quantitative Finance", d: "数学と統計で市場を測る計量ファイナンスです。金融工学、リスク計測、時系列分析、資産配分の研究の土台となります。" }
+      - { k: "QUANTUM", h: "Quantum", d: "それ以上分けられない最小単位であり、飛躍を意味します。近い将来金融で使われる量子コンピューティングまで研究の視野に入れています。" }
+    note: "QUANTUMは「クオンツ（Quant）」と「クォンタム（Quantum）」の二通りに読めます。厳密な計量ファイナンスの上に、AIと量子技術で一段の飛躍を目指すという思いを込めました。"
   board:
     all: "すべて"
     tabs: ["핫뉴스", "거시변수", "마켓데이터", "지식·학술", "공지사항"]
@@ -199,6 +229,16 @@ fr:
     weekly: "Rapports hebdo"
   tags: { "핫뉴스": "À la une", "거시변수": "Macro", "마켓데이터": "Données de marché", "지식·학술": "Savoir", "공지사항": "Annonce", "주간 리포트": "Rapport hebdo", "안내": "Guide" }
   status: { "운영": "En service", "개발 중": "En développement", "계획": "Prévu" }
+  nm:
+    kicker: "Our Name"
+    title: "Ce que signifie AIQUANTUM"
+    lead: "Un centre de recherche mondial qui associe l’IA à la finance quantitative et quantique"
+    parts:
+      - { k: "G", h: "Global", d: "Nous étudions les marchés financiers du monde entier, avec des partenaires universitaires et professionnels en Corée et à l’étranger." }
+      - { k: "AI", h: "Artificial Intelligence", d: "Apprentissage automatique, apprentissage profond et grands modèles de langage qui apprennent des données et automatisent le travail de recherche." }
+      - { k: "QUANT", h: "Quantitative Finance", d: "Mesurer les marchés par les mathématiques et la statistique. C’est le socle de nos travaux en ingénierie financière, mesure des risques, séries temporelles et allocation d’actifs." }
+      - { k: "QUANTUM", h: "Quantum", d: "La plus petite unité indivisible, et un bond en avant. Notre horizon inclut l’informatique quantique que la finance utilisera bientôt." }
+    note: "QUANTUM se lit de deux façons : Quant et Quantum. Le nom exprime notre ambition : nous appuyer sur une finance quantitative rigoureuse pour franchir un cap grâce à l’IA et aux technologies quantiques."
   board:
     all: "Tout"
     tabs: ["핫뉴스", "거시변수", "마켓데이터", "지식·학술", "공지사항"]

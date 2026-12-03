@@ -1,0 +1,18 @@
+{%- assign NM = T.nm -%}
+<section class="section section--tight name-meaning">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <span class="kicker">{{ NM.kicker }}</span>
+      <h2>{{ NM.title }}</h2>
+      <p class="lead">{{ NM.lead }}</p>
+      <hr class="gold-rule">
+    </div>
+    <div class="nm-word reveal" aria-hidden="true"><b>G</b><span>AI</span><em>QUANTUM</em></div>
+    <div class="grid grid--4 nm-grid">
+      {%- for x in NM.parts %}
+      <div class="card nm-card reveal"><div class="nm-k">{{ x.k }}</div><div class="nm-h">{{ x.h }}</div><p>{{ x.d }}</p></div>
+      {%- endfor %}
+    </div>
+    <p class="nm-note reveal">{{ NM.note }}</p>
+  </div>
+</section>
