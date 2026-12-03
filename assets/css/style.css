@@ -439,14 +439,3 @@ a.card:hover { transform: translateY(-4px); border-color: var(--gold-300); box-s
 .brand__text { min-width: 0; }
 @media (max-width: 520px) { .topbar__inner { gap: 8px; } .brand { gap: 10px; } .brand img { width: 38px; height: 38px; } .brand__text strong { font-size: .8rem; } .brand__text em { font-size: .62rem; letter-spacing: .14em; } }
 @media (max-width: 400px) { .brand__text strong { font-size: .72rem; } .brand__text em { font-size: .58rem; } }
-/* ---------- 황금 황소 워터마크 (헤더 우측) ---------- */
-.hero__bull {
-  position: absolute; right: 0; bottom: 0; z-index: 0; pointer-events: none;
-  height: 88%; aspect-ratio: 791 / 572; max-width: 52vw;
-  background: url("../img/bull-gold.webp") right bottom / contain no-repeat;
-  opacity: .5; mix-blend-mode: multiply;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%);
-          mask-image: linear-gradient(to right, transparent 0%, #000 38%);
-}
-.hero--page .hero__bull { height: 100%; opacity: .45; }
-@media (max-width: 640px) { .hero__bull { height: 55%; max-width: 80vw; opacity: .35; } .hero--page .hero__bull { height: 90%; } }
