@@ -8,7 +8,15 @@ description: "글로벌 AIQUANTUM 금융연구센터 리서치 센터장 이홍�
 <section class="section">
   <div class="container letter">
     <aside class="profile reveal">
-      <div class="profile__photo"><img src="{{ '/assets/img/emblem.svg' | relative_url }}" alt="센터 엠블럼"></div>
+      {%- assign dp = site.director.photo | default: 2 -%}
+      <div class="profile__photo profile__photo--real" data-photo-switch>
+        <img class="ph" data-ph="1" src="{{ '/assets/img/director-1.jpg' | relative_url }}" alt="{{ site.director.name_ko }} 센터장 사진 1"{% if dp != 1 %} hidden{% endif %}>
+        <img class="ph" data-ph="2" src="{{ '/assets/img/director-2.jpg' | relative_url }}" alt="{{ site.director.name_ko }} 센터장 사진 2"{% if dp != 2 %} hidden{% endif %}>
+        <div class="ph-switch" role="group" aria-label="사진 선택">
+          <button type="button" data-ph-btn="1" aria-pressed="{% if dp == 1 %}true{% else %}false{% endif %}"><img src="{{ '/assets/img/director-1.jpg' | relative_url }}" alt="사진 1 보기"></button>
+          <button type="button" data-ph-btn="2" aria-pressed="{% if dp == 2 %}true{% else %}false{% endif %}"><img src="{{ '/assets/img/director-2.jpg' | relative_url }}" alt="사진 2 보기"></button>
+        </div>
+      </div>
       <div class="profile__body">
         <div class="role">{{ site.director.title }}</div>
         <h3>{{ site.director.name_ko }}</h3>

@@ -207,6 +207,18 @@
 
   document.documentElement.classList.remove('no-js');
   document.querySelectorAll('.hero__canvas').forEach(function (c) { try { GoldMist(c); } catch (e) { /* 정적 금빛 배경 유지 */ } });
-  initNav(); initReveal(); initBoard();
+  function initPhotoSwitch() {
+    var box = document.querySelector('[data-photo-switch]');
+    if (!box) return;
+    var imgs = box.querySelectorAll('img.ph'), btns = box.querySelectorAll('[data-ph-btn]');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var n = b.getAttribute('data-ph-btn');
+        imgs.forEach(function (im) { im.hidden = im.getAttribute('data-ph') !== n; });
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      });
+    });
+  }
+  initNav(); initReveal(); initBoard(); initPhotoSwitch();
   if (document.readyState === 'complete') initMath(); else window.addEventListener('load', initMath);
 })();

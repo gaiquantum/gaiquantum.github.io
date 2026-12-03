@@ -17,6 +17,7 @@ director:
   title: "리서치 센터장"
   mobile: "010-5838-4938"
   mobile_tel: "+821058384938"
+  photo: 2   # 인사말 페이지 기본 사진 (1 또는 2)
 
 markdown: kramdown
 kramdown:
