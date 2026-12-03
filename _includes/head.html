@@ -8,6 +8,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
 <meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
 {%- unless page.layout == 'post' or purl == '/404.html' -%}
 {%- assign hb = purl -%}{%- if lp != '' -%}{%- assign hb = purl | remove_first: lp -%}{%- endif -%}
 {%- for l in site.data.i18n.langs %}

@@ -562,3 +562,12 @@ html[lang="en"] .hero__lead, html[lang="fr"] .hero__lead { font-weight: 700 !imp
 @media (max-width: 400px) { .brand__text em { font-size: .86rem !important; } }
 @media (max-width: 350px) { .brand__text em { font-size: .76rem !important; } }
 .brand__text em { color: #FFE9A8 !important; text-shadow: 0 1px 0 rgba(0,0,0,.6); }
+/* ---------- 브라우저 강제 다크모드(삼성 인터넷 등) 방지 ----------
+   사이트가 다크모드를 지원한다고 선언하면 브라우저가 색을 임의로 뒤집지 않습니다.
+   다크모드에서도 이 사이트 고유의 색(은빛 헤더·아이보리 본문)을 그대로 씁니다. */
+:root { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  html, body { background: var(--ivory); color: var(--ink); }
+  input, select, textarea, button { color-scheme: light; }
+  input[type="search"] { background: #fff; color: var(--ink); }
+}
