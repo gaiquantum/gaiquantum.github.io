@@ -2,6 +2,7 @@
 layout: home
 description: "글로벌 AIQUANTUM 금융연구센터 — AI와 계량금융을 융합한 투자·리스크 리서치 센터"
 ---
+{%- include lang.html -%}
 <section class="section">
   <div class="container intro">
     <div class="reveal">
@@ -9,7 +10,7 @@ description: "글로벌 AIQUANTUM 금융연구센터 — AI와 계량금융을 �
       <h2>데이터와 수식, 그리고 인공지능으로<br>금융의 불확실성을 측정합니다</h2>
       <p class="lead">글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER)는 금융공학과 계량경제학의 엄밀한 이론 위에 머신러닝, 딥러닝, 대규모 언어모델(LLM)을 결합하여 종목선택부터 자산배분, 리스크관리, 구조화상품 분석, 업무 자동화까지 투자 의사결정 전 과정을 연구하는 리서치 센터입니다.</p>
       <p>우리는 “설명할 수 있는 모델만이 신뢰받는다”는 원칙 아래, 모든 분석에 수학적 근거와 검증 절차를 함께 제시합니다.</p>
-      <a class="card__more" href="/greeting.html">센터장 인사말 보기 {% include icon.html name="arrow" %}</a>
+      <a class="card__more" href="{{ lp }}/greeting.html">센터장 인사말 보기 {% include icon.html name="arrow" %}</a>
     </div>
     <div class="stats reveal">
       <div class="stat"><b>8</b><span>AI·금융 융합 핵심 연구분야</span></div>
@@ -29,8 +30,8 @@ description: "글로벌 AIQUANTUM 금융연구센터 — AI와 계량금융을 �
       <hr class="gold-rule">
     </div>
     <div class="grid grid--4">
-      {%- for a in site.data.research -%}
-      <a class="card reveal" href="{{ '/research.html' | relative_url }}#{{ a.id }}">
+      {%- for a in D_research -%}
+      <a class="card reveal" href="{{ lp }}/research.html#{{ a.id }}">
         <span class="card__no">{{ a.num }}</span>
         <div class="card__icon">{% include icon.html name=a.icon %}</div>
         <h3>{{ a.title }}</h3>
@@ -48,7 +49,7 @@ description: "글로벌 AIQUANTUM 금융연구센터 — AI와 계량금융을 �
       <span class="kicker">Methodology</span>
       <h2>AI × 금융이론, 융합 방법론</h2>
       <p class="lead">전통 금융모형이 제공하는 구조와 해석력에, 데이터로부터 학습하는 AI의 예측력을 결합합니다. 예를 들어 투자자의 균형 기대수익률에 AI가 산출한 전망과 그 불확실성을 베이지안 방식으로 결합해 포트폴리오를 구성합니다.</p>
-      <a class="btn btn--gold" href="/methodology.html">분석방법론 자세히 보기</a>
+      <a class="btn btn--gold" href="{{ lp }}/methodology.html">분석방법론 자세히 보기</a>
     </div>
     <div class="formula-box reveal">
       $$\mu_{\text{BL}}=\Big[(\tau\Sigma)^{-1}+P^{\top}\Omega_{\text{AI}}^{-1}P\Big]^{-1}\Big[(\tau\Sigma)^{-1}\Pi+P^{\top}\Omega_{\text{AI}}^{-1}\,Q_{\text{AI}}\Big]$$
@@ -62,7 +63,7 @@ description: "글로벌 AIQUANTUM 금융연구센터 — AI와 계량금융을 �
 <section class="section">
   <div class="container grid grid--2">
     <div class="panel reveal">
-      <div class="panel__head"><h3>주간 리포팅</h3><a href="/weekly.html">전체보기 →</a></div>
+      <div class="panel__head"><h3>주간 리포팅</h3><a href="{{ lp }}/weekly.html">전체보기 →</a></div>
       <ul class="list-plain">
         {%- assign weekly = site.categories.weekly -%}
         {%- for p in weekly limit:5 -%}
@@ -72,7 +73,7 @@ description: "글로벌 AIQUANTUM 금융연구센터 — AI와 계량금융을 �
       </ul>
     </div>
     <div class="panel reveal">
-      <div class="panel__head"><h3>게시판</h3><a href="/board.html">전체보기 →</a></div>
+      <div class="panel__head"><h3>게시판</h3><a href="{{ lp }}/board.html">전체보기 →</a></div>
       <ul class="list-plain">
         {%- assign board = site.categories.board -%}
         {%- for p in board limit:5 -%}

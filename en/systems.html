@@ -1,0 +1,72 @@
+---
+layout: default
+title: "Packages & Systems"
+eyebrow: "PACKAGES & SYSTEMS"
+lead: "Turning research into tools you can use — the analysis packages and systems the center builds and runs"
+---
+{%- include lang.html -%}
+<section class="section section--navy">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Architecture</span>
+      <h2>GAIQ research platform architecture</h2>
+      <p class="lead">Five layers, from data collection through models, decisions, outputs and automation, connected in a single pipeline.</p>
+    </div>
+    <div class="arch reveal">
+      <div class="arch__layer"><b>LAYER 1</b><strong>Data</strong><ul><li>Prices, financials, filings</li><li>Macro, rates, FX</li><li>News and report text</li></ul></div>
+      <div class="arch__layer"><b>LAYER 2</b><strong>Features · Models</strong><ul><li>Factor and feature store</li><li>ML/DL model training</li><li>Walk-forward validation</li></ul></div>
+      <div class="arch__layer"><b>LAYER 3</b><strong>Decisions</strong><ul><li>Portfolio optimization</li><li>Risk-limit management</li><li>Pricing and hedging</li></ul></div>
+      <div class="arch__layer"><b>LAYER 4</b><strong>Artifacts</strong><ul><li>Weekly reports</li><li>Dashboards and charts</li><li>Reproducible notebooks</li></ul></div>
+      <div class="arch__layer"><b>LAYER 5</b><strong>AI Assistant</strong><ul><li>Workflow automation</li><li>Alerts and reporting</li><li>Human approval</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Packages</span>
+      <h2>Analysis packages</h2>
+      <p class="lead">Each package implements the methods of one research area and will be released step by step as far as disclosure allows.</p>
+      <hr class="gold-rule">
+    </div>
+    <div class="grid grid--3">
+      {%- for p in D_packages -%}
+      {%- assign a = D_research | where: "id", p.area | first -%}
+      <div class="card pkg reveal">
+        <div class="pkg__top">
+          <div class="card__icon" style="margin:0">{% include icon.html name=a.icon %}</div>
+          <span class="badge{% if p.status == '개발 중' %} badge--dev{% elsif p.status == '계획' %} badge--plan{% endif %}">{{ T.status[p.status] | default: p.status }}</span>
+        </div>
+        <div class="pkg__name">{{ p.name }}</div>
+        <h3 style="margin-top:4px">{{ p.title }}</h3>
+        <p>{{ p.desc }}</p>
+        <ul>{%- for f in p.features -%}<li>{{ f }}</li>{%- endfor -%}</ul>
+        <a class="card__more" href="{{ lp }}/methodology.html#{{ p.area }}">Related methods {% include icon.html name="arrow" %}</a>
+      </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container grid grid--2" style="gap:48px">
+    <div class="reveal">
+      <span class="kicker">Tech Stack</span>
+      <h2>Technology stack</h2>
+      <p class="lead">We build a reproducible, scalable research environment on a proven open-source ecosystem.</p>
+      <div class="stack">
+        <span>Python</span><span>NumPy · pandas</span><span>PyTorch</span><span>scikit-learn</span><span>LightGBM · XGBoost</span><span>statsmodels · arch</span><span>CVXPY</span><span>QuantLib</span><span>LLM API · RAG</span><span>SQL · Parquet</span><span>GitHub Actions</span><span>Jupyter</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="kicker">Principles</span>
+      <h2>Development principles</h2>
+      <div class="steps">
+        <div class="step"><h4>Reproducibility</h4><p>We record data snapshots, code versions and parameters together.</p></div>
+        <div class="step"><h4>Validation first</h4><p>Every model ships with out-of-sample performance and a backtest report.</p></div>
+        <div class="step"><h4>Explainability</h4><p>Results come with their evidence: attributions, equations and data sources.</p></div>
+      </div>
+    </div>
+  </div>
+</section>

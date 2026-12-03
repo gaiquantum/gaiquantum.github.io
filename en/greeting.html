@@ -1,0 +1,42 @@
+---
+layout: default
+title: "Director’s Greeting"
+eyebrow: "GREETING"
+lead: "At the frontier of AI and finance, we are building investment intelligence you can trust."
+description: "Greeting from Ph.D. Lee Hong Jae (Charles), Director of the Global AIQUANTUM Financial Research Center"
+---
+{%- include lang.html -%}
+<section class="section">
+  <div class="container letter">
+{% include pages/profile.html photo="Photo" choose="Choose a photo" %}
+
+    <div class="letter__body reveal">
+      <p class="opening">“Numbers do not lie,<br>but <em>the eye that reads them</em> must keep evolving.”</p>
+
+      <p>Welcome. I am Ph.D. Lee Hong Jae (Charles), Director of the Global AIQUANTUM Financial Research Center. Thank you sincerely for visiting us.</p>
+
+      <p>Financial markets now stand at a major turning point. Data has grown in volume and speed beyond anything we have seen before, and artificial intelligence is no longer a laboratory experiment: it has entered investment decisions, risk management and everyday work. Yet the more powerful the technology becomes, the more important it is to be able to explain why its results deserve our trust.</p>
+
+      <p>Our center began with that question. We combine the predictive power and automation of machine learning, deep learning and large language models with the rigorous theory that financial engineering and econometrics have built over decades. From <strong>AI stock selection and asset allocation, market and credit risk, financial engineering, structured product analysis and time series analysis</strong> to <strong>AI financial artifacts and AI assistant automation</strong>, our goal is to connect the entire investment decision process into a single research framework.</p>
+
+      <p>Our research follows three principles. First, every model must be explained together with its mathematical basis. Second, every result must be confirmed through out-of-sample validation and reproducible code. Third, AI should not replace people; it should be a tool that makes human judgment deeper and broader.</p>
+
+      <p>Through our weekly reports, research findings and the analysis packages and systems we develop, we will keep an open dialogue with academia, industry and investors. I hope our work becomes a small stepping stone toward more transparent and rational financial markets.</p>
+
+      <p>We look forward to your interest and collaboration. Thank you.</p>
+
+      <div class="signature">
+        <div class="role">{{ T.director_title }}, {{ T.name }}</div>
+        <div class="name">{{ T.director_name }}</div>
+        <div class="en">{{ T.director_alt }}</div>
+        <div class="role">{{ site.director.degree }}</div>
+      </div>
+
+      <div class="grid grid--3 values">
+        <div class="value"><b>RIGOR</b><span>Mathematical rigor</span><br><small class="muted">Models explained by theory and equations</small></div>
+        <div class="value"><b>REPRODUCIBILITY</b><span>Reproducibility</span><br><small class="muted">Out-of-sample validation and shareable code</small></div>
+        <div class="value"><b>HUMAN + AI</b><span>People-centered AI</span><br><small class="muted">AI tools that extend human judgment</small></div>
+      </div>
+    </div>
+  </div>
+</section>

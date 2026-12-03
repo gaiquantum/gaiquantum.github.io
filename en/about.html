@@ -1,0 +1,72 @@
+---
+layout: default
+title: "History & Organization"
+eyebrow: "HISTORY & ORGANIZATION"
+lead: "Our milestones and the organization that drives our research."
+---
+{%- include lang.html -%}
+{%- assign org = D_org -%}
+<section class="section">
+  <div class="container grid grid--2" style="gap:56px; align-items:start">
+    <div class="reveal">
+      <span class="kicker">History</span>
+      <h2>History</h2>
+      <hr class="gold-rule" style="margin-bottom:36px">
+      <ol class="timeline">
+        {%- for y in D_history -%}
+        <li{% if y.plan %} class="is-plan"{% endif %}>
+          <div class="year">{{ y.year }}{% if y.plan %}<small>PLAN</small>{% endif %}</div>
+          <ul>
+            {%- for it in y.items -%}<li><span>{{ it.date }}</span><div>{{ it.text }}</div></li>{%- endfor -%}
+          </ul>
+        </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+    <div class="reveal">
+      <span class="kicker">Mission & Vision</span>
+      <h2>Mission & Vision</h2>
+      <hr class="gold-rule" style="margin-bottom:28px">
+      <div class="card" style="margin-bottom:18px">
+        <h3>Mission</h3>
+        <p>To raise the accuracy and transparency of investment and risk decisions through research that fuses AI with financial theory, and to share the results as reproducible tools.</p>
+      </div>
+      <div class="card" style="margin-bottom:18px">
+        <h3>Vision</h3>
+        <p>A leading AI-quant financial research hub from Korea, setting the standard for explainable AI investment intelligence.</p>
+      </div>
+      <div class="card">
+        <h3>Core Values</h3>
+        <p><strong>Rigor</strong> mathematical rigor · <strong>Reproducibility</strong> verifiable results · <strong>Human + AI</strong> people-centered AI</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <span class="kicker">Organization</span>
+      <h2>Organization</h2>
+      <p class="lead">Under the Director, four specialized labs share the eight research areas.</p>
+      <hr class="gold-rule">
+    </div>
+    <div class="org reveal">
+      <div class="org__side">
+        <div class="org__node org__node--side"><strong>{{ org.advisory.title }}</strong><small>{{ org.advisory.desc }}</small></div>
+        <div class="org__node org__node--top"><strong>{{ org.head.title }}</strong><small>{{ org.head.name }}</small></div>
+        <div class="org__node org__node--side"><strong>{{ org.office.title }}</strong><small>{{ org.office.desc }}</small></div>
+      </div>
+      <div class="org__vline"></div>
+      <div class="org__labs">
+        {%- for lab in org.labs -%}
+        <div class="org__lab">
+          <h4>{{ lab.name }}</h4>
+          <div class="en">{{ lab.en }}</div>
+          <ul>{%- for a in lab.areas -%}<li>{{ a }}</li>{%- endfor -%}</ul>
+        </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>

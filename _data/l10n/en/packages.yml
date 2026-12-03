@@ -1,0 +1,49 @@
+# Packages & systems — names and status are drafts. status keeps the Korean key: 운영 | 개발 중 | 계획
+- name: "gaiq-alpha"
+  title: "AI Stock Selection Engine"
+  area: stock
+  status: "개발 중"
+  desc: "A cross-sectional modeling package that runs everything from factor and text feature generation to GBM/Transformer training, IC validation and SHAP reports"
+  features: ["Purged K-Fold and walk-forward backtests", "LLM sentiment factor pipeline", "Per-stock SHAP explanation reports"]
+- name: "gaiq-alloc"
+  title: "Asset Allocation Optimizer"
+  area: allocation
+  status: "개발 중"
+  desc: "Compares Black-Litterman (AI views), HRP, robust optimization and reinforcement-learning rebalancing through one interface"
+  features: ["Ledoit-Wolf covariance shrinkage", "Automatic estimation of AI-view uncertainty", "Cost-aware rebalancing"]
+- name: "gaiq-risk"
+  title: "Risk Engine"
+  area: risk
+  status: "개발 중"
+  desc: "Hybrid-volatility VaR and ES, backtesting, and monitoring of probability of default (PD) and expected loss (EL)"
+  features: ["Kupiec and Christoffersen backtests", "Merton DD + ML PD scoring", "Generative stress scenarios"]
+- name: "gaiq-hedge"
+  title: "Deep Hedging · PDE Solver"
+  area: fineng
+  status: "계획"
+  desc: "A financial engineering library offering PINN-based PDE solvers, deep hedging with transaction costs and neural SDE volatility calibration"
+  features: ["PINN pricing", "CVaR-minimizing deep hedging", "Neural SDE calibration"]
+- name: "gaiq-pricer"
+  title: "Derivatives & Structured Product Pricer"
+  area: structured
+  status: "계획"
+  desc: "Real-time ELS and DLS prices and Greeks from Heston/local-volatility Monte Carlo and neural surrogate models"
+  features: ["AAD Greeks", "Neural surrogate training pipeline", "Investor loss-probability reports"]
+- name: "gaiq-ts"
+  title: "Time Series Forecasting Toolkit"
+  area: timeseries
+  status: "개발 중"
+  desc: "Integrates ARIMA-GARCH, Kalman filters, HMM regime switching, Transformer forecasts and conformal intervals"
+  features: ["Hybrid (econometric + deep learning) forecasts", "Market regime signals", "Quantile and conformal prediction intervals"]
+- name: "gaiq-artifact"
+  title: "AI Research Artifact Generator"
+  area: artifact
+  status: "계획"
+  desc: "RAG summaries of filings and reports, automatic charts and dashboards, and automated numerical consistency checks"
+  features: ["Summaries with cited sources", "Number checks and hallucination detection", "Versioned, reproducible artifacts"]
+- name: "gaiq-assistant"
+  title: "AI Research Assistant"
+  area: assistant
+  status: "계획"
+  desc: "An agent system that automates data collection, weekly report drafts and risk alerts while managing human approval steps"
+  features: ["Automatic weekly report drafts", "Limit and anomaly alerts", "Human-in-the-loop approval workflow"]

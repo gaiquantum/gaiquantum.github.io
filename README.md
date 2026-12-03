@@ -31,3 +31,10 @@ GitHub Pages(Jekyll)로 동작하는 센터 홈페이지입니다. 빌드 도구
 gem install jekyll
 jekyll serve   # http://localhost:4000
 ```
+
+## 다국어 (한국어 · English · 日本語 · Français)
+
+- 한국어는 루트(`/`), 영어·일본어·프랑스어는 `/en/`, `/ja/`, `/fr/` 폴더에 같은 이름의 페이지가 있습니다. 상단 KO·EN·JA·FR 버튼으로 같은 페이지의 다른 언어로 이동합니다.
+- 메뉴·바닥글·버튼 문구: `_data/i18n.yml`
+- 연구분야·연혁·조직·패키지 번역: `_data/l10n/<en|ja|fr>/*.yml` (한국어 원본은 `_data/*.yml`)
+- 게시판·주간 리포트 글은 한국어로 작성합니다. 앞머리(front matter)에 `title_en`, `title_ja`, `title_fr`를 넣으면 각 언어 목록에 번역 제목이 보이고, 본문은 Google 자동번역 링크로 열립니다.

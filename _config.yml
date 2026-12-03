@@ -31,6 +31,19 @@ kramdown:
 permalink: /posts/:year-:month-:day-:title.html
 timezone: Asia/Seoul
 
+# 다국어: 한국어는 루트(/), 영어·일본어·프랑스어는 /en/ /ja/ /fr/ 폴더
+#   UI 문구는 _data/i18n.yml, 데이터 번역은 _data/l10n/<언어>/
+languages: [ko, en, ja, fr]
+defaults:
+  - scope: { path: "" }
+    values: { lang: ko, lp: "" }
+  - scope: { path: "en" }
+    values: { lang: en, lp: "/en" }
+  - scope: { path: "ja" }
+    values: { lang: ja, lp: "/ja" }
+  - scope: { path: "fr" }
+    values: { lang: fr, lp: "/fr" }
+
 exclude:
   - README.md
   - tools/

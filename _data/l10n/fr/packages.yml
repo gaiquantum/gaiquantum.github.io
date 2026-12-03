@@ -1,0 +1,49 @@
+# Outils & systèmes — noms et statuts provisoires. status garde la clé coréenne : 운영 | 개발 중 | 계획
+- name: "gaiq-alpha"
+  title: "Moteur de sélection de titres IA"
+  area: stock
+  status: "개발 중"
+  desc: "Bibliothèque de modélisation transversale couvrant la création de variables factorielles et textuelles, l’entraînement GBM/Transformer, la validation par IC et les rapports SHAP"
+  features: ["Backtests Purged K-Fold et walk-forward", "Chaîne de facteurs de sentiment LLM", "Rapports d’explication SHAP par titre"]
+- name: "gaiq-alloc"
+  title: "Optimiseur d’allocation d’actifs"
+  area: allocation
+  status: "개발 중"
+  desc: "Compare Black-Litterman (vues de l’IA), HRP, optimisation robuste et rééquilibrage par apprentissage par renforcement via une interface unique"
+  features: ["Rétrécissement de covariance Ledoit-Wolf", "Estimation automatique de l’incertitude des vues IA", "Rééquilibrage tenant compte des coûts"]
+- name: "gaiq-risk"
+  title: "Moteur de risque"
+  area: risk
+  status: "개발 중"
+  desc: "VaR et ES à volatilité hybride, backtesting, suivi de la probabilité de défaut (PD) et de la perte attendue (EL)"
+  features: ["Tests de Kupiec et Christoffersen", "Score PD : DD de Merton + ML", "Scénarios de stress génératifs"]
+- name: "gaiq-hedge"
+  title: "Deep hedging · solveur d’EDP"
+  area: fineng
+  status: "계획"
+  desc: "Bibliothèque d’ingénierie financière : résolution d’EDP par PINN, deep hedging avec coûts de transaction, calibration de la volatilité par EDS neuronales"
+  features: ["Évaluation par PINN", "Deep hedging minimisant la CVaR", "Calibration par EDS neuronales"]
+- name: "gaiq-pricer"
+  title: "Évaluateur de dérivés et produits structurés"
+  area: structured
+  status: "계획"
+  desc: "Prix et grecques des ELS et DLS en temps réel par Monte-Carlo Heston/volatilité locale et modèles de substitution neuronaux"
+  features: ["Grecques AAD", "Chaîne d’entraînement des modèles de substitution", "Rapports de probabilité de perte pour l’investisseur"]
+- name: "gaiq-ts"
+  title: "Boîte à outils de prévision temporelle"
+  area: timeseries
+  status: "개발 중"
+  desc: "Réunit ARIMA-GARCH, filtre de Kalman, changements de régime HMM, prévisions Transformer et intervalles conformes"
+  features: ["Prévisions hybrides (économétrie + apprentissage profond)", "Signaux de régime de marché", "Intervalles quantiles et conformes"]
+- name: "gaiq-artifact"
+  title: "Générateur d’artefacts de recherche IA"
+  area: artifact
+  status: "계획"
+  desc: "Synthèses RAG de publications et rapports, graphiques et tableaux de bord automatiques, contrôle automatique de la cohérence des chiffres"
+  features: ["Synthèses citant leurs sources", "Contrôle des chiffres et détection des hallucinations", "Artefacts versionnés et reproductibles"]
+- name: "gaiq-assistant"
+  title: "Assistant de recherche IA"
+  area: assistant
+  status: "계획"
+  desc: "Système d’agents qui automatise la collecte de données, les brouillons de rapports hebdomadaires et les alertes de risque, tout en gérant les étapes de validation humaine"
+  features: ["Brouillons automatiques de rapports hebdomadaires", "Alertes de limites et d’anomalies", "Validation avec intervention humaine"]

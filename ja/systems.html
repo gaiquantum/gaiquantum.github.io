@@ -1,0 +1,72 @@
+---
+layout: default
+title: "パッケージ＆システム"
+eyebrow: "PACKAGES & SYSTEMS"
+lead: "研究成果を実際に使えるツールへ — センターが開発・運用する分析パッケージとシステム"
+---
+{%- include lang.html -%}
+<section class="section section--navy">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Architecture</span>
+      <h2>GAIQリサーチプラットフォームの構造</h2>
+      <p class="lead">データ収集からモデル、意思決定、成果物、自動化まで、五つの階層が一つのパイプラインでつながります。</p>
+    </div>
+    <div class="arch reveal">
+      <div class="arch__layer"><b>LAYER 1</b><strong>データ</strong><ul><li>株価・財務・開示</li><li>マクロ・金利・為替</li><li>ニュース・レポートのテキスト</li></ul></div>
+      <div class="arch__layer"><b>LAYER 2</b><strong>特徴量・モデル</strong><ul><li>ファクター・特徴量ストア</li><li>ML/DLモデルの学習</li><li>ウォークフォワード検証</li></ul></div>
+      <div class="arch__layer"><b>LAYER 3</b><strong>意思決定</strong><ul><li>ポートフォリオ最適化</li><li>リスク限度管理</li><li>価格評価・ヘッジ</li></ul></div>
+      <div class="arch__layer"><b>LAYER 4</b><strong>アーティファクト</strong><ul><li>週間レポート</li><li>ダッシュボード・チャート</li><li>再現可能なノートブック</li></ul></div>
+      <div class="arch__layer"><b>LAYER 5</b><strong>AIアシスタント</strong><ul><li>業務自動化</li><li>アラート・報告</li><li>人による承認</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Packages</span>
+      <h2>分析パッケージ</h2>
+      <p class="lead">各パッケージは研究分野ごとの方法論を実装し、公開可能な範囲で順次リリースする予定です。</p>
+      <hr class="gold-rule">
+    </div>
+    <div class="grid grid--3">
+      {%- for p in D_packages -%}
+      {%- assign a = D_research | where: "id", p.area | first -%}
+      <div class="card pkg reveal">
+        <div class="pkg__top">
+          <div class="card__icon" style="margin:0">{% include icon.html name=a.icon %}</div>
+          <span class="badge{% if p.status == '개발 중' %} badge--dev{% elsif p.status == '계획' %} badge--plan{% endif %}">{{ T.status[p.status] | default: p.status }}</span>
+        </div>
+        <div class="pkg__name">{{ p.name }}</div>
+        <h3 style="margin-top:4px">{{ p.title }}</h3>
+        <p>{{ p.desc }}</p>
+        <ul>{%- for f in p.features -%}<li>{{ f }}</li>{%- endfor -%}</ul>
+        <a class="card__more" href="{{ lp }}/methodology.html#{{ p.area }}">関連する方法論 {% include icon.html name="arrow" %}</a>
+      </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container grid grid--2" style="gap:48px">
+    <div class="reveal">
+      <span class="kicker">Tech Stack</span>
+      <h2>技術スタック</h2>
+      <p class="lead">実績あるオープンソースのエコシステムの上に、再現可能で拡張性のある研究環境を構築します。</p>
+      <div class="stack">
+        <span>Python</span><span>NumPy · pandas</span><span>PyTorch</span><span>scikit-learn</span><span>LightGBM · XGBoost</span><span>statsmodels · arch</span><span>CVXPY</span><span>QuantLib</span><span>LLM API · RAG</span><span>SQL · Parquet</span><span>GitHub Actions</span><span>Jupyter</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="kicker">Principles</span>
+      <h2>開発の原則</h2>
+      <div class="steps">
+        <div class="step"><h4>再現性</h4><p>データのスナップショット、コードのバージョン、パラメータを併せて記録します。</p></div>
+        <div class="step"><h4>検証優先</h4><p>すべてのモデルにサンプル外の成果と事後検証レポートを付けます。</p></div>
+        <div class="step"><h4>説明可能性</h4><p>結果とともに根拠（寄与度、数式、データの出典）を提供します。</p></div>
+      </div>
+    </div>
+  </div>
+</section>

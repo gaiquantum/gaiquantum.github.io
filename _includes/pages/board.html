@@ -1,0 +1,34 @@
+{%- include lang.html -%}
+{%- assign B = T.board -%}
+{%- assign posts = site.categories.board -%}
+<section class="section">
+  <div class="container" data-board data-page-size="6">
+    {%- if lang != 'ko' -%}<p class="mt-note">🌐 {{ T.mt_note }}</p>{%- endif -%}
+    <div class="board-tools">
+      <div class="tabs" role="group" aria-label="{{ B.cat }}">
+        <button type="button" data-filter="all" aria-pressed="true">{{ B.all }}</button>
+        {%- for t in B.tabs %}
+        <button type="button" data-filter="{{ t }}" aria-pressed="false">{{ T.tags[t] }}</button>
+        {%- endfor %}
+      </div>
+      <label class="search"><span class="skip">{{ B.search }}</span><input type="search" placeholder="{{ B.search_ph }}" aria-label="{{ B.search }}"></label>
+    </div>
+    <table class="board">
+      <thead><tr><th class="c-no">{{ B.num }}</th><th class="c-cat">{{ B.cat }}</th><th>{{ B.title }}</th><th class="c-date">{{ B.date }}</th></tr></thead>
+      <tbody>
+        {%- assign n = posts | size -%}
+        {%- for p in posts -%}
+        {%- assign pt = p[title_key] | default: p.title -%}
+        <tr data-item data-cat="{{ p.tag }}">
+          <td class="c-no">{{ n | minus: forloop.index0 }}</td>
+          <td class="c-cat">{{ T.tags[p.tag] | default: p.tag }}</td>
+          <td>{% if lang == 'ko' %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% else %}<a href="https://gaiquantum-github-io.translate.goog{{ p.url }}?_x_tr_sl=ko&amp;_x_tr_tl={{ lang }}&amp;_x_tr_hl={{ lang }}" lang="{% if p[title_key] %}{{ lang }}{% else %}ko{% endif %}">{{ pt }}</a><a class="orig" href="{{ p.url | relative_url }}" lang="ko">{{ T.mt_original }}</a>{% endif %}<span hidden>{{ p.title }} {{ p.excerpt | strip_html | truncate: 160 }}</span></td>
+          <td class="c-date">{{ p.date | date: "%Y.%m.%d" }}</td>
+        </tr>
+        {%- endfor -%}
+        <tr class="empty-row"{% if n > 0 %} hidden{% endif %}><td colspan="4" class="empty">{{ B.empty }}</td></tr>
+      </tbody>
+    </table>
+    <nav class="pager" aria-label="{{ B.page }}"></nav>
+  </div>
+</section>

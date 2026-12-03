@@ -4,16 +4,16 @@
       <img src="{{ '/assets/img/emblem.svg' | relative_url }}" alt="" width="52" height="52">
       <div>
         <strong>{{ site.title }}</strong>
-        <span>{{ site.title_ko }}</span>
+        <span>{{ T.name }}</span>
       </div>
     </div>
     <div class="footer__contact">
-      <p><span class="muted">{{ site.director.title }}</span> {{ site.director.name_ko }} · {{ site.director.name_en }}</p>
-      <p><span class="muted">Mobile</span> <a href="tel:{{ site.director.mobile_tel }}">{{ site.director.mobile }}</a></p>
+      <p><span class="muted">{{ T.director_title }}</span> {{ T.director_name }} · {{ T.director_alt }}</p>
+      <p><span class="muted">Mobile</span> <a href="tel:{{ site.director.mobile_tel }}">{% if lang == 'ko' %}{{ site.director.mobile }}{% else %}+82 10-5838-4938{% endif %}</a></p>
     </div>
-    <nav class="footer__nav" aria-label="하단 메뉴">
-      {%- for item in site.data.nav -%}<a href="{{ item.url | relative_url }}">{{ item.title }}</a>{%- endfor -%}
+    <nav class="footer__nav" aria-label="{{ T.menu_footer }}">
+      {%- for item in site.data.nav -%}<a href="{{ lp }}{{ item.url }}">{{ T.nav[item.key] }}</a>{%- endfor -%}
     </nav>
   </div>
-  <div class="container footer__copy">© {{ site.time | date: "%Y" }} {{ site.title }}. All rights reserved. 본 사이트의 연구 자료는 정보 제공 목적이며 투자 권유가 아닙니다.</div>
+  <div class="container footer__copy">© {{ site.time | date: "%Y" }} {{ site.title }}. All rights reserved. {{ T.rights }}</div>
 </footer>

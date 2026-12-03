@@ -1,0 +1,12 @@
+# 沿革（草案 — 実際の沿革に修正してください）
+- year: "2027"
+  plan: true
+  items:
+    - { date: "下半期", text: "AI金融アーティファクト・AIアシスタント業務自動化プラットフォームの本格運用（計画）" }
+    - { date: "上半期", text: "産学共同研究および外部アドバイザリープログラムの開始（計画）" }
+    - { date: "上半期", text: "分析パッケージの第1次公開と研究セミナーの定例化（計画）" }
+- year: "2026"
+  items:
+    - { date: "12月", text: "公式ホームページ（gaiquantum.github.io）開設、週間レポートの開始" }
+    - { date: "下半期", text: "4つの研究ラボ体制を構築 — AI投資戦略・リスク＆金融工学・時系列＆データ・AIシステム" }
+    - { date: "下半期", text: "グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）設立、Ph.D. Lee Hong Jae（イ・ホンジェ）がセンター長に就任" }

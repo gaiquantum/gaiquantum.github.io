@@ -6,6 +6,9 @@ categories: [board]
 tag: "거시변수"
 section: /board.html
 author: "리서치 센터"
+title_en: "Last week of November — KOSPI recovers to 5,221, US Treasury yields hover in the 4.9% range"
+title_ja: "11月最終週のまとめ — KOSPIが5,221まで回復、米国債利回りは4.9%台で横ばい"
+title_fr: "Bilan de la dernière semaine de novembre — le KOSPI remonte à 5 221, les taux américains stagnent autour de 4,9 %"
 ---
 11월 마지막 주는 코스피가 급락 이후 빠르게 반등하고, 미국 국채금리는 4.9%대에서 다음 방향을 기다린 한 주였습니다.
 

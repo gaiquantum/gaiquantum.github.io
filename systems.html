@@ -4,6 +4,7 @@ title: "패키지 & 시스템"
 eyebrow: "PACKAGES & SYSTEMS"
 lead: "연구 성과를 실제로 쓸 수 있는 도구로 — 센터가 개발·운영하는 분석 패키지와 시스템"
 ---
+{%- include lang.html -%}
 <section class="section section--navy">
   <div class="container">
     <div class="section-head reveal">
@@ -30,18 +31,18 @@ lead: "연구 성과를 실제로 쓸 수 있는 도구로 — 센터가 개발�
       <hr class="gold-rule">
     </div>
     <div class="grid grid--3">
-      {%- for p in site.data.packages -%}
-      {%- assign a = site.data.research | where: "id", p.area | first -%}
+      {%- for p in D_packages -%}
+      {%- assign a = D_research | where: "id", p.area | first -%}
       <div class="card pkg reveal">
         <div class="pkg__top">
           <div class="card__icon" style="margin:0">{% include icon.html name=a.icon %}</div>
-          <span class="badge{% if p.status == '개발 중' %} badge--dev{% elsif p.status == '계획' %} badge--plan{% endif %}">{{ p.status }}</span>
+          <span class="badge{% if p.status == '개발 중' %} badge--dev{% elsif p.status == '계획' %} badge--plan{% endif %}">{{ T.status[p.status] | default: p.status }}</span>
         </div>
         <div class="pkg__name">{{ p.name }}</div>
         <h3 style="margin-top:4px">{{ p.title }}</h3>
         <p>{{ p.desc }}</p>
         <ul>{%- for f in p.features -%}<li>{{ f }}</li>{%- endfor -%}</ul>
-        <a class="card__more" href="{{ '/methodology.html' | relative_url }}#{{ p.area }}">관련 방법론 {% include icon.html name="arrow" %}</a>
+        <a class="card__more" href="{{ lp }}/methodology.html#{{ p.area }}">관련 방법론 {% include icon.html name="arrow" %}</a>
       </div>
       {%- endfor -%}
     </div>

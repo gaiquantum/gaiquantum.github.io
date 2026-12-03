@@ -6,6 +6,9 @@ categories: [board]
 tag: "마켓데이터"
 section: /board.html
 author: "리서치 센터"
+title_en: "KOSPI closes at 5,284.58, up 1.21% on the first trading day of December"
+title_ja: "KOSPI、12月最初の取引日に1.21%上昇の5,284.58で引け"
+title_fr: "Le KOSPI termine à 5 284,58, en hausse de 1,21 % pour la première séance de décembre"
 ---
 ## 오늘의 국내 증시
 

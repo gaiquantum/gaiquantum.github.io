@@ -1,0 +1,12 @@
+{%- comment -%} 현재 페이지 언어에 맞는 문구(T)·링크 접두어(lp)·번역 데이터(D_*)를 준비 {%- endcomment -%}
+{%- assign lang = page.lang | default: 'ko' -%}
+{%- assign T = site.data.i18n[lang] -%}
+{%- assign lp = page.lp | default: '' -%}
+{%- assign L = site.data.l10n[lang] -%}
+{%- assign D_research = site.data.research -%}{%- if L.research -%}{%- assign D_research = L.research -%}{%- endif -%}
+{%- assign D_history = site.data.history -%}{%- if L.history -%}{%- assign D_history = L.history -%}{%- endif -%}
+{%- assign D_org = site.data.organization -%}{%- if L.organization -%}{%- assign D_org = L.organization -%}{%- endif -%}
+{%- assign D_packages = site.data.packages -%}{%- if L.packages -%}{%- assign D_packages = L.packages -%}{%- endif -%}
+{%- assign title_key = 'title_' | append: lang -%}
+{%- assign purl = page.url -%}{%- assign _last = purl | slice: -1 -%}
+{%- unless _last == '/' or purl contains '.html' -%}{%- assign purl = purl | append: '.html' -%}{%- endunless -%}

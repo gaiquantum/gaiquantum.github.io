@@ -1,10 +1,11 @@
 ---
 layout: default
 ---
-{%- if page.categories contains 'weekly' -%}{%- assign back_url = '/weekly.html' -%}{%- assign back_label = '주간 리포팅' -%}{%- else -%}{%- assign back_url = '/board.html' -%}{%- assign back_label = '게시판' -%}{%- endif -%}
+{%- include lang.html -%}
+{%- if page.categories contains 'weekly' -%}{%- assign back_url = '/weekly.html' -%}{%- assign back_label = T.nav.weekly -%}{%- else -%}{%- assign back_url = '/board.html' -%}{%- assign back_label = T.nav.board -%}{%- endif -%}
 <article class="container post">
   <div class="post__meta">
-    <a class="post__back" href="{{ back_url | relative_url }}">← {{ back_label }} 목록</a>
+    <a class="post__back" href="{{ back_url | relative_url }}">← {{ back_label }} {{ T.list }}</a>
     <span>{{ page.date | date: "%Y.%m.%d" }}</span>
     {% if page.author %}<span>{{ page.author }}</span>{% endif %}
     {% if page.tag %}<span class="badge">{{ page.tag }}</span>{% endif %}

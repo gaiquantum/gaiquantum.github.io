@@ -5,6 +5,9 @@ categories: [board]
 tag: "공지사항"
 section: /board.html
 author: "리서치 센터"
+title_en: "The Global AIQUANTUM Financial Research Center website is now open"
+title_ja: "グローバルAIQUANTUM金融研究センターのホームページを開設しました"
+title_fr: "Le site du Centre de recherche financière GLOBAL AIQUANTUM est ouvert"
 ---
 글로벌 AIQUANTUM 금융연구센터 공식 홈페이지를 개설했습니다.
 

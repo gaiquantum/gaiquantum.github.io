@@ -6,6 +6,9 @@ categories: [board]
 tag: "지식·학술"
 section: /board.html
 author: "리서치 센터"
+title_en: "[Knowledge] Reading the economy and monetary policy from the yield curve — the 2s10s spread"
+title_ja: "[知識] 利回り曲線で景気と金融政策を読む — 2年・10年スプレッド"
+title_fr: "[Savoir] Lire l’économie et la politique monétaire dans la courbe des taux — l’écart 2 ans-10 ans"
 ---
 국채 수익률곡선은 만기별 금리를 이은 선입니다. 곡선의 **수준·기울기·곡률**은 각각 시장이 보는 평균 금리 수준, 경기와 통화정책 전망, 중기 구간의 위험 프리미엄을 담고 있습니다.
 

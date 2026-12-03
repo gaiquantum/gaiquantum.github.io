@@ -6,6 +6,12 @@ tag: "안내"
 section: /weekly.html
 author: "리서치 센터"
 summary: "매주 발행되는 글로벌 AIQUANTUM 금융연구센터 주간 리포트의 구성, 핵심 지표의 정의, 발행 일정을 안내합니다."
+title_en: "Weekly reporting begins — report structure and publication guide"
+title_ja: "週間レポートを開始します — レポートの構成と発行案内"
+title_fr: "Lancement des rapports hebdomadaires — structure et calendrier de publication"
+summary_en: "How the Global AIQUANTUM Financial Research Center weekly report is organized, how its key indicators are defined, and when it is published."
+summary_ja: "毎週発行するグローバルAIQUANTUM金融研究センター週間レポートの構成、主要指標の定義、発行スケジュールをご案内します。"
+summary_fr: "Structure du rapport hebdomadaire du Centre de recherche financière GLOBAL AIQUANTUM, définition de ses indicateurs clés et calendrier de publication."
 ---
 글로벌 AIQUANTUM 금융연구센터는 매주 시장 동향과 AI 모델 시그널, 리스크 지표를 정리한 **주간 리포트**를 발행합니다. 이 글에서는 리포트의 구성과 주요 지표의 정의를 안내합니다.
 

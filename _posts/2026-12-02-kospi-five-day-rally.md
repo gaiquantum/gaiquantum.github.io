@@ -6,6 +6,9 @@ categories: [board]
 tag: "마켓데이터"
 section: /board.html
 author: "리서치 센터"
+title_en: "KOSPI rises for a fifth straight day to 5,348.86 — foreigners net buy KRW 6 trillion in four days"
+title_ja: "KOSPIが5営業日続伸、5,348.86で引け — 外国人が4日間で6兆ウォンの買い越し"
+title_fr: "Le KOSPI progresse pour la cinquième séance d’affilée à 5 348,86 — 6 000 milliards de wons d’achats nets étrangers en quatre jours"
 ---
 ## 지수와 환율
 

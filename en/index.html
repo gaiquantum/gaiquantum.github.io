@@ -1,0 +1,75 @@
+---
+layout: home
+description: "Global AIQUANTUM Financial Research Center — an investment and risk research center fusing AI with quantitative finance"
+---
+{%- include lang.html -%}
+<section class="section">
+  <div class="container intro">
+    <div class="reveal">
+      <span class="kicker">About the Center</span>
+      <h2>Measuring financial uncertainty<br>with data, mathematics and AI</h2>
+      <p class="lead">The GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER builds on the rigorous theory of financial engineering and econometrics and combines it with machine learning, deep learning and large language models (LLM). We study the entire investment decision process, from stock selection and asset allocation to risk management, structured product analysis and workflow automation.</p>
+      <p>Guided by the principle that “only models that can be explained deserve trust,” we present every analysis together with its mathematical basis and validation procedure.</p>
+      <a class="card__more" href="{{ lp }}/greeting.html">Read the Director’s greeting {% include icon.html name="arrow" %}</a>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b>8</b><span>Core research areas fusing AI and finance</span></div>
+      <div class="stat"><b>4</b><span>Specialized research labs</span></div>
+      <div class="stat"><b>Weekly</b><span>Weekly market and AI signal reports</span></div>
+      <div class="stat"><b>Open</b><span>Committed to reproducible analysis packages</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <span class="kicker">Research Areas</span>
+      <h2>Research Areas</h2>
+      <p class="lead">Eight research pillars, each weaving AI into a field of finance</p>
+      <hr class="gold-rule">
+    </div>
+    <div class="grid grid--4">
+      {%- for a in D_research -%}
+      <a class="card reveal" href="{{ lp }}/research.html#{{ a.id }}">
+        <span class="card__no">{{ a.num }}</span>
+        <div class="card__icon">{% include icon.html name=a.icon %}</div>
+        <h3>{{ a.title }}</h3>
+        <div class="card__en">{{ a.en }}</div>
+        <p>{{ a.summary | truncatewords: 22 }}</p>
+      </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="section section--navy">
+  <div class="container formula-band">
+    <div class="reveal">
+      <span class="kicker">Methodology</span>
+      <h2>AI × Finance Theory: a fused methodology</h2>
+      <p class="lead">We pair the structure and interpretability of traditional financial models with the predictive power of AI that learns from data. For example, we build portfolios by combining investors’ equilibrium expected returns with AI-generated views and their uncertainty in a Bayesian way.</p>
+      <a class="btn btn--gold" href="{{ lp }}/methodology.html">Explore the methodology</a>
+    </div>
+    <div class="formula-box reveal">
+      $$\mu_{\text{BL}}=\Big[(\tau\Sigma)^{-1}+P^{\top}\Omega_{\text{AI}}^{-1}P\Big]^{-1}\Big[(\tau\Sigma)^{-1}\Pi+P^{\top}\Omega_{\text{AI}}^{-1}\,Q_{\text{AI}}\Big]$$
+      <small>Black-Litterman expected returns combining AI views \(Q_{\text{AI}}\) with their forecast-error covariance \(\Omega_{\text{AI}}\)</small>
+      $$\mathrm{IR}\;\approx\;\mathrm{IC}\times\sqrt{\mathrm{Breadth}}$$
+      <small>The fundamental law of active management — information coefficient (IC) of the AI selection model and the number of independent bets</small>
+    </div>
+  </div>
+</section>
+
+{% include pages/home-lists.html more="View all" empty="Nothing posted yet." %}
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="contact-card reveal">
+      <div>
+        <h3>Research partnerships · Advisory inquiries</h3>
+        <p>{{ T.director_title }} {{ T.director_name }}<br>{{ T.degree }}</p>
+      </div>
+      <a class="tel" href="tel:{{ site.director.mobile_tel }}">{% include icon.html name="phone" %} +82 10-5838-4938</a>
+    </div>
+  </div>
+</section>

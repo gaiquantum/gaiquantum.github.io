@@ -6,6 +6,9 @@ categories: [board]
 tag: "지식·학술"
 section: /board.html
 author: "리서치 센터"
+title_en: "[Research] The equity risk premium in a 5% rate world — the Gordon model and the yield gap"
+title_ja: "[学術] 金利5%時代の株式リスクプレミアム — ゴードンモデルとイールドギャップ"
+title_fr: "[Recherche] La prime de risque actions à l’heure des taux à 5 % — modèle de Gordon et écart de rendement"
 ---
 미 10년물 금리가 5%를 넘어서면서 "주식이 채권보다 여전히 매력적인가"라는 질문이 다시 나오고 있습니다. 이를 정량적으로 따져 보는 대표적인 도구가 **주식 위험 프리미엄(ERP)**입니다.
 

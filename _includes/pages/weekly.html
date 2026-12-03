@@ -1,0 +1,42 @@
+{%- include lang.html -%}
+{%- assign W = T.weekly -%}
+{%- assign posts = site.categories.weekly -%}
+<section class="section">
+  <div class="container" data-board>
+    {%- if lang != 'ko' -%}<p class="mt-note">🌐 {{ T.mt_note }}</p>{%- endif -%}
+    <div class="board-tools">
+      <div class="tabs" role="group" aria-label="{{ T.board.cat }}">
+        <button type="button" data-filter="all" aria-pressed="true">{{ T.board.all }}</button>
+        <button type="button" data-filter="주간 리포트" aria-pressed="false">{{ T.tags['주간 리포트'] }}</button>
+        <button type="button" data-filter="안내" aria-pressed="false">{{ T.tags['안내'] }}</button>
+      </div>
+      <label class="search"><span class="skip">{{ T.board.search }}</span><input type="search" placeholder="{{ W.search_ph }}" aria-label="{{ W.search_ph }}"></label>
+    </div>
+    <div class="reports">
+      {%- for p in posts -%}
+      {%- assign pt = p[title_key] | default: p.title -%}
+      {%- assign sk = 'summary_' | append: lang -%}
+      {%- if lang == 'ko' -%}{%- assign href = p.url | relative_url -%}{%- else -%}{%- capture href -%}https://gaiquantum-github-io.translate.goog{{ p.url }}?_x_tr_sl=ko&amp;_x_tr_tl={{ lang }}&amp;_x_tr_hl={{ lang }}{%- endcapture -%}{%- endif -%}
+      <a class="card report" href="{{ href }}" data-item data-cat="{{ p.tag }}">
+        <div class="report__date"><b>{{ p.date | date: "%m.%d" }}</b><span>{{ p.date | date: "%Y" }}</span></div>
+        <div>
+          <h3>{{ pt }}</h3>
+          <p>{% if lang == 'ko' %}{{ p.summary | default: p.excerpt | strip_html | truncate: 120 }}{% else %}{{ p[sk] | default: p.summary | default: p.excerpt | strip_html | truncate: 120 }}{% endif %}</p>
+          <span hidden>{{ p.title }}</span>
+        </div>
+        <span class="badge">{{ T.tags[p.tag] | default: p.tag }}</span>
+      </a>
+      {%- endfor -%}
+      <div class="empty empty-row"{% if posts.size > 0 %} hidden{% endif %}>{{ W.empty }}</div>
+    </div>
+
+    <div class="card howto reveal">
+      <h3>{{ W.howto }}</h3>
+      <div class="grid grid--4" style="margin-top:14px">
+        {%- for s in W.sections %}
+        <div class="value"><b>0{{ forloop.index }}</b><span>{{ s.t }}</span><br><small class="muted">{{ s.d }}</small></div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>

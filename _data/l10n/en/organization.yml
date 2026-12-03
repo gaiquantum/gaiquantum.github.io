@@ -1,0 +1,18 @@
+head:
+  title: "Director, Research Center"
+  name: "Ph.D. Lee Hong Jae (Charles)"
+advisory:
+  title: "Advisory Board"
+  desc: "Academic and industry experts"
+office:
+  title: "Research Support Office"
+  desc: "Data, infrastructure, partnerships"
+labs:
+  - name: "AI Investment Strategy Lab"
+    areas: ["AI Stock Selection", "Asset Allocation & Management"]
+  - name: "Risk & Financial Engineering Lab"
+    areas: ["Market & Credit Risk", "Financial Engineering", "Structured Products Analytics"]
+  - name: "Time Series & Data Lab"
+    areas: ["Time Series Analysis", "Financial Data Platform"]
+  - name: "AI Systems Lab"
+    areas: ["AI Financial Artifacts", "AI Assistant Automation"]

@@ -1,0 +1,72 @@
+---
+layout: default
+title: "Outils & systèmes"
+eyebrow: "PACKAGES & SYSTEMS"
+lead: "Transformer la recherche en outils concrets — les bibliothèques d’analyse et les systèmes développés et exploités par le centre"
+---
+{%- include lang.html -%}
+<section class="section section--navy">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Architecture</span>
+      <h2>Architecture de la plateforme de recherche GAIQ</h2>
+      <p class="lead">Cinq couches, de la collecte de données aux modèles, aux décisions, aux livrables et à l’automatisation, reliées en une chaîne unique.</p>
+    </div>
+    <div class="arch reveal">
+      <div class="arch__layer"><b>LAYER 1</b><strong>Données</strong><ul><li>Cours, états financiers, publications</li><li>Macro, taux, change</li><li>Textes d’actualités et de rapports</li></ul></div>
+      <div class="arch__layer"><b>LAYER 2</b><strong>Variables · modèles</strong><ul><li>Base de facteurs et de variables</li><li>Entraînement de modèles ML/DL</li><li>Validation walk-forward</li></ul></div>
+      <div class="arch__layer"><b>LAYER 3</b><strong>Décision</strong><ul><li>Optimisation de portefeuille</li><li>Gestion des limites de risque</li><li>Évaluation et couverture</li></ul></div>
+      <div class="arch__layer"><b>LAYER 4</b><strong>Artefacts</strong><ul><li>Rapports hebdomadaires</li><li>Tableaux de bord et graphiques</li><li>Notebooks reproductibles</li></ul></div>
+      <div class="arch__layer"><b>LAYER 5</b><strong>Assistant IA</strong><ul><li>Automatisation des tâches</li><li>Alertes et reporting</li><li>Validation humaine</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Packages</span>
+      <h2>Bibliothèques d’analyse</h2>
+      <p class="lead">Chaque bibliothèque met en œuvre la méthodologie d’un domaine de recherche et sera publiée progressivement, dans la mesure du possible.</p>
+      <hr class="gold-rule">
+    </div>
+    <div class="grid grid--3">
+      {%- for p in D_packages -%}
+      {%- assign a = D_research | where: "id", p.area | first -%}
+      <div class="card pkg reveal">
+        <div class="pkg__top">
+          <div class="card__icon" style="margin:0">{% include icon.html name=a.icon %}</div>
+          <span class="badge{% if p.status == '개발 중' %} badge--dev{% elsif p.status == '계획' %} badge--plan{% endif %}">{{ T.status[p.status] | default: p.status }}</span>
+        </div>
+        <div class="pkg__name">{{ p.name }}</div>
+        <h3 style="margin-top:4px">{{ p.title }}</h3>
+        <p>{{ p.desc }}</p>
+        <ul>{%- for f in p.features -%}<li>{{ f }}</li>{%- endfor -%}</ul>
+        <a class="card__more" href="{{ lp }}/methodology.html#{{ p.area }}">Méthodologie associée {% include icon.html name="arrow" %}</a>
+      </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container grid grid--2" style="gap:48px">
+    <div class="reveal">
+      <span class="kicker">Tech Stack</span>
+      <h2>Pile technologique</h2>
+      <p class="lead">Nous bâtissons un environnement de recherche reproductible et évolutif sur un écosystème open source éprouvé.</p>
+      <div class="stack">
+        <span>Python</span><span>NumPy · pandas</span><span>PyTorch</span><span>scikit-learn</span><span>LightGBM · XGBoost</span><span>statsmodels · arch</span><span>CVXPY</span><span>QuantLib</span><span>LLM API · RAG</span><span>SQL · Parquet</span><span>GitHub Actions</span><span>Jupyter</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="kicker">Principles</span>
+      <h2>Principes de développement</h2>
+      <div class="steps">
+        <div class="step"><h4>Reproductibilité</h4><p>Nous enregistrons ensemble les instantanés de données, les versions du code et les paramètres.</p></div>
+        <div class="step"><h4>Validation d’abord</h4><p>Chaque modèle est accompagné de ses performances hors échantillon et d’un rapport de backtest.</p></div>
+        <div class="step"><h4>Explicabilité</h4><p>Les résultats sont fournis avec leurs justifications : contributions, équations et sources des données.</p></div>
+      </div>
+    </div>
+  </div>
+</section>

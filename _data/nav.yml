@@ -1,15 +1,22 @@
 # 상단 메뉴 (순서대로 표시)
 - title: "센터장 인사말"
   url: /greeting.html
+  key: greeting
 - title: "연혁 및 조직"
   url: /about.html
+  key: about
 - title: "주요 연구분야"
   url: /research.html
+  key: research
 - title: "분석방법론"
   url: /methodology.html
+  key: methodology
 - title: "패키지 & 시스템"
   url: /systems.html
+  key: systems
 - title: "게시판"
   url: /board.html
+  key: board
 - title: "주간 리포팅"
   url: /weekly.html
+  key: weekly

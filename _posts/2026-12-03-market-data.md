@@ -6,6 +6,9 @@ categories: [board]
 tag: "마켓데이터"
 section: /board.html
 author: "리서치 센터"
+title_en: "[Market Data] December 3 — US stocks, rates, commodities and FX at a glance"
+title_ja: "[マーケットデータ] 12月3日 — 米国株・金利・商品・為替をひと目で"
+title_fr: "[Données de marché] 3 décembre — actions américaines, taux, matières premières et change en un coup d’œil"
 ---
 ## 미국 증시 (12월 2일 종가)
 

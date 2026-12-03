@@ -1,0 +1,16 @@
+<section class="section">
+  <div class="container grid grid--2">
+    {%- assign cats = "weekly,board" | split: "," -%}{%- for cat in cats -%}
+    {%- if cat == 'weekly' -%}{%- assign list = site.categories.weekly -%}{%- assign h = T.nav.weekly -%}{%- assign u = '/weekly.html' -%}{%- else -%}{%- assign list = site.categories.board -%}{%- assign h = T.nav.board -%}{%- assign u = '/board.html' -%}{%- endif -%}
+    <div class="panel reveal">
+      <div class="panel__head"><h3>{{ h }}</h3><a href="{{ lp }}{{ u }}">{{ include.more }} →</a></div>
+      <ul class="list-plain">
+        {%- for p in list limit:5 -%}
+        <li><a href="{% include post-href.html p=p %}"><span class="t">{{ p[title_key] | default: p.title }}</span><span class="d">{{ p.date | date: "%Y.%m.%d" }}</span></a></li>
+        {%- else -%}<li class="muted" style="padding:15px 4px">{{ include.empty }}</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    {%- endfor -%}
+  </div>
+</section>

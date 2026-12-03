@@ -1,0 +1,223 @@
+# ─────────────────────────────────────────────
+#  다국어 공통 문구 (메뉴·머리말·바닥글·버튼)
+#  ko = 한국어(기본, 루트) · en = English · ja = 日本語 · fr = Français
+# ─────────────────────────────────────────────
+langs:
+  - { code: ko, label: "한국어", short: "KO", prefix: "" }
+  - { code: en, label: "English", short: "EN", prefix: "/en" }
+  - { code: ja, label: "日本語", short: "JA", prefix: "/ja" }
+  - { code: fr, label: "Français", short: "FR", prefix: "/fr" }
+
+ko:
+  name: "글로벌 AIQUANTUM 금융연구센터"
+  focus: "금융공학 · 리스크 측정 · 자산배분 · 자산운용"
+  tagline: "인공지능과 계량금융의 융합으로 투자와 리스크관리의 새로운 기준을 연구합니다"
+  description: "글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구"
+  skip: "본문 바로가기"
+  home_label: "홈"
+  logo: "로고"
+  hero_label: "센터 소개"
+  menu_open: "메뉴 열기"
+  menu_main: "주 메뉴"
+  menu_footer: "하단 메뉴"
+  lang_label: "언어 선택"
+  btn_research: "주요 연구분야"
+  btn_weekly: "주간 리포팅"
+  director_title: "리서치 센터장"
+  director_name: "Ph.D. 이홍재"
+  director_alt: "Ph.D. Lee Hong Jae (Charles)"
+  degree: "재무학(금융공학) 박사"
+  rights: "본 사이트의 연구 자료는 정보 제공 목적이며 투자 권유가 아닙니다."
+  list: "목록"
+  nav:
+    greeting: "센터장 인사말"
+    about: "연혁 및 조직"
+    research: "주요 연구분야"
+    methodology: "분석방법론"
+    systems: "패키지 & 시스템"
+    board: "게시판"
+    weekly: "주간 리포팅"
+  tags: { "핫뉴스": "핫뉴스", "거시변수": "거시변수", "마켓데이터": "마켓데이터", "지식·학술": "지식·학술", "공지사항": "공지사항", "주간 리포트": "주간 리포트", "안내": "안내" }
+  status: { "운영": "운영", "개발 중": "개발 중", "계획": "계획" }
+  board:
+    all: "전체"
+    tabs: ["핫뉴스", "거시변수", "마켓데이터", "지식·학술", "공지사항"]
+    cat: "분류"
+    search: "검색"
+    search_ph: "제목·내용 검색"
+    num: "번호"
+    title: "제목"
+    date: "등록일"
+    empty: "조건에 맞는 게시글이 없습니다."
+    page: "페이지"
+  weekly:
+    search_ph: "리포트 검색"
+    empty: "조건에 맞는 리포트가 없습니다."
+    howto: "주간 리포트 구성"
+    sections:
+      - { t: "시장 요약", d: "주요 지수·금리·환율·원자재" }
+      - { t: "AI 시그널", d: "종목 랭킹·팩터 성과·국면 신호" }
+      - { t: "리스크 대시보드", d: "변동성·VaR/ES·신용 스프레드" }
+      - { t: "연구 노트", d: "이번 주 방법론·아티팩트" }
+
+en:
+  name: "Global AIQUANTUM Financial Research Center"
+  focus: "Financial Engineering · Risk Measurement · Asset Allocation · Asset Management"
+  tagline: "Setting new standards for investment and risk management by fusing artificial intelligence with quantitative finance"
+  description: "GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation"
+  skip: "Skip to content"
+  home_label: "Home"
+  logo: "logo"
+  hero_label: "About the center"
+  menu_open: "Open menu"
+  menu_main: "Main menu"
+  menu_footer: "Footer menu"
+  lang_label: "Choose language"
+  btn_research: "Research Areas"
+  btn_weekly: "Weekly Reports"
+  director_title: "Director, Research Center"
+  director_name: "Ph.D. Lee Hong Jae (Charles)"
+  director_alt: "Ph.D. 이홍재"
+  degree: "Ph.D. in Finance (Financial Engineering)"
+  rights: "Research materials on this site are for information only and do not constitute investment advice."
+  list: "list"
+  nav:
+    greeting: "Director's Greeting"
+    about: "History & Organization"
+    research: "Research Areas"
+    methodology: "Methodology"
+    systems: "Packages & Systems"
+    board: "Board"
+    weekly: "Weekly Reports"
+  tags: { "핫뉴스": "Hot News", "거시변수": "Macro", "마켓데이터": "Market Data", "지식·학술": "Knowledge", "공지사항": "Notice", "주간 리포트": "Weekly Report", "안내": "Guide" }
+  status: { "운영": "Live", "개발 중": "In development", "계획": "Planned" }
+  board:
+    all: "All"
+    tabs: ["핫뉴스", "거시변수", "마켓데이터", "지식·학술", "공지사항"]
+    cat: "Category"
+    search: "Search"
+    search_ph: "Search titles and text"
+    num: "No."
+    title: "Title"
+    date: "Date"
+    empty: "No posts match your filter."
+    page: "Pages"
+  weekly:
+    search_ph: "Search reports"
+    empty: "No reports match your filter."
+    howto: "What each weekly report covers"
+    sections:
+      - { t: "Market summary", d: "Major indices, rates, FX and commodities" }
+      - { t: "AI signals", d: "Stock rankings, factor performance, regime signals" }
+      - { t: "Risk dashboard", d: "Volatility, VaR/ES, credit spreads" }
+      - { t: "Research notes", d: "This week's methods and artifacts" }
+  mt_note: "Board and weekly posts are written in Korean. Titles are shown in English, and each link opens an automatic Google translation of the post."
+  mt_original: "Korean original"
+
+ja:
+  name: "グローバルAIQUANTUM金融研究センター"
+  focus: "金融工学 · リスク計測 · 資産配分 · 資産運用"
+  tagline: "人工知能と計量ファイナンスの融合により、投資とリスク管理の新たな基準を研究します"
+  description: "グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究"
+  skip: "本文へスキップ"
+  home_label: "ホーム"
+  logo: "ロゴ"
+  hero_label: "センター紹介"
+  menu_open: "メニューを開く"
+  menu_main: "メインメニュー"
+  menu_footer: "フッターメニュー"
+  lang_label: "言語を選択"
+  btn_research: "主要研究分野"
+  btn_weekly: "週間レポート"
+  director_title: "リサーチセンター長"
+  director_name: "Ph.D. Lee Hong Jae (Charles)"
+  director_alt: "Ph.D. 이홍재（イ・ホンジェ）"
+  degree: "ファイナンス（金融工学）博士"
+  rights: "本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。"
+  list: "一覧"
+  nav:
+    greeting: "センター長挨拶"
+    about: "沿革・組織"
+    research: "主要研究分野"
+    methodology: "分析方法論"
+    systems: "パッケージ＆システム"
+    board: "掲示板"
+    weekly: "週間レポート"
+  tags: { "핫뉴스": "ホットニュース", "거시변수": "マクロ指標", "마켓데이터": "マーケットデータ", "지식·학술": "知識・学術", "공지사항": "お知らせ", "주간 리포트": "週間レポート", "안내": "案内" }
+  status: { "운영": "運用中", "개발 중": "開発中", "계획": "計画" }
+  board:
+    all: "すべて"
+    tabs: ["핫뉴스", "거시변수", "마켓데이터", "지식·학술", "공지사항"]
+    cat: "分類"
+    search: "検索"
+    search_ph: "タイトル・本文を検索"
+    num: "番号"
+    title: "タイトル"
+    date: "登録日"
+    empty: "条件に合う記事はありません。"
+    page: "ページ"
+  weekly:
+    search_ph: "レポートを検索"
+    empty: "条件に合うレポートはありません。"
+    howto: "週間レポートの構成"
+    sections:
+      - { t: "市場サマリー", d: "主要指数・金利・為替・商品" }
+      - { t: "AIシグナル", d: "銘柄ランキング・ファクター成果・局面シグナル" }
+      - { t: "リスクダッシュボード", d: "ボラティリティ・VaR/ES・信用スプレッド" }
+      - { t: "リサーチノート", d: "今週の方法論・アーティファクト" }
+  mt_note: "掲示板と週間レポートの記事は韓国語で作成しています。タイトルは日本語で表示し、各リンクはGoogle自動翻訳で記事を開きます。"
+  mt_original: "韓国語原文"
+
+fr:
+  name: "Centre de recherche financière GLOBAL AIQUANTUM"
+  focus: "Ingénierie financière · Mesure des risques · Allocation d’actifs · Gestion d’actifs"
+  tagline: "Nous fusionnons l’intelligence artificielle et la finance quantitative pour définir de nouveaux standards en investissement et en gestion des risques"
+  description: "GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA"
+  skip: "Aller au contenu"
+  home_label: "Accueil"
+  logo: "logo"
+  hero_label: "Présentation du centre"
+  menu_open: "Ouvrir le menu"
+  menu_main: "Menu principal"
+  menu_footer: "Menu de bas de page"
+  lang_label: "Choisir la langue"
+  btn_research: "Domaines de recherche"
+  btn_weekly: "Rapports hebdomadaires"
+  director_title: "Directeur du centre de recherche"
+  director_name: "Ph.D. Lee Hong Jae (Charles)"
+  director_alt: "Ph.D. 이홍재"
+  degree: "Docteur (Ph.D.) en finance (ingénierie financière)"
+  rights: "Les documents de recherche de ce site sont fournis à titre d’information et ne constituent pas un conseil en investissement."
+  list: "liste"
+  nav:
+    greeting: "Mot du directeur"
+    about: "Histoire & organisation"
+    research: "Domaines de recherche"
+    methodology: "Méthodologie"
+    systems: "Outils & systèmes"
+    board: "Actualités"
+    weekly: "Rapports hebdo"
+  tags: { "핫뉴스": "À la une", "거시변수": "Macro", "마켓데이터": "Données de marché", "지식·학술": "Savoir", "공지사항": "Annonce", "주간 리포트": "Rapport hebdo", "안내": "Guide" }
+  status: { "운영": "En service", "개발 중": "En développement", "계획": "Prévu" }
+  board:
+    all: "Tout"
+    tabs: ["핫뉴스", "거시변수", "마켓데이터", "지식·학술", "공지사항"]
+    cat: "Rubrique"
+    search: "Rechercher"
+    search_ph: "Rechercher un titre ou un texte"
+    num: "N°"
+    title: "Titre"
+    date: "Date"
+    empty: "Aucun article ne correspond à votre recherche."
+    page: "Pages"
+  weekly:
+    search_ph: "Rechercher un rapport"
+    empty: "Aucun rapport ne correspond à votre recherche."
+    howto: "Contenu de chaque rapport hebdomadaire"
+    sections:
+      - { t: "Synthèse des marchés", d: "Indices, taux, change et matières premières" }
+      - { t: "Signaux IA", d: "Classements de titres, performance des facteurs, signaux de régime" }
+      - { t: "Tableau de bord des risques", d: "Volatilité, VaR/ES, spreads de crédit" }
+      - { t: "Notes de recherche", d: "Méthodes et artefacts de la semaine" }
+  mt_note: "Les articles des rubriques Actualités et Rapports sont rédigés en coréen. Les titres sont affichés en français et chaque lien ouvre une traduction automatique Google de l’article."
+  mt_original: "original coréen"

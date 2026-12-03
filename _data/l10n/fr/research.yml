@@ -1,0 +1,89 @@
+# Domaines de recherche (français) — correspond à _data/research.yml
+- id: stock
+  num: "01"
+  title: "Sélection de titres par l’IA"
+  en: "AI Stock Selection"
+  icon: stock
+  summary: "Nous prévoyons le rendement excédentaire attendu de chaque titre grâce à des modèles transversaux d’apprentissage automatique combinant données financières, de prix, de flux et textuelles, et nous expliquons chaque choix grâce à l’IA explicable."
+  topics:
+    - "Investissement factoriel et prévision transversale des rendements par apprentissage profond"
+    - "Classement des titres par gradient boosting et transformeurs"
+    - "Indicateurs de sentiment LLM issus des actualités, publications et rapports d’analystes"
+    - "Justification des choix et attribution factorielle par SHAP"
+- id: allocation
+  num: "02"
+  title: "Allocation et gestion d’actifs"
+  en: "Asset Allocation & Management"
+  icon: allocation
+  summary: "Nous corrigeons le problème d’erreur d’estimation de l’optimisation moyenne-variance classique grâce aux vues de l’IA, à l’optimisation robuste et au rééquilibrage dynamique par apprentissage par renforcement."
+  topics:
+    - "Modèle de Black-Litterman intégrant les vues de l’IA"
+    - "Parité de risque hiérarchique (HRP) et rétrécissement de la covariance"
+    - "Allocation dynamique et rééquilibrage par apprentissage par renforcement"
+    - "Allocation tactique (TAA) sensible aux régimes"
+- id: risk
+  num: "03"
+  title: "Risques de marché et de crédit"
+  en: "Market & Credit Risk"
+  icon: risk
+  summary: "Nous associons VaR, Expected Shortfall et tests de résistance aux prévisions de volatilité par apprentissage automatique, et estimons les probabilités de défaut (PD) des entreprises avec des modèles structurels et l’IA."
+  topics:
+    - "Prévision hybride GARCH–apprentissage profond de la volatilité pour la VaR/ES"
+    - "Estimation de la PD et de la LGD par apprentissage automatique"
+    - "Modèle structurel de Merton et suivi de la distance au défaut (DD)"
+    - "Scénarios et tests de résistance par IA générative"
+- id: fineng
+  num: "04"
+  title: "Ingénierie financière"
+  en: "Financial Engineering"
+  icon: fineng
+  summary: "À partir de la théorie de l’évaluation fondée sur les équations différentielles stochastiques, nous combinons deep hedging, réseaux de neurones informés par la physique (PINN) et EDS neuronales pour bâtir des moteurs d’évaluation et de couverture opérationnels."
+  topics:
+    - "Deep hedging et couverture optimale avec coûts de transaction"
+    - "Résolution d’EDP par PINN"
+    - "EDS neuronales et calibration de la surface de volatilité"
+    - "Accélération Monte-Carlo et grecques par différentiation automatique (AAD)"
+- id: structured
+  num: "05"
+  title: "Analyse des produits structurés"
+  en: "Structured Products Analytics"
+  icon: structured
+  summary: "Nous analysons rapidement le prix, les grecques et les probabilités de remboursement anticipé et de perte des ELS, DLS et produits autocallables grâce aux modèles à volatilité stochastique et aux modèles de substitution neuronaux."
+  topics:
+    - "Évaluation des ELS step-down et des structures à barrière désactivante (knock-in)"
+    - "Monte-Carlo sous les modèles de Heston et de volatilité locale"
+    - "Prix et grecques en temps réel par modèles de substitution neuronaux"
+    - "Rapports de probabilité de perte et d’adéquation pour l’investisseur"
+- id: timeseries
+  num: "06"
+  title: "Analyse des séries temporelles"
+  en: "Time Series Analysis"
+  icon: timeseries
+  summary: "Nous associons l’interprétabilité des modèles ARIMA-GARCH et espace d’états à la puissance des LSTM et transformeurs pour prévoir rendements, volatilité et indicateurs macroéconomiques, et identifier les régimes de marché."
+  topics:
+    - "ARIMA-GARCH et modèles espace d’états avec filtre de Kalman"
+    - "Prévision par LSTM et Temporal Fusion Transformer"
+    - "Changements de régime par modèle de Markov caché (HMM)"
+    - "Quantification de l’incertitude et prédiction conforme"
+- id: artifact
+  num: "07"
+  title: "Artefacts financiers IA"
+  en: "AI Financial Artifacts"
+  icon: artifact
+  summary: "Grâce aux grands modèles de langage (LLM) et à la génération augmentée par récupération (RAG), nous produisons et vérifions automatiquement des livrables financiers réutilisables : rapports de recherche, tableaux de bord, code d’analyse."
+  topics:
+    - "Synthèses RAG de publications et rapports avec citations des sources"
+    - "Rapports, graphiques et tableaux de bord générés par LLM"
+    - "Contrôle de cohérence des chiffres et détection des hallucinations"
+    - "Notebooks d’analyse et code reproductibles"
+- id: assistant
+  num: "08"
+  title: "Automatisation par assistant IA"
+  en: "AI Assistant Automation"
+  icon: assistant
+  summary: "Avec des agents IA capables d’appeler des outils, nous automatisons les tâches de recherche et de gestion (collecte de données, rédaction de rapports, surveillance, reporting) et définissons les points de contrôle humain."
+  topics:
+    - "Agents de recherche à appel d’outils (tool use)"
+    - "Chaînes automatisées de rapports quotidiens et hebdomadaires"
+    - "Alertes de surveillance des limites de risque et des anomalies"
+    - "Processus de validation avec intervention humaine (human-in-the-loop)"

@@ -1,0 +1,22 @@
+head:
+  title: "リサーチセンター長"
+  name: "Ph.D. Lee Hong Jae (Charles)"
+advisory:
+  title: "諮問委員会"
+  desc: "学界・業界の専門家による助言"
+office:
+  title: "研究支援室"
+  desc: "データ・インフラ・対外連携"
+labs:
+  - name: "AI投資戦略ラボ"
+    en: "AI Investment Strategy Lab"
+    areas: ["AIによる株式銘柄選択", "資産配分・運用"]
+  - name: "リスク＆金融工学ラボ"
+    en: "Risk & Financial Engineering Lab"
+    areas: ["市場リスク・信用リスク", "金融工学", "仕組商品分析"]
+  - name: "時系列＆データラボ"
+    en: "Time Series & Data Lab"
+    areas: ["時系列分析", "金融データプラットフォーム"]
+  - name: "AIシステムラボ"
+    en: "AI Systems Lab"
+    areas: ["AI金融アーティファクト", "AIアシスタント業務自動化"]

@@ -1,0 +1,89 @@
+# Research areas (English) — mirrors _data/research.yml
+- id: stock
+  num: "01"
+  title: "AI Stock Selection"
+  en: "Factor Investing × Machine Learning"
+  icon: stock
+  summary: "We predict expected excess returns with machine-learning cross-sectional models that combine financial, price, flow and text data, and use explainable AI to show why each stock is selected."
+  topics:
+    - "Factor investing and deep-learning cross-sectional return prediction"
+    - "Stock ranking with gradient boosting and transformers"
+    - "LLM sentiment indicators from news, filings and analyst reports"
+    - "SHAP-based selection rationale and factor attribution"
+- id: allocation
+  num: "02"
+  title: "Asset Allocation & Management"
+  en: "Bayesian Portfolio Theory × AI Views"
+  icon: allocation
+  summary: "We address the estimation-error problem of classic mean-variance optimization with AI views, robust optimization and reinforcement-learning dynamic rebalancing."
+  topics:
+    - "Black-Litterman model with AI views"
+    - "Hierarchical risk parity (HRP) and covariance shrinkage"
+    - "Reinforcement-learning dynamic allocation and rebalancing"
+    - "Regime-aware tactical asset allocation (TAA)"
+- id: risk
+  num: "03"
+  title: "Market & Credit Risk"
+  en: "Hybrid Volatility × ML Credit Scoring"
+  icon: risk
+  summary: "We combine VaR, Expected Shortfall and stress testing with machine-learning volatility forecasts, and estimate corporate default probabilities (PD) with structural models and AI."
+  topics:
+    - "Hybrid GARCH–deep learning volatility forecasts for VaR/ES"
+    - "Machine-learning PD and LGD estimation"
+    - "Merton structural model and distance-to-default monitoring"
+    - "Generative-AI scenarios and stress tests"
+- id: fineng
+  num: "04"
+  title: "Financial Engineering"
+  en: "Stochastic Calculus × Deep Learning"
+  icon: fineng
+  summary: "Building on SDE-based pricing theory, we combine deep hedging, physics-informed neural networks (PINN) and neural SDEs into practical pricing and hedging engines."
+  topics:
+    - "Deep hedging and optimal hedging under transaction costs"
+    - "Solving PDEs with PINNs"
+    - "Neural SDEs and volatility-surface calibration"
+    - "Monte Carlo acceleration and AAD Greeks"
+- id: structured
+  num: "05"
+  title: "Structured Products Analytics"
+  en: "Stochastic-Vol Monte Carlo × Neural Surrogates"
+  icon: structured
+  summary: "We rapidly analyze the prices, Greeks and early-redemption and loss probabilities of ELS, DLS and autocallable products using stochastic-volatility models and neural surrogate models."
+  topics:
+    - "Pricing step-down ELS and knock-in structures"
+    - "Monte Carlo under Heston and local-volatility models"
+    - "Real-time prices and Greeks with neural surrogates"
+    - "Investor-oriented loss-probability and suitability reports"
+- id: timeseries
+  num: "06"
+  title: "Time Series Analysis"
+  en: "Econometrics × Sequence Models"
+  icon: timeseries
+  summary: "We combine the interpretability of ARIMA-GARCH and state-space models with the expressive power of LSTMs and transformers to forecast returns, volatility and macro indicators and to identify regimes."
+  topics:
+    - "ARIMA-GARCH and Kalman-filter state-space models"
+    - "LSTM and Temporal Fusion Transformer forecasting"
+    - "Hidden Markov model (HMM) market-regime switching"
+    - "Forecast uncertainty quantification and conformal prediction"
+- id: artifact
+  num: "07"
+  title: "AI Financial Artifacts"
+  en: "RAG × Financial Verification"
+  icon: artifact
+  summary: "We use large language models (LLM) and retrieval-augmented generation (RAG) to automatically produce and verify reusable financial outputs such as research reports, dashboards and analysis code."
+  topics:
+    - "RAG summaries of filings and reports with cited evidence"
+    - "LLM-generated report, chart and dashboard artifacts"
+    - "Numerical consistency and hallucination checks"
+    - "Reproducible analysis notebooks and code artifacts"
+- id: assistant
+  num: "08"
+  title: "AI Assistant Automation"
+  en: "Agentic AI × Operations Research"
+  icon: assistant
+  summary: "We automate research and portfolio operations such as data collection, report writing, monitoring and reporting with tool-using AI agents, and design the points where people review the work."
+  topics:
+    - "Tool-use research agents"
+    - "Automated daily and weekly report pipelines"
+    - "Risk-limit and anomaly monitoring alerts"
+    - "Human-in-the-loop approval workflows"

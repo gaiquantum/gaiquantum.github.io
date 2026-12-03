@@ -4,7 +4,8 @@ title: "연혁 및 조직구성"
 eyebrow: "HISTORY & ORGANIZATION"
 lead: "연구의 발자취와 연구를 이끄는 조직을 소개합니다."
 ---
-{%- assign org = site.data.organization -%}
+{%- include lang.html -%}
+{%- assign org = D_org -%}
 <section class="section">
   <div class="container grid grid--2" style="gap:56px; align-items:start">
     <div class="reveal">
@@ -12,7 +13,7 @@ lead: "연구의 발자취와 연구를 이끄는 조직을 소개합니다."
       <h2>연혁</h2>
       <hr class="gold-rule" style="margin-bottom:36px">
       <ol class="timeline">
-        {%- for y in site.data.history -%}
+        {%- for y in D_history -%}
         <li{% if y.plan %} class="is-plan"{% endif %}>
           <div class="year">{{ y.year }}{% if y.plan %}<small>PLAN</small>{% endif %}</div>
           <ul>

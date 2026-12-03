@@ -1,0 +1,12 @@
+# History (draft — edit with the real history)
+- year: "2027"
+  plan: true
+  items:
+    - { date: "H2", text: "Full launch of the AI financial artifacts and AI assistant automation platform (planned)" }
+    - { date: "H1", text: "Launch of joint industry–academic research and external advisory programs (planned)" }
+    - { date: "H1", text: "First public release of analysis packages and regular research seminars (planned)" }
+- year: "2026"
+  items:
+    - { date: "Dec", text: "Official website (gaiquantum.github.io) launched and weekly reporting started" }
+    - { date: "H2", text: "Four research labs formed — AI Investment Strategy, Risk & Financial Engineering, Time Series & Data, AI Systems" }
+    - { date: "H2", text: "GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER founded; Ph.D. Lee Hong Jae (Charles) appointed Director" }

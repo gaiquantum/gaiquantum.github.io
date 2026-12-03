@@ -1,18 +1,34 @@
+{%- comment -%} 언어 전환: 번역 페이지가 있으면 같은 페이지로, 게시글은 Google 자동번역으로 {%- endcomment -%}
+{%- assign base_url = purl -%}
+{%- if lp != '' -%}{%- assign base_url = purl | remove_first: lp -%}{%- endif -%}
+{%- assign is_post = false -%}{%- if page.layout == 'post' -%}{%- assign is_post = true -%}{%- endif -%}
 <header class="topbar" id="top">
   <div class="topbar__inner">
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} 홈">
+    <a class="brand" href="{{ lp }}/" aria-label="{{ site.title }} {{ T.home_label }}">
       <img src="{{ '/assets/img/emblem.svg' | relative_url }}" alt="" width="40" height="40">
       <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
       <img class="brand__bull" src="{{ '/assets/img/bull-gold.webp' | relative_url }}" alt="" width="90" height="65">
     </a>
-    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
-    <nav class="nav" id="site-nav" aria-label="주 메뉴">
+    <nav class="langs" aria-label="{{ T.lang_label }}">
+      {%- for l in site.data.i18n.langs -%}
+        {%- if is_post and l.code != 'ko' -%}
+          {%- capture href -%}https://gaiquantum-github-io.translate.goog{{ purl }}?_x_tr_sl=ko&_x_tr_tl={{ l.code }}&_x_tr_hl={{ l.code }}{%- endcapture -%}
+        {%- elsif purl == '/404.html' -%}
+          {%- capture href -%}{{ l.prefix }}/{%- endcapture -%}
+        {%- else -%}
+          {%- capture href -%}{{ l.prefix }}{{ base_url }}{%- endcapture -%}
+        {%- endif -%}
+        <a href="{{ href }}" hreflang="{{ l.code }}" lang="{{ l.code }}" title="{{ l.label }}"{% if l.code == lang %} aria-current="true"{% endif %}>{{ l.short }}</a>
+      {%- endfor -%}
+    </nav>
+    <button class="nav-toggle" aria-label="{{ T.menu_open }}" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="{{ T.menu_main }}">
       <ul>
       {%- for item in site.data.nav -%}
         {%- assign is_current = false -%}
-        {%- if page.url == item.url -%}{%- assign is_current = true -%}{%- endif -%}
+        {%- if base_url == item.url -%}{%- assign is_current = true -%}{%- endif -%}
         {%- if page.section and page.section == item.url -%}{%- assign is_current = true -%}{%- endif -%}
-        <li><a href="{{ item.url | relative_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        <li><a href="{{ lp }}{{ item.url }}"{% if is_current %} aria-current="page"{% endif %}>{{ T.nav[item.key] }}</a></li>
       {%- endfor -%}
       </ul>
     </nav>

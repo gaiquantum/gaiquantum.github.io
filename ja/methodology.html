@@ -1,0 +1,261 @@
+---
+layout: default
+title: "分析方法論"
+eyebrow: "METHODOLOGY"
+lead: "金融理論の構造とAIの学習能力を組み合わせた、研究分野別の融合方法論と中核となる数式"
+---
+{%- include lang.html -%}
+<section class="section">
+  <div class="container">
+    <nav class="toc" aria-label="方法論へ移動">
+      {%- for a in D_research -%}<a href="#{{ a.id }}">{{ a.num }} {{ a.title }}</a>{%- endfor -%}
+    </nav>
+
+    <div class="card reveal" style="margin-bottom:56px">
+      <h3>共通の研究プロセス</h3>
+      <p>すべての研究は <strong>① 金融理論に基づく仮説・モデルの設定 → ② AIモデルによる非線形パターンの学習 → ③ 理論的制約と組み合わせた意思決定 → ④ サンプル外（Out-of-sample）検証と説明</strong>の4段階を経ます。データリーク（look-ahead bias）を防ぐため、時間の順序を守るウォークフォワード（walk-forward）検証とパージド交差検証（Purged K-Fold）を基本とします。</p>
+    </div>
+
+    <!-- 01 ─────────────────────────────── -->
+    <article class="method reveal" id="stock">
+      <div class="method__head"><div class="card__icon">{% include icon.html name="stock" %}</div><div><h2>01 AIによる株式銘柄選択</h2><div class="en">Factor Investing × Machine Learning</div></div></div>
+{% raw %}
+      <p class="lead">伝統的なマルチファクターモデルが線形関係を仮定する限界を、勾配ブースティングとトランスフォーマーに基づくクロスセクションモデルで補います。LLMで抽出したテキスト感情指標を新たなファクターとして組み入れ、SHAPで銘柄ごとの選択根拠を説明します。</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>マルチファクターモデル · アクティブ運用の基本法則</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>GBM · Transformer · LLM感情分析 · SHAP</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>説明可能な銘柄ランキングとファクター中立ポートフォリオ</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>特徴量の構成と学習目標</h4>
+          <p>バリュー・モメンタム・クオリティ・需給ファクターとLLM感情スコア \(s_{i,t}\) で特徴量ベクトル \(x_{i,t}\) をつくり、次期の超過リターンを予測します。</p>
+          <div class="eq">$$\hat r_{i,t+1}=f_\theta(x_{i,t}),\qquad \min_\theta\;\frac{1}{T}\sum_{t}\frac{1}{N_t}\sum_{i}\big(r_{i,t+1}-f_\theta(x_{i,t})\big)^2+\lambda\lVert\theta\rVert^2$$</div>
+        </div>
+        <div class="step"><h4>予測力の評価：情報係数（IC）</h4>
+          <p>各時点の予測値と実現リターンの順位相関で、モデルの銘柄識別力を測定します。</p>
+          <div class="eq">$$\mathrm{IC}_t=\rho_{\text{rank}}\big(\hat r_{\cdot,t+1},\,r_{\cdot,t+1}\big),\qquad \mathrm{ICIR}=\frac{\overline{\mathrm{IC}}}{\sigma(\mathrm{IC})},\qquad \mathrm{IR}\approx\mathrm{IC}\sqrt{\mathrm{Breadth}}$$</div>
+        </div>
+        <div class="step"><h4>ファクター中立ポートフォリオの構築</h4>
+          <p>AIが予測したアルファを期待リターンとし、市場・業種エクスポージャー \(B\) をゼロに制約した平均分散最適化を行います。</p>
+          <div class="eq">$$w^\ast=\arg\max_{w}\;w^{\top}\hat r-\frac{\gamma}{2}\,w^{\top}\Sigma w\quad\text{s.t.}\quad B^{\top}w=0,\;\;\lVert w\rVert_1\le L$$</div>
+        </div>
+        <div class="step"><h4>選択根拠の説明：SHAP</h4>
+          <p>各特徴量の寄与度 \(\phi_j\) をシャープレイ値に分解し、「なぜこの銘柄なのか」を定量的に示します。</p>
+          <div class="eq">$$\phi_j=\sum_{S\subseteq F\setminus\{j\}}\frac{|S|!\,(|F|-|S|-1)!}{|F|!}\Big[f\big(S\cup\{j\}\big)-f(S)\Big],\qquad f(x)=\phi_0+\sum_{j}\phi_j$$</div>
+        </div>
+      </div>
+{% endraw %}
+    </article>
+
+    <!-- 02 ─────────────────────────────── -->
+    <article class="method reveal" id="allocation">
+      <div class="method__head"><div class="card__icon">{% include icon.html name="allocation" %}</div><div><h2>02 資産配分・運用</h2><div class="en">Bayesian Portfolio Theory × AI Views × Reinforcement Learning</div></div></div>
+{% raw %}
+      <p class="lead">平均分散最適化は期待リターンの推定誤差に非常に敏感です。共分散は縮小推定で安定させ、期待リターンは市場均衡とAIの見通しをベイズ的に結合し、異時点間の意思決定は強化学習で最適化します。</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>平均分散 · ブラック・リターマン · リスクパリティ</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>リターン予測モデル · 強化学習 · 階層的クラスタリング</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>安定した戦略的・戦術的資産配分と動的リバランス</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>共分散の縮小推定</h4>
+          <p>標本共分散 \(S\) を構造的な目標行列 \(F\) へ縮小し、推定誤差を減らします（Ledoit-Wolf）。</p>
+          <div class="eq">$$\hat\Sigma=\delta^\ast F+(1-\delta^\ast)\,S,\qquad 0\le\delta^\ast\le 1$$</div>
+        </div>
+        <div class="step"><h4>AIの見通しを結合したブラック・リターマン</h4>
+          <p>均衡リターン \(\Pi=\lambda\Sigma w_{\text{mkt}}\) にAIモデルの見通し \(Q_{\text{AI}}\) を結合します。見通しの不確実性 \(\Omega_{\text{AI}}\) はモデルの検証期間における予測誤差分散で推定し、よく当たるモデルほど大きなウエイトを受けるようにします。</p>
+          <div class="eq">$$\mu_{\text{BL}}=\Big[(\tau\Sigma)^{-1}+P^{\top}\Omega_{\text{AI}}^{-1}P\Big]^{-1}\Big[(\tau\Sigma)^{-1}\Pi+P^{\top}\Omega_{\text{AI}}^{-1}Q_{\text{AI}}\Big],\qquad \Omega_{\text{AI}}=\operatorname{diag}\big(\hat\sigma^2_{e,1},\dots,\hat\sigma^2_{e,K}\big)$$</div>
+        </div>
+        <div class="step"><h4>取引コストを考慮した最適化</h4>
+          <div class="eq">$$\max_{w}\;w^{\top}\mu_{\text{BL}}-\frac{\lambda}{2}\,w^{\top}\hat\Sigma w-\kappa\,\lVert w-w_{t-1}\rVert_1\quad\text{s.t.}\quad \mathbf 1^{\top}w=1,\;\;w\ge 0$$</div>
+          <p class="note">代替案として階層的リスクパリティ（HRP）：資産を相関距離 \(d_{ij}=\sqrt{\tfrac12(1-\rho_{ij})}\) でクラスタリングした後、クラスター内で逆分散 \(w_i\propto 1/\sigma_i^2\) により配分します。</p>
+        </div>
+        <div class="step"><h4>強化学習による動的資産配分</h4>
+          <p>市場の状態 \(s_t\)（マクロ指標、ボラティリティ局面、AIシグナル）からウエイト \(a_t=w_t\) を選ぶ方策 \(\pi_\theta\) を、リスク調整後の効用を最大化するよう学習します。</p>
+          <div class="eq">$$J(\theta)=\mathbb E_{\pi_\theta}\Big[\sum_{t=0}^{T}\gamma^{t}\big(R_{p,t+1}-\tfrac{\lambda}{2}R_{p,t+1}^{2}-\kappa\lVert w_t-w_{t-1}\rVert_1\big)\Big],\qquad \nabla_\theta J=\mathbb E\big[\nabla_\theta\log\pi_\theta(a_t\mid s_t)\,\hat A_t\big]$$</div>
+        </div>
+      </div>
+{% endraw %}
+    </article>
+
+    <!-- 03 ─────────────────────────────── -->
+    <article class="method reveal" id="risk">
+      <div class="method__head"><div class="card__icon">{% include icon.html name="risk" %}</div><div><h2>03 市場リスク・信用リスク</h2><div class="en">Risk Measures × Hybrid Volatility × ML Credit Scoring</div></div></div>
+{% raw %}
+      <p class="lead">ボラティリティ・クラスタリングを捉えるGARCHの構造にニューラルネットの補正項を組み合わせてVaR・ESの精度を高め、信用リスクではマートン構造モデルのデフォルト距離と機械学習の倒産確率モデルを併用します。</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>VaR · Expected Shortfall · マートン構造モデル · バーゼル期待損失</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>ニューラル・ボラティリティ補正 · GBM倒産予測 · 生成型シナリオ</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>早期警戒型の市場・信用リスクダッシュボード</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>GARCH・ニューラルネットのハイブリッド・ボラティリティ</h4>
+          <p>GARCH(1,1)の条件付き分散に、市場の特徴量 \(z_t\)（オプションのインプライド・ボラティリティ、出来高、ニュース強度）を入力とするニューラルネット \(g_\phi\) の乗法的補正を適用します。</p>
+          <div class="eq">$$\sigma^2_{G,t}=\omega+\alpha\,\varepsilon^2_{t-1}+\beta\,\sigma^2_{G,t-1},\qquad \sigma^2_{t}=\sigma^2_{G,t}\cdot\exp\big(g_\phi(z_t)\big)$$</div>
+        </div>
+        <div class="step"><h4>VaRと期待ショートフォール（ES）</h4>
+          <div class="eq">$$\mathrm{VaR}_\alpha(L)=\inf\{\ell:\;P(L>\ell)\le 1-\alpha\},\qquad \mathrm{ES}_\alpha(L)=\mathbb E\big[L\mid L\ge\mathrm{VaR}_\alpha(L)\big]$$</div>
+          <p>モデルの適合性は、超過損失の回数 \(x\) に対するKupiecの無条件カバレッジ検定で事後検証します。</p>
+          <div class="eq">$$\mathrm{LR}_{uc}=-2\ln\!\big[(1-p)^{T-x}p^{x}\big]+2\ln\!\Big[\big(1-\tfrac{x}{T}\big)^{T-x}\big(\tfrac{x}{T}\big)^{x}\Big]\;\sim\;\chi^2_1$$</div>
+        </div>
+        <div class="step"><h4>構造モデルとAIによる倒産確率</h4>
+          <p>マートンモデルのデフォルト距離（DD）を中核特徴量に含めた機械学習分類器で倒産確率を推定します。</p>
+          <div class="eq">$$\mathrm{DD}=\frac{\ln(V/D)+\big(\mu-\tfrac12\sigma_V^2\big)T}{\sigma_V\sqrt T},\qquad \mathrm{PD}_i=\Pr(D_i=1\mid x_i)=\sigma\big(\beta^{\top}x_i+h_\psi(x_i)\big)$$</div>
+          <div class="eq">$$\mathrm{EL}=\mathrm{PD}\times\mathrm{LGD}\times\mathrm{EAD}$$</div>
+        </div>
+        <div class="step"><h4>生成AIによるストレスシナリオ</h4>
+          <p>危機局面 \(c\) を条件とした生成モデル \(p_\theta\) からリスクファクターのシナリオをサンプリングし、テールリスクを測定します。</p>
+          <div class="eq">$$X^{(m)}\sim p_\theta(x\mid c=\text{crisis}),\qquad \widehat{\mathrm{ES}}_\alpha=\frac{1}{\lceil(1-\alpha)M\rceil}\sum_{m\in\text{tail}}L\big(X^{(m)}\big)$$</div>
+        </div>
+      </div>
+{% endraw %}
+    </article>
+
+    <!-- 04 ─────────────────────────────── -->
+    <article class="method reveal" id="fineng">
+      <div class="method__head"><div class="card__icon">{% include icon.html name="fineng" %}</div><div><h2>04 金融工学</h2><div class="en">Stochastic Calculus × Deep Learning</div></div></div>
+{% raw %}
+      <p class="lead">無裁定価格理論を出発点に、偏微分方程式は物理情報ニューラルネットワーク（PINN）で解き、取引コストや市場摩擦のある現実のヘッジはディープヘッジングで最適化し、ボラティリティの動学はニューラルSDEでキャリブレーションします。</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>ブラック・ショールズPDE · リスク中立価格評価 · ヘッジング</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>PINN · Deep Hedging · Neural SDE · 自動微分</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>摩擦を反映した価格評価・ヘッジエンジン</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>価格評価の偏微分方程式</h4>
+          <div class="eq">$$\frac{\partial V}{\partial t}+\frac12\sigma^2S^2\frac{\partial^2V}{\partial S^2}+rS\frac{\partial V}{\partial S}-rV=0,\qquad V(T,S)=\Phi(S)$$</div>
+        </div>
+        <div class="step"><h4>物理情報ニューラルネットワーク（PINN）による解法</h4>
+          <p>ニューラルネット \(V_\theta(t,S)\) がPDEの残差と満期条件を同時に満たすよう学習します。高次元のバスケット商品で格子法が直面する次元の呪いを避けられます。</p>
+          <div class="eq">$$\mathcal L(\theta)=\frac{1}{N_r}\sum_{k=1}^{N_r}\Big|\mathcal N[V_\theta](t_k,S_k)\Big|^2+\frac{1}{N_b}\sum_{j=1}^{N_b}\Big|V_\theta(T,S_j)-\Phi(S_j)\Big|^2$$</div>
+        </div>
+        <div class="step"><h4>ディープヘッジング（Deep Hedging）</h4>
+          <p>ヘッジ比率 \(\delta_t=\delta_\theta(t,S_t,\dots)\) をニューラルネットで表し、取引コスト \(c\) を含むヘッジ損益のCVaRを最小化します。</p>
+          <div class="eq">$$\min_{\theta}\;\rho_\alpha\Big(-Z+p_0+\sum_{t=0}^{T-1}\delta_t\,(S_{t+1}-S_t)-\sum_{t=0}^{T-1}c\,S_t\,|\delta_t-\delta_{t-1}|\Big),\qquad \rho_\alpha(X)=\inf_{w}\Big\{w+\frac{\mathbb E[(-X-w)^+]}{1-\alpha}\Big\}$$</div>
+        </div>
+        <div class="step"><h4>ニューラルSDEのキャリブレーション（Calibration）</h4>
+          <div class="eq">$$dS_t=\mu_\theta(t,S_t)\,dt+\sigma_\theta(t,S_t)\,dW_t,\qquad \min_\theta\sum_{i}\Big(C_\theta(K_i,T_i)-C^{\text{mkt}}(K_i,T_i)\Big)^2$$</div>
+          <p class="note">グリークスはモンテカルロの全経路について自動微分（AAD）で一度に計算します：\(\Delta=\partial V/\partial S_0,\;\Gamma=\partial^2 V/\partial S_0^2,\;\mathcal V=\partial V/\partial\sigma\)。</p>
+        </div>
+      </div>
+{% endraw %}
+    </article>
+
+    <!-- 05 ─────────────────────────────── -->
+    <article class="method reveal" id="structured">
+      <div class="method__head"><div class="card__icon">{% include icon.html name="structured" %}</div><div><h2>05 仕組商品分析</h2><div class="en">Stochastic Volatility Monte Carlo × Neural Surrogates</div></div></div>
+{% raw %}
+      <p class="lead">ステップダウンELSのような経路依存型商品にはモンテカルロ・シミュレーションが欠かせませんが、計算コストが大きくなります。ヘストンモデルに基づくシミュレーション結果でニューラル代理モデルを学習させ、価格とグリークスをミリ秒単位で算出します。</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>ヘストン確率ボラティリティ · 自動早期償還 · ノックイン構造</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>ニューラル代理モデル · 自動微分グリークス · 分散減少法</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>リアルタイムの価格・グリークス・損失確率レポート</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>ヘストン確率ボラティリティモデル</h4>
+          <div class="eq">$$dS_t=rS_t\,dt+\sqrt{v_t}\,S_t\,dW^{1}_t,\qquad dv_t=\kappa(\theta-v_t)\,dt+\xi\sqrt{v_t}\,dW^{2}_t,\qquad d\langle W^1,W^2\rangle_t=\rho\,dt$$</div>
+        </div>
+        <div class="step"><h4>ステップダウンELSのキャッシュフロー</h4>
+          <p>早期償還判定日 \(t_k\) に原資産が償還バリア \(B_k\) 以上であればクーポン \(c\) とともに償還され、満期まで償還されなければノックイン（KI）の有無によって損益が決まります。</p>
+          <div class="eq">$$\text{CF}_{t_k}=N(1+c\,k)\,\mathbf 1\Big\{\tfrac{S_{t_k}}{S_0}\ge B_k,\;\tau>t_{k-1}\Big\},\qquad \text{CF}_{T}=\begin{cases}N(1+c\,K), & \min_{t\le T}\tfrac{S_t}{S_0}>\mathrm{KI}\\[4pt] N\,\tfrac{S_T}{S_0}, & \text{otherwise}\end{cases}$$</div>
+          <div class="eq">$$V_0=\mathbb E^{\mathbb Q}\Big[\sum_{k}e^{-rt_k}\,\text{CF}_{t_k}\Big]\approx\frac1M\sum_{m=1}^{M}\sum_{k}e^{-rt_k}\,\text{CF}^{(m)}_{t_k},\qquad \text{s.e.}=\frac{\hat\sigma}{\sqrt M}$$</div>
+        </div>
+        <div class="step"><h4>ニューラル代理モデルとグリークス</h4>
+          <p>市場・商品パラメータ \(\vartheta=(S_0,v_0,\kappa,\theta,\xi,\rho,B,\mathrm{KI},c)\) から価格への写像を学習し、自動微分で感応度を求めます。</p>
+          <div class="eq">$$\min_\eta\sum_{n}\big(\mathcal N_\eta(\vartheta_n)-\hat V_0(\vartheta_n)\big)^2,\qquad \Delta\approx\frac{\partial\mathcal N_\eta}{\partial S_0},\quad \mathrm{Vega}\approx\frac{\partial\mathcal N_\eta}{\partial v_0}$$</div>
+        </div>
+        <div class="step"><h4>投資家視点の損失確率</h4>
+          <p>実確率測度 \(\mathbb P\) のもとで元本損失の確率と条件付き期待損失を併せて示し、商品の適合性判断を支援します。</p>
+          <div class="eq">$$\mathrm{PL}=\mathbb P\Big(\min_{t\le T}\tfrac{S_t}{S_0}\le\mathrm{KI},\;\tau=T,\;S_T\lt S_0\Big),\qquad \mathbb E\Big[1-\tfrac{S_T}{S_0}\,\Big|\,\text{loss}\Big]$$</div>
+        </div>
+      </div>
+{% endraw %}
+    </article>
+
+    <!-- 06 ─────────────────────────────── -->
+    <article class="method reveal" id="timeseries">
+      <div class="method__head"><div class="card__icon">{% include icon.html name="timeseries" %}</div><div><h2>06 時系列分析</h2><div class="en">Econometrics × Sequence Models</div></div></div>
+{% raw %}
+      <p class="lead">計量経済モデルでトレンド・季節性・ボラティリティの構造をまず説明し、残った非線形パターンをリカレントニューラルネットとトランスフォーマーで学習します。局面転換モデルとコンフォーマル予測で、予測の不確実性まで定量化します。</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>ARIMA-GARCH · 状態空間 · 局面転換</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>LSTM · Temporal Fusion Transformer · コンフォーマル予測</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>区間予測と市場局面シグナル</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>ARIMA-GARCHの基本構造</h4>
+          <div class="eq">$$\phi(L)(1-L)^{d}\,y_t=\theta(L)\,\varepsilon_t,\qquad \varepsilon_t=\sigma_t z_t,\;\; z_t\sim\text{i.i.d.}(0,1)$$</div>
+        </div>
+        <div class="step"><h4>状態空間モデルとカルマンフィルタ</h4>
+          <div class="eq">$$x_t=Fx_{t-1}+w_t,\quad y_t=Hx_t+v_t,\qquad K_t=P_{t\mid t-1}H^{\top}\big(HP_{t\mid t-1}H^{\top}+R\big)^{-1},\quad \hat x_{t\mid t}=\hat x_{t\mid t-1}+K_t\big(y_t-H\hat x_{t\mid t-1}\big)$$</div>
+        </div>
+        <div class="step"><h4>トランスフォーマーによる分位点予測</h4>
+          <p>アテンションで長期依存性を捉え、分位点損失で予測分布を直接学習します。計量モデルの残差を入力とするハイブリッド構造 \(y_t=\hat y^{\text{ARIMA}}_t+\hat e^{\text{NN}}_t\) も併用します。</p>
+          <div class="eq">$$\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\!\Big(\frac{QK^{\top}}{\sqrt{d_k}}\Big)V,\qquad \rho_\tau(u)=u\big(\tau-\mathbf 1\{u\lt 0\}\big)$$</div>
+        </div>
+        <div class="step"><h4>隠れマルコフ局面転換</h4>
+          <div class="eq">$$\Pr(s_t=j\mid s_{t-1}=i)=p_{ij},\qquad y_t\mid s_t=j\sim\mathcal N(\mu_j,\sigma_j^2),\qquad \xi_{t\mid t}\propto\big(P^{\top}\xi_{t-1\mid t-1}\big)\odot\eta_t$$</div>
+        </div>
+        <div class="step"><h4>コンフォーマル予測区間</h4>
+          <p>分布の仮定なしにサンプル外のカバレッジを保証する予測区間を提供します。</p>
+          <div class="eq">$$\hat C_{1-\alpha}(x)=\big[\hat y(x)-\hat q_{1-\alpha},\;\hat y(x)+\hat q_{1-\alpha}\big],\qquad \Pr\big(y\in\hat C_{1-\alpha}(x)\big)\ge 1-\alpha$$</div>
+        </div>
+      </div>
+{% endraw %}
+    </article>
+
+    <!-- 07 ─────────────────────────────── -->
+    <article class="method reveal" id="artifact">
+      <div class="method__head"><div class="card__icon">{% include icon.html name="artifact" %}</div><div><h2>07 AI金融アーティファクト</h2><div class="en">Retrieval-Augmented Generation × Financial Verification</div></div></div>
+{% raw %}
+      <p class="lead">AI金融アーティファクトとは、LLMが生成し、人が検証・再利用できるレポート、ダッシュボード、分析コードなどの成果物を指します。開示・レポート・市場データを検索して根拠を引用するRAG構造と数値検証のステップを組み合わせ、信頼性を確保します。</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>開示・財務諸表・リサーチレポート・市場データ</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>LLM · 埋め込み検索（RAG） · 自動検証</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>根拠が引用された再現可能なリサーチ成果物</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>意味に基づく検索</h4>
+          <div class="eq">$$\operatorname{sim}(q,d)=\frac{e_q^{\top}e_d}{\lVert e_q\rVert\,\lVert e_d\rVert},\qquad \mathcal Z_k(q)=\operatorname{top\text{-}k}_{d\in\mathcal D}\;\operatorname{sim}(q,d)$$</div>
+        </div>
+        <div class="step"><h4>検索拡張生成</h4>
+          <div class="eq">$$p(y\mid x)=\sum_{z\in\mathcal Z_k(x)}p_\eta(z\mid x)\;p_\theta(y\mid x,z)$$</div>
+        </div>
+        <div class="step"><h4>数値整合性と根拠への忠実性の検証</h4>
+          <p>生成文のすべての数値 \(v\) を原データ \(v^{\text{src}}\) と照合し、主張（claim）単位で根拠文書による裏付けの有無を判定します。基準を下回る場合は再生成するか、人によるレビューに回します。</p>
+          <div class="eq">$$\mathrm{NumAcc}=\frac{1}{|V|}\sum_{v\in V}\mathbf 1\Big\{\tfrac{|v-v^{\text{src}}|}{|v^{\text{src}}|}\le\epsilon\Big\},\qquad \mathrm{Faith}=\frac{\#\{\text{根拠に支持される主張}\}}{\#\{\text{全主張}\}}\ge\tau$$</div>
+        </div>
+        <div class="step"><h4>再現可能性</h4>
+          <p>すべてのアーティファクトはデータのスナップショット・コード・パラメータの組み合わせで定義され、いつでも同じ結果を再生成できます：\(\mathcal A=\mathrm{Run}(\mathcal D_{t},\,\text{code}@\text{commit},\,\Theta)\)。</p>
+        </div>
+      </div>
+{% endraw %}
+    </article>
+
+    <!-- 08 ─────────────────────────────── -->
+    <article class="method reveal" id="assistant">
+      <div class="method__head"><div class="card__icon">{% include icon.html name="assistant" %}</div><div><h2>08 AIアシスタント業務自動化</h2><div class="en">Agentic AI × Operations Research</div></div></div>
+{% raw %}
+      <p class="lead">ツールを呼び出せるAIエージェントを逐次的な意思決定問題として定式化し、リスクと確信度に応じて人によるレビューのポイントを配置します。自動化の効果は処理時間とエラー率で測定します。</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE OPS</b>リサーチ・運用・リスク報告の業務プロセス</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>LLMエージェント · ツール呼び出し · ワークフロー・オーケストレーション</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>人が承認する自動化されたリサーチ業務</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>エージェントの定式化</h4>
+          <p>観測履歴 \(h_t\) に基づき、データ照会、計算、文書作成などのツール呼び出し \(a_t\) を選ぶ方策として表現します。</p>
+          <div class="eq">$$h_t=(o_1,a_1,\dots,o_t),\qquad a_t\sim\pi(a\mid h_t),\qquad a^\ast=\arg\max_{a}\;\mathbb E\big[U(\text{結果})\mid h_t,a\big]-\lambda\,\mathrm{Cost}(a)$$</div>
+        </div>
+        <div class="step"><h4>人によるレビュー（Human-in-the-loop）のルーティング</h4>
+          <p>モデルの確信度 \(c(x)\) が低い、または業務のリスク \(\mathrm{risk}(x)\) が高い場合は人に回します。閾値 \(\tau\) は全体のエラー率とレビューコストのバランスで決めます。</p>
+          <div class="eq">$$\text{route}(x)=\begin{cases}\text{human}, & c(x)\lt\tau\;\;\text{or}\;\;\mathrm{risk}(x)>r\\ \text{auto}, & \text{otherwise}\end{cases},\qquad \min_{\tau}\;\Pr(\text{err})+\mu\,\Pr\big(c(x)\lt\tau\big)$$</div>
+        </div>
+        <div class="step"><h4>自動化効果の測定</h4>
+          <div class="eq">$$\Delta T=\sum_{k}n_k\Big(t^{\text{manual}}_k-t^{\text{auto}}_k-t^{\text{review}}_k\Big),\qquad \text{自動化率}=\frac{\#\{\text{自動処理}\}}{\#\{\text{全業務}\}}$$</div>
+        </div>
+      </div>
+{% endraw %}
+    </article>
+  </div>
+</section>

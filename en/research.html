@@ -1,0 +1,29 @@
+---
+layout: default
+title: "Research Areas"
+eyebrow: "RESEARCH AREAS"
+lead: "Eight core research pillars fusing AI technology with every field of finance"
+---
+{%- include lang.html -%}
+<section class="section">
+  <div class="container">
+    <nav class="toc" aria-label="Jump to a research area">
+      {%- for a in D_research -%}<a href="#{{ a.id }}">{{ a.num }} {{ a.title }}</a>{%- endfor -%}
+    </nav>
+    {%- for a in D_research -%}
+    <article class="area reveal" id="{{ a.id }}">
+      <div class="area__label">
+        <div class="no">{{ a.num }}</div>
+        <div class="card__icon" style="margin-top:14px">{% include icon.html name=a.icon %}</div>
+        <h2>{{ a.title }}</h2>
+        <div class="en">{{ a.en }}</div>
+      </div>
+      <div class="area__body">
+        <p>{{ a.summary }}</p>
+        <ul class="chips">{%- for t in a.topics -%}<li>{{ t }}</li>{%- endfor -%}</ul>
+        <a class="card__more" href="{{ lp }}/methodology.html#{{ a.id }}">See methods and equations {% include icon.html name="arrow" %}</a>
+      </div>
+    </article>
+    {%- endfor -%}
+  </div>
+</section>

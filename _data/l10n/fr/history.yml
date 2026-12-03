@@ -1,0 +1,12 @@
+# Historique (brouillon — à remplacer par l’historique réel)
+- year: "2027"
+  plan: true
+  items:
+    - { date: "S2", text: "Mise en service complète de la plateforme d’artefacts financiers IA et d’automatisation par assistant IA (prévu)" }
+    - { date: "S1", text: "Lancement de recherches conjointes université–industrie et d’un programme de conseil externe (prévu)" }
+    - { date: "S1", text: "Première publication des outils d’analyse et séminaires de recherche réguliers (prévu)" }
+- year: "2026"
+  items:
+    - { date: "Déc.", text: "Ouverture du site officiel (gaiquantum.github.io) et lancement des rapports hebdomadaires" }
+    - { date: "S2", text: "Création de quatre laboratoires — Stratégie d’investissement IA, Risque & ingénierie financière, Séries temporelles & données, Systèmes IA" }
+    - { date: "S2", text: "Fondation du GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ; Ph.D. Lee Hong Jae (Charles) nommé directeur" }

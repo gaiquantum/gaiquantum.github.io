@@ -1,0 +1,75 @@
+---
+layout: home
+description: "Centre de recherche financière GLOBAL AIQUANTUM — un centre de recherche en investissement et en risque qui associe l’IA à la finance quantitative"
+---
+{%- include lang.html -%}
+<section class="section">
+  <div class="container intro">
+    <div class="reveal">
+      <span class="kicker">About the Center</span>
+      <h2>Mesurer l’incertitude financière<br>par les données, les mathématiques et l’IA</h2>
+      <p class="lead">Le GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER s’appuie sur la théorie rigoureuse de l’ingénierie financière et de l’économétrie, qu’il associe à l’apprentissage automatique, à l’apprentissage profond et aux grands modèles de langage (LLM). Nous étudions l’ensemble du processus de décision d’investissement : sélection de titres, allocation d’actifs, gestion des risques, analyse des produits structurés et automatisation des tâches.</p>
+      <p>Fidèles au principe selon lequel « seuls les modèles explicables méritent la confiance », nous présentons chaque analyse avec son fondement mathématique et sa procédure de validation.</p>
+      <a class="card__more" href="{{ lp }}/greeting.html">Lire le mot du directeur {% include icon.html name="arrow" %}</a>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b>8</b><span>Domaines de recherche clés alliant IA et finance</span></div>
+      <div class="stat"><b>4</b><span>Laboratoires de recherche spécialisés</span></div>
+      <div class="stat"><b>Weekly</b><span>Rapports hebdomadaires marchés et signaux IA</span></div>
+      <div class="stat"><b>Open</b><span>Des outils d’analyse reproductibles</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <span class="kicker">Research Areas</span>
+      <h2>Domaines de recherche</h2>
+      <p class="lead">Huit axes de recherche qui relient l’IA à chaque domaine de la finance</p>
+      <hr class="gold-rule">
+    </div>
+    <div class="grid grid--4">
+      {%- for a in D_research -%}
+      <a class="card reveal" href="{{ lp }}/research.html#{{ a.id }}">
+        <span class="card__no">{{ a.num }}</span>
+        <div class="card__icon">{% include icon.html name=a.icon %}</div>
+        <h3>{{ a.title }}</h3>
+        <div class="card__en">{{ a.en }}</div>
+        <p>{{ a.summary | truncatewords: 22 }}</p>
+      </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="section section--navy">
+  <div class="container formula-band">
+    <div class="reveal">
+      <span class="kicker">Methodology</span>
+      <h2>IA × théorie financière : une méthodologie intégrée</h2>
+      <p class="lead">Nous associons la structure et l’interprétabilité des modèles financiers classiques au pouvoir prédictif d’une IA qui apprend des données. Par exemple, nous construisons des portefeuilles en combinant de façon bayésienne les rendements d’équilibre attendus par les investisseurs avec les vues produites par l’IA et leur incertitude.</p>
+      <a class="btn btn--gold" href="{{ lp }}/methodology.html">Découvrir la méthodologie</a>
+    </div>
+    <div class="formula-box reveal">
+      $$\mu_{\text{BL}}=\Big[(\tau\Sigma)^{-1}+P^{\top}\Omega_{\text{AI}}^{-1}P\Big]^{-1}\Big[(\tau\Sigma)^{-1}\Pi+P^{\top}\Omega_{\text{AI}}^{-1}\,Q_{\text{AI}}\Big]$$
+      <small>Rendements attendus de Black-Litterman combinant les vues de l’IA \(Q_{\text{AI}}\) et la covariance de leurs erreurs de prévision \(\Omega_{\text{AI}}\)</small>
+      $$\mathrm{IR}\;\approx\;\mathrm{IC}\times\sqrt{\mathrm{Breadth}}$$
+      <small>Loi fondamentale de la gestion active — coefficient d’information (IC) du modèle de sélection IA et nombre de paris indépendants</small>
+    </div>
+  </div>
+</section>
+
+{% include pages/home-lists.html more="Tout voir" empty="Aucune publication pour l’instant." %}
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="contact-card reveal">
+      <div>
+        <h3>Partenariats de recherche · Demandes de conseil</h3>
+        <p>{{ T.director_title }} {{ T.director_name }}<br>{{ T.degree }}</p>
+      </div>
+      <a class="tel" href="tel:{{ site.director.mobile_tel }}">{% include icon.html name="phone" %} +82 10-5838-4938</a>
+    </div>
+  </div>
+</section>

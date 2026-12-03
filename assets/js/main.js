@@ -1,6 +1,14 @@
 /* GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — site scripts */
 (function () {
   'use strict';
+  var LANG = (document.documentElement.lang || 'ko').slice(0, 2);
+  var I18N = {
+    ko: { open: '메뉴 열기', close: '메뉴 닫기', prev: '‹ 이전', next: '다음 ›' },
+    en: { open: 'Open menu', close: 'Close menu', prev: '‹ Prev', next: 'Next ›' },
+    ja: { open: 'メニューを開く', close: 'メニューを閉じる', prev: '‹ 前へ', next: '次へ ›' },
+    fr: { open: 'Ouvrir le menu', close: 'Fermer le menu', prev: '‹ Préc.', next: 'Suiv. ›' }
+  };
+  var TX = I18N[LANG] || I18N.ko;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Golden mist & diamond sparkle header ---------- */
@@ -152,7 +160,7 @@
     btn.addEventListener('click', function () {
       var open = nav.classList.toggle('is-open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+      btn.setAttribute('aria-label', open ? TX.close : TX.open);
     });
   }
 
@@ -210,9 +218,9 @@
             b.addEventListener('click', function () { page = p; apply(); wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
             pager.appendChild(b);
           };
-          mk('‹ 이전', page - 1, false, page === 1);
+          mk(TX.prev, page - 1, false, page === 1);
           for (var i = 1; i <= pages; i++) mk(String(i), i, i === page, false);
-          mk('다음 ›', page + 1, false, page === pages);
+          mk(TX.next, page + 1, false, page === pages);
         }
       }
     }

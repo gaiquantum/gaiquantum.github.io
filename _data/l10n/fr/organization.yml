@@ -1,0 +1,22 @@
+head:
+  title: "Directeur du centre de recherche"
+  name: "Ph.D. Lee Hong Jae (Charles)"
+advisory:
+  title: "Comité consultatif"
+  desc: "Experts académiques et professionnels"
+office:
+  title: "Bureau d’appui à la recherche"
+  desc: "Données, infrastructure, partenariats"
+labs:
+  - name: "Laboratoire de stratégie d’investissement IA"
+    en: "AI Investment Strategy Lab"
+    areas: ["Sélection de titres par l’IA", "Allocation et gestion d’actifs"]
+  - name: "Laboratoire risque & ingénierie financière"
+    en: "Risk & Financial Engineering Lab"
+    areas: ["Risques de marché et de crédit", "Ingénierie financière", "Analyse des produits structurés"]
+  - name: "Laboratoire séries temporelles & données"
+    en: "Time Series & Data Lab"
+    areas: ["Analyse des séries temporelles", "Plateforme de données financières"]
+  - name: "Laboratoire systèmes IA"
+    en: "AI Systems Lab"
+    areas: ["Artefacts financiers IA", "Automatisation par assistant IA"]

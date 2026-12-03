@@ -1,0 +1,261 @@
+---
+layout: default
+title: "Méthodologie"
+eyebrow: "METHODOLOGY"
+lead: "Méthodes intégrées et équations clés pour chaque domaine de recherche, associant la structure de la théorie financière à la capacité d’apprentissage de l’IA"
+---
+{%- include lang.html -%}
+<section class="section">
+  <div class="container">
+    <nav class="toc" aria-label="Accès rapide aux méthodes">
+      {%- for a in D_research -%}<a href="#{{ a.id }}">{{ a.num }} {{ a.title }}</a>{%- endfor -%}
+    </nav>
+
+    <div class="card reveal" style="margin-bottom:56px">
+      <h3>Processus de recherche commun</h3>
+      <p>Chaque étude suit quatre étapes : <strong>① hypothèses et modèles fondés sur la théorie financière → ② apprentissage des relations non linéaires par des modèles d’IA → ③ décisions associant l’IA aux contraintes théoriques → ④ validation hors échantillon (out-of-sample) et explication</strong>. Pour éviter toute fuite de données (biais d’anticipation, look-ahead bias), nous utilisons par défaut une validation walk-forward respectant l’ordre chronologique et une validation croisée purgée (Purged K-Fold).</p>
+    </div>
+
+    <!-- 01 ─────────────────────────────── -->
+    <article class="method reveal" id="stock">
+      <div class="method__head"><div class="card__icon">{% include icon.html name="stock" %}</div><div><h2>01 Sélection de titres par l’IA</h2><div class="en">Factor Investing × Machine Learning</div></div></div>
+{% raw %}
+      <p class="lead">Les modèles multifactoriels classiques supposent des relations linéaires ; nous dépassons cette limite grâce à des modèles transversaux fondés sur le gradient boosting et les transformeurs. Le sentiment textuel extrait par des LLM devient un nouveau facteur, et SHAP explique le choix de chaque titre.</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>Modèles multifactoriels · Loi fondamentale de la gestion active</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>GBM · Transformer · Analyse de sentiment LLM · SHAP</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>Classements de titres explicables et portefeuilles neutres aux facteurs</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>Variables et objectif d’apprentissage</h4>
+          <p>Nous construisons le vecteur de variables \(x_{i,t}\) à partir des facteurs valeur, momentum, qualité et flux et du score de sentiment LLM \(s_{i,t}\), puis nous prévoyons le rendement excédentaire de la période suivante.</p>
+          <div class="eq">$$\hat r_{i,t+1}=f_\theta(x_{i,t}),\qquad \min_\theta\;\frac{1}{T}\sum_{t}\frac{1}{N_t}\sum_{i}\big(r_{i,t+1}-f_\theta(x_{i,t})\big)^2+\lambda\lVert\theta\rVert^2$$</div>
+        </div>
+        <div class="step"><h4>Mesurer le pouvoir prédictif : le coefficient d’information (IC)</h4>
+          <p>À chaque date, la corrélation de rang entre prévisions et rendements réalisés mesure la capacité du modèle à discriminer les titres.</p>
+          <div class="eq">$$\mathrm{IC}_t=\rho_{\text{rank}}\big(\hat r_{\cdot,t+1},\,r_{\cdot,t+1}\big),\qquad \mathrm{ICIR}=\frac{\overline{\mathrm{IC}}}{\sigma(\mathrm{IC})},\qquad \mathrm{IR}\approx\mathrm{IC}\sqrt{\mathrm{Breadth}}$$</div>
+        </div>
+        <div class="step"><h4>Construction d’un portefeuille neutre aux facteurs</h4>
+          <p>En prenant l’alpha prédit par l’IA comme rendement attendu, nous résolvons une optimisation moyenne-variance où les expositions au marché et aux secteurs \(B\) sont contraintes à zéro.</p>
+          <div class="eq">$$w^\ast=\arg\max_{w}\;w^{\top}\hat r-\frac{\gamma}{2}\,w^{\top}\Sigma w\quad\text{s.t.}\quad B^{\top}w=0,\;\;\lVert w\rVert_1\le L$$</div>
+        </div>
+        <div class="step"><h4>Expliquer la sélection : SHAP</h4>
+          <p>Nous décomposons la contribution \(\phi_j\) de chaque variable en valeurs de Shapley pour montrer de façon quantitative « pourquoi ce titre ».</p>
+          <div class="eq">$$\phi_j=\sum_{S\subseteq F\setminus\{j\}}\frac{|S|!\,(|F|-|S|-1)!}{|F|!}\Big[f\big(S\cup\{j\}\big)-f(S)\Big],\qquad f(x)=\phi_0+\sum_{j}\phi_j$$</div>
+        </div>
+      </div>
+{% endraw %}
+    </article>
+
+    <!-- 02 ─────────────────────────────── -->
+    <article class="method reveal" id="allocation">
+      <div class="method__head"><div class="card__icon">{% include icon.html name="allocation" %}</div><div><h2>02 Allocation et gestion d’actifs</h2><div class="en">Bayesian Portfolio Theory × AI Views × Reinforcement Learning</div></div></div>
+{% raw %}
+      <p class="lead">L’optimisation moyenne-variance est très sensible aux erreurs d’estimation des rendements attendus. Nous stabilisons la covariance par rétrécissement, combinons de manière bayésienne l’équilibre de marché et les vues de l’IA pour les rendements attendus, et optimisons les décisions intertemporelles par apprentissage par renforcement.</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>Moyenne-variance · Black-Litterman · Parité de risque</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>Modèles de prévision des rendements · Apprentissage par renforcement · Classification hiérarchique</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>Allocation stratégique et tactique stable, rééquilibrage dynamique</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>Rétrécissement de la covariance</h4>
+          <p>Nous rétrécissons la covariance empirique \(S\) vers une matrice cible structurée \(F\) pour réduire l’erreur d’estimation (Ledoit-Wolf).</p>
+          <div class="eq">$$\hat\Sigma=\delta^\ast F+(1-\delta^\ast)\,S,\qquad 0\le\delta^\ast\le 1$$</div>
+        </div>
+        <div class="step"><h4>Black-Litterman avec les vues de l’IA</h4>
+          <p>Nous combinons les rendements d’équilibre \(\Pi=\lambda\Sigma w_{\text{mkt}}\) avec les vues du modèle d’IA \(Q_{\text{AI}}\). L’incertitude des vues \(\Omega_{\text{AI}}\) est estimée par la variance des erreurs de prévision sur la période de validation : plus un modèle est fiable, plus son poids est élevé.</p>
+          <div class="eq">$$\mu_{\text{BL}}=\Big[(\tau\Sigma)^{-1}+P^{\top}\Omega_{\text{AI}}^{-1}P\Big]^{-1}\Big[(\tau\Sigma)^{-1}\Pi+P^{\top}\Omega_{\text{AI}}^{-1}Q_{\text{AI}}\Big],\qquad \Omega_{\text{AI}}=\operatorname{diag}\big(\hat\sigma^2_{e,1},\dots,\hat\sigma^2_{e,K}\big)$$</div>
+        </div>
+        <div class="step"><h4>Optimisation tenant compte des coûts de transaction</h4>
+          <div class="eq">$$\max_{w}\;w^{\top}\mu_{\text{BL}}-\frac{\lambda}{2}\,w^{\top}\hat\Sigma w-\kappa\,\lVert w-w_{t-1}\rVert_1\quad\text{s.t.}\quad \mathbf 1^{\top}w=1,\;\;w\ge 0$$</div>
+          <p class="note">Alternative, la parité de risque hiérarchique (HRP) : regrouper les actifs selon la distance de corrélation \(d_{ij}=\sqrt{\tfrac12(1-\rho_{ij})}\), puis allouer au sein de chaque groupe selon l’inverse de la variance \(w_i\propto 1/\sigma_i^2\).</p>
+        </div>
+        <div class="step"><h4>Allocation dynamique par apprentissage par renforcement</h4>
+          <p>Nous entraînons une politique \(\pi_\theta\) qui choisit les pondérations \(a_t=w_t\) selon l’état du marché \(s_t\) (indicateurs macroéconomiques, régime de volatilité, signaux IA) afin de maximiser l’utilité ajustée du risque.</p>
+          <div class="eq">$$J(\theta)=\mathbb E_{\pi_\theta}\Big[\sum_{t=0}^{T}\gamma^{t}\big(R_{p,t+1}-\tfrac{\lambda}{2}R_{p,t+1}^{2}-\kappa\lVert w_t-w_{t-1}\rVert_1\big)\Big],\qquad \nabla_\theta J=\mathbb E\big[\nabla_\theta\log\pi_\theta(a_t\mid s_t)\,\hat A_t\big]$$</div>
+        </div>
+      </div>
+{% endraw %}
+    </article>
+
+    <!-- 03 ─────────────────────────────── -->
+    <article class="method reveal" id="risk">
+      <div class="method__head"><div class="card__icon">{% include icon.html name="risk" %}</div><div><h2>03 Risques de marché et de crédit</h2><div class="en">Risk Measures × Hybrid Volatility × ML Credit Scoring</div></div></div>
+{% raw %}
+      <p class="lead">Nous ajoutons un terme correctif neuronal à la structure GARCH, qui capte le regroupement de la volatilité, pour améliorer la précision de la VaR et de l’ES. Pour le risque de crédit, nous utilisons conjointement la distance au défaut du modèle structurel de Merton et des modèles de probabilité de défaut par apprentissage automatique.</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>VaR · Expected Shortfall · Modèle structurel de Merton · Perte attendue de Bâle</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>Correction neuronale de la volatilité · Prévision des défauts par GBM · Scénarios génératifs</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>Tableau de bord d’alerte précoce des risques de marché et de crédit</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>Volatilité hybride GARCH–réseau de neurones</h4>
+          <p>Nous appliquons à la variance conditionnelle GARCH(1,1) une correction multiplicative issue d’un réseau de neurones \(g_\phi\) dont les entrées sont des variables de marché \(z_t\) (volatilité implicite des options, volumes, intensité des actualités).</p>
+          <div class="eq">$$\sigma^2_{G,t}=\omega+\alpha\,\varepsilon^2_{t-1}+\beta\,\sigma^2_{G,t-1},\qquad \sigma^2_{t}=\sigma^2_{G,t}\cdot\exp\big(g_\phi(z_t)\big)$$</div>
+        </div>
+        <div class="step"><h4>VaR et Expected Shortfall (ES)</h4>
+          <div class="eq">$$\mathrm{VaR}_\alpha(L)=\inf\{\ell:\;P(L>\ell)\le 1-\alpha\},\qquad \mathrm{ES}_\alpha(L)=\mathbb E\big[L\mid L\ge\mathrm{VaR}_\alpha(L)\big]$$</div>
+          <p>Nous vérifions a posteriori l’adéquation du modèle par le test de couverture non conditionnelle de Kupiec sur le nombre de dépassements \(x\).</p>
+          <div class="eq">$$\mathrm{LR}_{uc}=-2\ln\!\big[(1-p)^{T-x}p^{x}\big]+2\ln\!\Big[\big(1-\tfrac{x}{T}\big)^{T-x}\big(\tfrac{x}{T}\big)^{x}\Big]\;\sim\;\chi^2_1$$</div>
+        </div>
+        <div class="step"><h4>Modèle structurel et probabilité de défaut par l’IA</h4>
+          <p>Nous estimons les probabilités de défaut avec un classifieur d’apprentissage automatique qui intègre la distance au défaut (DD) de Merton comme variable clé.</p>
+          <div class="eq">$$\mathrm{DD}=\frac{\ln(V/D)+\big(\mu-\tfrac12\sigma_V^2\big)T}{\sigma_V\sqrt T},\qquad \mathrm{PD}_i=\Pr(D_i=1\mid x_i)=\sigma\big(\beta^{\top}x_i+h_\psi(x_i)\big)$$</div>
+          <div class="eq">$$\mathrm{EL}=\mathrm{PD}\times\mathrm{LGD}\times\mathrm{EAD}$$</div>
+        </div>
+        <div class="step"><h4>Scénarios de stress par IA générative</h4>
+          <p>Nous échantillonnons des scénarios de facteurs de risque à partir d’un modèle génératif \(p_\theta\) conditionné à un régime de crise \(c\) pour mesurer le risque extrême.</p>
+          <div class="eq">$$X^{(m)}\sim p_\theta(x\mid c=\text{crisis}),\qquad \widehat{\mathrm{ES}}_\alpha=\frac{1}{\lceil(1-\alpha)M\rceil}\sum_{m\in\text{tail}}L\big(X^{(m)}\big)$$</div>
+        </div>
+      </div>
+{% endraw %}
+    </article>
+
+    <!-- 04 ─────────────────────────────── -->
+    <article class="method reveal" id="fineng">
+      <div class="method__head"><div class="card__icon">{% include icon.html name="fineng" %}</div><div><h2>04 Ingénierie financière</h2><div class="en">Stochastic Calculus × Deep Learning</div></div></div>
+{% raw %}
+      <p class="lead">À partir de la théorie de l’évaluation sans arbitrage, nous résolvons les EDP par des réseaux de neurones informés par la physique (PINN), optimisons la couverture réelle en présence de coûts de transaction et de frictions par le deep hedging, et calibrons la dynamique de la volatilité par des EDS neuronales.</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>EDP de Black-Scholes · Évaluation risque-neutre · Couverture</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>PINN · Deep Hedging · Neural SDE · Différentiation automatique</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>Moteur d’évaluation et de couverture intégrant les frictions</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>L’EDP d’évaluation</h4>
+          <div class="eq">$$\frac{\partial V}{\partial t}+\frac12\sigma^2S^2\frac{\partial^2V}{\partial S^2}+rS\frac{\partial V}{\partial S}-rV=0,\qquad V(T,S)=\Phi(S)$$</div>
+        </div>
+        <div class="step"><h4>Résolution par réseau de neurones informé par la physique (PINN)</h4>
+          <p>Le réseau \(V_\theta(t,S)\) est entraîné pour satisfaire à la fois le résidu de l’EDP et la condition à l’échéance. On évite ainsi la malédiction de la dimension que subissent les méthodes de grille pour les paniers de grande dimension.</p>
+          <div class="eq">$$\mathcal L(\theta)=\frac{1}{N_r}\sum_{k=1}^{N_r}\Big|\mathcal N[V_\theta](t_k,S_k)\Big|^2+\frac{1}{N_b}\sum_{j=1}^{N_b}\Big|V_\theta(T,S_j)-\Phi(S_j)\Big|^2$$</div>
+        </div>
+        <div class="step"><h4>Deep hedging</h4>
+          <p>Le ratio de couverture \(\delta_t=\delta_\theta(t,S_t,\dots)\) est donné par un réseau de neurones, et nous minimisons la CVaR du résultat de couverture, coûts de transaction \(c\) compris.</p>
+          <div class="eq">$$\min_{\theta}\;\rho_\alpha\Big(-Z+p_0+\sum_{t=0}^{T-1}\delta_t\,(S_{t+1}-S_t)-\sum_{t=0}^{T-1}c\,S_t\,|\delta_t-\delta_{t-1}|\Big),\qquad \rho_\alpha(X)=\inf_{w}\Big\{w+\frac{\mathbb E[(-X-w)^+]}{1-\alpha}\Big\}$$</div>
+        </div>
+        <div class="step"><h4>Calibration par EDS neuronales</h4>
+          <div class="eq">$$dS_t=\mu_\theta(t,S_t)\,dt+\sigma_\theta(t,S_t)\,dW_t,\qquad \min_\theta\sum_{i}\Big(C_\theta(K_i,T_i)-C^{\text{mkt}}(K_i,T_i)\Big)^2$$</div>
+          <p class="note">Les grecques sont calculées en une seule passe sur l’ensemble des trajectoires Monte-Carlo par différentiation automatique adjointe (AAD) : \(\Delta=\partial V/\partial S_0,\;\Gamma=\partial^2 V/\partial S_0^2,\;\mathcal V=\partial V/\partial\sigma\).</p>
+        </div>
+      </div>
+{% endraw %}
+    </article>
+
+    <!-- 05 ─────────────────────────────── -->
+    <article class="method reveal" id="structured">
+      <div class="method__head"><div class="card__icon">{% include icon.html name="structured" %}</div><div><h2>05 Analyse des produits structurés</h2><div class="en">Stochastic Volatility Monte Carlo × Neural Surrogates</div></div></div>
+{% raw %}
+      <p class="lead">Les produits dépendants de la trajectoire, comme les ELS step-down, exigent une simulation Monte-Carlo coûteuse en calcul. Nous entraînons des modèles de substitution neuronaux sur des simulations du modèle de Heston pour obtenir prix et grecques en quelques millisecondes.</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>Volatilité stochastique de Heston · Remboursement anticipé automatique · Barrière knock-in</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>Modèles de substitution neuronaux · Grecques AAD · Réduction de variance</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>Rapports en temps réel : prix, grecques, probabilité de perte</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>Modèle à volatilité stochastique de Heston</h4>
+          <div class="eq">$$dS_t=rS_t\,dt+\sqrt{v_t}\,S_t\,dW^{1}_t,\qquad dv_t=\kappa(\theta-v_t)\,dt+\xi\sqrt{v_t}\,dW^{2}_t,\qquad d\langle W^1,W^2\rangle_t=\rho\,dt$$</div>
+        </div>
+        <div class="step"><h4>Flux de trésorerie d’un ELS step-down</h4>
+          <p>À chaque date d’observation \(t_k\), si le sous-jacent est au-dessus de la barrière de remboursement \(B_k\), le produit est remboursé avec le coupon \(c\) ; s’il n’est jamais remboursé avant l’échéance, le gain dépend du franchissement ou non de la barrière knock-in (KI).</p>
+          <div class="eq">$$\text{CF}_{t_k}=N(1+c\,k)\,\mathbf 1\Big\{\tfrac{S_{t_k}}{S_0}\ge B_k,\;\tau>t_{k-1}\Big\},\qquad \text{CF}_{T}=\begin{cases}N(1+c\,K), & \min_{t\le T}\tfrac{S_t}{S_0}>\mathrm{KI}\\[4pt] N\,\tfrac{S_T}{S_0}, & \text{otherwise}\end{cases}$$</div>
+          <div class="eq">$$V_0=\mathbb E^{\mathbb Q}\Big[\sum_{k}e^{-rt_k}\,\text{CF}_{t_k}\Big]\approx\frac1M\sum_{m=1}^{M}\sum_{k}e^{-rt_k}\,\text{CF}^{(m)}_{t_k},\qquad \text{s.e.}=\frac{\hat\sigma}{\sqrt M}$$</div>
+        </div>
+        <div class="step"><h4>Modèles de substitution neuronaux et grecques</h4>
+          <p>Nous apprenons la fonction qui relie les paramètres de marché et de produit \(\vartheta=(S_0,v_0,\kappa,\theta,\xi,\rho,B,\mathrm{KI},c)\) au prix, et obtenons les sensibilités par différentiation automatique.</p>
+          <div class="eq">$$\min_\eta\sum_{n}\big(\mathcal N_\eta(\vartheta_n)-\hat V_0(\vartheta_n)\big)^2,\qquad \Delta\approx\frac{\partial\mathcal N_\eta}{\partial S_0},\quad \mathrm{Vega}\approx\frac{\partial\mathcal N_\eta}{\partial v_0}$$</div>
+        </div>
+        <div class="step"><h4>Probabilité de perte du point de vue de l’investisseur</h4>
+          <p>Sous la probabilité historique \(\mathbb P\), nous présentons la probabilité de perte en capital avec la perte attendue conditionnelle, afin d’éclairer l’évaluation de l’adéquation du produit.</p>
+          <div class="eq">$$\mathrm{PL}=\mathbb P\Big(\min_{t\le T}\tfrac{S_t}{S_0}\le\mathrm{KI},\;\tau=T,\;S_T\lt S_0\Big),\qquad \mathbb E\Big[1-\tfrac{S_T}{S_0}\,\Big|\,\text{loss}\Big]$$</div>
+        </div>
+      </div>
+{% endraw %}
+    </article>
+
+    <!-- 06 ─────────────────────────────── -->
+    <article class="method reveal" id="timeseries">
+      <div class="method__head"><div class="card__icon">{% include icon.html name="timeseries" %}</div><div><h2>06 Analyse des séries temporelles</h2><div class="en">Econometrics × Sequence Models</div></div></div>
+{% raw %}
+      <p class="lead">Les modèles économétriques expliquent d’abord la tendance, la saisonnalité et la structure de la volatilité ; les réseaux récurrents et les transformeurs apprennent ensuite les relations non linéaires restantes. Les modèles à changement de régime et la prédiction conforme quantifient l’incertitude des prévisions.</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>ARIMA-GARCH · Espace d’états · Changement de régime</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>LSTM · Temporal Fusion Transformer · Prédiction conforme</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>Prévisions par intervalle et signaux de régime de marché</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>Structure de base ARIMA-GARCH</h4>
+          <div class="eq">$$\phi(L)(1-L)^{d}\,y_t=\theta(L)\,\varepsilon_t,\qquad \varepsilon_t=\sigma_t z_t,\;\; z_t\sim\text{i.i.d.}(0,1)$$</div>
+        </div>
+        <div class="step"><h4>Modèles espace d’états et filtre de Kalman</h4>
+          <div class="eq">$$x_t=Fx_{t-1}+w_t,\quad y_t=Hx_t+v_t,\qquad K_t=P_{t\mid t-1}H^{\top}\big(HP_{t\mid t-1}H^{\top}+R\big)^{-1},\quad \hat x_{t\mid t}=\hat x_{t\mid t-1}+K_t\big(y_t-H\hat x_{t\mid t-1}\big)$$</div>
+        </div>
+        <div class="step"><h4>Prévision par quantiles avec transformeurs</h4>
+          <p>L’attention capte les dépendances de long terme et la perte quantile apprend directement la distribution prévisionnelle. Nous utilisons aussi une structure hybride \(y_t=\hat y^{\text{ARIMA}}_t+\hat e^{\text{NN}}_t\) qui fournit au réseau les résidus du modèle économétrique.</p>
+          <div class="eq">$$\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\!\Big(\frac{QK^{\top}}{\sqrt{d_k}}\Big)V,\qquad \rho_\tau(u)=u\big(\tau-\mathbf 1\{u\lt 0\}\big)$$</div>
+        </div>
+        <div class="step"><h4>Changement de régime par modèle de Markov caché</h4>
+          <div class="eq">$$\Pr(s_t=j\mid s_{t-1}=i)=p_{ij},\qquad y_t\mid s_t=j\sim\mathcal N(\mu_j,\sigma_j^2),\qquad \xi_{t\mid t}\propto\big(P^{\top}\xi_{t-1\mid t-1}\big)\odot\eta_t$$</div>
+        </div>
+        <div class="step"><h4>Intervalles de prédiction conforme</h4>
+          <p>Des intervalles de prédiction à couverture hors échantillon garantie, sans hypothèse de distribution.</p>
+          <div class="eq">$$\hat C_{1-\alpha}(x)=\big[\hat y(x)-\hat q_{1-\alpha},\;\hat y(x)+\hat q_{1-\alpha}\big],\qquad \Pr\big(y\in\hat C_{1-\alpha}(x)\big)\ge 1-\alpha$$</div>
+        </div>
+      </div>
+{% endraw %}
+    </article>
+
+    <!-- 07 ─────────────────────────────── -->
+    <article class="method reveal" id="artifact">
+      <div class="method__head"><div class="card__icon">{% include icon.html name="artifact" %}</div><div><h2>07 Artefacts financiers IA</h2><div class="en">Retrieval-Augmented Generation × Financial Verification</div></div></div>
+{% raw %}
+      <p class="lead">Les artefacts financiers IA sont des livrables (rapports, tableaux de bord, code d’analyse) générés par un LLM et que des humains peuvent vérifier et réutiliser. Nous garantissons leur fiabilité en associant une architecture RAG, qui recherche publications, rapports et données de marché et en cite les sources, à une étape de vérification des chiffres.</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>Publications · États financiers · Rapports de recherche · Données de marché</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>LLM · Recherche par plongements (RAG) · Vérification automatique</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>Livrables de recherche reproductibles et sourcés</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>Recherche sémantique</h4>
+          <div class="eq">$$\operatorname{sim}(q,d)=\frac{e_q^{\top}e_d}{\lVert e_q\rVert\,\lVert e_d\rVert},\qquad \mathcal Z_k(q)=\operatorname{top\text{-}k}_{d\in\mathcal D}\;\operatorname{sim}(q,d)$$</div>
+        </div>
+        <div class="step"><h4>Génération augmentée par récupération</h4>
+          <div class="eq">$$p(y\mid x)=\sum_{z\in\mathcal Z_k(x)}p_\eta(z\mid x)\;p_\theta(y\mid x,z)$$</div>
+        </div>
+        <div class="step"><h4>Vérification des chiffres et de la fidélité aux sources</h4>
+          <p>Chaque chiffre \(v\) du texte généré est comparé à la donnée source \(v^{\text{src}}\), et chaque affirmation (claim) est confrontée aux documents sources. En dessous du seuil, le texte est régénéré ou transmis à une relecture humaine.</p>
+          <div class="eq">$$\mathrm{NumAcc}=\frac{1}{|V|}\sum_{v\in V}\mathbf 1\Big\{\tfrac{|v-v^{\text{src}}|}{|v^{\text{src}}|}\le\epsilon\Big\},\qquad \mathrm{Faith}=\frac{\#\{\text{affirmations étayées}\}}{\#\{\text{affirmations}\}}\ge\tau$$</div>
+        </div>
+        <div class="step"><h4>Reproductibilité</h4>
+          <p>Chaque artefact est défini par la combinaison d’un instantané de données, d’un code et de paramètres, de sorte que le même résultat peut être reproduit à tout moment : \(\mathcal A=\mathrm{Run}(\mathcal D_{t},\,\text{code}@\text{commit},\,\Theta)\).</p>
+        </div>
+      </div>
+{% endraw %}
+    </article>
+
+    <!-- 08 ─────────────────────────────── -->
+    <article class="method reveal" id="assistant">
+      <div class="method__head"><div class="card__icon">{% include icon.html name="assistant" %}</div><div><h2>08 Automatisation par assistant IA</h2><div class="en">Agentic AI × Operations Research</div></div></div>
+{% raw %}
+      <p class="lead">Nous formalisons les agents IA capables d’appeler des outils comme des problèmes de décision séquentielle, et plaçons des points de contrôle humain selon le niveau de risque et de confiance. Le gain de l’automatisation se mesure en temps de traitement et en taux d’erreur.</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE OPS</b>Processus de recherche, de gestion et de reporting des risques</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>Agents LLM · Appels d’outils · Orchestration des flux de travail</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>Des tâches de recherche automatisées, validées par des humains</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>Formalisation de l’agent</h4>
+          <p>Nous représentons l’agent comme une politique qui choisit des appels d’outils \(a_t\) (requêtes de données, calculs, rédaction de documents) à partir de l’historique des observations \(h_t\).</p>
+          <div class="eq">$$h_t=(o_1,a_1,\dots,o_t),\qquad a_t\sim\pi(a\mid h_t),\qquad a^\ast=\arg\max_{a}\;\mathbb E\big[U(\text{résultat})\mid h_t,a\big]-\lambda\,\mathrm{Cost}(a)$$</div>
+        </div>
+        <div class="step"><h4>Routage avec intervention humaine (human-in-the-loop)</h4>
+          <p>Lorsque la confiance du modèle \(c(x)\) est faible ou que le risque de la tâche \(\mathrm{risk}(x)\) est élevé, la tâche est confiée à une personne. Le seuil \(\tau\) équilibre le taux d’erreur global et le coût de relecture.</p>
+          <div class="eq">$$\text{route}(x)=\begin{cases}\text{human}, & c(x)\lt\tau\;\;\text{or}\;\;\mathrm{risk}(x)>r\\ \text{auto}, & \text{otherwise}\end{cases},\qquad \min_{\tau}\;\Pr(\text{err})+\mu\,\Pr\big(c(x)\lt\tau\big)$$</div>
+        </div>
+        <div class="step"><h4>Mesurer le gain de l’automatisation</h4>
+          <div class="eq">$$\Delta T=\sum_{k}n_k\Big(t^{\text{manual}}_k-t^{\text{auto}}_k-t^{\text{review}}_k\Big),\qquad \text{Taux d’automatisation}=\frac{\#\{\text{traitées automatiquement}\}}{\#\{\text{tâches}\}}$$</div>
+        </div>
+      </div>
+{% endraw %}
+    </article>
+  </div>
+</section>

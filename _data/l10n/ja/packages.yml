@@ -1,0 +1,49 @@
+# パッケージ＆システム — 名称・状態は草案です。status は韓国語キー（운영 | 개발 중 | 계획）
+- name: "gaiq-alpha"
+  title: "AI銘柄選択エンジン"
+  area: stock
+  status: "개발 중"
+  desc: "ファクター・テキスト特徴量の生成からGBM/Transformerの学習、IC検証、SHAPレポートまで一括で行うクロスセクション・モデリングパッケージ"
+  features: ["Purged K-Fold・ウォークフォワード・バックテスト", "LLM感情ファクター・パイプライン", "銘柄別SHAP説明レポート"]
+- name: "gaiq-alloc"
+  title: "資産配分オプティマイザー"
+  area: allocation
+  status: "개발 중"
+  desc: "ブラック・リターマン（AIの見通し）、HRP、ロバスト最適化、強化学習リバランス戦略を同一インターフェースで比較"
+  features: ["Ledoit-Wolf共分散縮小", "AI見通しの不確実性を自動推定", "取引コストを反映したリバランス"]
+- name: "gaiq-risk"
+  title: "リスクエンジン"
+  area: risk
+  status: "개발 중"
+  desc: "ハイブリッド・ボラティリティに基づくVaR・ESの算出、バックテスト、倒産確率（PD）・期待損失（EL）のモニタリング"
+  features: ["Kupiec・Christoffersen検定", "マートンDD＋ML PDスコアリング", "生成型ストレスシナリオ"]
+- name: "gaiq-hedge"
+  title: "ディープヘッジング・PDEソルバー"
+  area: fineng
+  status: "계획"
+  desc: "PINNによるPDE解法、取引コストを反映したディープヘッジング、ニューラルSDEによるボラティリティ・キャリブレーションを提供する金融工学ライブラリ"
+  features: ["PINN価格評価", "CVaR最小化ディープヘッジング", "ニューラルSDEキャリブレーション"]
+- name: "gaiq-pricer"
+  title: "デリバティブ・仕組商品プライサー"
+  area: structured
+  status: "계획"
+  desc: "ヘストン／ローカルボラティリティのモンテカルロとニューラル代理モデルで、ELS・DLSの価格とグリークスをリアルタイムに算出"
+  features: ["AADグリークス", "ニューラル代理モデルの学習パイプライン", "投資家向け損失確率レポート"]
+- name: "gaiq-ts"
+  title: "時系列予測ツールキット"
+  area: timeseries
+  status: "개발 중"
+  desc: "ARIMA-GARCH、カルマンフィルタ、HMM局面転換、Transformer予測とコンフォーマル区間を統合"
+  features: ["ハイブリッド（計量＋ディープラーニング）予測", "市場局面シグナル", "分位点・コンフォーマル予測区間"]
+- name: "gaiq-artifact"
+  title: "AIリサーチ・アーティファクト生成器"
+  area: artifact
+  status: "계획"
+  desc: "RAGによる開示・レポート要約、チャート・ダッシュボードの自動生成、数値整合性の自動検証"
+  features: ["根拠を引用した要約", "数値検証・ハルシネーション検知", "再現可能なアーティファクトのバージョン管理"]
+- name: "gaiq-assistant"
+  title: "AIリサーチアシスタント"
+  area: assistant
+  status: "계획"
+  desc: "データ収集・週間レポート草案・リスクアラートを自動化し、人による承認ステップを管理するエージェントシステム"
+  features: ["週間レポートの自動草案", "限度・異常兆候アラート", "Human-in-the-loop承認ワークフロー"]
