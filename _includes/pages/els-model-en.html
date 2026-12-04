@@ -1,5 +1,5 @@
 {% raw %}
-<blockquote>This page works through the research model of area <b>05 Structured Products Analytics</b> end to end with real numbers. The product terms and market inputs are <b>hypothetical values</b> chosen for illustration; they are not the price of any actual product or an investment recommendation. All figures were computed with a Python Monte Carlo (400,000 paths, daily time steps).</blockquote>
+<blockquote>This page works through the research model of area <b>05 Structured Products Analytics</b> end to end with real numbers. The product terms and market inputs are <b>hypothetical values</b> chosen for illustration; they are not the price of any actual product or an investment recommendation. All figures were computed with a Python Monte Carlo (100,000 paths, daily time steps, with antithetic and control-variate variance reduction).</blockquote>
 
 <h2>Step 1. Product terms</h2>
 <p>We use the most common Korean structure: a <b>3-year step-down ELS on the KOSPI200 index</b>. The index is checked every six months; if it is above the redemption level the note is called early, and that level (the barrier) steps down over time, hence "step-down".</p>
@@ -54,44 +54,66 @@
 <li>Numerator \(=0.10536-0.00735=0.09801\); denominator \(=0.22\times0.70711=0.15556\)</li>
 <li>\(d_2=0.09801/0.15556=0.6300\), \(N(0.6300)=\mathbf{73.57\%}\)</li>
 </ol>
-<p>The Monte Carlo gives <b>73.61%</b>, which agrees within the standard error (about 0.07%p).</p>
+<p>Before the control-variate correction, the Monte Carlo frequency is <b>73.58%</b>, which agrees within the standard error (about 0.11%p). This digital is one of the control variates in Step 5, so after the correction the Step 6 probability equals the closed form exactly. The 1-year to 2.5-year call probabilities also have closed forms, because the index levels on the observation dates are jointly normal in logs (see the 해석검산 sheet in the workbook), and they are used as controls too.</p>
 
-<h2>Step 5. The Monte Carlo algorithm</h2>
+<h2>Step 5. The Monte Carlo algorithm and variance reduction</h2>
+<p>Plain Monte Carlo error shrinks only like \(1/\sqrt M\): doubling the precision takes four times as many paths. So instead of adding paths, we combine two <b>variance reduction</b> techniques.</p>
 <ol>
-<li>Generate \(M=400{,}000\) paths. Half use \(Z\) and the other half \(-Z\) (antithetic variates) to reduce variance.</li>
-<li>Step forward one day at a time for 756 days, updating the index and flagging a knock-in when a live path falls below 50%.</li>
+<li>Generate \(M=100{,}000\) paths. The first half use random numbers \(Z\); the second half use the same numbers with the sign flipped, \(-Z\) (<b>antithetic variates</b>).</li>
+<li>Step forward one day at a time for 756 days, updating the index and flagging a knock-in when a live path falls below 50%. Record the control-variate values (table below) on the same path.</li>
 <li>On days 126, 252, …, 756 (observation dates), redeem every path at or above the barrier and record its cash flow times the discount factor.</li>
 <li>Paths still alive at maturity receive the dummy coupon or \(S_T/S_0\) according to the knock-in flag.</li>
-<li>The average present value over all paths is \(V_0\); the standard deviation divided by \(\sqrt M\) is the standard error.</li>
+<li>Treat the pair averages \(\bar Y_i=\tfrac12\big(\text{PV}(Z_i)+\text{PV}(-Z_i)\big)\) as \(M/2\) independent samples. Their average after the <b>control-variate</b> correction is \(V_0\); the standard deviation of the corrected values divided by \(\sqrt{M/2}\) is the standard error.</li>
 </ol>
-<div class="eq">$$\hat V_0=\frac1M\sum_{m=1}^{M}\text{PV}^{(m)},\qquad \text{s.e.}=\frac{\hat s}{\sqrt M}$$</div>
+<div class="eq">$$\hat V_0=\frac{2}{M}\sum_{i=1}^{M/2}\Big(\bar Y_i-\sum_{j}\beta_j\big(\bar C_{ij}-\mathbb E[C_j]\big)\Big),\qquad \beta=\text{regression coefficients of}\ \bar Y\ \text{on}\ \bar C$$</div>
+<p>A control variate \(C_j\) is computed on the same paths and has an <b>exactly known expectation</b>. If the simulation happened to draw \(C_j\) above its expectation, the ELS value is likely skewed the same way, so we subtract the gap times \(\beta_j\). This example uses 18 of them.</p>
+<table>
+<tr><th>Control variate</th><th>Count</th><th>Exact expectation</th></tr>
+<tr><td>Observation-date digitals \(\mathbf 1\{S_{t_k}\ge B_k\}\)</td><td>6</td><td>\(N(d_{2,k})\) (same formula as Step 4)</td></tr>
+<tr><td>First-call indicators (1Y, 1.5Y, 2Y, 2.5Y)</td><td>4</td><td>Multivariate normal probabilities of the log levels \((\ln S_{t_1},\dots,\ln S_{t_6})\) (Genz integration)</td></tr>
+<tr><td>European puts (strikes 75%, 50%) and the final level \(S_T\)</td><td>3</td><td>Black-Scholes formula, \(S_0e^{(r-q)T}\)</td></tr>
+<tr><td>Continuously monitored knock-in flag, down-and-in puts and "knock-in & \(S_T\lt K\)" (K = 75%, 100%)</td><td>5</td><td>Reflection-principle closed forms; a barrier crossing between two days is flagged with the Brownian-bridge probability \(e^{-2ab/(\sigma^2\Delta t)}\)</td></tr>
+</table>
+<p>Standard errors by method, on the same 100,000 paths:</p>
+<table>
+<tr><th>Method</th><th>Fair value</th><th>Standard error</th><th>Variance reduction factor</th><th>Plain MC paths for the same precision</th></tr>
+<tr><td>Plain Monte Carlo</td><td>98.93%</td><td>0.037%p</td><td>1.00</td><td>100,000</td></tr>
+<tr><td>Antithetic only</td><td>98.92%</td><td>0.036%p</td><td>1.03</td><td>103,000</td></tr>
+<tr><td>Control variates only</td><td>98.91%</td><td>0.022%p</td><td>2.79</td><td>279,000</td></tr>
+<tr><td><b>Antithetic + control variates (used)</b></td><td><b>98.93%</b></td><td><b>0.022%p</b></td><td><b>2.77</b></td><td><b>277,000</b></td></tr>
+</table>
+<ul>
+<li><b>Antithetic variates alone do almost nothing here (1.03×).</b> The payout is a digital/barrier structure, decided by whether a barrier is crossed or not, so the outcomes of the \(Z\) and \(-Z\) paths are only weakly opposed. Antithetics work well when the payout is smooth and monotone in the random numbers.</li>
+<li><b>Most of the reduction comes from the control variates.</b> They pin down the skeleton of the ELS payout, the call date and the knock-in, with quantities whose expectations are known. The variance of the loss and knock-in probabilities also falls by about 3×.</li>
+<li>The upshot: <b>100,000 paths give the precision of about 280,000 plain Monte Carlo paths</b>. That is roughly the precision of the previous version (400,000 plain paths, s.e. about 0.018%p) with a quarter of the paths.</li>
+</ul>
 
 <h2>Step 6. Results: redemption probabilities and fair value</h2>
 <table>
 <tr><th>Redemption</th><th>Payout</th><th>Probability (\(\mathbb Q\))</th><th>Discounted contribution (% of principal)</th></tr>
-<tr><td>6M call</td><td>102.25%</td><td>73.61%</td><td>74.24%</td></tr>
-<tr><td>1Y</td><td>104.50%</td><td>7.47%</td><td>7.60%</td></tr>
-<tr><td>1.5Y</td><td>106.75%</td><td>4.93%</td><td>5.05%</td></tr>
-<tr><td>2Y</td><td>109.00%</td><td>2.08%</td><td>2.14%</td></tr>
-<tr><td>2.5Y</td><td>111.25%</td><td>2.08%</td><td>2.16%</td></tr>
-<tr><td>3Y at maturity (≥75)</td><td>113.50%</td><td>1.67%</td><td>1.75%</td></tr>
-<tr><td>3Y no knock-in (dummy coupon)</td><td>113.50%</td><td>3.87%</td><td>4.05%</td></tr>
+<tr><td>6M call</td><td>102.25%</td><td>73.57%</td><td>74.19%</td></tr>
+<tr><td>1Y</td><td>104.50%</td><td>7.45%</td><td>7.57%</td></tr>
+<tr><td>1.5Y</td><td>106.75%</td><td>4.93%</td><td>5.06%</td></tr>
+<tr><td>2Y</td><td>109.00%</td><td>2.06%</td><td>2.13%</td></tr>
+<tr><td>2.5Y</td><td>111.25%</td><td>2.05%</td><td>2.13%</td></tr>
+<tr><td>3Y at maturity (≥75)</td><td>113.50%</td><td>1.72%</td><td>1.79%</td></tr>
+<tr><td>3Y no knock-in (dummy coupon)</td><td>113.50%</td><td>3.94%</td><td>4.12%</td></tr>
 <tr><td>3Y knock-in loss</td><td>49.0% on average</td><td>4.28%</td><td>1.93%</td></tr>
-<tr><th>Total</th><th></th><th>100%</th><th>98.92% (s.e. 0.02%p)</th></tr>
+<tr><th>Total</th><th></th><th>100%</th><th>98.93% (s.e. 0.022%p)</th></tr>
 </table>
 <ul>
-<li><b>The fair value is 98.92% of principal.</b> The investor pays 100 for something worth 98.92 in theory, so about 1.08% covers the issuer's margin, hedging costs and credit risk.</li>
+<li><b>The fair value is 98.93% of principal.</b> The investor pays 100 for something worth 98.93 in theory, so about 1.07% covers the issuer's margin, hedging costs and credit risk.</li>
 <li>The expected holding period is <b>0.91 years</b>. 81% of notes are called within a year, so this "3-year product" usually ends early.</li>
-<li>The knock-in probability is 4.43% and the probability of a capital loss is 4.28%. When a loss occurs the investor loses about half the principal (about 51%) on average: a <b>"small probability × large loss"</b> profile.</li>
+<li>The knock-in probability is 4.40% and the probability of a capital loss is 4.28%. When a loss occurs the investor loses about half the principal (about 51%) on average: a <b>"small probability × large loss"</b> profile.</li>
 </ul>
 
 <h2>Step 7. Greeks: sensitivities needed for hedging</h2>
-<p>Computed by central differences with common random numbers (CRN), moving the initial level by ±1% and volatility by ±1%p.</p>
-<div class="eq">$$\Delta\approx\frac{V(1.01S_0)-V(0.99S_0)}{0.02S_0},\qquad \Gamma\approx\frac{V(1.01S_0)-2V(S_0)+V(0.99S_0)}{(0.01S_0)^2},\qquad \mathcal V\approx\frac{V(\sigma+1\%p)-V(\sigma-1\%p)}{2}$$</div>
+<p>Computed by central differences with common random numbers (CRN), moving the initial level by ±2% and volatility by ±1%p. Using <b>the same control-variate coefficients β</b> in all three runs keeps the CRN effect intact and keeps gamma noise low.</p>
+<div class="eq">$$\Delta\approx\frac{V(1.02S_0)-V(0.98S_0)}{0.04S_0},\qquad \Gamma\approx\frac{V(1.02S_0)-2V(S_0)+V(0.98S_0)}{(0.02S_0)^2},\qquad \mathcal V\approx\frac{V(\sigma+1\%p)-V(\sigma-1\%p)}{2}$$</div>
 <table>
 <tr><th>Greek</th><th>Value</th><th>Interpretation (KRW 10bn issue)</th></tr>
-<tr><td>Delta \(\Delta\)</td><td>0.194</td><td>A 1% index rise lifts the note's value by about 0.19%. The issuer hedges by holding about KRW 1.94bn of KOSPI200</td></tr>
-<tr><td>Gamma \(\Gamma\)</td><td>−2.47</td><td>Negative: the larger the index moves, the more often the hedge must be rebalanced</td></tr>
+<tr><td>Delta \(\Delta\)</td><td>0.193</td><td>A 1% index rise lifts the note's value by about 0.19%. The issuer hedges by holding about KRW 1.93bn of KOSPI200</td></tr>
+<tr><td>Gamma \(\Gamma\)</td><td>−1.57</td><td>Negative: the larger the index moves, the more often the hedge must be rebalanced</td></tr>
 <tr><td>Vega \(\mathcal V\)</td><td>−0.44%p per 1%p vol</td><td>Higher volatility lowers the note's value (the investor is short volatility)</td></tr>
 </table>
 <p>The negative vega is the key point. An ELS investor has effectively <b>sold a put option</b>, so rising volatility in a nervous market hurts. The high coupon is the reward for carrying that risk.</p>
@@ -102,62 +124,63 @@
 <p>Inputs: \(v_0=0.0484\) (22% vol), \(\kappa=2.0\), \(\theta=0.05\), \(\xi=0.5\), \(\rho=-0.65\). A full-truncation Euler scheme keeps the variance from going negative.</p>
 <table>
 <tr><th>Item</th><th>GBM</th><th>Heston</th><th>Difference</th></tr>
-<tr><td>Fair value</td><td>98.92%</td><td>98.03%</td><td>−0.89%p</td></tr>
-<tr><td>6M call probability</td><td>73.6%</td><td>78.0%</td><td>+4.4%p</td></tr>
-<tr><td>Knock-in probability</td><td>4.43%</td><td>5.95%</td><td>+1.52%p</td></tr>
-<tr><td>Capital-loss probability</td><td>4.28%</td><td>5.42%</td><td>+1.14%p</td></tr>
+<tr><td>Fair value</td><td>98.93%</td><td>97.97%</td><td>−0.96%p</td></tr>
+<tr><td>6M call probability</td><td>73.6%</td><td>77.9%</td><td>+4.3%p</td></tr>
+<tr><td>Knock-in probability</td><td>4.40%</td><td>6.11%</td><td>+1.72%p</td></tr>
+<tr><td>Capital-loss probability</td><td>4.28%</td><td>5.52%</td><td>+1.25%p</td></tr>
 </table>
-<p>Under Heston, early calls become more likely, but volatility jumps in sell-offs and tail losses grow too. The net effect is a value 0.89%p lower. For the same product, <b>the choice of model alone can nearly double the estimated margin</b> (1.08% → 1.97%).</p>
+<p>Under Heston, early calls become more likely, but volatility jumps in sell-offs and tail losses grow too. The net effect is a value 0.96%p lower. For the same product, <b>the choice of model alone can nearly double the estimated margin</b> (1.07% → 2.03%).</p>
 
 <h2>Step 9. Knock-in barrier sensitivity</h2>
 <table>
 <tr><th>Knock-in barrier</th><th>Fair value</th><th>Knock-in probability</th><th>Capital-loss probability</th></tr>
-<tr><td>45%</td><td>99.81%</td><td>2.63%</td><td>2.60%</td></tr>
-<tr><td><b>50% (base)</b></td><td><b>98.91%</b></td><td><b>4.45%</b></td><td><b>4.30%</b></td></tr>
-<tr><td>55%</td><td>98.03%</td><td>6.67%</td><td>6.11%</td></tr>
-<tr><td>60%</td><td>97.40%</td><td>9.14%</td><td>7.52%</td></tr>
+<tr><td>45%</td><td>99.78%</td><td>2.68%</td><td>2.65%</td></tr>
+<tr><td><b>50% (base)</b></td><td><b>98.86%</b></td><td><b>4.54%</b></td><td><b>4.40%</b></td></tr>
+<tr><td>55%</td><td>98.01%</td><td>6.70%</td><td>6.14%</td></tr>
+<tr><td>60%</td><td>97.40%</td><td>9.12%</td><td>7.52%</td></tr>
 </table>
-<p>Lowering the knock-in barrier by 5%p raises the value by about 0.9%p. To keep the same margin the issuer must cut the coupon, so the investor's choice is between "low knock-in + low coupon" and "high knock-in + high coupon".</p>
-<p class="small">(Step 9 uses 200,000 paths with different random numbers, so it can differ slightly from Step 6 in the second decimal.)</p>
+<p>Lowering the knock-in barrier by 5%p raises the value by about 0.8%p. To keep the same margin the issuer must cut the coupon, so the investor's choice is between "low knock-in + low coupon" and "high knock-in + high coupon".</p>
+<p class="small">(Step 9 uses different random numbers (100,000 paths, antithetic + control variates), so it can differ slightly from Step 6 in the second decimal. The four barriers share the same random numbers, so the differences between them are accurate.)</p>
 
 <h2>Step 10. Real-time pricing with a neural surrogate</h2>
-<p>One Monte Carlo run (400,000 paths) takes about 3.8 seconds. That is too slow for revaluing thousands of notes every day or for designing terms interactively, so we approximate the price with a neural network trained on Monte Carlo results.</p>
+<p>One Monte Carlo run (100,000 paths with variance reduction) takes about 3.8 seconds. That is too slow for revaluing thousands of notes every day or for designing terms interactively, so we approximate the price with a neural network trained on Monte Carlo results.</p>
 <ol>
 <li><b>Input space</b>: \(\vartheta=(\sigma,r,q,\mathrm{KI},c)\) with \(\sigma\in[15\%,35\%]\), \(r\in[1\%,4\%]\), \(q\in[0.5\%,3\%]\), \(\mathrm{KI}\in[40\%,60\%]\), \(c\in[1.5\%,3.5\%]\)</li>
-<li><b>Training data</b>: 1,200 random combinations, each priced with a 20,000-path Monte Carlo (about 3 minutes to generate); 1,000 for training, 200 for validation.</li>
+<li><b>Training data</b>: 1,200 random combinations, each priced with an 8,000-path Monte Carlo with antithetic and control variates (about 4 minutes to generate); 1,000 for training, 200 for validation.</li>
 <li><b>Model</b>: a multilayer network with hidden layers 64-64 and tanh activation, trained on mean squared error.</li>
 </ol>
 <div class="eq">$$\min_\eta\ \frac1n\sum_{i=1}^{n}\Big(\mathcal N_\eta(\vartheta_i)-\hat V_0(\vartheta_i)\Big)^2$$</div>
 <table>
 <tr><th>Item</th><th>Result</th></tr>
-<tr><td>Evaluation time</td><td>0.2 ms (about 19,000× faster than the 3.8 s Monte Carlo)</td></tr>
-<tr><td>Price at base inputs</td><td>Network 98.94% vs Monte Carlo 98.92%</td></tr>
-<tr><td>Validation RMSE</td><td>0.50%p (Monte Carlo noise in the training labels is about 0.13%p)</td></tr>
-<tr><td>Validation maximum error</td><td>2.4%p (at the edge of the input range)</td></tr>
-<tr><td>Vega (network derivative)</td><td>−0.44%p per 1%p vol (matches Monte Carlo)</td></tr>
+<tr><td>Evaluation time</td><td>0.2 ms (about 16,000× faster than the 3.8 s Monte Carlo)</td></tr>
+<tr><td>Price at base inputs</td><td>Network 98.71% vs Monte Carlo 98.93%</td></tr>
+<tr><td>Validation RMSE</td><td>0.38%p (Monte Carlo noise in the training labels is about 0.10%p)</td></tr>
+<tr><td>Validation maximum error</td><td>1.6%p (at the edge of the input range)</td></tr>
+<tr><td>Vega (network derivative)</td><td>−0.46%p per 1%p vol (close to the Monte Carlo −0.44%p)</td></tr>
 </table>
-<p>The network is a smooth function, so Greeks come straight from its derivatives without noise. The error in this example (RMSE 0.50%p) is, however, larger than what practice usually tolerates (around 0.1%p). In production we would use tens of thousands of training samples and keep a safeguard that re-checks with Monte Carlo near the edges of the range.</p>
+<p>The network is a smooth function, so Greeks come straight from its derivatives without noise. The error in this example (RMSE 0.38%p) is, however, larger than what practice usually tolerates (around 0.1%p). In production we would use tens of thousands of training samples and keep a safeguard that re-checks with Monte Carlo near the edges of the range.</p>
 
 <h2>Step 11. The investor's view: loss probability under real-world odds</h2>
 <p>Prices are computed under the risk-neutral measure \(\mathbb Q\), but the investor's question, "how likely am I to actually lose money?", belongs to the real-world measure \(\mathbb P\). We re-ran the simulation with an expected return \(\mu=6.5\%\) (risk-free rate plus a risk premium of about 3.75%p).</p>
 <div class="eq">$$\mathrm{PL}=\mathbb P\big(m_T\lt\mathrm{KI},\ \text{not called before maturity}\big),\qquad \mathrm{CL}=\mathbb E^{\mathbb P}\Big[1-\tfrac{S_T}{S_0}\,\Big|\,\text{loss}\Big]$$</div>
 <table>
 <tr><th>Item</th><th>GBM</th><th>Heston</th></tr>
-<tr><td>Probability of a call within 1 year</td><td>84.8%</td><td>86.9%</td></tr>
-<tr><td>Capital-loss probability PL</td><td>2.45%</td><td>4.02%</td></tr>
-<tr><td>Average loss given a loss CL</td><td>49.5%</td><td>52.1%</td></tr>
+<tr><td>Probability of a call within 1 year</td><td>84.8%</td><td>87.0%</td></tr>
+<tr><td>Capital-loss probability PL</td><td>2.45%</td><td>3.95%</td></tr>
+<tr><td>Average loss given a loss CL</td><td>49.5%</td><td>52.3%</td></tr>
 <tr><td>Expected holding period</td><td>0.82 years</td><td>–</td></tr>
 </table>
 <p>It is tempting to tell investors only "a 2–4% chance of loss". A sound suitability assessment also needs to say that a loss means losing <b>roughly half the principal</b>, and that the probability can nearly double depending on the model.</p>
 
 {% endraw %}<h2 id="download">Download the workbook and code</h2>
-<p><a class="btn btn--gold" href="/downloads/els-research-model-2026-12-04.zip">📦 Download Excel and Python files (zip, about 0.7 MB)</a></p><ul><li><b>ELS_StepDown_Research_Model.xlsx</b> — standard version (10 sheets, about 20 KB). Every calculation (hand check, scenarios, value decomposition, Greeks and more) is a cell formula; it also opens in mobile/web Excel and Google Sheets.</li><li><b>ELS_StepDown_Research_Model_with_ExcelMC.xlsx</b> — full version with the <b>엑셀MC</b> sheet, which runs a 2,000-path Monte Carlo inside Excel (about 90,000 formulas); open it in desktop Excel.</li><li><b>els_example.py · surrogate.py · build_excel.py</b> — the Python code behind every number on this page</li></ul><p>🔒 The zip is AES-256 encrypted. Please contact the Research Center for the password. Windows' built-in extractor cannot open it; use <b>7-Zip</b> or <b>Bandizip</b> (<b>Keka</b> on Mac). The workbook is in Korean.</p>
+<p><a class="btn btn--gold" href="/downloads/els-research-model-2026-12-04.zip">📦 Download Excel and Python files (zip, about 0.2 MB)</a></p><ul><li><b>ELS_StepDown_Research_Model.xlsx</b> — standard version (11 sheets, about 25 KB). Every calculation (variance reduction comparison, hand check, scenarios, value decomposition, Greeks and more) is a cell formula; it also opens in mobile/web Excel and Google Sheets.</li><li><b>ELS_StepDown_Research_Model_with_ExcelMC.xlsx</b> — full version with the <b>엑셀MC</b> sheet, which runs a 500-path Monte Carlo (250 antithetic pairs) inside Excel and corrects it with control variates (about 24,000 formulas, about 0.3 MB).</li><li><b>els_example.py · surrogate.py · build_excel.py</b> — the Python code behind every number on this page</li></ul><p>🔒 The zip is AES-256 encrypted. Please contact the Research Center for the password. Windows' built-in extractor cannot open it; use <b>7-Zip</b> or <b>Bandizip</b> (<b>Keka</b> on Mac). The workbook is in Korean.</p>
 {% raw %}
 <h2>Summary</h2>
 <ol>
 <li><b>Structure</b>: a step-down ELS combines "digital calls (early redemption) + a short knock-in put".</li>
 <li><b>Verification</b>: the first-date probability is checked against the closed form \(N(d_2)\) to catch simulation errors.</li>
-<li><b>Price</b>: fair value 98.92%, about 1.1% for the issuer; 98.03% under Heston.</li>
+<li><b>Efficiency</b>: antithetic variates plus 18 control variates cut the variance by about 2.8×, so 100,000 paths match the precision of 280,000 plain Monte Carlo paths.</li>
+<li><b>Price</b>: fair value 98.93%, about 1.1% for the issuer; 97.97% under Heston.</li>
 <li><b>Risk</b>: a short-volatility product with negative vega, and its tail risk is model-sensitive.</li>
 <li><b>AI</b>: a neural surrogate speeds pricing up by orders of magnitude, paired with error validation and Monte Carlo re-checks.</li>
 <li><b>Investor protection</b>: report the loss probability and the size of the loss together, under real-world odds.</li>

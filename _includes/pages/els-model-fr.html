@@ -1,5 +1,5 @@
 {% raw %}
-<blockquote>Cette page déroule de bout en bout, avec des chiffres concrets, le modèle de recherche du domaine <b>05 Analyse des produits structurés</b>. Les conditions du produit et les paramètres de marché sont des <b>valeurs fictives</b> choisies pour l'illustration ; il ne s'agit ni du prix d'un produit réel ni d'une recommandation d'investissement. Tous les chiffres ont été calculés par une simulation de Monte-Carlo en Python (400 000 trajectoires, pas journalier).</blockquote>
+<blockquote>Cette page déroule de bout en bout, avec des chiffres concrets, le modèle de recherche du domaine <b>05 Analyse des produits structurés</b>. Les conditions du produit et les paramètres de marché sont des <b>valeurs fictives</b> choisies pour l'illustration ; il ne s'agit ni du prix d'un produit réel ni d'une recommandation d'investissement. Tous les chiffres ont été calculés par une simulation de Monte-Carlo en Python (100 000 trajectoires, pas journalier, avec réduction de variance par variables antithétiques et variables de contrôle).</blockquote>
 
 <h2>Étape 1. Les conditions du produit</h2>
 <p>Nous prenons la structure la plus courante en Corée : un <b>ELS step-down à 3 ans sur l'indice KOSPI200</b>. L'indice est observé tous les six mois ; s'il dépasse le niveau de remboursement, le produit est remboursé par anticipation, et ce niveau (la barrière) baisse par paliers au fil du temps, d'où le nom « step-down ».</p>
@@ -54,44 +54,66 @@
 <li>Numérateur \(=0.10536-0.00735=0.09801\) ; dénominateur \(=0.22\times0.70711=0.15556\)</li>
 <li>\(d_2=0.09801/0.15556=0.6300\), \(N(0.6300)=\mathbf{73{,}57\,\%}\)</li>
 </ol>
-<p>Le Monte-Carlo donne <b>73,61 %</b>, ce qui concorde à l'erreur-type près (environ 0,07 point).</p>
+<p>Avant la correction par variables de contrôle, la fréquence Monte-Carlo est de <b>73,58 %</b>, ce qui concorde à l'erreur-type près (environ 0,11 point). Ce digital fait partie des variables de contrôle de l'étape 5 : après correction, la probabilité de l'étape 6 est exactement égale à la formule fermée. Les probabilités de remboursement à 1 an jusqu'à 2,5 ans ont elles aussi une formule fermée, car les logarithmes des niveaux aux dates d'observation suivent une loi normale multivariée (feuille 해석검산 du classeur) ; elles servent également de contrôles.</p>
 
-<h2>Étape 5. L'algorithme de Monte-Carlo</h2>
+<h2>Étape 5. L'algorithme de Monte-Carlo et la réduction de variance</h2>
+<p>L'erreur d'un Monte-Carlo simple ne décroît qu'en \(1/\sqrt M\) : doubler la précision exige quatre fois plus de trajectoires. Plutôt que d'en ajouter, on combine donc deux techniques de <b>réduction de variance</b>.</p>
 <ol>
-<li>Générer \(M=400\,000\) trajectoires. La moitié utilise \(Z\), l'autre moitié \(-Z\) (variables antithétiques) pour réduire la variance.</li>
-<li>Avancer jour par jour sur 756 jours en mettant l'indice à jour et en marquant un knock-in dès qu'une trajectoire vivante passe sous 50 %.</li>
+<li>Générer \(M=100\,000\) trajectoires. La première moitié utilise les nombres aléatoires \(Z\), la seconde les mêmes nombres de signe opposé, \(-Z\) (<b>variables antithétiques</b>).</li>
+<li>Avancer jour par jour sur 756 jours en mettant l'indice à jour et en marquant un knock-in dès qu'une trajectoire vivante passe sous 50 %. Enregistrer sur la même trajectoire les valeurs des variables de contrôle (tableau ci-dessous).</li>
 <li>Aux jours 126, 252, …, 756 (dates d'observation), rembourser toute trajectoire au-dessus de la barrière et enregistrer son flux multiplié par le facteur d'actualisation.</li>
 <li>Les trajectoires encore en vie à l'échéance reçoivent le coupon mémoire ou \(S_T/S_0\) selon le marqueur de knock-in.</li>
-<li>La moyenne des valeurs actuelles donne \(V_0\) ; l'écart-type divisé par \(\sqrt M\) donne l'erreur-type.</li>
+<li>Les moyennes par paire \(\bar Y_i=\tfrac12\big(\text{PV}(Z_i)+\text{PV}(-Z_i)\big)\) forment \(M/2\) échantillons indépendants. Leur moyenne corrigée par les <b>variables de contrôle</b> donne \(V_0\) ; l'écart-type des valeurs corrigées divisé par \(\sqrt{M/2}\) donne l'erreur-type.</li>
 </ol>
-<div class="eq">$$\hat V_0=\frac1M\sum_{m=1}^{M}\text{PV}^{(m)},\qquad \text{e.t.}=\frac{\hat s}{\sqrt M}$$</div>
+<div class="eq">$$\hat V_0=\frac{2}{M}\sum_{i=1}^{M/2}\Big(\bar Y_i-\sum_{j}\beta_j\big(\bar C_{ij}-\mathbb E[C_j]\big)\Big),\qquad \beta=\text{coefficients de la régression de}\ \bar Y\ \text{sur}\ \bar C$$</div>
+<p>Une variable de contrôle \(C_j\) est calculée sur les mêmes trajectoires et son <b>espérance est connue exactement</b>. Si la simulation a tiré par hasard \(C_j\) au-dessus de son espérance, la valeur de l'ELS est probablement biaisée dans le même sens : on retranche donc l'écart multiplié par \(\beta_j\). Cet exemple en utilise 18.</p>
+<table>
+<tr><th>Variable de contrôle</th><th>Nombre</th><th>Espérance exacte</th></tr>
+<tr><td>Digitaux aux dates d'observation \(\mathbf 1\{S_{t_k}\ge B_k\}\)</td><td>6</td><td>\(N(d_{2,k})\) (même formule qu'à l'étape 4)</td></tr>
+<tr><td>Indicateurs de premier remboursement (1A, 1,5A, 2A, 2,5A)</td><td>4</td><td>Probabilités normales multivariées des log-niveaux \((\ln S_{t_1},\dots,\ln S_{t_6})\) (intégration de Genz)</td></tr>
+<tr><td>Puts européens (prix d'exercice 75 %, 50 %) et niveau final \(S_T\)</td><td>3</td><td>Formule de Black-Scholes, \(S_0e^{(r-q)T}\)</td></tr>
+<tr><td>Indicateur de knock-in en surveillance continue, puts down-and-in et « knock-in et \(S_T\lt K\) » (K = 75 %, 100 %)</td><td>5</td><td>Formules fermées par le principe de réflexion ; un franchissement de barrière entre deux jours est détecté avec la probabilité de pont brownien \(e^{-2ab/(\sigma^2\Delta t)}\)</td></tr>
+</table>
+<p>Erreurs-types par méthode, sur les mêmes 100 000 trajectoires :</p>
+<table>
+<tr><th>Méthode</th><th>Juste valeur</th><th>Erreur-type</th><th>Facteur de réduction de variance</th><th>Trajectoires Monte-Carlo simple pour la même précision</th></tr>
+<tr><td>Monte-Carlo simple</td><td>98,93 %</td><td>0,037 point</td><td>1,00</td><td>100 000</td></tr>
+<tr><td>Antithétiques seules</td><td>98,92 %</td><td>0,036 point</td><td>1,03</td><td>103 000</td></tr>
+<tr><td>Variables de contrôle seules</td><td>98,91 %</td><td>0,022 point</td><td>2,79</td><td>279 000</td></tr>
+<tr><td><b>Antithétiques + variables de contrôle (retenu)</b></td><td><b>98,93 %</b></td><td><b>0,022 point</b></td><td><b>2,77</b></td><td><b>277 000</b></td></tr>
+</table>
+<ul>
+<li><b>Les variables antithétiques seules n'apportent presque rien ici (×1,03).</b> Le paiement est de type digital/barrière, décidé par le franchissement ou non d'une barrière : les résultats des trajectoires \(Z\) et \(-Z\) ne s'opposent que faiblement. Les antithétiques fonctionnent bien quand le paiement est lisse et monotone en fonction des nombres aléatoires.</li>
+<li><b>L'essentiel de la réduction vient des variables de contrôle.</b> Elles fixent l'ossature du paiement de l'ELS, la date de remboursement et le knock-in, à l'aide de quantités d'espérance connue. La variance des probabilités de perte et de knock-in baisse aussi d'environ ×3.</li>
+<li>Au final, <b>100 000 trajectoires donnent la précision d'environ 280 000 trajectoires de Monte-Carlo simple</b>, soit à peu près la précision de la version précédente (400 000 trajectoires simples, erreur-type d'environ 0,018 point) avec quatre fois moins de trajectoires.</li>
+</ul>
 
 <h2>Étape 6. Résultats : probabilités de remboursement et juste valeur</h2>
 <table>
 <tr><th>Remboursement</th><th>Montant versé</th><th>Probabilité (\(\mathbb Q\))</th><th>Contribution actualisée (% du capital)</th></tr>
-<tr><td>Anticipé à 6M</td><td>102,25 %</td><td>73,61 %</td><td>74,24 %</td></tr>
-<tr><td>1A</td><td>104,50 %</td><td>7,47 %</td><td>7,60 %</td></tr>
-<tr><td>1,5A</td><td>106,75 %</td><td>4,93 %</td><td>5,05 %</td></tr>
-<tr><td>2A</td><td>109,00 %</td><td>2,08 %</td><td>2,14 %</td></tr>
-<tr><td>2,5A</td><td>111,25 %</td><td>2,08 %</td><td>2,16 %</td></tr>
-<tr><td>3A à l'échéance (≥75)</td><td>113,50 %</td><td>1,67 %</td><td>1,75 %</td></tr>
-<tr><td>3A sans knock-in (coupon mémoire)</td><td>113,50 %</td><td>3,87 %</td><td>4,05 %</td></tr>
+<tr><td>Anticipé à 6M</td><td>102,25 %</td><td>73,57 %</td><td>74,19 %</td></tr>
+<tr><td>1A</td><td>104,50 %</td><td>7,45 %</td><td>7,57 %</td></tr>
+<tr><td>1,5A</td><td>106,75 %</td><td>4,93 %</td><td>5,06 %</td></tr>
+<tr><td>2A</td><td>109,00 %</td><td>2,06 %</td><td>2,13 %</td></tr>
+<tr><td>2,5A</td><td>111,25 %</td><td>2,05 %</td><td>2,13 %</td></tr>
+<tr><td>3A à l'échéance (≥75)</td><td>113,50 %</td><td>1,72 %</td><td>1,79 %</td></tr>
+<tr><td>3A sans knock-in (coupon mémoire)</td><td>113,50 %</td><td>3,94 %</td><td>4,12 %</td></tr>
 <tr><td>3A perte après knock-in</td><td>49,0 % en moyenne</td><td>4,28 %</td><td>1,93 %</td></tr>
-<tr><th>Total</th><th></th><th>100 %</th><th>98,92 % (e.t. 0,02 point)</th></tr>
+<tr><th>Total</th><th></th><th>100 %</th><th>98,93 % (e.t. 0,022 point)</th></tr>
 </table>
 <ul>
-<li><b>La juste valeur est de 98,92 % du capital.</b> L'investisseur paie 100 pour un produit qui vaut théoriquement 98,92 ; environ 1,08 % rémunère la marge de l'émetteur, ses coûts de couverture et son risque de crédit.</li>
+<li><b>La juste valeur est de 98,93 % du capital.</b> L'investisseur paie 100 pour un produit qui vaut théoriquement 98,93 ; environ 1,07 % rémunère la marge de l'émetteur, ses coûts de couverture et son risque de crédit.</li>
 <li>La durée de détention moyenne est de <b>0,91 an</b>. 81 % des produits sont remboursés dans l'année : ce « produit à 3 ans » se termine le plus souvent tôt.</li>
-<li>La probabilité de knock-in est de 4,43 % et celle de perte en capital de 4,28 %. En cas de perte, l'investisseur perd en moyenne environ la moitié du capital (environ 51 %) : un profil <b>« faible probabilité × perte élevée »</b>.</li>
+<li>La probabilité de knock-in est de 4,40 % et celle de perte en capital de 4,28 %. En cas de perte, l'investisseur perd en moyenne environ la moitié du capital (environ 51 %) : un profil <b>« faible probabilité × perte élevée »</b>.</li>
 </ul>
 
 <h2>Étape 7. Les grecques : sensibilités nécessaires à la couverture</h2>
-<p>Calculées par différences centrées avec nombres aléatoires communs (CRN), en déplaçant le niveau initial de ±1 % et la volatilité de ±1 point.</p>
-<div class="eq">$$\Delta\approx\frac{V(1.01S_0)-V(0.99S_0)}{0.02S_0},\qquad \Gamma\approx\frac{V(1.01S_0)-2V(S_0)+V(0.99S_0)}{(0.01S_0)^2},\qquad \mathcal V\approx\frac{V(\sigma+1\%p)-V(\sigma-1\%p)}{2}$$</div>
+<p>Calculées par différences centrées avec nombres aléatoires communs (CRN), en déplaçant le niveau initial de ±2 % et la volatilité de ±1 point. Utiliser <b>les mêmes coefficients β de contrôle</b> dans les trois simulations préserve l'effet CRN et limite le bruit sur le gamma.</p>
+<div class="eq">$$\Delta\approx\frac{V(1.02S_0)-V(0.98S_0)}{0.04S_0},\qquad \Gamma\approx\frac{V(1.02S_0)-2V(S_0)+V(0.98S_0)}{(0.02S_0)^2},\qquad \mathcal V\approx\frac{V(\sigma+1\%p)-V(\sigma-1\%p)}{2}$$</div>
 <table>
 <tr><th>Grecque</th><th>Valeur</th><th>Interprétation (émission de 10 Md KRW)</th></tr>
-<tr><td>Delta \(\Delta\)</td><td>0,194</td><td>Une hausse de 1 % de l'indice augmente la valeur du produit d'environ 0,19 %. L'émetteur se couvre en détenant environ 1,94 Md KRW de KOSPI200</td></tr>
-<tr><td>Gamma \(\Gamma\)</td><td>−2,47</td><td>Négatif : plus l'indice bouge, plus la couverture doit être réajustée souvent</td></tr>
+<tr><td>Delta \(\Delta\)</td><td>0,193</td><td>Une hausse de 1 % de l'indice augmente la valeur du produit d'environ 0,19 %. L'émetteur se couvre en détenant environ 1,93 Md KRW de KOSPI200</td></tr>
+<tr><td>Gamma \(\Gamma\)</td><td>−1,57</td><td>Négatif : plus l'indice bouge, plus la couverture doit être réajustée souvent</td></tr>
 <tr><td>Véga \(\mathcal V\)</td><td>−0,44 point par point de vol</td><td>Une hausse de la volatilité fait baisser la valeur (l'investisseur est vendeur de volatilité)</td></tr>
 </table>
 <p>Le véga négatif est le point clé. L'investisseur en ELS a en pratique <b>vendu une option de vente (put)</b> : quand le marché s'inquiète et que la volatilité monte, il perd. Le coupon élevé rémunère ce risque.</p>
@@ -102,62 +124,63 @@
 <p>Paramètres : \(v_0=0.0484\) (vol de 22 %), \(\kappa=2.0\), \(\theta=0.05\), \(\xi=0.5\), \(\rho=-0.65\). Un schéma d'Euler à troncature complète (full truncation) empêche la variance de devenir négative.</p>
 <table>
 <tr><th>Élément</th><th>GBM</th><th>Heston</th><th>Écart</th></tr>
-<tr><td>Juste valeur</td><td>98,92 %</td><td>98,03 %</td><td>−0,89 point</td></tr>
-<tr><td>Probabilité de remboursement à 6M</td><td>73,6 %</td><td>78,0 %</td><td>+4,4 points</td></tr>
-<tr><td>Probabilité de knock-in</td><td>4,43 %</td><td>5,95 %</td><td>+1,52 point</td></tr>
-<tr><td>Probabilité de perte en capital</td><td>4,28 %</td><td>5,42 %</td><td>+1,14 point</td></tr>
+<tr><td>Juste valeur</td><td>98,93 %</td><td>97,97 %</td><td>−0,96 point</td></tr>
+<tr><td>Probabilité de remboursement à 6M</td><td>73,6 %</td><td>77,9 %</td><td>+4,3 points</td></tr>
+<tr><td>Probabilité de knock-in</td><td>4,40 %</td><td>6,11 %</td><td>+1,72 point</td></tr>
+<tr><td>Probabilité de perte en capital</td><td>4,28 %</td><td>5,52 %</td><td>+1,25 point</td></tr>
 </table>
-<p>Sous Heston, les remboursements anticipés sont plus fréquents, mais la volatilité s'envole lors des chutes et les pertes extrêmes augmentent aussi. Au total, la valeur baisse de 0,89 point. Pour un même produit, <b>le seul choix du modèle peut presque doubler la marge estimée</b> (1,08 % → 1,97 %).</p>
+<p>Sous Heston, les remboursements anticipés sont plus fréquents, mais la volatilité s'envole lors des chutes et les pertes extrêmes augmentent aussi. Au total, la valeur baisse de 0,96 point. Pour un même produit, <b>le seul choix du modèle peut presque doubler la marge estimée</b> (1,07 % → 2,03 %).</p>
 
 <h2>Étape 9. Sensibilité à la barrière de knock-in</h2>
 <table>
 <tr><th>Barrière de knock-in</th><th>Juste valeur</th><th>Probabilité de knock-in</th><th>Probabilité de perte en capital</th></tr>
-<tr><td>45 %</td><td>99,81 %</td><td>2,63 %</td><td>2,60 %</td></tr>
-<tr><td><b>50 % (référence)</b></td><td><b>98,91 %</b></td><td><b>4,45 %</b></td><td><b>4,30 %</b></td></tr>
-<tr><td>55 %</td><td>98,03 %</td><td>6,67 %</td><td>6,11 %</td></tr>
-<tr><td>60 %</td><td>97,40 %</td><td>9,14 %</td><td>7,52 %</td></tr>
+<tr><td>45 %</td><td>99,78 %</td><td>2,68 %</td><td>2,65 %</td></tr>
+<tr><td><b>50 % (référence)</b></td><td><b>98,86 %</b></td><td><b>4,54 %</b></td><td><b>4,40 %</b></td></tr>
+<tr><td>55 %</td><td>98,01 %</td><td>6,70 %</td><td>6,14 %</td></tr>
+<tr><td>60 %</td><td>97,40 %</td><td>9,12 %</td><td>7,52 %</td></tr>
 </table>
-<p>Abaisser la barrière de 5 points relève la valeur d'environ 0,9 point. Pour garder la même marge, l'émetteur doit baisser le coupon : l'investisseur choisit donc entre « knock-in bas + coupon bas » et « knock-in haut + coupon haut ».</p>
-<p class="small">(L'étape 9 utilise 200 000 trajectoires et d'autres nombres aléatoires ; elle peut différer légèrement de l'étape 6 à la deuxième décimale.)</p>
+<p>Abaisser la barrière de 5 points relève la valeur d'environ 0,8 point. Pour garder la même marge, l'émetteur doit baisser le coupon : l'investisseur choisit donc entre « knock-in bas + coupon bas » et « knock-in haut + coupon haut ».</p>
+<p class="small">(L'étape 9 utilise d'autres nombres aléatoires (100 000 trajectoires, antithétiques + variables de contrôle) ; elle peut différer légèrement de l'étape 6 à la deuxième décimale. Les quatre barrières partagent les mêmes nombres aléatoires : leurs écarts sont donc précis.)</p>
 
 <h2>Étape 10. Calcul en temps réel par modèle de substitution neuronal</h2>
-<p>Un Monte-Carlo (400 000 trajectoires) prend environ 3,8 secondes. C'est trop lent pour réévaluer chaque jour des milliers de produits ou pour concevoir des conditions de façon interactive. Nous approchons donc le prix par un réseau de neurones entraîné sur des résultats de Monte-Carlo.</p>
+<p>Un Monte-Carlo (100 000 trajectoires avec réduction de variance) prend environ 3,8 secondes. C'est trop lent pour réévaluer chaque jour des milliers de produits ou pour concevoir des conditions de façon interactive. Nous approchons donc le prix par un réseau de neurones entraîné sur des résultats de Monte-Carlo.</p>
 <ol>
 <li><b>Espace d'entrée</b> : \(\vartheta=(\sigma,r,q,\mathrm{KI},c)\) avec \(\sigma\in[15\%,35\%]\), \(r\in[1\%,4\%]\), \(q\in[0.5\%,3\%]\), \(\mathrm{KI}\in[40\%,60\%]\), \(c\in[1.5\%,3.5\%]\)</li>
-<li><b>Données d'entraînement</b> : 1 200 combinaisons aléatoires, chacune valorisée par un Monte-Carlo de 20 000 trajectoires (environ 3 minutes de génération) ; 1 000 pour l'entraînement, 200 pour la validation.</li>
+<li><b>Données d'entraînement</b> : 1 200 combinaisons aléatoires, chacune valorisée par un Monte-Carlo de 8 000 trajectoires avec antithétiques et variables de contrôle (environ 4 minutes de génération) ; 1 000 pour l'entraînement, 200 pour la validation.</li>
 <li><b>Modèle</b> : réseau multicouche à couches cachées 64-64 et activation tanh, entraîné sur l'erreur quadratique moyenne.</li>
 </ol>
 <div class="eq">$$\min_\eta\ \frac1n\sum_{i=1}^{n}\Big(\mathcal N_\eta(\vartheta_i)-\hat V_0(\vartheta_i)\Big)^2$$</div>
 <table>
 <tr><th>Élément</th><th>Résultat</th></tr>
-<tr><td>Temps de calcul</td><td>0,2 ms (environ 19 000 fois plus rapide que les 3,8 s du Monte-Carlo)</td></tr>
-<tr><td>Prix aux paramètres de référence</td><td>Réseau 98,94 % contre Monte-Carlo 98,92 %</td></tr>
-<tr><td>RMSE de validation</td><td>0,50 point (le bruit Monte-Carlo des étiquettes est d'environ 0,13 point)</td></tr>
-<tr><td>Erreur maximale de validation</td><td>2,4 points (en bord du domaine)</td></tr>
-<tr><td>Véga (dérivée du réseau)</td><td>−0,44 point par point de vol (conforme au Monte-Carlo)</td></tr>
+<tr><td>Temps de calcul</td><td>0,2 ms (environ 16 000 fois plus rapide que les 3,8 s du Monte-Carlo)</td></tr>
+<tr><td>Prix aux paramètres de référence</td><td>Réseau 98,71 % contre Monte-Carlo 98,93 %</td></tr>
+<tr><td>RMSE de validation</td><td>0,38 point (le bruit Monte-Carlo des étiquettes est d'environ 0,10 point)</td></tr>
+<tr><td>Erreur maximale de validation</td><td>1,6 point (en bord du domaine)</td></tr>
+<tr><td>Véga (dérivée du réseau)</td><td>−0,46 point par point de vol (proche des −0,44 point du Monte-Carlo)</td></tr>
 </table>
-<p>Le réseau étant une fonction lisse, les grecques s'obtiennent directement par dérivation, sans bruit. L'erreur de cet exemple (RMSE de 0,50 point) dépasse toutefois ce que la pratique tolère d'ordinaire (environ 0,1 point). En production, on porterait l'échantillon à plusieurs dizaines de milliers de points et l'on revérifierait par Monte-Carlo près des bords du domaine.</p>
+<p>Le réseau étant une fonction lisse, les grecques s'obtiennent directement par dérivation, sans bruit. L'erreur de cet exemple (RMSE de 0,38 point) dépasse toutefois ce que la pratique tolère d'ordinaire (environ 0,1 point). En production, on porterait l'échantillon à plusieurs dizaines de milliers de points et l'on revérifierait par Monte-Carlo près des bords du domaine.</p>
 
 <h2>Étape 11. Le point de vue de l'investisseur : la perte en probabilité réelle</h2>
 <p>Le prix se calcule sous la probabilité risque-neutre \(\mathbb Q\), mais la question de l'investisseur, « quelle est la probabilité que je perde vraiment de l'argent ? », relève de la probabilité réelle \(\mathbb P\). Nous avons relancé la simulation avec un rendement espéré \(\mu=6.5\%\) (taux sans risque plus une prime de risque d'environ 3,75 points).</p>
 <div class="eq">$$\mathrm{PL}=\mathbb P\big(m_T\lt\mathrm{KI},\ \text{non remboursé avant l'échéance}\big),\qquad \mathrm{CL}=\mathbb E^{\mathbb P}\Big[1-\tfrac{S_T}{S_0}\,\Big|\,\text{perte}\Big]$$</div>
 <table>
 <tr><th>Élément</th><th>GBM</th><th>Heston</th></tr>
-<tr><td>Probabilité de remboursement dans l'année</td><td>84,8 %</td><td>86,9 %</td></tr>
-<tr><td>Probabilité de perte en capital PL</td><td>2,45 %</td><td>4,02 %</td></tr>
-<tr><td>Perte moyenne en cas de perte CL</td><td>49,5 %</td><td>52,1 %</td></tr>
+<tr><td>Probabilité de remboursement dans l'année</td><td>84,8 %</td><td>87,0 %</td></tr>
+<tr><td>Probabilité de perte en capital PL</td><td>2,45 %</td><td>3,95 %</td></tr>
+<tr><td>Perte moyenne en cas de perte CL</td><td>49,5 %</td><td>52,3 %</td></tr>
 <tr><td>Durée de détention moyenne</td><td>0,82 an</td><td>–</td></tr>
 </table>
 <p>Il est tentant d'annoncer seulement « 2 à 4 % de risque de perte ». Une évaluation sérieuse de l'adéquation doit aussi dire qu'une perte signifie perdre <b>environ la moitié du capital</b>, et que la probabilité peut presque doubler selon le modèle.</p>
 
 {% endraw %}<h2 id="download">Télécharger le classeur et le code</h2>
-<p><a class="btn btn--gold" href="/downloads/els-research-model-2026-12-04.zip">📦 Télécharger les fichiers Excel et Python (zip, environ 0,7 Mo)</a></p><ul><li><b>ELS_StepDown_Research_Model.xlsx</b> — version standard (10 feuilles, environ 20 Ko). Tous les calculs (vérification à la main, scénarios, décomposition de la valeur, grecques…) sont des formules ; elle s’ouvre aussi dans Excel mobile/web et Google Sheets.</li><li><b>ELS_StepDown_Research_Model_with_ExcelMC.xlsx</b> — version complète avec la feuille <b>엑셀MC</b>, qui exécute un Monte-Carlo de 2 000 trajectoires dans Excel (environ 90 000 formules) ; à ouvrir dans Excel pour ordinateur.</li><li><b>els_example.py · surrogate.py · build_excel.py</b> — le code Python à l'origine de tous les chiffres de cette page</li></ul><p>🔒 Archive chiffrée en AES-256. Le mot de passe est disponible auprès du Centre de recherche. L'extracteur intégré de Windows ne peut pas l'ouvrir ; utilisez <b>7-Zip</b> ou <b>Bandizip</b> (<b>Keka</b> sur Mac). Le classeur est en coréen.</p>
+<p><a class="btn btn--gold" href="/downloads/els-research-model-2026-12-04.zip">📦 Télécharger les fichiers Excel et Python (zip, environ 0,2 Mo)</a></p><ul><li><b>ELS_StepDown_Research_Model.xlsx</b> — version standard (11 feuilles, environ 25 Ko). Tous les calculs (comparaison de la réduction de variance, vérification à la main, scénarios, décomposition de la valeur, grecques…) sont des formules ; elle s’ouvre aussi dans Excel mobile/web et Google Sheets.</li><li><b>ELS_StepDown_Research_Model_with_ExcelMC.xlsx</b> — version complète avec la feuille <b>엑셀MC</b>, qui exécute dans Excel un Monte-Carlo de 500 trajectoires (250 paires antithétiques) corrigé par variables de contrôle (environ 24 000 formules, environ 0,3 Mo).</li><li><b>els_example.py · surrogate.py · build_excel.py</b> — le code Python à l'origine de tous les chiffres de cette page</li></ul><p>🔒 Archive chiffrée en AES-256. Le mot de passe est disponible auprès du Centre de recherche. L'extracteur intégré de Windows ne peut pas l'ouvrir ; utilisez <b>7-Zip</b> ou <b>Bandizip</b> (<b>Keka</b> sur Mac). Le classeur est en coréen.</p>
 {% raw %}
 <h2>Synthèse</h2>
 <ol>
 <li><b>Structure</b> : un ELS step-down combine « des calls digitaux (remboursement anticipé) + la vente d'un put à barrière knock-in ».</li>
 <li><b>Vérification</b> : la probabilité de la première date est contrôlée par la formule fermée \(N(d_2)\) pour détecter les erreurs de simulation.</li>
-<li><b>Prix</b> : juste valeur de 98,92 %, environ 1,1 % pour l'émetteur ; 98,03 % sous Heston.</li>
+<li><b>Efficacité</b> : variables antithétiques et 18 variables de contrôle divisent la variance par environ 2,8 ; 100 000 trajectoires valent la précision de 280 000 trajectoires de Monte-Carlo simple.</li>
+<li><b>Prix</b> : juste valeur de 98,93 %, environ 1,1 % pour l'émetteur ; 97,97 % sous Heston.</li>
 <li><b>Risque</b> : un produit vendeur de volatilité (véga négatif), dont le risque extrême est sensible au modèle.</li>
 <li><b>IA</b> : un modèle de substitution neuronal accélère fortement le calcul, accompagné d'une validation des erreurs et de contrôles par Monte-Carlo.</li>
 <li><b>Protection de l'investisseur</b> : présenter ensemble la probabilité de perte et son ampleur, en probabilité réelle.</li>
