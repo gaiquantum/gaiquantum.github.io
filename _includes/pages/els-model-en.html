@@ -172,8 +172,59 @@
 </table>
 <p>It is tempting to tell investors only "a 2–4% chance of loss". A sound suitability assessment also needs to say that a loss means losing <b>roughly half the principal</b>, and that the probability can nearly double depending on the model.</p>
 
+<h2>Step 12. Advanced model analysis</h2>
+<p>Beyond GBM and Heston, we revalue the same note under four more models used in practice. The aim is to see how much price and risk move when the assumptions change (<b>model risk</b>). For a fair comparison every model is set to the same total variance, a 22% annual volatility level (the diffusion volatility is lowered by the variance the jumps add).</p>
+<ul>
+<li><b>Merton jump diffusion</b>: on average one jump every four years (λ = 0.25), a sell-off of about −7.7% on average (log mean −8%, standard deviation 10%). Diffusion volatility 21.0%.</li>
+<li><b>Bates</b>: Heston stochastic volatility plus Merton jumps.</li>
+<li><b>Local volatility</b>: volatility set by the index level. The skew, higher volatility as the index falls, is simplified to \(\sigma(S)=22\%\times(S/S_0)^{-0.7}\) (27% at a 75% level, 36% at 50%).</li>
+<li><b>Stochastic rates</b>: GBM plus a Hull-White short rate (a = 0.10, rate volatility 1.0%p, equity-rate correlation 0.2), fitted to a flat 2.75% curve.</li>
+</ul>
+<div class="eq">$$\text{Merton: }\ d\ln S_t=\Big(r-q-\lambda\kappa_J-\tfrac12\sigma^2\Big)dt+\sigma\,dW_t+dJ_t,\qquad J\sim N(\mu_J,\delta^2),\ \ \kappa_J=e^{\mu_J+\delta^2/2}-1$$</div>
+<div class="eq">$$\text{Local vol: }\ \sigma(S)=\sigma_0\,(S/S_0)^{\beta-1},\qquad \text{Hull-White: }\ dr_t=a\big(\theta(t)-r_t\big)dt+\sigma_r\,dW^r_t$$</div>
+<p>Every model uses antithetic variates and <b>martingale control variates</b> (discounted index on each observation date \(D(t_k)S_{t_k}\), expectation \(S_0e^{-qt_k}\)), with 100,000 paths per model. Standard errors are 0.03–0.04%p.</p>
+<table>
+<tr><th>Model</th><th>Fair value</th><th>Issuer share</th><th>6M call</th><th>Knock-in</th><th>Capital loss (Q)</th><th>Delta</th><th>Real-world loss</th></tr>
+<tr><td>GBM</td><td>98.91%</td><td>1.09%</td><td>73.6%</td><td>4.41%</td><td>4.29%</td><td>0.19</td><td>2.48%</td></tr>
+<tr><td>Merton</td><td>98.96%</td><td>1.04%</td><td>74.1%</td><td>4.33%</td><td>4.19%</td><td>0.18</td><td>2.47%</td></tr>
+<tr><td>Heston</td><td>97.99%</td><td>2.01%</td><td>78.1%</td><td>6.04%</td><td>5.49%</td><td>0.18</td><td>3.99%</td></tr>
+<tr><td>Bates</td><td>98.09%</td><td>1.91%</td><td>77.9%</td><td>5.80%</td><td>5.32%</td><td>0.18</td><td>3.89%</td></tr>
+<tr><td>Local vol</td><td>97.57%</td><td>2.43%</td><td>74.5%</td><td>6.90%</td><td>6.08%</td><td>0.32</td><td>4.10%</td></tr>
+<tr><td>Stochastic rates</td><td>98.89%</td><td>1.11%</td><td>73.7%</td><td>4.56%</td><td>4.46%</td><td>0.20</td><td>2.46%</td></tr>
+</table>
+<ul>
+<li><b>Model risk is 1.39%p.</b> For the same note, the issuer's share ranges from 1.04% to 2.43% and the probability of a capital loss from 4.2% to 6.1%, depending on the model.</li>
+<li><b>Skew is what matters.</b> Models where volatility rises as the index falls (Heston, Bates, local vol) give a 6–7% knock-in probability and values 0.8–1.3%p lower. Merton with jumps alone is almost identical to GBM once total variance is matched: reaching a 50% knock-in depends more on a long decline than on rare jumps.</li>
+<li><b>Stochastic rates barely matter</b> (−0.02%p, about one standard error). Most notes are called within a year, and with rate volatility of about 1%p the discounting hardly changes.</li>
+<li><b>Local-vol delta is 0.32, far above the other models (0.18–0.20).</b> When the index rises, volatility falls too, and because the investor is short volatility the value rises a second time. The model choice changes the <b>hedge amount</b>, not just the price.</li>
+<li>The control variates give 1.2–2.1×, less than the 18 GBM-specific controls (2.8×): jump and stochastic-volatility models have no closed-form digitals, so only the martingale quantities have exact expectations.</li>
+</ul>
+<h3>Advanced Monte Carlo ① Sobol quasi-random numbers (QMC) + Brownian bridge</h3>
+<p>Instead of random numbers we use a scrambled Sobol sequence, which fills space evenly, and build paths with a Brownian bridge so that the most important directions (the final value, then midpoints) sit in the first dimensions. The problem has 756 dimensions. The error is measured as the standard deviation of 64 independent repetitions of a 4,096-path run (GBM).</p>
+<table>
+<tr><th>Method</th><th>Standard error</th><th>Variance reduction factor</th></tr>
+<tr><td>Random numbers</td><td>0.0228%p</td><td>1.0</td></tr>
+<tr><td>Sobol QMC + Brownian bridge</td><td>0.0109%p</td><td>4.4</td></tr>
+<tr><td>Random numbers + 18 control variates</td><td>0.0120%p</td><td>3.6</td></tr>
+<tr><td><b>QMC + 18 control variates</b></td><td><b>0.0091%p</b></td><td><b>6.3</b></td></tr>
+</table>
+<p>Because the payout is discontinuous, QMC gains less than its theoretical best, but combined with control variates the same precision needs about one sixth of the paths. (The factors are themselves sample estimates, with roughly ±25% uncertainty.)</p>
+<h3>Advanced Monte Carlo ② Importance sampling for the capital-loss probability</h3>
+<p>In the real world a capital loss is a rare event (about 2.5%), so in a plain simulation most paths are useless for the estimate. We draw paths under a measure whose drift is lowered by θ, which produces more loss paths, and undo the change with the likelihood ratio.</p>
+<div class="eq">$$\hat p=\frac1M\sum_{m}\mathbf 1\{\text{loss}\}^{(m)}\,L^{(m)},\qquad L=\exp\Big(\theta\sqrt{\Delta t}\sum_i Z_i+\tfrac12\theta^2T\Big)$$</div>
+<table>
+<tr><th>θ</th><th>Share of loss paths</th><th>Loss probability</th><th>Standard error</th><th>Variance reduction factor</th></tr>
+<tr><td>0 (plain)</td><td>2.4%</td><td>2.39%</td><td>0.076%p</td><td>1.0</td></tr>
+<tr><td>0.4</td><td>8.4%</td><td>2.45%</td><td>0.043%p</td><td>3.1</td></tr>
+<tr><td><b>0.8</b></td><td><b>20.6%</b></td><td><b>2.48%</b></td><td><b>0.033%p</b></td><td><b>5.4</b></td></tr>
+<tr><td>1.2</td><td>38.2%</td><td>2.50%</td><td>0.035%p</td><td>4.7</td></tr>
+<tr><td>1.6</td><td>56.4%</td><td>2.45%</td><td>0.045%p</td><td>2.8</td></tr>
+</table>
+<p>At θ = 0.8 the share of loss paths rises from 2.4% to 20.6% and the variance falls 5.4× (7.3× for the expected loss). Pushing θ further spreads the likelihood ratios and makes things worse again, so choosing θ well is the key.</p>
+<p class="small">(The model parameters are illustrative. In practice Heston and Bates are calibrated to the KOSPI200 implied-volatility surface, and local volatility is derived from the same surface with Dupire's formula. The Step 12 GBM value (98.91%) uses different random numbers and only the martingale controls, so it differs from Step 6 (98.93%) within the standard error.)</p>
+
 {% endraw %}<h2 id="download">Download the workbook and code</h2>
-<p><a class="btn btn--gold" href="/downloads/els-research-model-2026-12-04.zip">📦 Download Excel and Python files (zip, about 0.2 MB)</a></p><ul><li><b>ELS_StepDown_Research_Model.xlsx</b> — standard version (11 sheets, about 25 KB). Every calculation (variance reduction comparison, hand check, scenarios, value decomposition, Greeks and more) is a cell formula; it also opens in mobile/web Excel and Google Sheets.</li><li><b>ELS_StepDown_Research_Model_with_ExcelMC.xlsx</b> — full version with the <b>엑셀MC</b> sheet, which runs a 500-path Monte Carlo (250 antithetic pairs) inside Excel and corrects it with control variates (about 24,000 formulas, about 0.3 MB).</li><li><b>els_example.py · surrogate.py · build_excel.py</b> — the Python code behind every number on this page</li></ul><p>🔒 The zip is AES-256 encrypted. Please contact the Research Center for the password. Windows' built-in extractor cannot open it; use <b>7-Zip</b> or <b>Bandizip</b> (<b>Keka</b> on Mac). The workbook is in Korean.</p>
+<p><a class="btn btn--gold" href="/downloads/els-research-model-2026-12-04.zip">📦 Download Excel and Python files (zip, about 0.2 MB)</a></p><ul><li><b>ELS_StepDown_Research_Model.xlsx</b> — standard version (12 sheets, about 28 KB). Every calculation (variance reduction comparison, hand check, scenarios, value decomposition, Greeks and more) is a cell formula; it also opens in mobile/web Excel and Google Sheets.</li><li><b>ELS_StepDown_Research_Model_with_ExcelMC.xlsx</b> — full version with the <b>엑셀MC</b> sheet, which runs a 500-path Monte Carlo (250 antithetic pairs) inside Excel and corrects it with control variates (about 24,000 formulas, about 0.3 MB).</li><li><b>els_example.py · surrogate.py · build_excel.py · advanced.py</b> — the Python code behind every number on this page</li></ul><p>🔒 The zip is AES-256 encrypted. Please contact the Research Center for the password. Windows' built-in extractor cannot open it; use <b>7-Zip</b> or <b>Bandizip</b> (<b>Keka</b> on Mac). The workbook is in Korean.</p>
 {% raw %}
 <h2>Summary</h2>
 <ol>
@@ -184,5 +235,6 @@
 <li><b>Risk</b>: a short-volatility product with negative vega, and its tail risk is model-sensitive.</li>
 <li><b>AI</b>: a neural surrogate speeds pricing up by orders of magnitude, paired with error validation and Monte Carlo re-checks.</li>
 <li><b>Investor protection</b>: report the loss probability and the size of the loss together, under real-world odds.</li>
+<li><b>Model risk</b>: across six models the value ranges from 97.57% to 98.96% (1.39%p), driven mainly by volatility skew. QMC and importance sampling cut the computation by another 4–6×.</li>
 </ol>
 {% endraw %}

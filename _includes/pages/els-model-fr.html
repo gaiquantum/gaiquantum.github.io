@@ -172,8 +172,59 @@
 </table>
 <p>Il est tentant d'annoncer seulement « 2 à 4 % de risque de perte ». Une évaluation sérieuse de l'adéquation doit aussi dire qu'une perte signifie perdre <b>environ la moitié du capital</b>, et que la probabilité peut presque doubler selon le modèle.</p>
 
+<h2>Étape 12. Analyse étendue avec des modèles avancés</h2>
+<p>Au-delà de GBM et de Heston, nous réévaluons le même produit avec quatre autres modèles utilisés en pratique. L'objectif est de mesurer à quel point le prix et le risque changent quand les hypothèses changent (<b>risque de modèle</b>). Pour une comparaison équitable, tous les modèles ont la même variance totale, au niveau d'une volatilité annuelle de 22 % (la volatilité de diffusion est abaissée de la variance apportée par les sauts).</p>
+<ul>
+<li><b>Diffusion à sauts de Merton</b> : en moyenne un saut tous les quatre ans (λ = 0,25), une chute d'environ −7,7 % en moyenne (moyenne logarithmique −8 %, écart-type 10 %). Volatilité de diffusion 21,0 %.</li>
+<li><b>Bates</b> : volatilité stochastique de Heston plus sauts de Merton.</li>
+<li><b>Volatilité locale</b> : la volatilité dépend du niveau de l'indice. Le skew, une volatilité plus forte quand l'indice baisse, est simplifié en \(\sigma(S)=22\,\%\times(S/S_0)^{-0{,}7}\) (27 % à un niveau de 75 %, 36 % à 50 %).</li>
+<li><b>Taux stochastiques</b> : GBM plus un taux court de Hull-White (a = 0,10, volatilité des taux 1,0 point, corrélation actions-taux 0,2), ajusté sur une courbe plate à 2,75 %.</li>
+</ul>
+<div class="eq">$$\text{Merton: }\ d\ln S_t=\Big(r-q-\lambda\kappa_J-\tfrac12\sigma^2\Big)dt+\sigma\,dW_t+dJ_t,\qquad J\sim N(\mu_J,\delta^2),\ \ \kappa_J=e^{\mu_J+\delta^2/2}-1$$</div>
+<div class="eq">$$\text{Volatilité locale: }\ \sigma(S)=\sigma_0\,(S/S_0)^{\beta-1},\qquad \text{Hull-White: }\ dr_t=a\big(\theta(t)-r_t\big)dt+\sigma_r\,dW^r_t$$</div>
+<p>Tous les modèles utilisent des variables antithétiques et des <b>variables de contrôle martingales</b> (indice actualisé à chaque date d'observation \(D(t_k)S_{t_k}\), d'espérance \(S_0e^{-qt_k}\)), avec 100 000 trajectoires par modèle. Les erreurs-types sont de 0,03 à 0,04 point.</p>
+<table>
+<tr><th>Modèle</th><th>Juste valeur</th><th>Part de l'émetteur</th><th>Rembours. 6M</th><th>Knock-in</th><th>Perte en capital (Q)</th><th>Delta</th><th>Perte (monde réel)</th></tr>
+<tr><td>GBM</td><td>98,91 %</td><td>1,09 %</td><td>73,6 %</td><td>4,41 %</td><td>4,29 %</td><td>0,19</td><td>2,48 %</td></tr>
+<tr><td>Merton</td><td>98,96 %</td><td>1,04 %</td><td>74,1 %</td><td>4,33 %</td><td>4,19 %</td><td>0,18</td><td>2,47 %</td></tr>
+<tr><td>Heston</td><td>97,99 %</td><td>2,01 %</td><td>78,1 %</td><td>6,04 %</td><td>5,49 %</td><td>0,18</td><td>3,99 %</td></tr>
+<tr><td>Bates</td><td>98,09 %</td><td>1,91 %</td><td>77,9 %</td><td>5,80 %</td><td>5,32 %</td><td>0,18</td><td>3,89 %</td></tr>
+<tr><td>Volatilité locale</td><td>97,57 %</td><td>2,43 %</td><td>74,5 %</td><td>6,90 %</td><td>6,08 %</td><td>0,32</td><td>4,10 %</td></tr>
+<tr><td>Taux stochastiques</td><td>98,89 %</td><td>1,11 %</td><td>73,7 %</td><td>4,56 %</td><td>4,46 %</td><td>0,20</td><td>2,46 %</td></tr>
+</table>
+<ul>
+<li><b>Le risque de modèle atteint 1,39 point.</b> Pour le même produit, la part de l'émetteur va de 1,04 % à 2,43 % et la probabilité de perte en capital de 4,2 % à 6,1 % selon le modèle.</li>
+<li><b>Le skew est déterminant.</b> Les modèles où la volatilité monte quand l'indice baisse (Heston, Bates, volatilité locale) donnent une probabilité de knock-in de 6 à 7 % et une valeur inférieure de 0,8 à 1,3 point. Merton, avec des sauts seuls, est presque identique à GBM une fois la variance totale égalisée : atteindre un knock-in à 50 % dépend davantage d'une baisse prolongée que de sauts rares.</li>
+<li><b>Les taux stochastiques comptent à peine</b> (−0,02 point, de l'ordre d'une erreur-type). La plupart des produits sont remboursés dans l'année et, avec une volatilité des taux d'environ 1 point, l'actualisation change très peu.</li>
+<li><b>Le delta en volatilité locale est de 0,32, bien au-dessus des autres modèles (0,18 à 0,20).</b> Quand l'indice monte, la volatilité baisse aussi ; l'investisseur étant vendeur de volatilité, la valeur monte une seconde fois. Le choix du modèle change le <b>montant de couverture</b>, pas seulement le prix.</li>
+<li>Les variables de contrôle apportent ×1,2 à ×2,1, moins que les 18 contrôles propres à GBM (×2,8) : les modèles à sauts ou à volatilité stochastique n'ont pas de formule fermée pour les digitaux, et seules les quantités martingales ont une espérance exacte.</li>
+</ul>
+<h3>Monte-Carlo avancé ① Nombres quasi aléatoires de Sobol (QMC) + pont brownien</h3>
+<p>Au lieu de nombres aléatoires, on utilise une suite de Sobol brouillée, qui remplit l'espace de façon homogène, et on construit les trajectoires par pont brownien afin de placer les directions les plus importantes (valeur finale, puis points milieux) dans les premières dimensions. Le problème compte 756 dimensions. L'erreur est mesurée par l'écart-type de 64 répétitions indépendantes d'un calcul à 4 096 trajectoires (GBM).</p>
+<table>
+<tr><th>Méthode</th><th>Erreur-type</th><th>Facteur de réduction de variance</th></tr>
+<tr><td>Nombres aléatoires</td><td>0,0228 point</td><td>1,0</td></tr>
+<tr><td>QMC de Sobol + pont brownien</td><td>0,0109 point</td><td>4,4</td></tr>
+<tr><td>Nombres aléatoires + 18 variables de contrôle</td><td>0,0120 point</td><td>3,6</td></tr>
+<tr><td><b>QMC + 18 variables de contrôle</b></td><td><b>0,0091 point</b></td><td><b>6,3</b></td></tr>
+</table>
+<p>Le paiement étant discontinu, le gain du QMC reste inférieur à son optimum théorique ; combiné aux variables de contrôle, il faut toutefois environ six fois moins de trajectoires pour la même précision. (Les facteurs sont eux-mêmes des estimations, avec une incertitude d'environ ±25 %.)</p>
+<h3>Monte-Carlo avancé ② Échantillonnage préférentiel pour la probabilité de perte en capital</h3>
+<p>Dans le monde réel, la perte en capital est un événement rare (environ 2,5 %) : dans une simulation simple, la plupart des trajectoires ne servent pas à l'estimation. On tire les trajectoires sous une mesure dont la dérive est abaissée de θ, ce qui produit davantage de trajectoires de perte, puis on corrige par le rapport de vraisemblance.</p>
+<div class="eq">$$\hat p=\frac1M\sum_{m}\mathbf 1\{\text{perte}\}^{(m)}\,L^{(m)},\qquad L=\exp\Big(\theta\sqrt{\Delta t}\sum_i Z_i+\tfrac12\theta^2T\Big)$$</div>
+<table>
+<tr><th>θ</th><th>Part des trajectoires de perte</th><th>Probabilité de perte</th><th>Erreur-type</th><th>Facteur de réduction de variance</th></tr>
+<tr><td>0 (simple)</td><td>2,4 %</td><td>2,39 %</td><td>0,076 point</td><td>1,0</td></tr>
+<tr><td>0,4</td><td>8,4 %</td><td>2,45 %</td><td>0,043 point</td><td>3,1</td></tr>
+<tr><td><b>0,8</b></td><td><b>20,6 %</b></td><td><b>2,48 %</b></td><td><b>0,033 point</b></td><td><b>5,4</b></td></tr>
+<tr><td>1,2</td><td>38,2 %</td><td>2,50 %</td><td>0,035 point</td><td>4,7</td></tr>
+<tr><td>1,6</td><td>56,4 %</td><td>2,45 %</td><td>0,045 point</td><td>2,8</td></tr>
+</table>
+<p>À θ = 0,8, la part des trajectoires de perte passe de 2,4 % à 20,6 % et la variance est divisée par 5,4 (par 7,3 pour la perte espérée). Augmenter encore θ disperse les rapports de vraisemblance et dégrade de nouveau le résultat : bien choisir θ est essentiel.</p>
+<p class="small">(Les paramètres sont illustratifs. En pratique, Heston et Bates sont calibrés sur la surface de volatilité implicite des options KOSPI200, et la volatilité locale est tirée de la même surface par la formule de Dupire. La valeur GBM de l'étape 12 (98,91 %) utilise d'autres nombres aléatoires et seulement les contrôles martingales ; elle diffère de l'étape 6 (98,93 %) dans la limite de l'erreur-type.)</p>
+
 {% endraw %}<h2 id="download">Télécharger le classeur et le code</h2>
-<p><a class="btn btn--gold" href="/downloads/els-research-model-2026-12-04.zip">📦 Télécharger les fichiers Excel et Python (zip, environ 0,2 Mo)</a></p><ul><li><b>ELS_StepDown_Research_Model.xlsx</b> — version standard (11 feuilles, environ 25 Ko). Tous les calculs (comparaison de la réduction de variance, vérification à la main, scénarios, décomposition de la valeur, grecques…) sont des formules ; elle s’ouvre aussi dans Excel mobile/web et Google Sheets.</li><li><b>ELS_StepDown_Research_Model_with_ExcelMC.xlsx</b> — version complète avec la feuille <b>엑셀MC</b>, qui exécute dans Excel un Monte-Carlo de 500 trajectoires (250 paires antithétiques) corrigé par variables de contrôle (environ 24 000 formules, environ 0,3 Mo).</li><li><b>els_example.py · surrogate.py · build_excel.py</b> — le code Python à l'origine de tous les chiffres de cette page</li></ul><p>🔒 Archive chiffrée en AES-256. Le mot de passe est disponible auprès du Centre de recherche. L'extracteur intégré de Windows ne peut pas l'ouvrir ; utilisez <b>7-Zip</b> ou <b>Bandizip</b> (<b>Keka</b> sur Mac). Le classeur est en coréen.</p>
+<p><a class="btn btn--gold" href="/downloads/els-research-model-2026-12-04.zip">📦 Télécharger les fichiers Excel et Python (zip, environ 0,2 Mo)</a></p><ul><li><b>ELS_StepDown_Research_Model.xlsx</b> — version standard (12 feuilles, environ 28 Ko). Tous les calculs (comparaison de la réduction de variance, vérification à la main, scénarios, décomposition de la valeur, grecques…) sont des formules ; elle s’ouvre aussi dans Excel mobile/web et Google Sheets.</li><li><b>ELS_StepDown_Research_Model_with_ExcelMC.xlsx</b> — version complète avec la feuille <b>엑셀MC</b>, qui exécute dans Excel un Monte-Carlo de 500 trajectoires (250 paires antithétiques) corrigé par variables de contrôle (environ 24 000 formules, environ 0,3 Mo).</li><li><b>els_example.py · surrogate.py · build_excel.py · advanced.py</b> — le code Python à l'origine de tous les chiffres de cette page</li></ul><p>🔒 Archive chiffrée en AES-256. Le mot de passe est disponible auprès du Centre de recherche. L'extracteur intégré de Windows ne peut pas l'ouvrir ; utilisez <b>7-Zip</b> ou <b>Bandizip</b> (<b>Keka</b> sur Mac). Le classeur est en coréen.</p>
 {% raw %}
 <h2>Synthèse</h2>
 <ol>
@@ -184,5 +235,6 @@
 <li><b>Risque</b> : un produit vendeur de volatilité (véga négatif), dont le risque extrême est sensible au modèle.</li>
 <li><b>IA</b> : un modèle de substitution neuronal accélère fortement le calcul, accompagné d'une validation des erreurs et de contrôles par Monte-Carlo.</li>
 <li><b>Protection de l'investisseur</b> : présenter ensemble la probabilité de perte et son ampleur, en probabilité réelle.</li>
+<li><b>Risque de modèle</b> : sur six modèles, la valeur va de 97,57 % à 98,96 % (1,39 point), surtout à cause du skew de volatilité. Le QMC et l'échantillonnage préférentiel réduisent encore le calcul d'un facteur 4 à 6.</li>
 </ol>
 {% endraw %}
