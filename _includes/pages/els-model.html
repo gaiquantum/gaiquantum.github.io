@@ -1,0 +1,11 @@
+{%- include lang.html -%}
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="{{ lp }}/research.html#structured">← {{ T.nav.research }}</a>
+    <a class="post__back" href="{{ lp }}/methodology.html#structured">{{ page.method_label }} →</a>
+  </div>
+  <div class="prose">
+  {%- capture inc -%}pages/els-model-{{ lang }}.html{%- endcapture -%}
+  {% include {{ inc }} %}
+  </div>
+</article>

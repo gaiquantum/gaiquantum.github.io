@@ -22,6 +22,7 @@ lead: "AI技術と金融の各分野を融合した八つの中核研究軸"
         <p>{{ a.summary }}</p>
         <ul class="chips">{%- for t in a.topics -%}<li>{{ t }}</li>{%- endfor -%}</ul>
         <a class="card__more" href="{{ lp }}/methodology.html#{{ a.id }}">分析方法論と数式を見る {% include icon.html name="arrow" %}</a>
+        {%- if a.id == "structured" -%}<a class="btn btn--gold area__model" href="{{ lp }}/models/structured-els.html">研究モデル {% include icon.html name="arrow" %}</a>{%- endif -%}
       </div>
     </article>
     {%- endfor -%}

@@ -22,6 +22,7 @@ lead: "Huit axes de recherche clés qui associent l’IA à chaque domaine de la
         <p>{{ a.summary }}</p>
         <ul class="chips">{%- for t in a.topics -%}<li>{{ t }}</li>{%- endfor -%}</ul>
         <a class="card__more" href="{{ lp }}/methodology.html#{{ a.id }}">Voir la méthodologie et les équations {% include icon.html name="arrow" %}</a>
+        {%- if a.id == "structured" -%}<a class="btn btn--gold area__model" href="{{ lp }}/models/structured-els.html">Modèle de recherche {% include icon.html name="arrow" %}</a>{%- endif -%}
       </div>
     </article>
     {%- endfor -%}

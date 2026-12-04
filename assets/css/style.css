@@ -571,3 +571,11 @@ html[lang="en"] .hero__lead, html[lang="fr"] .hero__lead { font-weight: 700 !imp
   input, select, textarea, button { color-scheme: light; }
   input[type="search"] { background: #fff; color: var(--ink); }
 }
+
+/* 연구모형 버튼 (주요연구분야 → 예제 풀이 페이지) */
+.area__model { display: inline-flex; align-items: center; gap: 6px; margin: 14px 0 0 18px; padding: 9px 18px; font-size: .9rem; font-weight: 800; box-shadow: 0 6px 18px rgba(176,132,40,.28); }
+.area__model .icon { width: 16px; height: 16px; }
+.area__model:hover { transform: translateY(-2px); }
+@media (max-width: 520px) { .area__model { margin-left: 0; } }
+.prose .small { font-size: .85rem; color: var(--ink-2); }
+.post__meta .post__back + .post__back { margin-left: auto; }

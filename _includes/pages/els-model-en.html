@@ -1,0 +1,162 @@
+{% raw %}
+<blockquote>This page works through the research model of area <b>05 Structured Products Analytics</b> end to end with real numbers. The product terms and market inputs are <b>hypothetical values</b> chosen for illustration; they are not the price of any actual product or an investment recommendation. All figures were computed with a Python Monte Carlo (400,000 paths, daily time steps).</blockquote>
+
+<h2>Step 1. Product terms</h2>
+<p>We use the most common Korean structure: a <b>3-year step-down ELS on the KOSPI200 index</b>. The index is checked every six months; if it is above the redemption level the note is called early, and that level (the barrier) steps down over time, hence "step-down".</p>
+<table>
+<tr><th>Item</th><th>Term</th></tr>
+<tr><td>Underlying</td><td>KOSPI200 (closing level on issue date = initial level \(S_0\) = 100)</td></tr>
+<tr><td>Maturity / observation</td><td>3 years / every 6 months (6 dates)</td></tr>
+<tr><td>Redemption barriers \(B_k\)</td><td>90 – 90 – 85 – 85 – 80 – 75 (%)</td></tr>
+<tr><td>Coupon</td><td>2.25% per 6 months (4.5% p.a.), accrued until redemption</td></tr>
+<tr><td>Knock-in barrier</td><td>50% (checked on every daily close until maturity)</td></tr>
+<tr><td>At maturity, no knock-in</td><td>Principal + 13.5% (dummy coupon = all three years of coupons)</td></tr>
+<tr><td>Knock-in and final level below 75%</td><td>Principal × \(S_T/S_0\) (loss equal to the index decline)</td></tr>
+</table>
+
+<h2>Step 2. Write the payoff as formulas</h2>
+<p>On the \(k\)-th observation date \(t_k=0.5k\) years, if the note is still alive and the index is at or above the barrier, the investor receives principal plus accrued coupons and the note ends.</p>
+<div class="eq">$$\text{CF}_{t_k}=N\,(1+0.0225\,k)\quad\text{if}\quad \frac{S_{t_k}}{S_0}\ge B_k\ \text{and not redeemed before}$$</div>
+<p>If the note survives to the sixth date (maturity), the knock-in decides the outcome. \(m_T=\min_{0\le t\le T}S_t/S_0\) is the lowest level over the three years.</p>
+<div class="eq">$$\text{CF}_{T}=\begin{cases}N\,(1+0.135), & m_T\ge 0.5\ \text{(no knock-in)}\\[4pt] N\,\dfrac{S_T}{S_0}, & m_T\lt 0.5\ \text{(knock-in)}\end{cases}$$</div>
+
+<h3>Check with scenarios (principal KRW 100 million)</h3>
+<p>The four paths below were actually drawn from the same model. Numbers are index levels (%) on each observation date.</p>
+<table>
+<tr><th>Path</th><th>6M</th><th>1Y</th><th>1.5Y</th><th>2Y</th><th>2.5Y</th><th>3Y</th><th>Low</th><th>Outcome</th></tr>
+<tr><td>A</td><td><b>106.2</b></td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>Called at 6M: KRW 102.25m</td></tr>
+<tr><td>B</td><td>88.4</td><td>67.3</td><td><b>86.4</b></td><td>–</td><td>–</td><td>–</td><td>–</td><td>Called at 1.5Y (≥85): KRW 106.75m</td></tr>
+<tr><td>C</td><td>86.3</td><td>89.1</td><td>81.7</td><td>79.2</td><td>68.9</td><td>60.6</td><td>57.2</td><td>All barriers missed, no knock-in: KRW 113.5m</td></tr>
+<tr><td>D</td><td>77.0</td><td>67.6</td><td>66.8</td><td>53.2</td><td>44.4</td><td>47.2</td><td>43.3</td><td>Knocked in, final 47.2%: KRW 47.2m (52.8% loss)</td></tr>
+</table>
+<p>Paths C and D both finished below 75%, but whether the index ever fell below 50% during the three years is the difference between KRW 113.5m and KRW 47.2m. The price therefore depends on <b>the whole path, not just the final level</b>, which is why Monte Carlo is needed.</p>
+
+<h2>Step 3. Set up the pricing model</h2>
+<p>The price is the discounted expected cash flow under the risk-neutral measure \(\mathbb Q\). We first solve it with the simplest model, geometric Brownian motion (GBM), and extend it to Heston stochastic volatility in Step 8.</p>
+<div class="eq">$$dS_t=(r-q)\,S_t\,dt+\sigma S_t\,dW_t,\qquad V_0=\mathbb E^{\mathbb Q}\Big[\sum_k e^{-rt_k}\,\text{CF}_{t_k}\Big]$$</div>
+<table>
+<tr><th>Input</th><th>Value</th><th>Meaning</th></tr>
+<tr><td>\(r\)</td><td>2.75%</td><td>KRW risk-free rate (continuous compounding)</td></tr>
+<tr><td>\(q\)</td><td>1.80%</td><td>KOSPI200 dividend yield</td></tr>
+<tr><td>\(\sigma\)</td><td>22%</td><td>Implied volatility</td></tr>
+<tr><td>\(\Delta t\)</td><td>1/252</td><td>One day (knock-in is monitored daily)</td></tr>
+</table>
+<p>The daily discretization uses the exact solution, so it adds no error.</p>
+<div class="eq">$$\ln S_{t+\Delta t}=\ln S_t+\Big(r-q-\tfrac12\sigma^2\Big)\Delta t+\sigma\sqrt{\Delta t}\,Z,\qquad Z\sim N(0,1)$$</div>
+<p>Discount factors \(e^{-rt_k}\): 0.98634 (6M), 0.97287 (1Y), 0.95959 (1.5Y), 0.94649 (2Y), 0.93356 (2.5Y), 0.92081 (3Y).</p>
+
+<h2>Step 4. Hand check: probability of a 6-month call</h2>
+<p>The first date depends only on whether \(S_{0.5}\ge 90\), not on the path, so it has a closed form. This is the benchmark for checking that the simulation is coded correctly.</p>
+<div class="eq">$$P\big(S_{0.5}\ge 0.9S_0\big)=N(d_2),\qquad d_2=\frac{\ln(1/0.9)+\big(r-q-\tfrac12\sigma^2\big)\cdot0.5}{\sigma\sqrt{0.5}}$$</div>
+<ol>
+<li>\(\ln(1/0.9)=0.10536\)</li>
+<li>\(r-q-\tfrac12\sigma^2=0.0275-0.018-0.0242=-0.0147\); times 0.5 gives \(-0.00735\)</li>
+<li>Numerator \(=0.10536-0.00735=0.09801\); denominator \(=0.22\times0.70711=0.15556\)</li>
+<li>\(d_2=0.09801/0.15556=0.6300\), \(N(0.6300)=\mathbf{73.57\%}\)</li>
+</ol>
+<p>The Monte Carlo gives <b>73.61%</b>, which agrees within the standard error (about 0.07%p).</p>
+
+<h2>Step 5. The Monte Carlo algorithm</h2>
+<ol>
+<li>Generate \(M=400{,}000\) paths. Half use \(Z\) and the other half \(-Z\) (antithetic variates) to reduce variance.</li>
+<li>Step forward one day at a time for 756 days, updating the index and flagging a knock-in when a live path falls below 50%.</li>
+<li>On days 126, 252, …, 756 (observation dates), redeem every path at or above the barrier and record its cash flow times the discount factor.</li>
+<li>Paths still alive at maturity receive the dummy coupon or \(S_T/S_0\) according to the knock-in flag.</li>
+<li>The average present value over all paths is \(V_0\); the standard deviation divided by \(\sqrt M\) is the standard error.</li>
+</ol>
+<div class="eq">$$\hat V_0=\frac1M\sum_{m=1}^{M}\text{PV}^{(m)},\qquad \text{s.e.}=\frac{\hat s}{\sqrt M}$$</div>
+
+<h2>Step 6. Results: redemption probabilities and fair value</h2>
+<table>
+<tr><th>Redemption</th><th>Payout</th><th>Probability (\(\mathbb Q\))</th><th>Discounted contribution (% of principal)</th></tr>
+<tr><td>6M call</td><td>102.25%</td><td>73.61%</td><td>74.24%</td></tr>
+<tr><td>1Y</td><td>104.50%</td><td>7.47%</td><td>7.60%</td></tr>
+<tr><td>1.5Y</td><td>106.75%</td><td>4.93%</td><td>5.05%</td></tr>
+<tr><td>2Y</td><td>109.00%</td><td>2.08%</td><td>2.14%</td></tr>
+<tr><td>2.5Y</td><td>111.25%</td><td>2.08%</td><td>2.16%</td></tr>
+<tr><td>3Y at maturity (≥75)</td><td>113.50%</td><td>1.67%</td><td>1.75%</td></tr>
+<tr><td>3Y no knock-in (dummy coupon)</td><td>113.50%</td><td>3.87%</td><td>4.05%</td></tr>
+<tr><td>3Y knock-in loss</td><td>49.0% on average</td><td>4.28%</td><td>1.93%</td></tr>
+<tr><th>Total</th><th></th><th>100%</th><th>98.92% (s.e. 0.02%p)</th></tr>
+</table>
+<ul>
+<li><b>The fair value is 98.92% of principal.</b> The investor pays 100 for something worth 98.92 in theory, so about 1.08% covers the issuer's margin, hedging costs and credit risk.</li>
+<li>The expected holding period is <b>0.91 years</b>. 81% of notes are called within a year, so this "3-year product" usually ends early.</li>
+<li>The knock-in probability is 4.43% and the probability of a capital loss is 4.28%. When a loss occurs the investor loses about half the principal (about 51%) on average: a <b>"small probability × large loss"</b> profile.</li>
+</ul>
+
+<h2>Step 7. Greeks: sensitivities needed for hedging</h2>
+<p>Computed by central differences with common random numbers (CRN), moving the initial level by ±1% and volatility by ±1%p.</p>
+<div class="eq">$$\Delta\approx\frac{V(1.01S_0)-V(0.99S_0)}{0.02S_0},\qquad \Gamma\approx\frac{V(1.01S_0)-2V(S_0)+V(0.99S_0)}{(0.01S_0)^2},\qquad \mathcal V\approx\frac{V(\sigma+1\%p)-V(\sigma-1\%p)}{2}$$</div>
+<table>
+<tr><th>Greek</th><th>Value</th><th>Interpretation (KRW 10bn issue)</th></tr>
+<tr><td>Delta \(\Delta\)</td><td>0.194</td><td>A 1% index rise lifts the note's value by about 0.19%. The issuer hedges by holding about KRW 1.94bn of KOSPI200</td></tr>
+<tr><td>Gamma \(\Gamma\)</td><td>−2.47</td><td>Negative: the larger the index moves, the more often the hedge must be rebalanced</td></tr>
+<tr><td>Vega \(\mathcal V\)</td><td>−0.44%p per 1%p vol</td><td>Higher volatility lowers the note's value (the investor is short volatility)</td></tr>
+</table>
+<p>The negative vega is the key point. An ELS investor has effectively <b>sold a put option</b>, so rising volatility in a nervous market hurts. The high coupon is the reward for carrying that risk.</p>
+
+<h2>Step 8. Extend to Heston stochastic volatility</h2>
+<p>Real markets are asymmetric: volatility rises when prices fall (negative correlation). GBM cannot capture this, so it understates knock-in risk.</p>
+<div class="eq">$$dS_t=(r-q)S_t\,dt+\sqrt{v_t}\,S_t\,dW^1_t,\qquad dv_t=\kappa(\theta-v_t)\,dt+\xi\sqrt{v_t}\,dW^2_t,\qquad d\langle W^1,W^2\rangle_t=\rho\,dt$$</div>
+<p>Inputs: \(v_0=0.0484\) (22% vol), \(\kappa=2.0\), \(\theta=0.05\), \(\xi=0.5\), \(\rho=-0.65\). A full-truncation Euler scheme keeps the variance from going negative.</p>
+<table>
+<tr><th>Item</th><th>GBM</th><th>Heston</th><th>Difference</th></tr>
+<tr><td>Fair value</td><td>98.92%</td><td>98.03%</td><td>−0.89%p</td></tr>
+<tr><td>6M call probability</td><td>73.6%</td><td>78.0%</td><td>+4.4%p</td></tr>
+<tr><td>Knock-in probability</td><td>4.43%</td><td>5.95%</td><td>+1.52%p</td></tr>
+<tr><td>Capital-loss probability</td><td>4.28%</td><td>5.42%</td><td>+1.14%p</td></tr>
+</table>
+<p>Under Heston, early calls become more likely, but volatility jumps in sell-offs and tail losses grow too. The net effect is a value 0.89%p lower. For the same product, <b>the choice of model alone can nearly double the estimated margin</b> (1.08% → 1.97%).</p>
+
+<h2>Step 9. Knock-in barrier sensitivity</h2>
+<table>
+<tr><th>Knock-in barrier</th><th>Fair value</th><th>Knock-in probability</th><th>Capital-loss probability</th></tr>
+<tr><td>45%</td><td>99.81%</td><td>2.63%</td><td>2.60%</td></tr>
+<tr><td><b>50% (base)</b></td><td><b>98.91%</b></td><td><b>4.45%</b></td><td><b>4.30%</b></td></tr>
+<tr><td>55%</td><td>98.03%</td><td>6.67%</td><td>6.11%</td></tr>
+<tr><td>60%</td><td>97.40%</td><td>9.14%</td><td>7.52%</td></tr>
+</table>
+<p>Lowering the knock-in barrier by 5%p raises the value by about 0.9%p. To keep the same margin the issuer must cut the coupon, so the investor's choice is between "low knock-in + low coupon" and "high knock-in + high coupon".</p>
+<p class="small">(Step 9 uses 200,000 paths with different random numbers, so it can differ slightly from Step 6 in the second decimal.)</p>
+
+<h2>Step 10. Real-time pricing with a neural surrogate</h2>
+<p>One Monte Carlo run (400,000 paths) takes about 3.8 seconds. That is too slow for revaluing thousands of notes every day or for designing terms interactively, so we approximate the price with a neural network trained on Monte Carlo results.</p>
+<ol>
+<li><b>Input space</b>: \(\vartheta=(\sigma,r,q,\mathrm{KI},c)\) with \(\sigma\in[15\%,35\%]\), \(r\in[1\%,4\%]\), \(q\in[0.5\%,3\%]\), \(\mathrm{KI}\in[40\%,60\%]\), \(c\in[1.5\%,3.5\%]\)</li>
+<li><b>Training data</b>: 1,200 random combinations, each priced with a 20,000-path Monte Carlo (about 3 minutes to generate); 1,000 for training, 200 for validation.</li>
+<li><b>Model</b>: a multilayer network with hidden layers 64-64 and tanh activation, trained on mean squared error.</li>
+</ol>
+<div class="eq">$$\min_\eta\ \frac1n\sum_{i=1}^{n}\Big(\mathcal N_\eta(\vartheta_i)-\hat V_0(\vartheta_i)\Big)^2$$</div>
+<table>
+<tr><th>Item</th><th>Result</th></tr>
+<tr><td>Evaluation time</td><td>0.2 ms (about 19,000× faster than the 3.8 s Monte Carlo)</td></tr>
+<tr><td>Price at base inputs</td><td>Network 98.94% vs Monte Carlo 98.92%</td></tr>
+<tr><td>Validation RMSE</td><td>0.50%p (Monte Carlo noise in the training labels is about 0.13%p)</td></tr>
+<tr><td>Validation maximum error</td><td>2.4%p (at the edge of the input range)</td></tr>
+<tr><td>Vega (network derivative)</td><td>−0.44%p per 1%p vol (matches Monte Carlo)</td></tr>
+</table>
+<p>The network is a smooth function, so Greeks come straight from its derivatives without noise. The error in this example (RMSE 0.50%p) is, however, larger than what practice usually tolerates (around 0.1%p). In production we would use tens of thousands of training samples and keep a safeguard that re-checks with Monte Carlo near the edges of the range.</p>
+
+<h2>Step 11. The investor's view: loss probability under real-world odds</h2>
+<p>Prices are computed under the risk-neutral measure \(\mathbb Q\), but the investor's question, "how likely am I to actually lose money?", belongs to the real-world measure \(\mathbb P\). We re-ran the simulation with an expected return \(\mu=6.5\%\) (risk-free rate plus a risk premium of about 3.75%p).</p>
+<div class="eq">$$\mathrm{PL}=\mathbb P\big(m_T\lt\mathrm{KI},\ \text{not called before maturity}\big),\qquad \mathrm{CL}=\mathbb E^{\mathbb P}\Big[1-\tfrac{S_T}{S_0}\,\Big|\,\text{loss}\Big]$$</div>
+<table>
+<tr><th>Item</th><th>GBM</th><th>Heston</th></tr>
+<tr><td>Probability of a call within 1 year</td><td>84.8%</td><td>86.9%</td></tr>
+<tr><td>Capital-loss probability PL</td><td>2.45%</td><td>4.02%</td></tr>
+<tr><td>Average loss given a loss CL</td><td>49.5%</td><td>52.1%</td></tr>
+<tr><td>Expected holding period</td><td>0.82 years</td><td>–</td></tr>
+</table>
+<p>It is tempting to tell investors only "a 2–4% chance of loss". A sound suitability assessment also needs to say that a loss means losing <b>roughly half the principal</b>, and that the probability can nearly double depending on the model.</p>
+
+<h2>Summary</h2>
+<ol>
+<li><b>Structure</b>: a step-down ELS combines "digital calls (early redemption) + a short knock-in put".</li>
+<li><b>Verification</b>: the first-date probability is checked against the closed form \(N(d_2)\) to catch simulation errors.</li>
+<li><b>Price</b>: fair value 98.92%, about 1.1% for the issuer; 98.03% under Heston.</li>
+<li><b>Risk</b>: a short-volatility product with negative vega, and its tail risk is model-sensitive.</li>
+<li><b>AI</b>: a neural surrogate speeds pricing up by orders of magnitude, paired with error validation and Monte Carlo re-checks.</li>
+<li><b>Investor protection</b>: report the loss probability and the size of the loss together, under real-world odds.</li>
+</ol>
+{% endraw %}
