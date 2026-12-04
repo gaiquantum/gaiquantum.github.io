@@ -16,7 +16,7 @@
       {%- for p in posts -%}
       {%- assign pt = p[title_key] | default: p.title -%}
       {%- assign sk = 'summary_' | append: lang -%}
-      {%- if lang == 'ko' -%}{%- assign href = p.url | relative_url -%}{%- else -%}{%- capture href -%}https://gaiquantum-github-io.translate.goog{{ p.url }}?_x_tr_sl=ko&amp;_x_tr_tl={{ lang }}&amp;_x_tr_hl={{ lang }}{%- endcapture -%}{%- endif -%}
+      {%- if lang == 'ko' -%}{%- assign href = p.url | relative_url -%}{%- else -%}{%- capture href -%}{{ p.url | relative_url }}?lang={{ lang }}{%- endcapture -%}{%- endif -%}
       <a class="card report" href="{{ href }}" data-item data-cat="{{ p.tag }}">
         <div class="report__date"><b>{{ p.date | date: "%m.%d" }}</b><span>{{ p.date | date: "%Y" }}</span></div>
         <div>

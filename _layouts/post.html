@@ -3,6 +3,19 @@ layout: default
 ---
 {%- include lang.html -%}
 {%- if page.categories contains 'weekly' -%}{%- assign back_url = '/weekly.html' -%}{%- assign back_label = T.nav.weekly -%}{%- else -%}{%- assign back_url = '/board.html' -%}{%- assign back_label = T.nav.board -%}{%- endif -%}
+{%- comment -%} 외국어로 들어온 경우(?lang=en|ja|fr): 번역 제목·요약 안내를 보이고 메뉴를 해당 언어로 바꿈 {%- endcomment -%}
+{%- for l in site.data.i18n.langs -%}{%- if l.code != 'ko' -%}
+{%- assign TT = site.data.i18n[l.code] -%}{%- assign tk = 'title_' | append: l.code -%}{%- assign sk = 'summary_' | append: l.code -%}
+<div class="container mt-wrap" data-lang="{{ l.code }}" hidden><aside class="mt-banner" lang="{{ l.code }}">
+  {%- if page[sk] -%}<p class="mt-banner__sum">{{ page[sk] }}</p>{%- endif -%}
+  <p class="mt-banner__note">🌐 {{ TT.post_note }}</p>
+</aside></div>
+{%- endif -%}{%- endfor -%}
+<script type="application/json" id="post-i18n">{
+{%- for l in site.data.i18n.langs -%}{%- assign TT = site.data.i18n[l.code] -%}{%- assign tk = 'title_' | append: l.code -%}
+"{{ l.code }}":{"prefix":{{ l.prefix | jsonify }},"title":{{ page[tk] | default: page.title | jsonify }},"back":{% if page.categories contains 'weekly' %}{{ TT.nav.weekly | append: ' ' | append: TT.list | jsonify }}{% else %}{{ TT.nav.board | append: ' ' | append: TT.list | jsonify }}{% endif %},"nav":[{%- for item in site.data.nav -%}{{ TT.nav[item.key] | jsonify }}{% unless forloop.last %},{% endunless %}{%- endfor -%}]}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}}</script>
+
 <article class="container post">
   <div class="post__meta">
     <a class="post__back" href="{{ back_url | relative_url }}">← {{ back_label }} {{ T.list }}</a>
@@ -14,3 +27,18 @@ layout: default
   {{ content }}
   </div>
 </article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('#site-nav a').forEach(function (a, i) { fix(a); if (D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('.footer__nav a').forEach(function (a, i) { fix(a); if (D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>

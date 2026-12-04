@@ -131,7 +131,8 @@ en:
       - { t: "AI signals", d: "Stock rankings, factor performance, regime signals" }
       - { t: "Risk dashboard", d: "Volatility, VaR/ES, credit spreads" }
       - { t: "Research notes", d: "This week's methods and artifacts" }
-  mt_note: "Board and weekly posts are written in Korean. Titles are shown in English, and each link opens an automatic Google translation of the post."
+  mt_note: "Board and weekly posts are written in Korean. Titles are shown in English; each post opens with an English title and summary above the Korean text."
+  post_note: "The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate)."
   mt_original: "Korean original"
 
 ja:
@@ -195,7 +196,8 @@ ja:
       - { t: "AIシグナル", d: "銘柄ランキング・ファクター成果・局面シグナル" }
       - { t: "リスクダッシュボード", d: "ボラティリティ・VaR/ES・信用スプレッド" }
       - { t: "リサーチノート", d: "今週の方法論・アーティファクト" }
-  mt_note: "掲示板と週間レポートの記事は韓国語で作成しています。タイトルは日本語で表示し、各リンクはGoogle自動翻訳で記事を開きます。"
+  mt_note: "掲示板と週間レポートの記事は韓国語で作成しています。タイトルは日本語で表示し、記事を開くと韓国語本文の上に日本語のタイトルと要約を表示します。"
+  post_note: "以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。"
   mt_original: "韓国語原文"
 
 fr:
@@ -259,5 +261,6 @@ fr:
       - { t: "Signaux IA", d: "Classements de titres, performance des facteurs, signaux de régime" }
       - { t: "Tableau de bord des risques", d: "Volatilité, VaR/ES, spreads de crédit" }
       - { t: "Notes de recherche", d: "Méthodes et artefacts de la semaine" }
-  mt_note: "Les articles des rubriques Actualités et Rapports sont rédigés en coréen. Les titres sont affichés en français et chaque lien ouvre une traduction automatique Google de l’article."
+  mt_note: "Les articles des rubriques Actualités et Rapports sont rédigés en coréen. Les titres sont affichés en français ; chaque article s’ouvre avec un titre et un résumé en français au-dessus du texte coréen."
+  post_note: "Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire)."
   mt_original: "original coréen"

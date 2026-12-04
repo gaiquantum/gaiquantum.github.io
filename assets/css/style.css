@@ -579,3 +579,11 @@ html[lang="en"] .hero__lead, html[lang="fr"] .hero__lead { font-weight: 700 !imp
 @media (max-width: 520px) { .area__model { margin-left: 0; } }
 .prose .small { font-size: .85rem; color: var(--ink-2); }
 .post__meta .post__back + .post__back { margin-left: auto; }
+
+/* 외국어로 연 게시글: 번역 제목·요약 안내 */
+.mt-wrap { max-width: 860px; margin-top: 28px; margin-bottom: -8px; }
+.mt-banner { background: var(--gold-50); border: 1px solid var(--gold-300); border-left: 4px solid var(--gold-400); border-radius: 10px; padding: 16px 20px; }
+.mt-banner__title { font-weight: 800; font-size: 1.08rem; color: var(--navy-900); }
+.mt-banner__sum { margin: 8px 0 0; color: var(--ink-2); }
+.mt-banner__sum + .mt-banner__note { margin-top: 10px; }
+.mt-banner__note { margin: 0; font-size: .88rem; color: var(--muted); }
