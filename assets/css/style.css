@@ -587,3 +587,4 @@ html[lang="en"] .hero__lead, html[lang="fr"] .hero__lead { font-weight: 700 !imp
 .mt-banner__sum { margin: 8px 0 0; color: var(--ink-2); }
 .mt-banner__sum + .mt-banner__note { margin-top: 10px; }
 .mt-banner__note { margin: 0; font-size: .88rem; color: var(--muted); }
+.post__meta .orig { font-size: .82rem; color: var(--gold-700); text-decoration: underline; }

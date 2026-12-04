@@ -18,10 +18,11 @@ layout: default
 
 <article class="container post">
   <div class="post__meta">
-    <a class="post__back" href="{{ back_url | relative_url }}">← {{ back_label }} {{ T.list }}</a>
+    <a class="post__back" href="{{ lp }}{{ back_url }}">← {{ back_label }} {{ T.list }}</a>
     <span>{{ page.date | date: "%Y.%m.%d" }}</span>
     {% if page.author %}<span>{{ page.author }}</span>{% endif %}
-    {% if page.tag %}<span class="badge">{{ page.tag }}</span>{% endif %}
+    {% if page.tag %}<span class="badge">{{ T.tags[page.tag] | default: page.tag }}</span>{% endif %}
+    {% if lang != 'ko' %}<a class="orig" href="{{ page.ko_url }}" lang="ko">{{ T.mt_original }}</a>{% endif %}
   </div>
   <div class="prose">
   {{ content }}

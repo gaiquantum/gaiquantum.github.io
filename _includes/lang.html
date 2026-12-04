@@ -8,5 +8,7 @@
 {%- assign D_org = site.data.organization -%}{%- if L.organization -%}{%- assign D_org = L.organization -%}{%- endif -%}
 {%- assign D_packages = site.data.packages -%}{%- if L.packages -%}{%- assign D_packages = L.packages -%}{%- endif -%}
 {%- assign title_key = 'title_' | append: lang -%}
+{%- comment -%} 번역된 글 페이지 목록 (/en/posts/… 형태, .html 유무와 무관하게 비교) {%- endcomment -%}
+{%- assign TRP = site.pages | map: 'url' | join: '|' | prepend: '|' | append: '|' | replace: '.html|', '|' -%}
 {%- assign purl = page.url -%}{%- assign _last = purl | slice: -1 -%}
 {%- unless _last == '/' or purl contains '.html' -%}{%- assign purl = purl | append: '.html' -%}{%- endunless -%}

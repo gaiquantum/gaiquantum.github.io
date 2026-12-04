@@ -16,7 +16,7 @@
       {%- for p in posts -%}
       {%- assign pt = p[title_key] | default: p.title -%}
       {%- assign sk = 'summary_' | append: lang -%}
-      {%- if lang == 'ko' -%}{%- assign href = p.url | relative_url -%}{%- else -%}{%- capture href -%}{{ p.url | relative_url }}?lang={{ lang }}{%- endcapture -%}{%- endif -%}
+      {%- capture href -%}{% include post-href.html p=p %}{%- endcapture -%}
       <a class="card report" href="{{ href }}" data-item data-cat="{{ p.tag }}">
         <div class="report__date"><b>{{ p.date | date: "%m.%d" }}</b><span>{{ p.date | date: "%Y" }}</span></div>
         <div>

@@ -11,8 +11,11 @@
     </a>
     <nav class="langs" aria-label="{{ T.lang_label }}">
       {%- for l in site.data.i18n.langs -%}
-        {%- if is_post and l.code != 'ko' -%}
-          {%- capture href -%}{{ purl }}?lang={{ l.code }}{%- endcapture -%}
+        {%- if is_post and l.code == 'ko' -%}
+          {%- capture href -%}{{ base_url }}{%- endcapture -%}
+        {%- elsif is_post -%}
+          {%- assign _tu = l.prefix | append: base_url -%}{%- assign _tk = _tu | replace: '.html', '' | prepend: '|' | append: '|' -%}
+          {%- if TRP contains _tk -%}{%- capture href -%}{{ _tu }}{%- endcapture -%}{%- else -%}{%- capture href -%}{{ base_url }}?lang={{ l.code }}{%- endcapture -%}{%- endif -%}
         {%- elsif purl == '/404.html' -%}
           {%- capture href -%}{{ l.prefix }}/{%- endcapture -%}
         {%- else -%}

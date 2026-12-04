@@ -1,1 +1,2 @@
-{%- if lang == 'ko' -%}{{ include.p.url | relative_url }}{%- else -%}{{ include.p.url | relative_url }}?lang={{ lang }}{%- endif -%}
+{%- comment -%} 글 링크: 번역 페이지(/en/posts/…)가 있으면 그쪽, 없으면 원문 + ?lang= {%- endcomment -%}
+{%- if lang == 'ko' -%}{{ include.p.url | relative_url }}{%- else -%}{%- assign _tu = lp | append: include.p.url -%}{%- assign _tk = _tu | replace: '.html', '' | prepend: '|' | append: '|' -%}{%- if TRP contains _tk -%}{{ _tu | relative_url }}{%- else -%}{{ include.p.url | relative_url }}?lang={{ lang }}{%- endif -%}{%- endif -%}

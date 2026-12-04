@@ -22,7 +22,7 @@
         <tr data-item data-cat="{{ p.tag }}">
           <td class="c-no">{{ n | minus: forloop.index0 }}</td>
           <td class="c-cat">{{ T.tags[p.tag] | default: p.tag }}</td>
-          <td>{% if lang == 'ko' %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% else %}<a href="{{ p.url | relative_url }}?lang={{ lang }}" lang="{% if p[title_key] %}{{ lang }}{% else %}ko{% endif %}">{{ pt }}</a><a class="orig" href="{{ p.url | relative_url }}" lang="ko">{{ T.mt_original }}</a>{% endif %}<span hidden>{{ p.title }} {{ p.excerpt | strip_html | truncate: 160 }}</span></td>
+          <td>{% if lang == 'ko' %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% else %}<a href="{% include post-href.html p=p %}" lang="{% if p[title_key] %}{{ lang }}{% else %}ko{% endif %}">{{ pt }}</a><a class="orig" href="{{ p.url | relative_url }}" lang="ko">{{ T.mt_original }}</a>{% endif %}<span hidden>{{ p.title }} {{ p.excerpt | strip_html | truncate: 160 }}</span></td>
           <td class="c-date">{{ p.date | date: "%Y.%m.%d" }}</td>
         </tr>
         {%- endfor -%}
