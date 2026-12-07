@@ -52,5 +52,7 @@
         <li>{{ B.note_tool }}</li>
       </ul>
     </div>
+    {%- capture admlbl -%}{% case lang %}{% when 'en' %}Admin{% when 'ja' %}管理{% when 'fr' %}Gestion{% else %}관리{% endcase %}{%- endcapture %}
+    <p class="lib-admin"><a href="{{ '/admin.html' | relative_url }}" rel="nofollow">{{ admlbl }}</a></p>
   </div>
 </section>

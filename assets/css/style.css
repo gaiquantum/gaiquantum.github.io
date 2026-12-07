@@ -628,3 +628,7 @@ html[lang="en"] .hero__lead, html[lang="fr"] .hero__lead { font-weight: 700 !imp
 .adm-msg { margin: 12px 0 0; min-height: 1.2em; font-size: .93rem; }
 .adm-msg--ok { color: #1E6B35; }
 .adm-msg--err { color: #B3261E; }
+
+.lib-admin{text-align:right;margin:18px 0 0;font-size:.72rem}
+.lib-admin a{color:var(--muted,#999);opacity:.55;text-decoration:none}
+.lib-admin a:hover{opacity:1;text-decoration:underline}
