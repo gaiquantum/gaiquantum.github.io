@@ -1,0 +1,52 @@
+<section class="section">
+  <div class="container adm">
+    <div id="adm-login" class="adm-card">
+      <h2>관리자 로그인</h2>
+      <p>자료실 관리 권한이 있는 <b>GitHub 토큰</b>을 입력하세요. 토큰은 이 브라우저에만 보관되며 사이트·저장소 어디에도 저장되지 않습니다.</p>
+      <form id="adm-login-form" autocomplete="off">
+        <label class="adm-field"><span>GitHub 토큰</span><input id="adm-token" type="password" placeholder="github_pat_…" required></label>
+        <label class="adm-check"><input id="adm-remember" type="checkbox"> 이 기기에서 로그인 유지 (공용 PC에서는 체크하지 마세요)</label>
+        <button class="btn btn--gold" type="submit">로그인</button>
+        <p id="adm-login-msg" class="adm-msg" role="status"></p>
+      </form>
+    </div>
+
+    <div id="adm-main" hidden>
+      <div class="adm-card">
+        <div class="adm-head"><h2>새 자료 올리기</h2><button id="adm-logout" type="button" class="btn btn--sm">로그아웃</button></div>
+        <form id="adm-form">
+          <label class="adm-field"><span>파일 (최대 50MB)</span><input id="adm-file" type="file" required></label>
+          <fieldset class="adm-field">
+            <legend>공개 방식</legend>
+            <label class="adm-check"><input type="radio" name="adm-acc" value="public" checked> 🔓 전체 공개 — 누구나 내려받기</label>
+            <label class="adm-check"><input type="radio" name="adm-acc" value="password"> 🔒 비밀번호 필요 — 브라우저에서 AES-256 암호 zip으로 만들어 올림</label>
+          </fieldset>
+          <div id="adm-pwbox" class="adm-pw" hidden>
+            <label class="adm-field"><span>비밀번호 (8자 이상)</span><input id="adm-pw" type="password" autocomplete="new-password"></label>
+            <label class="adm-field"><span>비밀번호 확인</span><input id="adm-pw2" type="password" autocomplete="new-password"></label>
+            <p class="muted small">비밀번호는 어디에도 저장되지 않습니다. 따로 보관해 두고 허용한 분에게만 알려 주세요.</p>
+          </div>
+          <label class="adm-field"><span>제목 (한국어, 필수)</span><input id="adm-t-ko" type="text" maxlength="120"></label>
+          <label class="adm-field"><span>설명 (한국어, 선택)</span><input id="adm-d-ko" type="text" maxlength="200"></label>
+          <details class="adm-more">
+            <summary>영어·일본어·프랑스어 제목/설명 (선택, 비워 두면 한국어로 표시)</summary>
+            <label class="adm-field"><span>English title</span><input id="adm-t-en" type="text" maxlength="120"></label>
+            <label class="adm-field"><span>English description</span><input id="adm-d-en" type="text" maxlength="200"></label>
+            <label class="adm-field"><span>日本語タイトル</span><input id="adm-t-ja" type="text" maxlength="120"></label>
+            <label class="adm-field"><span>日本語の説明</span><input id="adm-d-ja" type="text" maxlength="200"></label>
+            <label class="adm-field"><span>Titre (français)</span><input id="adm-t-fr" type="text" maxlength="120"></label>
+            <label class="adm-field"><span>Description (français)</span><input id="adm-d-fr" type="text" maxlength="200"></label>
+          </details>
+          <button id="adm-submit" class="btn btn--gold" type="submit">올리기</button>
+          <p id="adm-status" class="adm-msg" role="status"></p>
+        </form>
+      </div>
+      <div class="adm-card">
+        <div class="adm-head"><h2>등록된 자료</h2><a class="btn btn--sm" href="{{ lp }}/library.html">자료실 보기 →</a></div>
+        <div id="adm-list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script defer src="{{ '/assets/vendor/zip-2.25.0.min.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/admin.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

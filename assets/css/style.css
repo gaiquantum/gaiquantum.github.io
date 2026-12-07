@@ -611,3 +611,20 @@ html[lang="en"] .hero__lead, html[lang="fr"] .hero__lead { font-weight: 700 !imp
 }
 .lib tr[hidden] { display: none !important; }
 @media (max-width: 640px) { .lib td.c-cat { display: block !important; } }
+
+/* 자료실 관리자 */
+.adm { max-width: 860px; }
+.adm-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; margin-bottom: 22px; }
+.adm-card h2 { margin: 0 0 12px; font-size: 1.2rem; }
+.adm-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.adm-head h2 { margin: 0; }
+.adm-field { display: block; margin: 0 0 14px; border: 0; padding: 0; }
+.adm-field > span, .adm-field > legend { display: block; font-size: .88rem; color: var(--muted); margin-bottom: 5px; }
+.adm-field input[type=text], .adm-field input[type=password], .adm-field input[type=file] { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: var(--ivory); color: var(--ink); box-sizing: border-box; }
+.adm-check { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; font-size: .95rem; }
+.adm-pw { padding: 12px 14px; background: var(--gold-50); border-radius: 10px; margin-bottom: 14px; }
+.adm-more { margin: 4px 0 16px; }
+.adm-more summary { cursor: pointer; color: var(--gold-700); margin-bottom: 10px; }
+.adm-msg { margin: 12px 0 0; min-height: 1.2em; font-size: .93rem; }
+.adm-msg--ok { color: #1E6B35; }
+.adm-msg--err { color: #B3261E; }
