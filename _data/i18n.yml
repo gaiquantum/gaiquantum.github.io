@@ -37,6 +37,7 @@ ko:
     systems: "패키지 & 시스템"
     board: "게시판"
     weekly: "주간 리포팅"
+    library: "자료실"
   tags: { "핫뉴스": "핫뉴스", "거시변수": "거시변수", "마켓데이터": "마켓데이터", "지식·학술": "지식·학술", "공지사항": "공지사항", "주간 리포트": "주간 리포트", "안내": "안내" }
   status: { "운영": "운영", "개발 중": "개발 중", "계획": "계획" }
   nm:
@@ -69,7 +70,20 @@ ko:
       - { t: "AI 시그널", d: "종목 랭킹·팩터 성과·국면 신호" }
       - { t: "리스크 대시보드", d: "변동성·VaR/ES·신용 스프레드" }
       - { t: "연구 노트", d: "이번 주 방법론·아티팩트" }
-
+  lib:
+    all: "전체"
+    public: "전체 공개"
+    password: "비밀번호 필요"
+    download: "내려받기"
+    related: "관련 페이지"
+    date: "등록일"
+    size: "크기"
+    empty: "등록된 자료가 없습니다."
+    note_title: "이용 안내"
+    note_public: "<b>전체 공개</b> 자료는 누구나 바로 내려받을 수 있습니다."
+    note_password: "<b>비밀번호 필요</b> 자료는 AES-256으로 암호화된 zip입니다. 연구센터가 허용한 분께만 비밀번호를 따로 알려 드립니다. 이용을 원하시면 연구센터로 문의해 주세요."
+    note_tool: "암호 zip은 <b>7-Zip</b>·<b>반디집</b>(맥은 <b>Keka</b>)으로 여세요. 윈도우 기본 압축 해제와 일부 알집 버전은 AES 암호를 지원하지 않습니다."
+    contact: "문의"
 en:
   name: "Global AIQUANTUM Financial Research Center"
   focus: "Financial Engineering · Risk Measurement · Asset Allocation · Asset Management"
@@ -99,6 +113,7 @@ en:
     systems: "Packages & Systems"
     board: "Board"
     weekly: "Weekly Reports"
+    library: "Library"
   tags: { "핫뉴스": "Hot News", "거시변수": "Macro", "마켓데이터": "Market Data", "지식·학술": "Knowledge", "공지사항": "Notice", "주간 리포트": "Weekly Report", "안내": "Guide" }
   status: { "운영": "Live", "개발 중": "In development", "계획": "Planned" }
   nm:
@@ -134,7 +149,20 @@ en:
   mt_note: "Board and weekly posts are originally written in Korean and published here in English translation. Each post also links to its Korean original."
   post_note: "The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate)."
   mt_original: "Korean original"
-
+  lib:
+    all: "All"
+    public: "Open to all"
+    password: "Password required"
+    download: "Download"
+    related: "Related page"
+    date: "Date"
+    size: "Size"
+    empty: "No files yet."
+    note_title: "How it works"
+    note_public: "Files marked <b>Open to all</b> can be downloaded by anyone."
+    note_password: "Files marked <b>Password required</b> are AES-256 encrypted zips. The Research Center gives the password only to people it has approved. Please contact the Research Center to request access."
+    note_tool: "Open encrypted zips with <b>7-Zip</b> or <b>Bandizip</b> (<b>Keka</b> on Mac). Windows' built-in extractor cannot open AES-encrypted zips."
+    contact: "Contact"
 ja:
   name: "グローバルAIQUANTUM金融研究センター"
   focus: "金融工学 · リスク計測 · 資産配分 · 資産運用"
@@ -164,6 +192,7 @@ ja:
     systems: "パッケージ＆システム"
     board: "掲示板"
     weekly: "週間レポート"
+    library: "資料室"
   tags: { "핫뉴스": "ホットニュース", "거시변수": "マクロ指標", "마켓데이터": "マーケットデータ", "지식·학술": "知識・学術", "공지사항": "お知らせ", "주간 리포트": "週間レポート", "안내": "案内" }
   status: { "운영": "運用中", "개발 중": "開発中", "계획": "計画" }
   nm:
@@ -199,7 +228,20 @@ ja:
   mt_note: "掲示板と週間レポートの記事は韓国語で作成し、日本語訳を掲載しています。各記事から韓国語の原文も確認できます。"
   post_note: "以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。"
   mt_original: "韓国語原文"
-
+  lib:
+    all: "すべて"
+    public: "一般公開"
+    password: "パスワード必要"
+    download: "ダウンロード"
+    related: "関連ページ"
+    date: "登録日"
+    size: "サイズ"
+    empty: "登録された資料はありません。"
+    note_title: "ご利用案内"
+    note_public: "<b>一般公開</b>の資料は、どなたでもすぐにダウンロードできます。"
+    note_password: "<b>パスワード必要</b>の資料はAES-256で暗号化されたzipです。パスワードは研究センターが許可した方にのみ個別にお知らせします。ご希望の方は研究センターまでお問い合わせください。"
+    note_tool: "暗号化zipは<b>7-Zip</b>・<b>Bandizip</b>（Macは<b>Keka</b>）で開いてください。Windows標準の解凍機能ではAES暗号を開けません。"
+    contact: "お問い合わせ"
 fr:
   name: "Centre de recherche financière GLOBAL AIQUANTUM"
   focus: "Ingénierie financière · Mesure des risques · Allocation d’actifs · Gestion d’actifs"
@@ -229,6 +271,7 @@ fr:
     systems: "Outils & systèmes"
     board: "Actualités"
     weekly: "Rapports hebdo"
+    library: "Documents"
   tags: { "핫뉴스": "À la une", "거시변수": "Macro", "마켓데이터": "Données de marché", "지식·학술": "Savoir", "공지사항": "Annonce", "주간 리포트": "Rapport hebdo", "안내": "Guide" }
   status: { "운영": "En service", "개발 중": "En développement", "계획": "Prévu" }
   nm:
@@ -264,3 +307,17 @@ fr:
   mt_note: "Les articles des rubriques Actualités et Rapports sont rédigés en coréen et publiés ici en traduction française. Chaque article renvoie aussi à l’original coréen."
   post_note: "Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire)."
   mt_original: "original coréen"
+  lib:
+    all: "Tous"
+    public: "Accès libre"
+    password: "Mot de passe requis"
+    download: "Télécharger"
+    related: "Page associée"
+    date: "Date"
+    size: "Taille"
+    empty: "Aucun fichier pour le moment."
+    note_title: "Mode d’emploi"
+    note_public: "Les fichiers en <b>accès libre</b> peuvent être téléchargés par tous."
+    note_password: "Les fichiers marqués <b>mot de passe requis</b> sont des archives zip chiffrées en AES-256. Le Centre de recherche ne communique le mot de passe qu’aux personnes autorisées. Contactez le Centre de recherche pour demander un accès."
+    note_tool: "Ouvrez les zip chiffrés avec <b>7-Zip</b> ou <b>Bandizip</b> (<b>Keka</b> sur Mac). L’extracteur intégré de Windows ne prend pas en charge le chiffrement AES."
+    contact: "Contact"

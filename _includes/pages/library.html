@@ -1,0 +1,39 @@
+{%- include lang.html -%}
+{%- assign B = T.lib -%}
+{%- assign items = site.data.library -%}
+<section class="section">
+  <div class="container" data-board data-page-size="10">
+    <div class="board-tools">
+      <div class="tabs" role="group" aria-label="{{ B.all }}">
+        <button type="button" data-filter="all" aria-pressed="true">{{ B.all }}</button>
+        <button type="button" data-filter="public" aria-pressed="false">🔓 {{ B.public }}</button>
+        <button type="button" data-filter="password" aria-pressed="false">🔒 {{ B.password }}</button>
+      </div>
+    </div>
+    <table class="board lib">
+      <thead><tr><th class="c-cat">{{ T.board.cat }}</th><th>{{ T.board.title }}</th><th class="c-date">{{ B.date }}</th><th class="c-dl">{{ B.download }}</th></tr></thead>
+      <tbody>
+        {%- for f in items -%}
+        <tr data-item data-cat="{{ f.access }}">
+          <td class="c-cat"><span class="lib-badge lib-badge--{{ f.access }}">{% if f.access == 'public' %}🔓 {{ B.public }}{% else %}🔒 {{ B.password }}{% endif %}</span></td>
+          <td><strong>{{ f.title[lang] | default: f.title.ko }}</strong>
+            {%- if f.desc %}<br><span class="muted small">{{ f.desc[lang] | default: f.desc.ko }}</span>{% endif -%}
+            {%- if f.related %}<br><a class="small" href="{{ lp }}{{ f.related }}">{{ B.related }} →</a>{% endif -%}
+          </td>
+          <td class="c-date">{{ f.date | date: "%Y.%m.%d" }}</td>
+          <td class="c-dl"><a class="btn btn--gold btn--sm" href="{{ '/downloads/' | append: f.file | relative_url }}" download>⬇ {{ B.download }}</a><br><span class="muted small">zip · {{ f.size }}</span></td>
+        </tr>
+        {%- endfor -%}
+        <tr class="empty-row"{% if items.size > 0 %} hidden{% endif %}><td colspan="4" class="empty">{{ B.empty }}</td></tr>
+      </tbody>
+    </table>
+    <div class="lib-note">
+      <h3>{{ B.note_title }}</h3>
+      <ul>
+        <li>{{ B.note_public }}</li>
+        <li>{{ B.note_password }} <a href="tel:{{ site.director.mobile_tel }}">{{ B.contact }}: {% if lang == 'ko' %}{{ site.director.mobile }}{% else %}+82 10-5838-4938{% endif %}</a></li>
+        <li>{{ B.note_tool }}</li>
+      </ul>
+    </div>
+  </div>
+</section>

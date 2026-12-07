@@ -20,3 +20,6 @@
 - title: "주간 리포팅"
   url: /weekly.html
   key: weekly
+- title: "자료실"
+  url: /library.html
+  key: library

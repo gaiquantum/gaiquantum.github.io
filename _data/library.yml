@@ -1,0 +1,20 @@
+# 자료실 목록 (최신 자료를 위에)
+#   access: public    → 누구나 바로 내려받기
+#   access: password  → AES-256 암호 zip. 비밀번호는 연구센터가 허용한 사람에게만 따로 전달 (저장소·사이트에 절대 기록하지 않음)
+#   file: downloads/ 폴더 안의 파일 이름
+- id: els-model
+  file: els-research-model-2026-12-04.zip
+  size: "0.2MB"
+  date: 2026-12-04
+  access: password
+  related: /models/structured-els.html
+  title: { ko: "스텝다운 ELS 연구모형 — 엑셀·파이썬 자료", en: "Step-down ELS research model — Excel and Python files", ja: "ステップダウンELS研究モデル — Excel・Pythonファイル", fr: "Modèle de recherche ELS step-down — fichiers Excel et Python" }
+  desc: { ko: "분산감소 몬테카를로, 고급모형 6종 비교, 엑셀 수식 검산 통합문서", en: "Variance-reduced Monte Carlo, six-model comparison and formula-checked workbooks", ja: "分散減少モンテカルロ、高度モデル6種の比較、数式で検算できるワークブック", fr: "Monte-Carlo à variance réduite, comparaison de six modèles et classeurs vérifiés par formules" }
+- id: erp-bl
+  file: erp-bl-example-2026-12-04.zip
+  size: "0.1MB"
+  date: 2026-12-04
+  access: password
+  related: /posts/2026-12-04-weekly-ai-erp-black-litterman.html
+  title: { ko: "AI 주식위험프리미엄 → 블랙-리터만 자산배분 예제", en: "AI equity risk premium → Black-Litterman allocation example", ja: "AI株式リスクプレミアム → ブラック・リッターマン資産配分の例題", fr: "Prime de risque actions par IA → exemple d’allocation Black-Litterman" }
+  desc: { ko: "주간 리포트 부속 엑셀·파이썬 코드", en: "Excel and Python code accompanying the weekly report", ja: "週間リポート付属のExcel・Pythonコード", fr: "Code Excel et Python accompagnant le rapport hebdomadaire" }
