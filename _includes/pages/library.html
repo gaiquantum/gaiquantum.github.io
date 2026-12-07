@@ -24,7 +24,24 @@
           <td class="c-dl"><a class="btn btn--gold btn--sm" href="{{ '/downloads/' | append: f.file | relative_url }}" download>⬇ {{ B.download }}</a><br><span class="muted small">zip · {{ f.size }}</span></td>
         </tr>
         {%- endfor -%}
-        <tr class="empty-row"{% if items.size > 0 %} hidden{% endif %}><td colspan="4" class="empty">{{ B.empty }}</td></tr>
+        {%- comment -%} downloads/ 폴더에 직접 올린 파일 중 목록(yml)에 없는 것은 자동 표시. 이름이 _pw.zip 으로 끝나면 비밀번호 자료 {%- endcomment -%}
+        {%- assign listed = items | map: "file" | join: "|" | prepend: "|" | append: "|" -%}
+        {%- assign auto = site.static_files | where_exp: "f", "f.path contains '/downloads/'" | sort: "path" | reverse -%}
+        {%- for f in auto -%}
+          {%- assign key = f.name | prepend: "|" | append: "|" -%}
+          {%- if listed contains key -%}{%- continue -%}{%- endif -%}
+          {%- assign acc = "public" -%}{%- if f.name contains "_pw." -%}{%- assign acc = "password" -%}{%- endif -%}
+          {%- assign d = f.name | slice: 0, 10 -%}{%- assign d4 = d | slice: 4, 1 -%}{%- assign d7 = d | slice: 7, 1 -%}
+          {%- assign shown = f.basename | replace: "_pw", "" | replace: "_", " " -%}
+          {%- if d4 == "-" and d7 == "-" -%}{%- assign shown = shown | slice: 11, 200 | replace: "-", " " -%}{%- endif -%}
+        <tr data-item data-cat="{{ acc }}">
+          <td class="c-cat"><span class="lib-badge lib-badge--{{ acc }}">{% if acc == 'public' %}🔓 {{ B.public }}{% else %}🔒 {{ B.password }}{% endif %}</span></td>
+          <td><strong>{{ shown | default: f.basename }}</strong></td>
+          <td class="c-date">{% if d4 == "-" and d7 == "-" %}{{ d | replace: "-", "." }}{% else %}–{% endif %}</td>
+          <td class="c-dl"><a class="btn btn--gold btn--sm" href="{{ f.path | relative_url }}" download>⬇ {{ B.download }}</a><br><span class="muted small">{{ f.extname | remove: "." }}</span></td>
+        </tr>
+        {%- endfor -%}
+        <tr class="empty-row"{% if items.size > 0 or auto.size > 0 %} hidden{% endif %}><td colspan="4" class="empty">{{ B.empty }}</td></tr>
       </tbody>
     </table>
     <div class="lib-note">
