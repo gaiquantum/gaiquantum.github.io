@@ -68,7 +68,7 @@
         filter = b.getAttribute('data-mfilter');
         root.querySelectorAll('[data-mfilter]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
         items.forEach(function (li) { li.hidden = filter !== 'all' && li.getAttribute('data-cat') !== filter; });
-        q('.mp-empty').hidden = visible().length > 0;
+        q('.mp-none').hidden = !items.length || visible().length > 0;
       });
     });
 
