@@ -1,0 +1,78 @@
+{%- comment -%} 홈 사진 애플릿 — Pixabay 무료 이미지 슬라이드쇼. 사진 목록은 _data/pixabay.yml {%- endcomment -%}
+{%- case lang -%}
+{%- when 'en' -%}{%- assign pa_k = "Market Gallery" -%}{%- assign pa_h = "Markets in pictures" -%}{%- assign pa_l = "Free images from Pixabay that capture the themes of our research." -%}{%- assign pa_prev = "Previous photo" -%}{%- assign pa_next = "Next photo" -%}{%- assign pa_pause = "Pause" -%}{%- assign pa_play = "Play" -%}{%- assign pa_photo = "Photo" -%}{%- assign pa_lic = "Free for use under the Pixabay Content License" -%}{%- assign pa_go = "Go to photo" -%}
+{%- when 'ja' -%}{%- assign pa_k = "Market Gallery" -%}{%- assign pa_h = "写真で見るマーケット" -%}{%- assign pa_l = "当センターの研究テーマを表すPixabayの無料画像です。" -%}{%- assign pa_prev = "前の写真" -%}{%- assign pa_next = "次の写真" -%}{%- assign pa_pause = "一時停止" -%}{%- assign pa_play = "再生" -%}{%- assign pa_photo = "写真" -%}{%- assign pa_lic = "Pixabayコンテンツライセンスに基づく無料画像" -%}{%- assign pa_go = "写真へ移動" -%}
+{%- when 'fr' -%}{%- assign pa_k = "Market Gallery" -%}{%- assign pa_h = "Les marchés en images" -%}{%- assign pa_l = "Des images libres de Pixabay qui illustrent nos thèmes de recherche." -%}{%- assign pa_prev = "Photo précédente" -%}{%- assign pa_next = "Photo suivante" -%}{%- assign pa_pause = "Pause" -%}{%- assign pa_play = "Lecture" -%}{%- assign pa_photo = "Photo" -%}{%- assign pa_lic = "Utilisation libre selon la licence de contenu Pixabay" -%}{%- assign pa_go = "Aller à la photo" -%}
+{%- else -%}{%- assign pa_k = "Market Gallery" -%}{%- assign pa_h = "사진으로 보는 시장" -%}{%- assign pa_l = "센터의 연구 주제를 담은 Pixabay 무료 이미지입니다." -%}{%- assign pa_prev = "이전 사진" -%}{%- assign pa_next = "다음 사진" -%}{%- assign pa_pause = "일시정지" -%}{%- assign pa_play = "재생" -%}{%- assign pa_photo = "사진" -%}{%- assign pa_lic = "Pixabay 콘텐츠 라이선스에 따른 무료 이미지" -%}{%- assign pa_go = "사진으로 이동" -%}
+{%- endcase -%}
+<section class="section section--tight photo-applet-sec">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <span class="kicker">{{ pa_k }}</span>
+      <h2>{{ pa_h }}</h2>
+      <p class="lead">{{ pa_l }}</p>
+      <hr class="gold-rule">
+    </div>
+    <div class="pa reveal" data-pa data-play="{{ pa_play }}" data-pause="{{ pa_pause }}" role="region" aria-roledescription="carousel" aria-label="{{ pa_h }}">
+      <div class="pa__stage">
+        {%- for p in site.data.pixabay -%}
+        {%- assign cap = p[lang] | default: p.ko -%}
+        <figure class="pa__slide{% if forloop.first %} is-on{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ forloop.length }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+          <img src="{{ '/assets/img/pixabay/px-' | append: p.id | append: '-1600.jpg' | relative_url }}" srcset="{{ '/assets/img/pixabay/px-' | append: p.id | append: '-800.jpg' | relative_url }} 800w, {{ '/assets/img/pixabay/px-' | append: p.id | append: '-1600.jpg' | relative_url }} 1600w" sizes="(max-width: 1180px) 100vw, 1180px" alt="{{ cap }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+          <figcaption class="pa__cap">
+            <span class="pa__title">{{ cap }}</span>
+            <span class="pa__credit">{{ pa_photo }}: <a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.author }} / Pixabay</a></span>
+          </figcaption>
+        </figure>
+        {%- endfor -%}
+        <button type="button" class="pa__nav pa__nav--prev" data-pa-prev aria-label="{{ pa_prev }}">&#8249;</button>
+        <button type="button" class="pa__nav pa__nav--next" data-pa-next aria-label="{{ pa_next }}">&#8250;</button>
+        <div class="pa__bar"><i></i></div>
+      </div>
+      <div class="pa__ctl">
+        <button type="button" class="pa__toggle" data-pa-toggle aria-label="{{ pa_pause }}"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" fill="currentColor"/><rect x="7" y="1.5" width="3" height="9" fill="currentColor"/></svg></button>
+        <div class="pa__dots">
+          {%- for p in site.data.pixabay -%}
+          <button type="button" class="pa__dot{% if forloop.first %} is-on{% endif %}" data-pa-dot="{{ forloop.index0 }}" aria-label="{{ pa_go }} {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+          {%- endfor -%}
+        </div>
+        <span class="pa__count"><b data-pa-n>1</b> / {{ site.data.pixabay | size }}</span>
+      </div>
+      <p class="pa__lic">{{ pa_lic }} · <a href="https://pixabay.com/service/license-summary/" target="_blank" rel="noopener">pixabay.com</a></p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var root=document.querySelector('[data-pa]'); if(!root) return;
+  var slides=root.querySelectorAll('.pa__slide'), dots=root.querySelectorAll('[data-pa-dot]');
+  var n=slides.length, i=0, timer=null, DUR=6000, paused=false, hover=false;
+  var bar=root.querySelector('.pa__bar i'), num=root.querySelector('[data-pa-n]'), tog=root.querySelector('[data-pa-toggle]');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(k){
+    i=(k+n)%n;
+    for(var j=0;j<n;j++){var on=j===i;slides[j].classList.toggle('is-on',on);slides[j].setAttribute('aria-hidden',on?'false':'true');
+      dots[j].classList.toggle('is-on',on); if(on)dots[j].setAttribute('aria-current','true'); else dots[j].removeAttribute('aria-current');}
+    num.textContent=i+1; restart();
+  }
+  function restart(){
+    clearTimeout(timer); bar.style.transition='none'; bar.style.width='0';
+    if(paused||hover||reduce) return;
+    void bar.offsetWidth; bar.style.transition='width '+DUR+'ms linear'; bar.style.width='100%';
+    timer=setTimeout(function(){show(i+1);},DUR);
+  }
+  function setPaused(p){paused=p; tog.innerHTML=p?'<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg>':'<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" fill="currentColor"/><rect x="7" y="1.5" width="3" height="9" fill="currentColor"/></svg>'; tog.setAttribute('aria-label',p?root.dataset.play:root.dataset.pause); restart();}
+  root.querySelector('[data-pa-prev]').addEventListener('click',function(){show(i-1);});
+  root.querySelector('[data-pa-next]').addEventListener('click',function(){show(i+1);});
+  tog.addEventListener('click',function(){setPaused(!paused);});
+  for(var d=0;d<dots.length;d++){dots[d].addEventListener('click',function(){show(+this.getAttribute('data-pa-dot'));});}
+  root.addEventListener('mouseenter',function(){hover=true;restart();});
+  root.addEventListener('mouseleave',function(){hover=false;restart();});
+  root.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){show(i-1);e.preventDefault();}else if(e.key==='ArrowRight'){show(i+1);e.preventDefault();}});
+  var sx=null; var st=root.querySelector('.pa__stage');
+  st.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  st.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i+1:i-1);sx=null;});
+  document.addEventListener('visibilitychange',function(){hover=document.hidden;restart();});
+  if(reduce) setPaused(true); else restart();
+})();
+</script>

@@ -632,3 +632,35 @@ html[lang="en"] .hero__lead, html[lang="fr"] .hero__lead { font-weight: 700 !imp
 .lib-admin{text-align:right;margin:18px 0 0;font-size:.72rem}
 .lib-admin a{color:var(--muted,#999);opacity:.55;text-decoration:none}
 .lib-admin a:hover{opacity:1;text-decoration:underline}
+
+/* ---------- Photo applet (Pixabay gallery) ---------- */
+.pa { max-width: 1060px; margin: 0 auto; }
+.pa__stage { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--navy-900); box-shadow: var(--shadow); }
+.pa__slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .9s ease; }
+.pa__slide.is-on { opacity: 1; z-index: 1; }
+.pa__slide img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.04); transition: transform 7s ease-out; }
+.pa__slide.is-on img { transform: scale(1); }
+.pa__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 26px 20px; color: #fff; background: linear-gradient(to top, rgba(7,15,36,.88), rgba(7,15,36,0)); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 6px 18px; }
+.pa__title { font-family: var(--serif-ko); font-size: clamp(1rem, 2.2vw, 1.35rem); font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.pa__credit { font-size: .78rem; opacity: .85; }
+.pa__credit a { color: var(--gold-300); }
+.pa__nav { position: absolute; top: 50%; z-index: 2; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(7,15,36,.45); color: #fff; font-size: 1.9rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 4px; transition: background .2s, border-color .2s; }
+.pa__nav:hover, .pa__nav:focus-visible { background: var(--gold-600); border-color: var(--gold-400); outline: none; }
+.pa__nav--prev { left: 14px; } .pa__nav--next { right: 14px; }
+.pa__bar { position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 2; background: rgba(255,255,255,.12); }
+.pa__bar i { display: block; height: 100%; width: 0; background: var(--gold-400); }
+.pa__ctl { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 16px; }
+.pa__dots { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.pa__dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--gold-600); background: transparent; padding: 0; cursor: pointer; transition: background .2s, transform .2s; }
+.pa__dot.is-on { background: var(--gold-500); transform: scale(1.25); }
+.pa__toggle { border: 1px solid var(--line); background: var(--paper); color: var(--navy-700); border-radius: 999px; width: 34px; height: 34px; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.pa__toggle:hover { border-color: var(--gold-500); }
+.pa__count { font-size: .85rem; color: var(--muted); min-width: 3.2em; }
+.pa__count b { color: var(--navy-700); }
+.pa__lic { text-align: center; font-size: .75rem; color: var(--muted); margin: 10px 0 0; }
+@media (max-width: 640px) {
+  .pa__stage { aspect-ratio: 4 / 3; }
+  .pa__nav { width: 38px; height: 38px; font-size: 1.5rem; }
+  .pa__cap { padding: 36px 16px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .pa__slide, .pa__slide img { transition: none; } }

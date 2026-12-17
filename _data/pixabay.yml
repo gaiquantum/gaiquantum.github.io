@@ -1,0 +1,58 @@
+# 홈페이지 사진 애플릿 — Pixabay 무료 이미지 (Pixabay Content License)
+# 파일은 assets/img/pixabay/px-<id>-{1600,800}.jpg 로 사이트에 직접 저장
+- id: 1905225
+  author: PIX1861
+  url: https://pixabay.com/photos/chart-trading-courses-forex-1905225/
+  ko: 트레이딩 플랫폼 — 캔들차트와 실시간 호가
+  en: Trading platform — candlestick charts and live quotes
+  ja: 取引プラットフォーム — ローソク足チャートとリアルタイム気配
+  fr: Plateforme de trading — chandeliers et cotations en direct
+- id: 4937349
+  author: Gam-Ol
+  url: https://pixabay.com/photos/analysis-banking-broker-business-4937349/
+  ko: 하락장의 신호 — 리스크를 숫자로 측정합니다
+  en: Signals of a falling market — measuring risk in numbers
+  ja: 下落相場のシグナル — リスクを数字で測る
+  fr: Les signaux d’un marché baissier — mesurer le risque en chiffres
+- id: 544956
+  author: geralt
+  url: https://pixabay.com/illustrations/dollar-course-dollar-rate-tendency-544956/
+  ko: 달러와 환율 — 외환 리스크와 헤지
+  en: The dollar and exchange rates — currency risk and hedging
+  ja: ドルと為替 — 為替リスクとヘッジ
+  fr: Le dollar et le change — risque de change et couverture
+- id: 6525084
+  author: sergeitokmakov
+  url: https://pixabay.com/photos/stock-trading-investing-stock-market-6525084/
+  ko: 트레이더의 책상 — 여러 시장을 동시에 읽다
+  en: A trader’s desk — reading many markets at once
+  ja: トレーダーのデスク — 複数の市場を同時に読む
+  fr: Le bureau d’un trader — lire plusieurs marchés à la fois
+- id: 5475664
+  author: Buffik
+  url: https://pixabay.com/photos/business-chart-graph-graphic-5475664/
+  ko: 시계열 분석 — 추세와 변동성
+  en: Time-series analysis — trend and volatility
+  ja: 時系列分析 — トレンドとボラティリティ
+  fr: Analyse de séries temporelles — tendance et volatilité
+- id: 911619
+  author: geralt
+  url: https://pixabay.com/illustrations/stock-exchange-german-frankfurt-911619/
+  ko: 증권거래소 — 가격이 만들어지는 곳
+  en: The stock exchange — where prices are made
+  ja: 証券取引所 — 価格が生まれる場所
+  fr: La Bourse — là où se forment les prix
+- id: 1853262
+  author: Pexels
+  url: https://pixabay.com/photos/blur-chart-computer-data-finance-1853262/
+  ko: 데이터로 읽는 시장 — AI·계량 분석
+  en: Reading the market through data — AI and quantitative analysis
+  ja: データで読む市場 — AI・計量分析
+  fr: Lire le marché par les données — IA et analyse quantitative
+- id: 767776
+  author: Lalmch
+  url: https://pixabay.com/photos/computer-summary-chart-business-767776/
+  ko: 성과 분석 — 위험 대비 수익을 점검합니다
+  en: Performance analysis — checking return against risk
+  ja: パフォーマンス分析 — リスクに対するリターンを点検
+  fr: Analyse de performance — le rendement au regard du risque
