@@ -1,0 +1,27 @@
+{%- comment -%} 홈 회색 보드 배경 워터마크 — Pixabay 무료 이미지가 로고 뒤에서 흐리게 바뀌며 재생됨. 목록은 _data/pixabay.yml {%- endcomment -%}
+{%- case lang -%}
+{%- when 'en' -%}{%- assign wm_photo = "Background photos" -%}
+{%- when 'ja' -%}{%- assign wm_photo = "背景写真" -%}
+{%- when 'fr' -%}{%- assign wm_photo = "Photos d’arrière-plan" -%}
+{%- else -%}{%- assign wm_photo = "배경 사진" -%}
+{%- endcase -%}
+<div class="hero__wm" data-wm aria-hidden="true">
+  {%- for p in site.data.pixabay -%}
+  <div class="hero__wm-img{% if forloop.first %} is-on{% endif %}" data-src="{{ '/assets/img/pixabay/px-' | append: p.id | append: '-1600.jpg' | relative_url }}" data-author="{{ p.author }}" data-url="{{ p.url }}"{% if forloop.first %} style="background-image:url('{{ '/assets/img/pixabay/px-' | append: p.id | append: '-1600.jpg' | relative_url }}')"{% endif %}></div>
+  {%- endfor -%}
+</div>
+<p class="hero__wm-credit">{{ wm_photo }}: <a data-wm-credit href="{{ site.data.pixabay[0].url }}" target="_blank" rel="noopener">{{ site.data.pixabay[0].author }}</a> / <a href="https://pixabay.com/service/license-summary/" target="_blank" rel="noopener">Pixabay</a></p>
+<script>
+(function(){
+  var root=document.querySelector('[data-wm]'); if(!root) return;
+  var L=root.querySelectorAll('.hero__wm-img'), n=L.length, i=0, a=document.querySelector('[data-wm-credit]');
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function load(k){var e=L[k]; if(!e.style.backgroundImage) e.style.backgroundImage="url('"+e.getAttribute('data-src')+"')";}
+  load(1%n);
+  setInterval(function(){
+    if(document.hidden) return;
+    L[i].classList.remove('is-on'); i=(i+1)%n; L[i].classList.add('is-on'); load((i+1)%n);
+    if(a){a.textContent=L[i].getAttribute('data-author'); a.href=L[i].getAttribute('data-url');}
+  },7000);
+})();
+</script>

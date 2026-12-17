@@ -673,3 +673,11 @@ html[lang="en"] .hero__lead, html[lang="fr"] .hero__lead { font-weight: 700 !imp
 .hero__gallery .pa__lic { color: #3C4252; margin-top: 6px; }
 .hero__gallery .pa__toggle { background: rgba(255,255,255,.75); }
 @media (max-width: 640px) { .hero__gallery { margin-top: 28px; } .hero__gallery .pa__stage { border-radius: 14px; } }
+/* Home gray board: Pixabay photos as a faded watermark behind the logo */
+.hero__wm { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hero__wm-img { position: absolute; inset: -3%; background-size: cover; background-position: center; opacity: 0; filter: grayscale(.85) contrast(1.05); mix-blend-mode: multiply; transition: opacity 2.4s ease; transform: scale(1.06); }
+.hero__wm-img.is-on { opacity: .22; animation: wm-drift 14s ease-out forwards; }
+@keyframes wm-drift { from { transform: scale(1.06); } to { transform: scale(1); } }
+.hero__wm-credit { position: absolute; right: 14px; bottom: 8px; z-index: 1; margin: 0; font-size: .68rem; color: rgba(24,32,45,.55); }
+.hero__wm-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .hero__wm-img { transition: none; } .hero__wm-img.is-on { animation: none; } }
