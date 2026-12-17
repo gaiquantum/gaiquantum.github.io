@@ -100,6 +100,7 @@ ko:
     unsupported: "이 브라우저에서 재생할 수 없는 형식입니다. 내려받아 재생해 주세요."
     download: "내려받기"
     admin: "관리"
+    upload: "음악·영상 올리기"
 en:
   name: "Global AIQUANTUM Financial Research Center"
   focus: "Financial Engineering · Risk Measurement · Asset Allocation · Asset Management"
@@ -195,6 +196,7 @@ en:
     unsupported: "This browser can't play this format. Please download it instead."
     download: "Download"
     admin: "Admin"
+    upload: "Upload music or video"
 ja:
   name: "グローバルAIQUANTUM金融研究センター"
   focus: "金融工学 · リスク計測 · 資産配分 · 資産運用"
@@ -290,6 +292,7 @@ ja:
     unsupported: "このブラウザでは再生できない形式です。ダウンロードしてご覧ください。"
     download: "ダウンロード"
     admin: "管理"
+    upload: "音楽・動画をアップロード"
 fr:
   name: "Centre de recherche financière GLOBAL AIQUANTUM"
   focus: "Ingénierie financière · Mesure des risques · Allocation d’actifs · Gestion d’actifs"
@@ -385,3 +388,4 @@ fr:
     unsupported: "Ce navigateur ne peut pas lire ce format. Téléchargez le fichier."
     download: "Télécharger"
     admin: "Gestion"
+    upload: "Ajouter musique ou vidéo"

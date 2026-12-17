@@ -34,6 +34,7 @@
         <button type="button" data-mfilter="audio" aria-pressed="false">🎵 {{ M.audio }}</button>
         <button type="button" data-mfilter="video" aria-pressed="false">🎬 {{ M.video }}</button>
       </div>
+      <a class="btn btn--gold btn--sm mp-upload" href="{{ '/media-admin.html' | relative_url }}" rel="nofollow">⬆ {{ M.upload }}</a>
     </div>
 
     <ol class="mp-list">
@@ -71,7 +72,6 @@
       {%- endfor -%}
     </ol>
     <p class="empty mp-empty"{% if items.size > 0 or nauto > 0 %} hidden{% endif %}>{{ M.empty }}</p>
-    <p class="lib-admin"><a href="{{ '/media-admin.html' | relative_url }}" rel="nofollow">{{ M.admin }}</a></p>
   </div>
 </section>
 <script defer src="{{ '/assets/js/media.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
