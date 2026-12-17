@@ -3,12 +3,6 @@
 #   file: media/ 폴더 안의 파일 이름 (youtube 는 url)
 #   (media/ 에 직접 올린 파일은 이 목록에 없어도 자동 표시. mp3·m4a·wav·ogg·aac·flac → 음악, mp4·webm·mov·m4v → 동영상)
 
-- id: "2026-12-18-remastered-0n4w"
-  kind: audio
-  file: "2026-12-18-remastered-0n4w.mp3"
-  size: "6.0MB"
-  date: 2026-12-18
-  title: {"ko": "무너진 계절", "en": "무너진 계절", "ja": "무너진 계절", "fr": "무너진 계절"}
 - id: "2026-12-18-remastered-z1n4"
   kind: audio
   file: "2026-12-18-remastered-z1n4.mp3"
