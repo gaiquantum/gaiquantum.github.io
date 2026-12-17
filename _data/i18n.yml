@@ -38,6 +38,7 @@ ko:
     board: "게시판"
     weekly: "주간 리포팅"
     library: "자료실"
+    media: "음악·영상"
   tags: { "핫뉴스": "핫뉴스", "거시변수": "거시변수", "마켓데이터": "마켓데이터", "지식·학술": "지식·학술", "공지사항": "공지사항", "주간 리포트": "주간 리포트", "안내": "안내" }
   status: { "운영": "운영", "개발 중": "개발 중", "계획": "계획" }
   nm:
@@ -84,6 +85,22 @@ ko:
     note_password: "<b>비밀번호 필요</b> 자료는 AES-256으로 암호화된 zip입니다. 연구센터가 허용한 분께만 비밀번호를 따로 알려 드립니다. 이용을 원하시면 연구센터로 문의해 주세요."
     note_tool: "암호 zip은 <b>7-Zip</b>·<b>반디집</b>(맥은 <b>Keka</b>)으로 여세요. 윈도우 기본 압축 해제와 일부 알집 버전은 AES 암호를 지원하지 않습니다."
     contact: "문의"
+  media:
+    all: "전체"
+    audio: "음악"
+    video: "동영상"
+    now: "지금 재생"
+    pick: "목록에서 곡이나 영상을 고르세요."
+    prev: "이전"
+    next: "다음"
+    auto: "연속 재생"
+    empty: "등록된 음악·영상이 없습니다."
+    date: "등록일"
+    open: "새 창에서 보기"
+    unsupported: "이 브라우저에서 재생할 수 없는 형식입니다. 내려받아 재생해 주세요."
+    download: "내려받기"
+    admin: "관리"
+    upload: "음악·영상 올리기"
 en:
   name: "Global AIQUANTUM Financial Research Center"
   focus: "Financial Engineering · Risk Measurement · Asset Allocation · Asset Management"
@@ -114,6 +131,7 @@ en:
     board: "Board"
     weekly: "Weekly Reports"
     library: "Library"
+    media: "Media"
   tags: { "핫뉴스": "Hot News", "거시변수": "Macro", "마켓데이터": "Market Data", "지식·학술": "Knowledge", "공지사항": "Notice", "주간 리포트": "Weekly Report", "안내": "Guide" }
   status: { "운영": "Live", "개발 중": "In development", "계획": "Planned" }
   nm:
@@ -163,6 +181,22 @@ en:
     note_password: "Files marked <b>Password required</b> are AES-256 encrypted zips. The Research Center gives the password only to people it has approved. Please contact the Research Center to request access."
     note_tool: "Open encrypted zips with <b>7-Zip</b> or <b>Bandizip</b> (<b>Keka</b> on Mac). Windows' built-in extractor cannot open AES-encrypted zips."
     contact: "Contact"
+  media:
+    all: "All"
+    audio: "Music"
+    video: "Video"
+    now: "Now playing"
+    pick: "Choose a song or video from the list."
+    prev: "Previous"
+    next: "Next"
+    auto: "Autoplay next"
+    empty: "No music or video yet."
+    date: "Added"
+    open: "Open in new window"
+    unsupported: "This browser can't play this format. Please download it instead."
+    download: "Download"
+    admin: "Admin"
+    upload: "Upload music or video"
 ja:
   name: "グローバルAIQUANTUM金融研究センター"
   focus: "金融工学 · リスク計測 · 資産配分 · 資産運用"
@@ -193,6 +227,7 @@ ja:
     board: "掲示板"
     weekly: "週間レポート"
     library: "資料室"
+    media: "音楽・動画"
   tags: { "핫뉴스": "ホットニュース", "거시변수": "マクロ指標", "마켓데이터": "マーケットデータ", "지식·학술": "知識・学術", "공지사항": "お知らせ", "주간 리포트": "週間レポート", "안내": "案内" }
   status: { "운영": "運用中", "개발 중": "開発中", "계획": "計画" }
   nm:
@@ -242,6 +277,22 @@ ja:
     note_password: "<b>パスワード必要</b>の資料はAES-256で暗号化されたzipです。パスワードは研究センターが許可した方にのみ個別にお知らせします。ご希望の方は研究センターまでお問い合わせください。"
     note_tool: "暗号化zipは<b>7-Zip</b>・<b>Bandizip</b>（Macは<b>Keka</b>）で開いてください。Windows標準の解凍機能ではAES暗号を開けません。"
     contact: "お問い合わせ"
+  media:
+    all: "すべて"
+    audio: "音楽"
+    video: "動画"
+    now: "再生中"
+    pick: "リストから曲または動画を選んでください。"
+    prev: "前へ"
+    next: "次へ"
+    auto: "連続再生"
+    empty: "登録された音楽・動画はまだありません。"
+    date: "登録日"
+    open: "新しいウィンドウで見る"
+    unsupported: "このブラウザでは再生できない形式です。ダウンロードしてご覧ください。"
+    download: "ダウンロード"
+    admin: "管理"
+    upload: "音楽・動画をアップロード"
 fr:
   name: "Centre de recherche financière GLOBAL AIQUANTUM"
   focus: "Ingénierie financière · Mesure des risques · Allocation d’actifs · Gestion d’actifs"
@@ -272,6 +323,7 @@ fr:
     board: "Actualités"
     weekly: "Rapports hebdo"
     library: "Documents"
+    media: "Médias"
   tags: { "핫뉴스": "À la une", "거시변수": "Macro", "마켓데이터": "Données de marché", "지식·학술": "Savoir", "공지사항": "Annonce", "주간 리포트": "Rapport hebdo", "안내": "Guide" }
   status: { "운영": "En service", "개발 중": "En développement", "계획": "Prévu" }
   nm:
@@ -321,3 +373,19 @@ fr:
     note_password: "Les fichiers marqués <b>mot de passe requis</b> sont des archives zip chiffrées en AES-256. Le Centre de recherche ne communique le mot de passe qu’aux personnes autorisées. Contactez le Centre de recherche pour demander un accès."
     note_tool: "Ouvrez les zip chiffrés avec <b>7-Zip</b> ou <b>Bandizip</b> (<b>Keka</b> sur Mac). L’extracteur intégré de Windows ne prend pas en charge le chiffrement AES."
     contact: "Contact"
+  media:
+    all: "Tout"
+    audio: "Musique"
+    video: "Vidéo"
+    now: "En lecture"
+    pick: "Choisissez un morceau ou une vidéo dans la liste."
+    prev: "Précédent"
+    next: "Suivant"
+    auto: "Lecture continue"
+    empty: "Aucune musique ni vidéo pour le moment."
+    date: "Ajouté le"
+    open: "Ouvrir dans une nouvelle fenêtre"
+    unsupported: "Ce navigateur ne peut pas lire ce format. Téléchargez le fichier."
+    download: "Télécharger"
+    admin: "Gestion"
+    upload: "Ajouter musique ou vidéo"

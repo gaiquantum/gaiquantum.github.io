@@ -1,0 +1,4 @@
+# 음악·영상 목록 (최신을 위에). 관리 페이지(/media-admin.html)에서 올리면 자동으로 추가됩니다.
+#   kind: audio (음악) · video (동영상) · youtube (유튜브 링크, 큰 영상용)
+#   file: media/ 폴더 안의 파일 이름 (youtube 는 url)
+#   (media/ 에 직접 올린 파일은 이 목록에 없어도 자동 표시. mp3·m4a·wav·ogg·aac·flac → 음악, mp4·webm·mov·m4v → 동영상)
