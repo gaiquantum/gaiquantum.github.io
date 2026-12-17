@@ -664,3 +664,12 @@ html[lang="en"] .hero__lead, html[lang="fr"] .hero__lead { font-weight: 700 !imp
   .pa__cap { padding: 36px 16px 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .pa__slide, .pa__slide img { transition: none; } }
+/* Photo applet on the home hero (gray board), after the logo, lead and buttons */
+.hero__gallery { width: min(100%, 720px); margin: 40px auto 0; }
+.hero__gallery .pa { max-width: none; margin: 0; }
+.hero__gallery .pa__stage { border-radius: 20px; box-shadow: 0 0 0 1px rgba(255,255,255,.8), 0 0 0 7px rgba(255,255,255,.3), 0 28px 60px rgba(20,28,45,.4); }
+.hero__gallery .pa__cap { text-align: left; padding: 40px 20px 16px; }
+.hero__gallery .pa__ctl { margin-top: 14px; }
+.hero__gallery .pa__lic { color: #3C4252; margin-top: 6px; }
+.hero__gallery .pa__toggle { background: rgba(255,255,255,.75); }
+@media (max-width: 640px) { .hero__gallery { margin-top: 28px; } .hero__gallery .pa__stage { border-radius: 14px; } }

@@ -5,20 +5,12 @@
 {%- when 'fr' -%}{%- assign pa_k = "Market Gallery" -%}{%- assign pa_h = "Les marchés en images" -%}{%- assign pa_l = "Des images libres de Pixabay qui illustrent nos thèmes de recherche." -%}{%- assign pa_prev = "Photo précédente" -%}{%- assign pa_next = "Photo suivante" -%}{%- assign pa_pause = "Pause" -%}{%- assign pa_play = "Lecture" -%}{%- assign pa_photo = "Photo" -%}{%- assign pa_lic = "Utilisation libre selon la licence de contenu Pixabay" -%}{%- assign pa_go = "Aller à la photo" -%}
 {%- else -%}{%- assign pa_k = "Market Gallery" -%}{%- assign pa_h = "사진으로 보는 시장" -%}{%- assign pa_l = "센터의 연구 주제를 담은 Pixabay 무료 이미지입니다." -%}{%- assign pa_prev = "이전 사진" -%}{%- assign pa_next = "다음 사진" -%}{%- assign pa_pause = "일시정지" -%}{%- assign pa_play = "재생" -%}{%- assign pa_photo = "사진" -%}{%- assign pa_lic = "Pixabay 콘텐츠 라이선스에 따른 무료 이미지" -%}{%- assign pa_go = "사진으로 이동" -%}
 {%- endcase -%}
-<section class="section section--tight photo-applet-sec">
-  <div class="container">
-    <div class="section-head section-head--center reveal">
-      <span class="kicker">{{ pa_k }}</span>
-      <h2>{{ pa_h }}</h2>
-      <p class="lead">{{ pa_l }}</p>
-      <hr class="gold-rule">
-    </div>
-    <div class="pa reveal" data-pa data-play="{{ pa_play }}" data-pause="{{ pa_pause }}" role="region" aria-roledescription="carousel" aria-label="{{ pa_h }}">
+<div class="pa" data-pa data-play="{{ pa_play }}" data-pause="{{ pa_pause }}" role="region" aria-roledescription="carousel" aria-label="{{ pa_h }}">
       <div class="pa__stage">
         {%- for p in site.data.pixabay -%}
         {%- assign cap = p[lang] | default: p.ko -%}
         <figure class="pa__slide{% if forloop.first %} is-on{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ forloop.length }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
-          <img src="{{ '/assets/img/pixabay/px-' | append: p.id | append: '-1600.jpg' | relative_url }}" srcset="{{ '/assets/img/pixabay/px-' | append: p.id | append: '-800.jpg' | relative_url }} 800w, {{ '/assets/img/pixabay/px-' | append: p.id | append: '-1600.jpg' | relative_url }} 1600w" sizes="(max-width: 1180px) 100vw, 1180px" alt="{{ cap }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+          <img src="{{ '/assets/img/pixabay/px-' | append: p.id | append: '-1600.jpg' | relative_url }}" srcset="{{ '/assets/img/pixabay/px-' | append: p.id | append: '-800.jpg' | relative_url }} 800w, {{ '/assets/img/pixabay/px-' | append: p.id | append: '-1600.jpg' | relative_url }} 1600w" sizes="(max-width: 760px) 100vw, 720px" alt="{{ cap }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
           <figcaption class="pa__cap">
             <span class="pa__title">{{ cap }}</span>
             <span class="pa__credit">{{ pa_photo }}: <a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.author }} / Pixabay</a></span>
@@ -40,8 +32,6 @@
       </div>
       <p class="pa__lic">{{ pa_lic }} · <a href="https://pixabay.com/service/license-summary/" target="_blank" rel="noopener">pixabay.com</a></p>
     </div>
-  </div>
-</section>
 <script>
 (function(){
   var root=document.querySelector('[data-pa]'); if(!root) return;
