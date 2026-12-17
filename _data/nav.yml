@@ -23,3 +23,6 @@
 - title: "자료실"
   url: /library.html
   key: library
+- title: "음악·영상"
+  url: /media.html
+  key: media

@@ -1,0 +1,77 @@
+{%- include lang.html -%}
+{%- assign M = T.media -%}
+{%- assign items = site.data.media -%}
+{%- assign AEXT = "|.mp3|.m4a|.aac|.wav|.ogg|.oga|.opus|.flac|" -%}
+{%- assign VEXT = "|.mp4|.m4v|.webm|.mov|.ogv|" -%}
+<section class="section">
+  <div class="container mp" data-media>
+    <div class="mp-stage" aria-live="polite">
+      <div class="mp-screen">
+        <video class="mp-video" controls playsinline preload="metadata" hidden></video>
+        <div class="mp-yt" hidden></div>
+        <div class="mp-disc" aria-hidden="false">
+          <div class="mp-disc__vinyl"><img src="{{ '/assets/img/emblem.svg' | relative_url }}" alt="" width="96" height="96"></div>
+          <div class="mp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="mp-info">
+        <p class="mp-now">{{ M.now }}</p>
+        <h2 class="mp-title">{{ M.pick }}</h2>
+        <p class="mp-desc muted"></p>
+        <audio class="mp-audio" controls preload="metadata" hidden></audio>
+        <p class="mp-err" hidden>{{ M.unsupported }} <a class="mp-dl" href="#" download>⬇ {{ M.download }}</a></p>
+        <div class="mp-ctrl">
+          <button type="button" class="btn btn--sm mp-prev" aria-label="{{ M.prev }}">⏮ {{ M.prev }}</button>
+          <button type="button" class="btn btn--sm mp-next" aria-label="{{ M.next }}">{{ M.next }} ⏭</button>
+          <label class="mp-auto"><input type="checkbox" class="mp-autobox" checked> {{ M.auto }}</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-tools">
+      <div class="tabs" role="group" aria-label="{{ M.all }}">
+        <button type="button" data-mfilter="all" aria-pressed="true">{{ M.all }}</button>
+        <button type="button" data-mfilter="audio" aria-pressed="false">🎵 {{ M.audio }}</button>
+        <button type="button" data-mfilter="video" aria-pressed="false">🎬 {{ M.video }}</button>
+      </div>
+    </div>
+
+    <ol class="mp-list">
+      {%- for f in items -%}
+        {%- assign k = f.kind -%}{%- assign cat = k -%}{%- if k == 'youtube' -%}{%- assign cat = 'video' -%}{%- endif -%}
+        {%- if k == 'youtube' -%}{%- assign src = f.url -%}{%- else -%}{%- assign src = '/media/' | append: f.file | relative_url -%}{%- endif -%}
+      <li class="mp-item" data-kind="{{ k }}" data-cat="{{ cat }}" data-src="{{ src }}" data-title="{{ f.title[lang] | default: f.title.ko | escape }}" data-desc="{{ f.desc[lang] | default: f.desc.ko | escape }}">
+        <button type="button" class="mp-play">
+          <span class="mp-ico" aria-hidden="true">{% if cat == 'audio' %}🎵{% else %}🎬{% endif %}</span>
+          <span class="mp-txt"><strong>{{ f.title[lang] | default: f.title.ko }}</strong>{% if f.desc %}<span class="muted small">{{ f.desc[lang] | default: f.desc.ko }}</span>{% endif %}</span>
+          <span class="mp-meta muted small">{% if k == 'youtube' %}YouTube{% else %}{{ f.file | split: '.' | last | upcase }}{% if f.size %} · {{ f.size }}{% endif %}{% endif %}<br>{{ f.date | date: "%Y.%m.%d" }}</span>
+        </button>
+      </li>
+      {%- endfor -%}
+      {%- comment -%} media/ 폴더에 직접 올린 파일 중 목록(yml)에 없는 것은 자동 표시 {%- endcomment -%}
+      {%- assign listed = items | map: "file" | join: "|" | prepend: "|" | append: "|" -%}
+      {%- assign auto = site.static_files | where_exp: "f", "f.path contains '/media/'" | sort: "path" | reverse -%}
+      {%- assign nauto = 0 -%}
+      {%- for f in auto -%}
+        {%- assign key = f.name | prepend: "|" | append: "|" -%}
+        {%- if listed contains key -%}{%- continue -%}{%- endif -%}
+        {%- assign ek = f.extname | downcase | prepend: "|" | append: "|" -%}
+        {%- if AEXT contains ek -%}{%- assign cat = "audio" -%}{%- elsif VEXT contains ek -%}{%- assign cat = "video" -%}{%- else -%}{%- continue -%}{%- endif -%}
+        {%- assign nauto = nauto | plus: 1 -%}
+        {%- assign shown = f.basename | replace: "_", " " -%}
+        {%- assign d = f.name | slice: 0, 10 -%}{%- assign d4 = d | slice: 4, 1 -%}{%- assign d7 = d | slice: 7, 1 -%}
+        {%- if d4 == "-" and d7 == "-" -%}{%- assign shown = shown | slice: 11, 200 | replace: "-", " " -%}{%- endif -%}
+      <li class="mp-item" data-kind="{{ cat }}" data-cat="{{ cat }}" data-src="{{ f.path | relative_url }}" data-title="{{ shown | escape }}" data-desc="">
+        <button type="button" class="mp-play">
+          <span class="mp-ico" aria-hidden="true">{% if cat == 'audio' %}🎵{% else %}🎬{% endif %}</span>
+          <span class="mp-txt"><strong>{{ shown }}</strong></span>
+          <span class="mp-meta muted small">{{ f.extname | remove: "." | upcase }}{% if d4 == "-" and d7 == "-" %}<br>{{ d | replace: "-", "." }}{% endif %}</span>
+        </button>
+      </li>
+      {%- endfor -%}
+    </ol>
+    <p class="empty mp-empty"{% if items.size > 0 or nauto > 0 %} hidden{% endif %}>{{ M.empty }}</p>
+    <p class="lib-admin"><a href="{{ '/media-admin.html' | relative_url }}" rel="nofollow">{{ M.admin }}</a></p>
+  </div>
+</section>
+<script defer src="{{ '/assets/js/media.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
