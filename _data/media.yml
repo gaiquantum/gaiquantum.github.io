@@ -3,6 +3,12 @@
 #   file: media/ 폴더 안의 파일 이름 (youtube 는 url)
 #   (media/ 에 직접 올린 파일은 이 목록에 없어도 자동 표시. mp3·m4a·wav·ogg·aac·flac → 음악, mp4·webm·mov·m4v → 동영상)
 
+- id: "2026-12-18-gemini-generated-video-d4ac23cb-o857"
+  kind: video
+  file: "2026-12-18-gemini-generated-video-d4ac23cb-o857.mp4"
+  size: "6.4MB"
+  date: 2026-12-18
+  title: {"ko": "소나타", "en": "소나타", "ja": "소나타", "fr": "소나타"}
 - id: "2026-12-18-gemini-generated-video-d4ac23cb-ljip"
   kind: video
   file: "2026-12-18-gemini-generated-video-d4ac23cb-ljip.mp4"
