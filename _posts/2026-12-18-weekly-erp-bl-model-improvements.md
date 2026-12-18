@@ -210,9 +210,10 @@ $$\hat p_{CV}=\frac1n\sum_{k=1}^n\Big[Y_k-\hat\beta\big(X_k-\Phi\big(\tfrac{\ln(
 
 ## 부속자료 다운로드 {#download}
 
-[📦 ERP·BL 개선 실험 자료 내려받기 (zip, 약 520KB)](/downloads/erp-bl-weekly-2026-12-18.zip)
+[📦 ERP·BL 개선 실험 자료 내려받기 (zip, 약 1MB)](/downloads/erp-bl-weekly-2026-12-18.zip)
 
 - **ERP_BL_Weekly_2026-12-18.xlsx** — 요약·실제데이터·OOS검증·BL·동적백테스트(지난주 구조, 12월 월중 자료까지) + **변형예측·개선실험·몬테카를로** 3개 시트 추가. 변형별 \\(R^2_{OS}\\), CAPE 이익수익률, 1·3·12개월 타깃, 대조변수 정확확률(NORM.S.DIST)이 셀 수식으로 들어 있습니다. (매년 재학습한 모형 예측, Clark–West 통계량, MC 결과는 파이썬 계산값)
+- **계산 시트 추가(12/18 갱신)** — **CAPE계산**(Shiller 원자료의 실질가격 ÷ 직전 120개월 실질이익 평균; CAPE는 관측치가 아니라 계산값), **Ridge계산**(재학습 시점마다 평균·표준편차·상관으로 계수를 셀 수식으로 계산), **GBM트리**(학습된 나무 150그루 × 28개 시점의 분할·잎 값), **예측계산**(매월 Ridge·GBM·앙상블 예측을 셀 수식으로 계산, 파이썬 값과의 차이 10⁻¹⁴ 이하)
 - **erp_bl_weekly.py** — 5개 변형 워크포워드, Clark–West 검정, 블랙-리터만, 동적 백테스트, 분산감소 몬테카를로 전체 코드
 - **build_excel.py**, **data/** (원자료 CSV), **README.txt**, **requirements.txt**
 

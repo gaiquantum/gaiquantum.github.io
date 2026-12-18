@@ -205,9 +205,10 @@ $$\hat p_{CV}=\frac1n\sum_{k=1}^n\Big[Y_k-\hat\beta\big(X_k-\Phi\big(\tfrac{\ln(
 
 ## Télécharger les documents {#download}
 
-[📦 Télécharger les documents des tests d’amélioration ERP·BL (zip, environ 520 Ko)](/downloads/erp-bl-weekly-2026-12-18.zip)
+[📦 Télécharger les documents des tests d’amélioration ERP·BL (zip, environ 1 Mo)](/downloads/erp-bl-weekly-2026-12-18.zip)
 
 - **ERP_BL_Weekly_2026-12-18.xlsx** — feuilles résumé, données réelles, validation hors échantillon, BL et backtest dynamique (structure de la semaine dernière, désormais jusqu’à décembre en cours), plus trois nouvelles feuilles : **prévisions des variantes, tests d’amélioration et Monte-Carlo**. Le \\(R^2_{OS}\\) de chaque variante, le rendement des bénéfices CAPE, les cibles à 1, 3 et 12 mois et la probabilité exacte de la variable de contrôle (NORM.S.DIST) sont des formules actives. (Les prévisions des modèles réestimés chaque année, les statistiques de Clark–West et les résultats MC sont des valeurs calculées en Python.)
+- **Feuilles de calcul ajoutées (mise à jour du 18/12)** — **CAPE** (prix réel ÷ moyenne des bénéfices réels des 120 mois précédents, à partir des données sources de Shiller ; le CAPE est une valeur calculée, pas une observation), **Ridge** (coefficients calculés par formules à partir des moyennes, écarts types et corrélations à chaque réestimation), **arbres GBM** (seuils et valeurs des feuilles des 150 arbres appris, pour 28 réestimations), **Prévisions** (prévisions mensuelles Ridge, GBM et ensemble en formules, à moins de 10⁻¹⁴ des valeurs Python)
 - **erp_bl_weekly.py** — code complet : walk-forward des cinq variantes, test de Clark–West, Black-Litterman, backtest dynamique et Monte-Carlo à variance réduite
 - **build_excel.py**, **data/** (CSV sources), **README.txt**, **requirements.txt**
 

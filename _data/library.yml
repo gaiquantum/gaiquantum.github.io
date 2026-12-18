@@ -6,7 +6,7 @@
 #    이름 앞에 2026-12-08- 처럼 날짜를 붙이면 등록일로 표시. 파일 이름은 영문·숫자 권장)
 - id: erp-bl-weekly-2026-12-18
   file: erp-bl-weekly-2026-12-18.zip
-  size: "0.5MB"
+  size: "1.0MB"
   date: 2026-12-18
   access: password
   related: /posts/2026-12-18-weekly-erp-bl-model-improvements.html
