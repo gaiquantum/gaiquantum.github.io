@@ -205,9 +205,10 @@ $$\hat p_{CV}=\frac1n\sum_{k=1}^n\Big[Y_k-\hat\beta\big(X_k-\Phi\big(\tfrac{\ln(
 
 ## Download the materials {#download}
 
-[📦 Download the ERP·BL improvement-test materials (zip, about 520KB)](/downloads/erp-bl-weekly-2026-12-18.zip)
+[📦 Download the ERP·BL improvement-test materials (zip, about 1MB)](/downloads/erp-bl-weekly-2026-12-18.zip)
 
 - **ERP_BL_Weekly_2026-12-18.xlsx** — Summary, real data, OOS validation, BL and dynamic backtest sheets (last week's structure, now through December month-to-date), plus three new sheets: **variant forecasts, improvement tests and Monte Carlo**. The \\(R^2_{OS}\\) of each variant, the CAPE earnings yield, the 1-, 3- and 12-month targets and the exact control-variate probability (NORM.S.DIST) are live cell formulas. (Annually refit model forecasts, Clark–West statistics and MC results are Python values.)
+- **Calculation sheets added (updated 12/18)** — **CAPE** (real price ÷ average real earnings of the previous 120 months from Shiller's source data; CAPE is a calculated value, not an observation), **Ridge** (coefficients computed by cell formulas from means, standard deviations and correlations at each refit), **GBM trees** (splits and leaf values of the 150 trained trees at each of 28 refits), **Forecasts** (monthly Ridge, GBM and ensemble forecasts as cell formulas, within 10⁻¹⁴ of the Python values)
 - **erp_bl_weekly.py** — full code for the five-variant walk-forward, Clark–West test, Black-Litterman, dynamic backtest and variance-reduced Monte Carlo
 - **build_excel.py**, **data/** (source CSVs), **README.txt**, **requirements.txt**
 

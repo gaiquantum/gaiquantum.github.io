@@ -205,9 +205,10 @@ $$\hat p_{CV}=\frac1n\sum_{k=1}^n\Big[Y_k-\hat\beta\big(X_k-\Phi\big(\tfrac{\ln(
 
 ## 付属資料のダウンロード {#download}
 
-[📦 ERP・BL改善実験の資料をダウンロード（zip、約520KB）](/downloads/erp-bl-weekly-2026-12-18.zip)
+[📦 ERP・BL改善実験の資料をダウンロード（zip、約1MB）](/downloads/erp-bl-weekly-2026-12-18.zip)
 
 - **ERP_BL_Weekly_2026-12-18.xlsx** — 要約・実データ・OOS検証・BL・動的バックテスト（先週と同じ構成、12月の月中データまで）に、**変形予測・改善実験・モンテカルロ**の3シートを追加。変形ごとの \\(R^2_{OS}\\)、CAPE益回り、1・3・12か月ターゲット、制御変数の正確確率（NORM.S.DIST）がセル数式で入っています。（毎年再学習したモデルの予測、Clark–West統計量、MCの結果はPythonの計算値）
+- **計算シートを追加（12/18更新）** — **CAPE計算**（Shiller原データの実質価格 ÷ 直前120か月の実質利益の平均。CAPEは観測値ではなく計算値）、**Ridge計算**（再学習時点ごとに平均・標準偏差・相関から係数をセル数式で計算）、**GBMツリー**（28時点 × 学習済みの木150本の分割と葉の値）、**予測計算**（毎月のRidge・GBM・アンサンブル予測をセル数式で計算、Pythonの値との差は10⁻¹⁴以下）
 - **erp_bl_weekly.py** — 5つの変形のウォークフォワード、Clark–West検定、ブラック・リターマン、動的バックテスト、分散減少モンテカルロの全コード
 - **build_excel.py**、**data/**（原データCSV）、**README.txt**、**requirements.txt**
 
