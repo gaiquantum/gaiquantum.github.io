@@ -7,12 +7,12 @@
 #    이름 앞에 2026-12-08- 처럼 날짜를 붙이면 등록일로 표시. 파일 이름은 영문·숫자 권장)
 - id: erp-bl-weekly-2026-12-18
   file: erp-bl-weekly-2026-12-18.zip
-  size: "4.2MB"
+  size: "4.6MB"
   date: 2026-12-18
   access: password
   related: /posts/2026-12-18-weekly-erp-bl-model-improvements.html
   title: { ko: "AI ERP 예측 개선 실험 5가지와 블랙-리터만 (주간 리포트 12.18)", en: "Five improvement tests for the AI ERP forecast and Black-Litterman (weekly report 12.18)", ja: "AIによるERP予測の5つの改善実験とブラック・リターマン（週間レポート12.18）", fr: "Cinq tests d’amélioration de la prévision IA de la prime de risque et Black-Litterman (rapport hebdo 18.12)" }
-  desc: { ko: "CAPE·롤링창·부호제약 실험, Clark–West 검정, 분산감소 몬테카를로 — 파이썬 코드와 셀 수식 엑셀", en: "CAPE, rolling-window and sign-constraint tests, Clark–West test, variance-reduced Monte Carlo — Python code and live-formula Excel", ja: "CAPE・ローリング窓・符号制約の実験、Clark–West検定、分散減少モンテカルロ — Pythonコードとセル数式入りExcel", fr: "Tests CAPE, fenêtre glissante et contraintes de signe, test de Clark–West, Monte-Carlo à variance réduite — code Python et Excel à formules" }
+  desc: { ko: "신용스프레드(FRED Baa−10년물) 반영, CAPE·롤링창·부호제약 실험, Clark–West 검정, 분산감소 몬테카를로 — 파이썬 코드와 셀 수식 엑셀", en: "Credit spread (FRED Baa − 10y) added; CAPE, rolling-window and sign-constraint tests, Clark–West test, variance-reduced Monte Carlo — Python code and live-formula Excel", ja: "信用スプレッド（FRED Baa−10年債）を反映、CAPE・ローリング窓・符号制約の実験、Clark–West検定、分散減少モンテカルロ — Pythonコードとセル数式入りExcel", fr: "Écart de crédit (FRED Baa − 10 ans) ajouté ; tests CAPE, fenêtre glissante et contraintes de signe, test de Clark–West, Monte-Carlo à variance réduite — code Python et Excel à formules" }
 - id: erp-bl-real-2026-12-11
   file: erp-bl-real-data-2026-12-11.zip
   size: "0.3MB"
