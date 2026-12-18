@@ -4,6 +4,22 @@
 #   file: downloads/ 폴더 안의 파일 이름
 #   (downloads/ 에 직접 올린 파일은 이 목록에 없어도 자료실에 자동 표시. 이름 끝이 _pw.zip 이면 비밀번호 자료로 표시.
 #    이름 앞에 2026-12-08- 처럼 날짜를 붙이면 등록일로 표시. 파일 이름은 영문·숫자 권장)
+- id: erp-bl-weekly-2026-12-18
+  file: erp-bl-weekly-2026-12-18.zip
+  size: "0.5MB"
+  date: 2026-12-18
+  access: password
+  related: /posts/2026-12-18-weekly-erp-bl-model-improvements.html
+  title: { ko: "AI ERP 예측 개선 실험 5가지와 블랙-리터만 (주간 리포트 12.18)", en: "Five improvement tests for the AI ERP forecast and Black-Litterman (weekly report 12.18)", ja: "AIによるERP予測の5つの改善実験とブラック・リターマン（週間レポート12.18）", fr: "Cinq tests d’amélioration de la prévision IA de la prime de risque et Black-Litterman (rapport hebdo 18.12)" }
+  desc: { ko: "CAPE·롤링창·부호제약 실험, Clark–West 검정, 분산감소 몬테카를로 — 파이썬 코드와 셀 수식 엑셀", en: "CAPE, rolling-window and sign-constraint tests, Clark–West test, variance-reduced Monte Carlo — Python code and live-formula Excel", ja: "CAPE・ローリング窓・符号制約の実験、Clark–West検定、分散減少モンテカルロ — Pythonコードとセル数式入りExcel", fr: "Tests CAPE, fenêtre glissante et contraintes de signe, test de Clark–West, Monte-Carlo à variance réduite — code Python et Excel à formules" }
+- id: erp-bl-real-2026-12-11
+  file: erp-bl-real-data-2026-12-11.zip
+  size: "0.3MB"
+  date: 2026-12-11
+  access: password
+  related: /posts/2026-12-11-weekly-erp-black-litterman-real-data.html
+  title: { ko: "실제 미국 데이터로 본 AI ERP 예측과 블랙-리터만 (주간 리포트 12.11)", en: "AI ERP forecasts and Black-Litterman on real US data (weekly report 12.11)", ja: "実際の米国データで見るAIによるERP予測とブラック・リターマン（週間レポート12.11）", fr: "Prévision IA de la prime de risque et Black-Litterman sur données américaines réelles (rapport hebdo 11.12)" }
+  desc: { ko: "1990~2026년 실제 데이터 워크포워드 검증, 롤링 Ω 동적 백테스트 — 파이썬 코드와 셀 수식 엑셀", en: "Walk-forward validation on 1990–2026 real data, rolling-Ω dynamic backtest — Python code and live-formula Excel", ja: "1990〜2026年の実データでのウォークフォワード検証、ローリングΩ動的バックテスト — Pythonコードとセル数式入りExcel", fr: "Validation walk-forward sur données réelles 1990–2026, backtest dynamique à Ω glissant — code Python et Excel à formules" }
 - id: els-model
   file: els-research-model-2026-12-04.zip
   size: "0.2MB"
