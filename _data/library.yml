@@ -5,6 +5,14 @@
 #   file: downloads/ 폴더 안의 파일 이름
 #   (downloads/ 에 직접 올린 파일은 이 목록에 없어도 자료실에 자동 표시. 이름 끝이 _pw.zip 이면 비밀번호 자료로 표시.
 #    이름 앞에 2026-12-08- 처럼 날짜를 붙이면 등록일로 표시. 파일 이름은 영문·숫자 권장)
+- id: weekly-issue-chip-shock-2026-12-18
+  file: weekly-issue-chip-shock-2026-12-18.zip
+  size: "0.05MB"
+  date: 2026-12-18
+  access: password
+  related: /posts/2026-12-18-weekly-issue-chip-shock.html
+  title: { ko: "AI 반도체 급등락과 코스피 쇼크 (주간 이슈 12.18)", en: "The AI chip whipsaw and the KOSPI shock (weekly issue 12.18)", ja: "AI半導体の急騰落とKOSPIショック（週間イシュー12.18）", fr: "Le yo-yo des puces IA et le choc du KOSPI (enjeu de la semaine 18.12)" }
+  desc: { ko: "EWMA 변동성·상관, S&P 500 반도체 베타, Kupiec VaR 검증, 분산감소 몬테카를로 — 파이썬 코드와 셀 수식 엑셀", en: "EWMA volatility and correlation, S&P 500 chip beta, Kupiec VaR backtest, variance-reduced Monte Carlo — Python code and live-formula Excel", ja: "EWMAボラティリティ・相関、S&P 500の半導体ベータ、Kupiec VaR検証、分散減少モンテカルロ — Pythonコードとセル数式入りExcel", fr: "Volatilité et corrélation EWMA, bêta puces du S&P 500, backtest de VaR de Kupiec, Monte-Carlo à variance réduite — code Python et Excel à formules" }
 - id: erp-bl-weekly-2026-12-18
   file: erp-bl-weekly-2026-12-18.zip
   size: "4.6MB"
