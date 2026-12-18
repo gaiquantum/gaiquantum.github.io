@@ -24,7 +24,8 @@
           <div id="adm-pwbox" class="adm-pw" hidden>
             <label class="adm-field"><span>비밀번호 (8자 이상)</span><input id="adm-pw" type="password" autocomplete="new-password"></label>
             <label class="adm-field"><span>비밀번호 확인</span><input id="adm-pw2" type="password" autocomplete="new-password"></label>
-            <p class="muted small">비밀번호는 어디에도 저장되지 않습니다. 따로 보관해 두고 허용한 분에게만 알려 주세요.</p>
+            <label class="adm-field"><span>암호 금고 마스터 암호 (선택 — 넣으면 이 비밀번호가 <a href="{{ lp }}/library-passwords.html">암호 관리</a>에 등록일과 함께 자동 기록)</span><input id="adm-master" type="password" autocomplete="off"></label>
+            <p class="muted small">비밀번호는 평문으로 어디에도 저장되지 않습니다. 마스터 암호를 넣으면 암호화된 금고에만 기록됩니다. 허용한 분에게만 알려 주세요.</p>
           </div>
           <label class="adm-field"><span>제목 (한국어, 필수)</span><input id="adm-t-ko" type="text" maxlength="120"></label>
           <label class="adm-field"><span>설명 (한국어, 선택)</span><input id="adm-d-ko" type="text" maxlength="200"></label>
@@ -42,11 +43,12 @@
         </form>
       </div>
       <div class="adm-card">
-        <div class="adm-head"><h2>등록된 자료</h2><a class="btn btn--sm" href="{{ lp }}/library.html">자료실 보기 →</a></div>
+        <div class="adm-head"><h2>등록된 자료</h2><span class="pwm-tools"><a class="btn btn--sm btn--gold" href="{{ lp }}/library-passwords.html">🔑 자료별·일자별 암호 관리</a><a class="btn btn--sm" href="{{ lp }}/library.html">자료실 보기 →</a></span></div>
         <div id="adm-list"></div>
       </div>
     </div>
   </div>
 </section>
 <script defer src="{{ '/assets/vendor/zip-2.25.0.min.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/pw-vault.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script defer src="{{ '/assets/js/admin.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
