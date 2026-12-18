@@ -18,10 +18,10 @@ Dans [le rapport hebdomadaire de la semaine dernière](/fr/posts/2026-12-11-week
 | Étape | Résultat | Cette semaine |
 |---|---|---|
 | ① Données | Période / dernières entrées | 1990.01–**2026.12** (décembre = moyenne du mois jusqu’au 16) / écart de rendement −1,08 pt, CAPE 38,3, VIX 22,2 |
-| ② Tests d’amélioration | \\(R^2_{OS}\\) à 12 mois (2000.01–2025.12, 312 mois) | Référence −26,4 % → CAPE −13,3 % · contraintes −14,2 % · glissante −39,6 % · **combiné −9,4 %** |
+| ② Tests d’amélioration | \\(R^2_{OS}\\) à 12 mois (2000.01–2025.12, 312 mois) | Référence −26,4 % → CAPE −13,1 % · contraintes −14,2 % · glissante −39,6 % · **combiné −9,4 %** |
 | ③ Significativité | p-valeur unilatérale de Clark–West | 0,37–0,98 — **aucune variante n’est significative** |
 | ④ Horizon | \\(R^2_{OS}\\) à 1, 3 et 12 mois (référence) | −8,4 % / −21,1 % / −26,4 % |
-| ⑤ Prévision actuelle | Rendement excédentaire à 12 mois \\(Q\\) | Référence **+6,99 %** (semaine dernière +8,08 %), variantes de +4,8 % à +15,5 % |
+| ⑤ Prévision actuelle | Rendement excédentaire à 12 mois \\(Q\\) | Référence **+6,99 %** (semaine dernière +8,08 %), variantes de +5,3 % à +15,5 % |
 | ⑥ Décision | Vue utilisée seulement si \\(R^2_{OS}\\) glissant \\(>0\\) | Négatif pour les cinq → **pondérations de marché 60/15/25 maintenues** |
 | ⑦ Risque | Probabilité de perte à 12 mois (MC à variance réduite) | 27,8 % (≤ −10 % : 7,0 %, VaR95 11,7 %, ES95 15,7 %) |
 
@@ -43,7 +43,7 @@ Les sources et définitions sont les mêmes que la semaine dernière (S&P 500, b
 | 10 ans − 2 ans | +0,29 pt | 29 % inférieurs |
 | VIX, moyenne mensuelle | 22,2 | 28 % supérieurs |
 
-Mesurées au CAPE (cours rapporté à la moyenne sur 10 ans des bénéfices réels), les actions paraissent encore plus chères qu’avec l’écart de rendement. La moyenne des bénéfices sur 10 ans, moins sensible au cycle qu’une seule année, est nettement inférieure aux bénéfices actuels.
+Mesurées au CAPE (cours rapporté à la moyenne sur 10 ans des bénéfices réels), les actions paraissent encore plus chères qu’avec l’écart de rendement. La moyenne des bénéfices sur 10 ans, moins sensible au cycle qu’une seule année, est nettement inférieure aux bénéfices actuels. Le CAPE est une valeur calculée, pas une observation : nous l’avons donc calculé directement à partir des données sources de Shiller (cours, bénéfices, IPC) comme « prix réel ÷ moyenne des bénéfices réels des 120 mois précédents » (mise à jour du 18/12).
 
 ## 2. Plan des tests — exactement comme fixé la semaine dernière
 
@@ -73,7 +73,7 @@ Comme les rendements cumulés sur 12 mois se chevauchent, l’erreur type utilis
 |---|---|---|---|---|---|---|
 | Moyenne historique (référence) | 17,31 % | 0,0 % | – | – | – | – |
 | V0 référence | 19,46 % | −26,4 % | −0,29 | 65,4 % | −2,07 | 0,98 |
-| V1 écart CAPE | 18,42 % | −13,3 % | −0,19 | 71,5 % | −0,45 | 0,67 |
+| V1 écart CAPE | 18,41 % | −13,1 % | −0,19 | 71,5 % | −0,44 | 0,67 |
 | V2 glissante 120 mois | 20,45 % | −39,6 % | −0,20 | 62,2 % | −1,18 | 0,88 |
 | V3 contraintes signe/monotonie | 18,50 % | −14,2 % | −0,24 | 76,3 % | −0,34 | 0,64 |
 | **V4 combinée** | **18,10 %** | **−9,4 %** | −0,08 | 66,3 % | **+0,34** | **0,37** |
@@ -83,14 +83,14 @@ Comme les rendements cumulés sur 12 mois se chevauchent, l’erreur type utilis
 | Variante | 2000–2007 | 2008–2012 | 2013–2019 | 2020–2025 |
 |---|---|---|---|---|
 | V0 référence | −26,0 % | −36,5 % | −24,7 % | −10,1 % |
-| V1 écart CAPE | −28,7 % | −6,1 % | **+14,4 %** | **+8,1 %** |
+| V1 écart CAPE | −28,7 % | −5,9 % | **+14,0 %** | **+8,9 %** |
 | V2 glissante | −40,2 % | −43,3 % | −111,3 % | +0,1 % |
 | V3 contraintes | −19,1 % | −8,3 % | +2,8 % | −17,6 % |
-| V4 combinée | −22,4 % | +5,0 % | −2,1 % | +0,5 % |
+| V4 combinée | −22,4 % | +5,0 % | −2,3 % | +0,5 % |
 
 Comment lire ces chiffres :
 
-- **L’écart CAPE apporte la plus forte amélioration.** Depuis 2013, son \\(R^2_{OS}\\) est devenu positif (+14,4 %, +8,1 %). Comme le montre le tableau des corrélations ci-dessous, l’écart de rendement a perdu son pouvoir prédictif après 2013 (+0,05), tandis que l’écart CAPE a conservé +0,17.
+- **L’écart CAPE apporte la plus forte amélioration.** Depuis 2013, son \\(R^2_{OS}\\) est devenu positif (+14,0 %, +8,9 %). Comme le montre le tableau des corrélations ci-dessous, l’écart de rendement a perdu son pouvoir prédictif après 2013 (+0,05), tandis que l’écart CAPE a conservé +0,17.
 - **Les contraintes de signe** réduisent aussi fortement l’erreur. Le coefficient de la pente des taux est négatif sur l’échantillon d’apprentissage ; avec la contrainte il devient nul, ce qui revient à retirer la variable. Cela corrige le problème signalé la semaine dernière : un signe qui « s’inverse entre la période d’apprentissage et la suivante ».
 - **La fenêtre glissante a aggravé les choses.** Avec une cible de 12 mois qui se chevauche, 120 mois ne contiennent qu’une dizaine d’observations indépendantes, d’où des estimations instables. Le −111 % de 2013–2019 vient de la reprise telle quelle de la relation des années de crise 2000.
 - **2000–2007 est fortement négatif pour toutes les variantes.** Les modèles ont abordé le krach des valeurs Internet avec des relations apprises pendant le marché haussier des années 1990, et aucune correction simple n’a sauvé cette période.
@@ -122,7 +122,7 @@ Aux horizons courts, la taille du \\(R^2_{OS}\\) diminue mais son signe ne chang
 | Variante | Ridge | GBM | Ensemble \\(Q\\) | \\(\hat\sigma_e\\) glissant | \\(R^2_{OS}\\) glissant | Décision |
 |---|---|---|---|---|---|---|
 | V0 référence | +7,79 % | +6,18 % | **+6,99 %** | 14,07 % | −51,8 % | Exclue |
-| V1 écart CAPE | +5,55 % | +4,12 % | +4,84 % | 13,66 % | −43,1 % | Exclue |
+| V1 écart CAPE | +5,55 % | +5,00 % | +5,27 % | 13,57 % | −41,3 % | Exclue |
 | V2 glissante | +13,20 % | +17,88 % | +15,54 % | 14,79 % | −67,9 % | Exclue |
 | V3 contraintes | +7,63 % | +6,92 % | +7,27 % | 14,93 % | −71,1 % | Exclue |
 | V4 combinée | +10,57 % | +10,79 % | +10,68 % | 14,84 % | −69,0 % | Exclue |
@@ -131,7 +131,7 @@ Aux horizons courts, la taille du \\(R^2_{OS}\\) diminue mais son signe ne chang
 Les statistiques glissantes utilisent les 60 erreurs réalisées des prévisions faites de 2021.01 à 2025.12.
 
 - **La prévision de référence a baissé de 1,09 pt, de +8,08 % la semaine dernière à +6,99 %.** Sur ce total, 0,82 pt vient de l’ajout à l’apprentissage d’une seule nouvelle cible réalisée (celle qui commence en décembre 2025 : +5,5 % réalisé contre +11,9 % prévu à l’époque), et 0,27 pt du changement des entrées (écart de rendement en légère hausse, VIX de 23,7 à 22,2). Le GBM, en particulier, a beaucoup bougé, de +8,10 % à +6,18 %. **Qu’une seule observation déplace autant la prévision est en soi une raison de ne pas utiliser ce modèle comme vue.**
-- D’une variante à l’autre, les prévisions vont de +4,8 % à +15,5 %. Avec les mêmes données, le choix du modèle change la réponse de plus d’un facteur trois.
+- D’une variante à l’autre, les prévisions vont de +5,3 % à +15,5 %. Avec les mêmes données, le choix du modèle change la réponse de près d’un facteur trois. En calculant le CAPE directement à partir des données sources plutôt qu’en reprenant la valeur publiée par Shiller (arrondie à deux décimales), la prévision GBM de V1 est passée de +4,12 % à +5,00 %. Être ébranlé par une si petite différence d’entrée montre, là encore, l’instabilité du modèle à arbres.
 - Contributions Ridge du modèle de référence : écart de rendement −1,51 pt, VIX +0,56 pt, pente des taux +0,17 pt. Comme la semaine dernière, le VIX élevé compense en partie le signal d’actions chères.
 
 **Black-Litterman (Σ, pondérations de marché, \\(\delta=2,5\\), \\(\tau=0,05\\) comme dans l’exemple du 04/12)**
@@ -142,7 +142,7 @@ Les statistiques glissantes utilisent les 60 erreurs réalisées des prévisions
 | Actions coréennes | 4,98 % | 6,04 % | 15 % | **15 %** |
 | Bons du Trésor US 10 ans | 0,59 % | 0,66 % | 10 % | **25 %** |
 
-Avec la vue, le rendement attendu des actions américaines se déplace de 56 % vers \\(Q\\) et la pondération atteint le plafond (75 %). À titre de référence, le \\(Q=4,84\%\\) du modèle CAPE (V1) est presque égal à l’équilibre de 4,71 % : même utilisé, il ne changerait pas les pondérations. **Dans les deux cas, la conclusion de la semaine est de garder les pondérations de marché.**
+Avec la vue, le rendement attendu des actions américaines se déplace de 56 % vers \\(Q\\) et la pondération atteint le plafond (75 %). À titre de référence, le \\(Q=5,27\%\\) du modèle CAPE (V1) n’est que légèrement supérieur à l’équilibre de 4,71 % : même utilisé, il ne relèverait la pondération des actions américaines que de 2,6 pt, à 62,6 %. **Dans les deux cas, la conclusion de la semaine est de garder les pondérations de marché.**
 
 ## 5. Backtest Black-Litterman dynamique — comparaison des variantes
 
@@ -152,15 +152,15 @@ Nous avons fait tourner les cinq modèles comme la semaine dernière (deux actif
 |---|---|---|---|---|---|
 | 60/40 fixe | 5,98 % | 7,52 % | **0,79** | −29,2 % | – |
 | V0 toujours / filtrée | 6,16 % / 6,01 % | 8,66 % / 7,61 % | 0,71 / **0,79** | −35,7 % / −29,2 % | 13,5 % |
-| V1 toujours / filtrée | 6,32 % / **6,50 %** | 8,82 % / 7,86 % | 0,72 / **0,83** | −35,5 % / −29,2 % | 43,0 % |
+| V1 toujours / filtrée | 6,33 % / **6,46 %** | 8,82 % / 7,90 % | 0,72 / **0,82** | −35,5 % / −29,2 % | 43,0 % |
 | V2 toujours / filtrée | 5,96 % / 5,98 % | 8,86 % / 7,64 % | 0,67 / 0,78 | −36,9 % / −29,2 % | 5,6 % |
 | V3 toujours / filtrée | 6,61 % / 6,25 % | 9,25 % / 7,83 % | 0,72 / 0,80 | −37,8 % / −29,2 % | 40,6 % |
 | V4 toujours / filtrée | 6,52 % / 5,62 % | 9,18 % / 8,19 % | 0,71 / 0,69 | −37,8 % / −35,2 % | 54,6 % |
 | (Réf.) 100 % actions US | 9,33 % | 12,74 % | 0,73 | −50,2 % | – |
 
 - **« Toujours utiliser la vue » fait moins bien que le 60/40 pour les cinq modèles** (Sharpe 0,67–0,72). La pondération actions est restée au plafond 61 à 82 % des mois, ce qui a creusé la perte de 2008.
-- **Avec le filtre, V1 (CAPE) atteint un Sharpe de 0,83, devant le 60/40 (0,79).** Son filtre a été actif 108 mois, en 2015–2019 et 2021–2026, avec un ratio d’information de 0,52 et une erreur de suivi de 1,0 % par rapport au 60/40.
-- Nous ne faisons pas pour autant de V1 le modèle officiel. ① Choisir le meilleur de cinq est en soi une forme de surapprentissage ; ② le \\(R^2_{OS}\\) hors échantillon reste négatif et Clark–West n’est pas significatif ; ③ un écart de Sharpe de 0,04 est difficile à distinguer statistiquement sur 20 ans. À l’inverse, V4 avait le meilleur \\(R^2_{OS}\\) mais le pire backtest filtré (0,69). **C’est un exemple de pourquoi il ne faut pas choisir un modèle sur un seul indicateur.**
+- **Avec le filtre, V1 (CAPE) atteint un Sharpe de 0,82, devant le 60/40 (0,79).** Son filtre a été actif 108 mois, en 2015–2019 et 2021–2026, avec un ratio d’information de 0,46 et une erreur de suivi de 1,0 % par rapport au 60/40.
+- Nous ne faisons pas pour autant de V1 le modèle officiel. ① Choisir le meilleur de cinq est en soi une forme de surapprentissage ; ② le \\(R^2_{OS}\\) hors échantillon reste négatif et Clark–West n’est pas significatif ; ③ un écart de Sharpe de 0,03 est difficile à distinguer statistiquement sur 20 ans. À l’inverse, V4 avait le meilleur \\(R^2_{OS}\\) mais le pire backtest filtré (0,69). **C’est un exemple de pourquoi il ne faut pas choisir un modèle sur un seul indicateur.**
 - Ce qui vaut pour toutes les variantes : le filtre a ramené presque à zéro les dégâts des mauvais modèles (V0, V2 et V3 filtrés ≈ 60/40). La conclusion de la semaine dernière tient pour chaque variante.
 
 ## 6. Probabilité de perte à 12 mois — Monte-Carlo à variance réduite
@@ -205,10 +205,10 @@ $$\hat p_{CV}=\frac1n\sum_{k=1}^n\Big[Y_k-\hat\beta\big(X_k-\Phi\big(\tfrac{\ln(
 
 ## Télécharger les documents {#download}
 
-[📦 Télécharger les documents des tests d’amélioration ERP·BL (zip, environ 1 Mo)](/downloads/erp-bl-weekly-2026-12-18.zip)
+[📦 Télécharger les documents des tests d’amélioration ERP·BL (zip, environ 4 Mo)](/downloads/erp-bl-weekly-2026-12-18.zip)
 
 - **ERP_BL_Weekly_2026-12-18.xlsx** — feuilles résumé, données réelles, validation hors échantillon, BL et backtest dynamique (structure de la semaine dernière, désormais jusqu’à décembre en cours), plus trois nouvelles feuilles : **prévisions des variantes, tests d’amélioration et Monte-Carlo**. Le \\(R^2_{OS}\\) de chaque variante, le rendement des bénéfices CAPE, les cibles à 1, 3 et 12 mois et la probabilité exacte de la variable de contrôle (NORM.S.DIST) sont des formules actives. (Les prévisions des modèles réestimés chaque année, les statistiques de Clark–West et les résultats MC sont des valeurs calculées en Python.)
-- **Feuilles de calcul ajoutées (mise à jour du 18/12)** — **CAPE** (prix réel ÷ moyenne des bénéfices réels des 120 mois précédents, à partir des données sources de Shiller ; le CAPE est une valeur calculée, pas une observation), **Ridge** (coefficients calculés par formules à partir des moyennes, écarts types et corrélations à chaque réestimation), **arbres GBM** (seuils et valeurs des feuilles des 150 arbres appris, pour 28 réestimations), **Prévisions** (prévisions mensuelles Ridge, GBM et ensemble en formules, à moins de 10⁻¹⁴ des valeurs Python)
+- **Feuilles de calcul ajoutées (mise à jour du 18/12)** — **CAPE** (prix réel ÷ moyenne des bénéfices réels des 120 mois précédents, à partir des données sources de Shiller ; le CAPE est une valeur calculée, pas une observation), **Ridge** (coefficients calculés par formules à partir des moyennes, écarts types et corrélations à chaque réestimation), **arbres GBM** (seuils et valeurs des feuilles des 150 arbres appris, pour 28 réestimations), **Prévisions** (prévisions mensuelles Ridge, GBM et ensemble en formules, à moins de 10⁻¹⁴ des valeurs Python). Les variantes V1–V4 et les cibles à 1 et 3 mois sont calculées de la même façon dans les feuilles **Ridge des variantes, arbres GBM des variantes et prévisions des variantes** (pour la Ridge contrainte en signe, les formules retiennent, parmi les solutions sur les 7 sous-ensembles de variables, celle dont tous les coefficients sont ≥ 0 et dont l’objectif est le plus petit)
 - **erp_bl_weekly.py** — code complet : walk-forward des cinq variantes, test de Clark–West, Black-Litterman, backtest dynamique et Monte-Carlo à variance réduite
 - **build_excel.py**, **data/** (CSV sources), **README.txt**, **requirements.txt**
 
