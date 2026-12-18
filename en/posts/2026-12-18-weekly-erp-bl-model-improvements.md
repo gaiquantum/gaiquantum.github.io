@@ -18,10 +18,10 @@ In [last week's weekly report](/en/posts/2026-12-11-weekly-erp-black-litterman-r
 | Step | Output | This week |
 |---|---|---|
 | ① Data | Period / latest inputs | 1990.01–**2026.12** (December = month-to-date average through the 16th) / yield gap −1.08pp, CAPE 38.3, VIX 22.2 |
-| ② Improvement tests | 12-month \\(R^2_{OS}\\) (2000.01–2025.12, 312 months) | Baseline −26.4% → CAPE −13.3% · constraints −14.2% · rolling −39.6% · **combined −9.4%** |
+| ② Improvement tests | 12-month \\(R^2_{OS}\\) (2000.01–2025.12, 312 months) | Baseline −26.4% → CAPE −13.1% · constraints −14.2% · rolling −39.6% · **combined −9.4%** |
 | ③ Significance | Clark–West one-sided p-value | 0.37–0.98 — **no variant is significant** |
 | ④ Horizon | 1-, 3-, 12-month \\(R^2_{OS}\\) (baseline) | −8.4% / −21.1% / −26.4% |
-| ⑤ Current forecast | Next-12-month excess return \\(Q\\) | Baseline **+6.99%** (last week +8.08%), variants +4.8% to +15.5% |
+| ⑤ Current forecast | Next-12-month excess return \\(Q\\) | Baseline **+6.99%** (last week +8.08%), variants +5.3% to +15.5% |
 | ⑥ Decision | Use the view only if rolling \\(R^2_{OS}>0\\) | Negative for all five → **keep market weights 60/15/25** |
 | ⑦ Risk | 12-month loss probability (variance-reduced MC) | 27.8% (≤ −10%: 7.0%, VaR95 11.7%, ES95 15.7%) |
 
@@ -43,7 +43,7 @@ Sources and definitions are the same as last week (Shiller S&P 500, earnings, di
 | 10y − 2y | +0.29pp | bottom 29% |
 | VIX monthly average | 22.2 | top 28% |
 
-On CAPE (the price-earnings ratio on 10-year average real earnings), equities look even more expensive than on the yield gap. The 10-year average of earnings, which is less affected by the business cycle than one year of earnings, is well below current earnings.
+On CAPE (the price-earnings ratio on 10-year average real earnings), equities look even more expensive than on the yield gap. The 10-year average of earnings, which is less affected by the business cycle than one year of earnings, is well below current earnings. CAPE is a calculated value, not an observation, so we computed it directly from Shiller's source data (price, earnings, CPI) as "real price ÷ average real earnings of the previous 120 months" (updated 12/18).
 
 ## 2. Test design — exactly as fixed last week
 
@@ -73,7 +73,7 @@ Because 12-month cumulative returns overlap, the standard error uses Newey–Wes
 |---|---|---|---|---|---|---|
 | Historical mean (benchmark) | 17.31% | 0.0% | – | – | – | – |
 | V0 baseline | 19.46% | −26.4% | −0.29 | 65.4% | −2.07 | 0.98 |
-| V1 CAPE gap | 18.42% | −13.3% | −0.19 | 71.5% | −0.45 | 0.67 |
+| V1 CAPE gap | 18.41% | −13.1% | −0.19 | 71.5% | −0.44 | 0.67 |
 | V2 rolling 120 months | 20.45% | −39.6% | −0.20 | 62.2% | −1.18 | 0.88 |
 | V3 sign/monotone constraints | 18.50% | −14.2% | −0.24 | 76.3% | −0.34 | 0.64 |
 | **V4 combined** | **18.10%** | **−9.4%** | −0.08 | 66.3% | **+0.34** | **0.37** |
@@ -83,14 +83,14 @@ Because 12-month cumulative returns overlap, the standard error uses Newey–Wes
 | Variant | 2000–2007 | 2008–2012 | 2013–2019 | 2020–2025 |
 |---|---|---|---|---|
 | V0 baseline | −26.0% | −36.5% | −24.7% | −10.1% |
-| V1 CAPE gap | −28.7% | −6.1% | **+14.4%** | **+8.1%** |
+| V1 CAPE gap | −28.7% | −5.9% | **+14.0%** | **+8.9%** |
 | V2 rolling | −40.2% | −43.3% | −111.3% | +0.1% |
 | V3 constraints | −19.1% | −8.3% | +2.8% | −17.6% |
-| V4 combined | −22.4% | +5.0% | −2.1% | +0.5% |
+| V4 combined | −22.4% | +5.0% | −2.3% | +0.5% |
 
 How to read this:
 
-- **The CAPE gap gave the largest improvement.** From 2013 on, its \\(R^2_{OS}\\) turned positive (+14.4%, +8.1%). As the correlation table below shows, the yield gap lost its predictive power after 2013 (+0.05), while the CAPE gap kept +0.17.
+- **The CAPE gap gave the largest improvement.** From 2013 on, its \\(R^2_{OS}\\) turned positive (+14.0%, +8.9%). As the correlation table below shows, the yield gap lost its predictive power after 2013 (+0.05), while the CAPE gap kept +0.17.
 - **The sign constraints** also cut the error a lot. The coefficient on the term slope comes out negative in the training sample; with the constraint it becomes 0, which in effect drops the variable. This fixes the problem we flagged last week, a sign that "flips between the training period and the next one".
 - **The rolling window made things worse.** With an overlapping 12-month target, 120 months hold only about 10 independent observations, so the estimates are unstable. The −111% in 2013–2019 comes from carrying over the relationship of the 2000s crisis years.
 - **2000–2007 is strongly negative for every variant.** The models met the dot-com crash with relationships learned in the 1990s bull market, and no simple fix rescued that period.
@@ -122,7 +122,7 @@ At short horizons the size of \\(R^2_{OS}\\) shrinks but its sign does not chang
 | Variant | Ridge | GBM | Ensemble \\(Q\\) | Rolling \\(\hat\sigma_e\\) | Rolling \\(R^2_{OS}\\) | Decision |
 |---|---|---|---|---|---|---|
 | V0 baseline | +7.79% | +6.18% | **+6.99%** | 14.07% | −51.8% | Excluded |
-| V1 CAPE gap | +5.55% | +4.12% | +4.84% | 13.66% | −43.1% | Excluded |
+| V1 CAPE gap | +5.55% | +5.00% | +5.27% | 13.57% | −41.3% | Excluded |
 | V2 rolling | +13.20% | +17.88% | +15.54% | 14.79% | −67.9% | Excluded |
 | V3 constraints | +7.63% | +6.92% | +7.27% | 14.93% | −71.1% | Excluded |
 | V4 combined | +10.57% | +10.79% | +10.68% | 14.84% | −69.0% | Excluded |
@@ -131,7 +131,7 @@ At short horizons the size of \\(R^2_{OS}\\) shrinks but its sign does not chang
 The rolling statistics use the 60 forecast errors realized for forecasts made from 2021.01 to 2025.12.
 
 - **The baseline forecast fell 1.09pp, from +8.08% last week to +6.99%.** Of this, 0.82pp comes from adding one newly realized target to the training set (the one starting December 2025: realized +5.5% vs a forecast of +11.9% at the time), and 0.27pp from the change in inputs (slightly higher yield gap, VIX down from 23.7 to 22.2). The GBM in particular moved a lot, from +8.10% to +6.18%. **That a single observation shifts the forecast this much is itself a reason not to use this model as a view.**
-- Across variants the forecasts range from +4.8% to +15.5%. With the same data, the choice of model changes the answer by more than a factor of three.
+- Across variants the forecasts range from +5.3% to +15.5%. With the same data, the choice of model changes the answer by nearly a factor of three. When we computed CAPE directly from the source data instead of using Shiller's published value (rounded to two decimals), V1's GBM forecast moved from +4.12% to +5.00%. Being shaken by such a small input difference is another sign of how unstable the tree model is.
 - Baseline Ridge contributions: yield gap −1.51pp, VIX +0.56pp, term slope +0.17pp. As last week, the high VIX partly offsets the signal that equities are expensive.
 
 **Black-Litterman (Σ, market weights, \\(\delta=2.5\\), \\(\tau=0.05\\) as assumed in the 12/04 example)**
@@ -142,7 +142,7 @@ The rolling statistics use the 60 forecast errors realized for forecasts made fr
 | Korean equities | 4.98% | 6.04% | 15% | **15%** |
 | US 10-year Treasuries | 0.59% | 0.66% | 10% | **25%** |
 
-With the view, the US equity expected return moves 56% of the way toward \\(Q\\) and the weight goes to the cap (75%). For reference, the CAPE model's (V1) \\(Q=4.84\%\\) is almost equal to the equilibrium 4.71%, so even if it were used the weights would not change. **Either way, this week's conclusion is to keep market weights.**
+With the view, the US equity expected return moves 56% of the way toward \\(Q\\) and the weight goes to the cap (75%). For reference, the CAPE model's (V1) \\(Q=5.27\%\\) is only slightly above the equilibrium 4.71%, so even if it were used the US equity weight would rise by just 2.6pp, to 62.6%. **Either way, this week's conclusion is to keep market weights.**
 
 ## 5. Dynamic Black-Litterman backtest — comparing variants
 
@@ -152,15 +152,15 @@ We ran all five models the same way as last week (two assets, US equities and US
 |---|---|---|---|---|---|
 | Fixed 60/40 | 5.98% | 7.52% | **0.79** | −29.2% | – |
 | V0 always / gated | 6.16% / 6.01% | 8.66% / 7.61% | 0.71 / **0.79** | −35.7% / −29.2% | 13.5% |
-| V1 always / gated | 6.32% / **6.50%** | 8.82% / 7.86% | 0.72 / **0.83** | −35.5% / −29.2% | 43.0% |
+| V1 always / gated | 6.33% / **6.46%** | 8.82% / 7.90% | 0.72 / **0.82** | −35.5% / −29.2% | 43.0% |
 | V2 always / gated | 5.96% / 5.98% | 8.86% / 7.64% | 0.67 / 0.78 | −36.9% / −29.2% | 5.6% |
 | V3 always / gated | 6.61% / 6.25% | 9.25% / 7.83% | 0.72 / 0.80 | −37.8% / −29.2% | 40.6% |
 | V4 always / gated | 6.52% / 5.62% | 9.18% / 8.19% | 0.71 / 0.69 | −37.8% / −35.2% | 54.6% |
 | (Ref.) 100% US equities | 9.33% | 12.74% | 0.73 | −50.2% | – |
 
 - **"Always use the view" was worse than 60/40 for all five models** (Sharpe 0.67–0.72). The equity weight sat at the cap in 61–82% of months, which deepened the 2008 drawdown.
-- **With the gate, V1 (CAPE) reached a Sharpe of 0.83, ahead of 60/40 (0.79).** Its gate was on for 108 months, in 2015–2019 and 2021–2026, with an information ratio of 0.52 and tracking error of 1.0% against 60/40.
-- We still do not switch the official model to V1. ① Picking the best of five is itself a form of overfitting; ② the out-of-sample \\(R^2_{OS}\\) is still negative and Clark–West is not significant; ③ a Sharpe difference of 0.04 is hard to tell apart statistically in a 20-year sample. Conversely, V4 had the best \\(R^2_{OS}\\) but the worst gated backtest (0.69). **This is a case for not choosing a model on one metric alone.**
+- **With the gate, V1 (CAPE) reached a Sharpe of 0.82, ahead of 60/40 (0.79).** Its gate was on for 108 months, in 2015–2019 and 2021–2026, with an information ratio of 0.46 and tracking error of 1.0% against 60/40.
+- We still do not switch the official model to V1. ① Picking the best of five is itself a form of overfitting; ② the out-of-sample \\(R^2_{OS}\\) is still negative and Clark–West is not significant; ③ a Sharpe difference of 0.03 is hard to tell apart statistically in a 20-year sample. Conversely, V4 had the best \\(R^2_{OS}\\) but the worst gated backtest (0.69). **This is a case for not choosing a model on one metric alone.**
 - What holds across the board: the gate cut the damage from bad models to nearly zero (V0, V2 and V3 gated ≈ 60/40). Last week's conclusion survives every variant.
 
 ## 6. 12-month loss probability — variance-reduced Monte Carlo
@@ -205,10 +205,10 @@ $$\hat p_{CV}=\frac1n\sum_{k=1}^n\Big[Y_k-\hat\beta\big(X_k-\Phi\big(\tfrac{\ln(
 
 ## Download the materials {#download}
 
-[📦 Download the ERP·BL improvement-test materials (zip, about 1MB)](/downloads/erp-bl-weekly-2026-12-18.zip)
+[📦 Download the ERP·BL improvement-test materials (zip, about 4MB)](/downloads/erp-bl-weekly-2026-12-18.zip)
 
 - **ERP_BL_Weekly_2026-12-18.xlsx** — Summary, real data, OOS validation, BL and dynamic backtest sheets (last week's structure, now through December month-to-date), plus three new sheets: **variant forecasts, improvement tests and Monte Carlo**. The \\(R^2_{OS}\\) of each variant, the CAPE earnings yield, the 1-, 3- and 12-month targets and the exact control-variate probability (NORM.S.DIST) are live cell formulas. (Annually refit model forecasts, Clark–West statistics and MC results are Python values.)
-- **Calculation sheets added (updated 12/18)** — **CAPE** (real price ÷ average real earnings of the previous 120 months from Shiller's source data; CAPE is a calculated value, not an observation), **Ridge** (coefficients computed by cell formulas from means, standard deviations and correlations at each refit), **GBM trees** (splits and leaf values of the 150 trained trees at each of 28 refits), **Forecasts** (monthly Ridge, GBM and ensemble forecasts as cell formulas, within 10⁻¹⁴ of the Python values)
+- **Calculation sheets added (updated 12/18)** — **CAPE** (real price ÷ average real earnings of the previous 120 months from Shiller's source data; CAPE is a calculated value, not an observation), **Ridge** (coefficients computed by cell formulas from means, standard deviations and correlations at each refit), **GBM trees** (splits and leaf values of the 150 trained trees at each of 28 refits), **Forecasts** (monthly Ridge, GBM and ensemble forecasts as cell formulas, within 10⁻¹⁴ of the Python values). The variant models V1–V4 and the 1- and 3-month targets are computed the same way in the **variant Ridge, variant GBM tree and variant forecast** sheets (for the sign-constrained Ridge, formulas pick, among the solutions on the 7 feature subsets, the one with all coefficients ≥ 0 and the smallest objective)
 - **erp_bl_weekly.py** — full code for the five-variant walk-forward, Clark–West test, Black-Litterman, dynamic backtest and variance-reduced Monte Carlo
 - **build_excel.py**, **data/** (source CSVs), **README.txt**, **requirements.txt**
 
