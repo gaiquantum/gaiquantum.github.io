@@ -3,6 +3,12 @@
 #   file: media/ 폴더 안의 파일 이름 (youtube 는 url)
 #   (media/ 에 직접 올린 파일은 이 목록에 없어도 자동 표시. mp3·m4a·wav·ogg·aac·flac → 음악, mp4·webm·mov·m4v → 동영상)
 
+- id: "2026-12-20-because-of-you-caqt"
+  kind: youtube
+  url: "https://youtu.be/gk6DTO1a1uQ?si=kQ4haYRk33pLm_oq"
+  date: 2026-12-20
+  title: {"ko": "Because of you", "en": "Because of you", "ja": "Because of you", "fr": "Because of you"}
+  desc: {"ko": "WHAT DID I DO SO WRONG? WHERE DID WE LOSE OUR WAY?", "en": "WHAT DID I DO SO WRONG? WHERE DID WE LOSE OUR WAY?", "ja": "WHAT DID I DO SO WRONG? WHERE DID WE LOSE OUR WAY?", "fr": "WHAT DID I DO SO WRONG? WHERE DID WE LOSE OUR WAY?"}
 - id: "2026-12-20-farewell-in-a-storm-hj0w"
   kind: youtube
   url: "https://youtu.be/lMQh36gITvw?si=cmKFdj_K-vXoMG4D"
