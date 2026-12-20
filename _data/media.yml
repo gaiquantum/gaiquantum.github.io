@@ -3,6 +3,12 @@
 #   file: media/ 폴더 안의 파일 이름 (youtube 는 url)
 #   (media/ 에 직접 올린 파일은 이 목록에 없어도 자동 표시. mp3·m4a·wav·ogg·aac·flac → 음악, mp4·webm·mov·m4v → 동영상)
 
+- id: "2026-12-20-mi-manchi-ancora-ybwn"
+  kind: youtube
+  url: "https://youtu.be/oa-sgPXM6i0?si=Qi-IByEc1LcmNSGV"
+  date: 2026-12-20
+  title: {"ko": "Mi Manchi Ancora", "en": "Mi Manchi Ancora", "ja": "Mi Manchi Ancora", "fr": "Mi Manchi Ancora"}
+  desc: {"ko": "아직도 니가 그리워", "en": "아직도 니가 그리워", "ja": "아직도 니가 그리워", "fr": "아직도 니가 그리워"}
 - id: "2026-12-20-lost-dream-lyrics-music-video-yasi"
   kind: video
   file: "2026-12-20-lost-dream-lyrics-music-video-yasi.mp4"
