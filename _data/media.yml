@@ -3,6 +3,12 @@
 #   file: media/ 폴더 안의 파일 이름 (youtube 는 url)
 #   (media/ 에 직접 올린 파일은 이 목록에 없어도 자동 표시. mp3·m4a·wav·ogg·aac·flac → 음악, mp4·webm·mov·m4v → 동영상)
 
+- id: "2026-12-20-lost-dream-lyrics-music-video-yasi"
+  kind: video
+  file: "2026-12-20-lost-dream-lyrics-music-video-yasi.mp4"
+  size: "36.4MB"
+  date: 2026-12-20
+  title: {"ko": "잃어버린 꿈", "en": "잃어버린 꿈", "ja": "잃어버린 꿈", "fr": "잃어버린 꿈"}
 - id: "2026-12-20-winter-without-you-jazz-duet-4x3-lkrq"
   kind: video
   file: "2026-12-20-winter-without-you-jazz-duet-4x3-lkrq.mp4"
