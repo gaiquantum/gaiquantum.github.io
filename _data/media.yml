@@ -3,6 +3,12 @@
 #   file: media/ 폴더 안의 파일 이름 (youtube 는 url)
 #   (media/ 에 직접 올린 파일은 이 목록에 없어도 자동 표시. mp3·m4a·wav·ogg·aac·flac → 음악, mp4·webm·mov·m4v → 동영상)
 
+- id: "2026-12-20-media-3u1e"
+  kind: youtube
+  url: "https://youtu.be/N5FzyQXiJts?si=NzNGdE8x0qhtst9Z"
+  date: 2026-12-20
+  title: {"ko": "메리크리스마스 나의 사랑", "en": "메리크리스마스 나의 사랑", "ja": "메리크리스마스 나의 사랑", "fr": "메리크리스마스 나의 사랑"}
+  desc: {"ko": "Christmas Carol Song", "en": "Christmas Carol Song", "ja": "Christmas Carol Song", "fr": "Christmas Carol Song"}
 - id: "2026-12-20-media-c5ai"
   kind: youtube
   url: "https://youtu.be/e1r7rm2fUxA?si=1I_GUqBVHVj1XloQ"
