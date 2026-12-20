@@ -3,6 +3,12 @@
 #   file: media/ 폴더 안의 파일 이름 (youtube 는 url)
 #   (media/ 에 직접 올린 파일은 이 목록에 없어도 자동 표시. mp3·m4a·wav·ogg·aac·flac → 음악, mp4·webm·mov·m4v → 동영상)
 
+- id: "2026-12-20-farewell-in-a-storm-hj0w"
+  kind: youtube
+  url: "https://youtu.be/lMQh36gITvw?si=cmKFdj_K-vXoMG4D"
+  date: 2026-12-20
+  title: {"ko": "Farewell in a storm", "en": "Farewell in a storm", "ja": "Farewell in a storm", "fr": "Farewell in a storm"}
+  desc: {"ko": "폭풍 속 이별", "en": "폭풍 속 이별", "ja": "폭풍 속 이별", "fr": "폭풍 속 이별"}
 - id: "2026-12-20-media-3u1e"
   kind: youtube
   url: "https://youtu.be/N5FzyQXiJts?si=NzNGdE8x0qhtst9Z"
