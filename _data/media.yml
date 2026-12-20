@@ -3,6 +3,12 @@
 #   file: media/ 폴더 안의 파일 이름 (youtube 는 url)
 #   (media/ 에 직접 올린 파일은 이 목록에 없어도 자동 표시. mp3·m4a·wav·ogg·aac·flac → 음악, mp4·webm·mov·m4v → 동영상)
 
+- id: "2026-12-20-media-c5ai"
+  kind: youtube
+  url: "https://youtu.be/e1r7rm2fUxA?si=1I_GUqBVHVj1XloQ"
+  date: 2026-12-20
+  title: {"ko": "피아노 소나타", "en": "피아노 소나타", "ja": "피아노 소나타", "fr": "피아노 소나타"}
+  desc: {"ko": "(1) L’Amour Perdu(잃어버린 사랑)/(2)Lacrima dell’Anima(영혼의 눈물)/(3) One Last Time, My Love(내사랑 마지막으로 단 한번만)", "en": "(1) L’Amour Perdu(잃어버린 사랑)/(2)Lacrima dell’Anima(영혼의 눈물)/(3) One Last Time, My Love(내사랑 마지막으로 단 한번만)", "ja": "(1) L’Amour Perdu(잃어버린 사랑)/(2)Lacrima dell’Anima(영혼의 눈물)/(3) One Last Time, My Love(내사랑 마지막으로 단 한번만)", "fr": "(1) L’Amour Perdu(잃어버린 사랑)/(2)Lacrima dell’Anima(영혼의 눈물)/(3) One Last Time, My Love(내사랑 마지막으로 단 한번만)"}
 - id: "2026-12-20-mi-manchi-ancora-ybwn"
   kind: youtube
   url: "https://youtu.be/oa-sgPXM6i0?si=Qi-IByEc1LcmNSGV"
