@@ -38,9 +38,8 @@
       yt.hidden = true;
       root.classList.remove('is-playing');
     }
-    function load(i, play) {
-      var li = items[i]; if (!li) return;
-      stopAll(); cur = i;
+    function show(i) {                                               // 제목·강조만 바꾸기
+      var li = items[i]; if (!li) return; cur = i;
       items.forEach(function (x) { x.classList.toggle('is-current', x === li); x.querySelector('.mp-play').removeAttribute('aria-current'); });
       li.querySelector('.mp-play').setAttribute('aria-current', 'true');
       var kind = li.getAttribute('data-kind'), src = li.getAttribute('data-src');
@@ -49,6 +48,27 @@
       err.hidden = true; dl.href = src;
       root.setAttribute('data-kind', kind);
       audio.hidden = kind !== 'audio'; video.hidden = kind !== 'video'; disc.hidden = kind !== 'audio';
+      return li;
+    }
+    /* 지금 곡부터 이어지는 유튜브 곡들 (목록 순서) — 유튜브 재생목록으로 한꺼번에 넘겨서
+       곡이 끝나면 유튜브 플레이어가 스스로 다음 곡을 틀게 합니다 (아이패드·아이폰 자동재생 제한 회피) */
+    function ytRunFrom(i) {
+      var vis = visible(), pos = vis.indexOf(items[i]), run = [];
+      for (var k = pos; k >= 0 && k < vis.length; k++) {
+        var li = vis[k]; if (li.getAttribute('data-kind') !== 'youtube' || !ytId(li.getAttribute('data-src'))) break;
+        run.push(items.indexOf(li));
+      }
+      return run;
+    }
+    var ytRun = [];
+    function ytStart(play) {
+      var ids = ytRun.map(function (i) { return ytId(items[i].getAttribute('data-src')); });
+      if (play) ytPlayer.loadPlaylist(ids, 0); else ytPlayer.cuePlaylist(ids, 0);
+    }
+    function load(i, play) {
+      var li = items[i]; if (!li) return;
+      stopAll(); show(i);
+      var kind = li.getAttribute('data-kind'), src = li.getAttribute('data-src');
       var my = ++seq;
       if (kind === 'youtube') {
         var id = ytId(src), safeTitle = title.textContent.replace(/"/g, '&quot;');
@@ -59,16 +79,13 @@
           ytPlain = true;
           yt.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1' + (play ? '&autoplay=1' : '') + '" title="' + safeTitle + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
         };
-        if (ytPlayer && ytReady) {                                     // 같은 플레이어로 다음 곡
-          if (play) ytPlayer.loadVideoById(id); else ytPlayer.cueVideoById(id);
-          return;
-        }
-        if (ytPlayer) { ytPlayer._next = { id: id, play: play }; return; }   // 아직 준비 중
+        ytRun = ytRunFrom(i);
+        if (ytPlayer && ytReady) { ytStart(play); return; }             // 같은 플레이어 재사용
+        if (ytPlayer) { ytPlayer._next = play; return; }                 // 아직 준비 중
         yt.innerHTML = '<div class="mp-ytp"></div>';
         loadYtApi().then(function (YT) {
           if (ytPlayer) return;
           ytPlayer = new YT.Player(yt.querySelector('.mp-ytp'), {
-            videoId: id,
             host: 'https://www.youtube-nocookie.com',
             playerVars: { rel: 0, playsinline: 1, autoplay: play ? 1 : 0 },
             events: {
@@ -76,14 +93,23 @@
                 ytReady = true;
                 try { e.target.getIframe().title = title.textContent; e.target.getIframe().setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen'); } catch (x) {}
                 var nx = ytPlayer._next; ytPlayer._next = null;
-                if (nx) { if (nx.play) e.target.loadVideoById(nx.id); else e.target.cueVideoById(nx.id); }
-                else if (play && items[cur] && items[cur].getAttribute('data-kind') === 'youtube') e.target.playVideo();
+                if (items[cur] && items[cur].getAttribute('data-kind') === 'youtube') ytStart(nx != null ? nx : play);
               },
               onStateChange: function (e) {
                 if (!items[cur] || items[cur].getAttribute('data-kind') !== 'youtube') return;
+                var k = -1; try { k = e.target.getPlaylistIndex(); } catch (x) {}
+                if ((e.data === 1 || e.data === -1 || e.data === 3) && k >= 0 && ytRun[k] !== undefined && ytRun[k] !== cur) show(ytRun[k]);   // 유튜브가 다음 곡으로 넘어감
                 if (e.data === 1) root.classList.add('is-playing');
                 else root.classList.remove('is-playing');
-                if (e.data === 0 && auto.checked) step(1);          // 끝나면 다음 곡
+                if (e.data === 0) {
+                  if (k >= 0 && k < ytRun.length - 1) {                // 재생목록 중간: 보통 유튜브가 스스로 넘김
+                    if (!auto.checked) { e.target.stopVideo(); return; }
+                    var tp = e.target;
+                    setTimeout(function () {                           // 1.5초 뒤에도 그대로면 직접 넘기기
+                      try { if (tp.getPlayerState() === 0 && tp.getPlaylistIndex() === k) tp.playVideoAt(k + 1); } catch (x) {}
+                    }, 1500);
+                  } else if (auto.checked) step(1);                    // 재생목록 끝: 목록의 다음 항목(파일)
+                }
               }
             }
           });
@@ -106,8 +132,10 @@
     function step(d) {
       var vis = visible(); if (!vis.length) return;
       var pos = vis.indexOf(items[cur]);
-      var nx = vis[(pos + d + vis.length) % vis.length];
-      load(items.indexOf(nx), true);
+      var nx = items.indexOf(vis[(pos + d + vis.length) % vis.length]);
+      var a = ytRun.indexOf(cur), b = ytRun.indexOf(nx);
+      if (ytPlayer && ytReady && a >= 0 && b >= 0 && !yt.hidden) { show(nx); ytPlayer.playVideoAt(b); return; }
+      load(nx, true);
     }
 
     items.forEach(function (li, i) {
