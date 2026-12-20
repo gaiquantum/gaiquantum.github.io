@@ -733,3 +733,43 @@ html[lang="en"] .hero__lead, html[lang="fr"] .hero__lead { font-weight: 700 !imp
 .hero__wm-credit { position: absolute; right: 14px; bottom: 8px; z-index: 1; margin: 0; font-size: .68rem; color: rgba(24,32,45,.55); }
 .hero__wm-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .hero__wm-img { transition: none; } .hero__wm-img.is-on { animation: none; } }
+
+/* 자료실 암호 관리 (/library-passwords.html) */
+.pwm { max-width: 980px; }
+.pwm-nav { font-size: .88rem; margin: 0 0 14px; }
+.pwm-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn--xs { padding: 3px 10px; font-size: .78rem; border: 1px solid var(--line); background: var(--ivory); color: var(--ink); }
+.btn--xs.btn--gold { border-color: transparent; background: linear-gradient(135deg, var(--gold-100), var(--gold-400)); color: var(--navy-900); }
+.btn[disabled] { opacity: .55; cursor: wait; }
+.pwm-filter { display: grid; grid-template-columns: 180px 1fr auto; gap: 12px; align-items: end; margin: 14px 0 4px; }
+.pwm-filter .adm-field { margin: 0; }
+.pwm-pubchk { margin: 0 0 10px; white-space: nowrap; }
+.pwm-warn { color: #B3261E; }
+.pwm-group { margin: 22px 0 0; }
+.pwm-ghead { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 2px solid var(--gold-400); padding-bottom: 6px; margin-bottom: 4px; }
+.pwm-ghead h3 { margin: 0; font-size: 1.02rem; }
+.pwm-table td { vertical-align: top; }
+.pwm-pw, .pwm-old { font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--gold-50); padding: 2px 6px; border-radius: 6px; letter-spacing: .03em; user-select: all; }
+.pwm-acts { white-space: nowrap; text-align: right; }
+.pwm-acts .btn { margin: 2px 0; }
+.pwm-pub td { opacity: .7; }
+.pwm-hist td { background: var(--ivory); }
+.pwm-hist ul { margin: 6px 0 0; padding-left: 18px; }
+.pwm-rk summary { cursor: pointer; color: var(--gold-700); font-weight: 600; }
+.pwm-rk form { margin-top: 14px; max-width: 420px; }
+.pwm-dlg { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; width: min(520px, 92vw); background: var(--paper); color: var(--ink); box-shadow: var(--shadow); }
+.pwm-dlg::backdrop { background: rgba(7,15,36,.55); }
+.pwm-dlg h3 { margin: 0 0 8px; }
+.pwm-dlg input[type=date], .pwm-dlg input[type=text], .pwm-dlg input[type=password], .pwm-filter select, .pwm-filter input[type=text] { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: var(--ivory); color: var(--ink); box-sizing: border-box; }
+.pwm-row { display: flex; gap: 8px; align-items: center; }
+.pwm-row input { flex: 1; }
+.pwm-actions { justify-content: flex-end; margin-top: 6px; }
+@media (max-width: 640px) {
+  .pwm-filter { grid-template-columns: 1fr; }
+  .pwm-table thead { display: none; }
+  .pwm-table tr, .pwm-table td { display: block; }
+  .pwm-acts { text-align: left; white-space: normal; }
+}
+.pwm [hidden] { display: none !important; }
+.adm-field > .pwm-row { display: flex; }
+.pwm-row input { font-size: 1rem; }

@@ -137,7 +137,7 @@
     var st = $('#adm-status'), f = $('#adm-file').files[0], acc = document.querySelector('input[name="adm-acc"]:checked').value;
     var t = { ko: $('#adm-t-ko').value.trim(), en: $('#adm-t-en').value.trim(), ja: $('#adm-t-ja').value.trim(), fr: $('#adm-t-fr').value.trim() };
     var d = { ko: $('#adm-d-ko').value.trim(), en: $('#adm-d-en').value.trim(), ja: $('#adm-d-ja').value.trim(), fr: $('#adm-d-fr').value.trim() };
-    var pw = $('#adm-pw').value, pw2 = $('#adm-pw2').value;
+    var pw = $('#adm-pw').value, pw2 = $('#adm-pw2').value, master = $('#adm-master') ? $('#adm-master').value : '';
     if (!f) return msg(st, '파일을 선택해 주세요.', 'err');
     if (f.size > MAX) return msg(st, '파일이 50MB보다 큽니다. 나눠서 올려 주세요.', 'err');
     if (!t.ko) return msg(st, '한국어 제목을 입력해 주세요.', 'err');
@@ -177,10 +177,31 @@
         return y.head.concat([].concat.apply([], y.items)).join('\n').replace(/\n*$/, '\n');
       }, 'Library: list ' + name);
     }).then(function () {
-      msg(st, '등록했습니다: ' + name + ' — 1~2분 뒤 자료실에 표시됩니다.' + (acc === 'password' ? ' 비밀번호는 저장되지 않으니 따로 보관해 주세요.' : ''), 'ok');
+      return acc === 'password' && master ? recordInVault(name, pw, date, master) : null;
+    }).then(function (vmsg) {
+      msg(st, '등록했습니다: ' + name + ' — 1~2분 뒤 자료실에 표시됩니다.' + (acc === 'password' ? ' ' + (vmsg || '비밀번호는 저장되지 않으니 따로 보관해 주세요 (암호 관리 페이지에서 나중에 기록할 수 있습니다).') : ''), 'ok');
       $('#adm-form').reset(); togglePw(); return refresh();
     }).catch(function (e) { msg(st, '실패: ' + e.message, 'err'); })
       .then(function () { btn.disabled = false; });
+  }
+
+  /* 암호 금고(_vault/library-passwords.json)에 새 자료의 비밀번호를 등록일과 함께 암호화해 기록 */
+  function recordInVault(name, pw, date, master) {
+    var V = window.GFVault; if (!V) return Promise.resolve('');
+    function attempt(n) {
+      return getFile(V.PATH).then(function (f) {
+        if (!f) return '암호 금고가 아직 없어 기록하지 못했습니다. 암호 관리 페이지에서 금고를 만든 뒤 “암호 기록”을 눌러 주세요.';
+        return V.open(JSON.parse(b64ToText(f.content)), master).then(function (v) {
+          V.setPw(v, name, pw, '', date);
+          return V.seal(v);
+        }).then(function (text) { return putFile(V.PATH, textToB64(text), 'Library passwords: record ' + name + ' (encrypted)', f.sha); })
+          .then(function () { return '비밀번호를 암호 금고에 기록했습니다.'; });
+      }).catch(function (e) {
+        if (n < 2 && (e.status === 409 || e.status === 422)) return attempt(n + 1);
+        return '자료는 올렸지만 금고 기록은 실패했습니다 (' + e.message + '). 암호 관리 페이지에서 “암호 기록”으로 넣어 주세요.';
+      });
+    }
+    return attempt(0);
   }
 
   function togglePw() {

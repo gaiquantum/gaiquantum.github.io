@@ -3,15 +3,39 @@
 #   file: media/ 폴더 안의 파일 이름 (youtube 는 url)
 #   (media/ 에 직접 올린 파일은 이 목록에 없어도 자동 표시. mp3·m4a·wav·ogg·aac·flac → 음악, mp4·webm·mov·m4v → 동영상)
 
-- id: "2026-12-18-gemini-generated-video-d4ac23cb-o857"
+- id: "2026-12-20-farewell-in-a-storm-hj0w"
+  kind: youtube
+  url: "https://youtu.be/lMQh36gITvw?si=cmKFdj_K-vXoMG4D"
+  date: 2026-12-20
+  title: {"ko": "Farewell in a storm", "en": "Farewell in a storm", "ja": "Farewell in a storm", "fr": "Farewell in a storm"}
+  desc: {"ko": "폭풍 속 이별", "en": "폭풍 속 이별", "ja": "폭풍 속 이별", "fr": "폭풍 속 이별"}
+- id: "2026-12-20-media-3u1e"
+  kind: youtube
+  url: "https://youtu.be/N5FzyQXiJts?si=NzNGdE8x0qhtst9Z"
+  date: 2026-12-20
+  title: {"ko": "메리크리스마스 나의 사랑", "en": "메리크리스마스 나의 사랑", "ja": "메리크리스마스 나의 사랑", "fr": "메리크리스마스 나의 사랑"}
+  desc: {"ko": "Christmas Carol Song", "en": "Christmas Carol Song", "ja": "Christmas Carol Song", "fr": "Christmas Carol Song"}
+- id: "2026-12-20-media-c5ai"
+  kind: youtube
+  url: "https://youtu.be/e1r7rm2fUxA?si=1I_GUqBVHVj1XloQ"
+  date: 2026-12-20
+  title: {"ko": "피아노 소나타", "en": "피아노 소나타", "ja": "피아노 소나타", "fr": "피아노 소나타"}
+  desc: {"ko": "(1) L’Amour Perdu(잃어버린 사랑)/(2)Lacrima dell’Anima(영혼의 눈물)/(3) One Last Time, My Love(내사랑 마지막으로 단 한번만)", "en": "(1) L’Amour Perdu(잃어버린 사랑)/(2)Lacrima dell’Anima(영혼의 눈물)/(3) One Last Time, My Love(내사랑 마지막으로 단 한번만)", "ja": "(1) L’Amour Perdu(잃어버린 사랑)/(2)Lacrima dell’Anima(영혼의 눈물)/(3) One Last Time, My Love(내사랑 마지막으로 단 한번만)", "fr": "(1) L’Amour Perdu(잃어버린 사랑)/(2)Lacrima dell’Anima(영혼의 눈물)/(3) One Last Time, My Love(내사랑 마지막으로 단 한번만)"}
+- id: "2026-12-20-mi-manchi-ancora-ybwn"
+  kind: youtube
+  url: "https://youtu.be/oa-sgPXM6i0?si=Qi-IByEc1LcmNSGV"
+  date: 2026-12-20
+  title: {"ko": "Mi Manchi Ancora", "en": "Mi Manchi Ancora", "ja": "Mi Manchi Ancora", "fr": "Mi Manchi Ancora"}
+  desc: {"ko": "아직도 니가 그리워", "en": "아직도 니가 그리워", "ja": "아직도 니가 그리워", "fr": "아직도 니가 그리워"}
+- id: "2026-12-20-lost-dream-lyrics-music-video-yasi"
   kind: video
-  file: "2026-12-18-gemini-generated-video-d4ac23cb-o857.mp4"
-  size: "6.4MB"
-  date: 2026-12-18
-  title: {"ko": "소나타", "en": "소나타", "ja": "소나타", "fr": "소나타"}
-- id: "2026-12-18-gemini-generated-video-d4ac23cb-ljip"
+  file: "2026-12-20-lost-dream-lyrics-music-video-yasi.mp4"
+  size: "36.4MB"
+  date: 2026-12-20
+  title: {"ko": "잃어버린 꿈", "en": "잃어버린 꿈", "ja": "잃어버린 꿈", "fr": "잃어버린 꿈"}
+- id: "2026-12-20-winter-without-you-jazz-duet-4x3-lkrq"
   kind: video
-  file: "2026-12-18-gemini-generated-video-d4ac23cb-ljip.mp4"
-  size: "6.4MB"
-  date: 2026-12-18
-  title: {"ko": "소나타 콘서트- Music by Lee Hong Jae", "en": "소나타 콘서트- Music by Lee Hong Jae", "ja": "소나타 콘서트- Music by Lee Hong Jae", "fr": "소나타 콘서트- Music by Lee Hong Jae"}
+  file: "2026-12-20-winter-without-you-jazz-duet-4x3-lkrq.mp4"
+  size: "36.1MB"
+  date: 2026-12-20
+  title: {"ko": "네가 없는 쪽에서 겨울이 온다", "en": "네가 없는 쪽에서 겨울이 온다", "ja": "네가 없는 쪽에서 겨울이 온다", "fr": "네가 없는 쪽에서 겨울이 온다"}
