@@ -101,6 +101,7 @@ ko:
     download: "내려받기"
     admin: "관리"
     upload: "음악·영상 올리기"
+    none: "이 분류에는 아직 항목이 없습니다. 전체 탭에서 다른 항목을 보세요."
 en:
   name: "Global AIQUANTUM Financial Research Center"
   focus: "Financial Engineering · Risk Measurement · Asset Allocation · Asset Management"
@@ -197,6 +198,7 @@ en:
     download: "Download"
     admin: "Admin"
     upload: "Upload music or video"
+    none: "Nothing in this category yet. See the All tab."
 ja:
   name: "グローバルAIQUANTUM金融研究センター"
   focus: "金融工学 · リスク計測 · 資産配分 · 資産運用"
@@ -293,6 +295,7 @@ ja:
     download: "ダウンロード"
     admin: "管理"
     upload: "音楽・動画をアップロード"
+    none: "この分類にはまだ項目がありません。「すべて」タブをご覧ください。"
 fr:
   name: "Centre de recherche financière GLOBAL AIQUANTUM"
   focus: "Ingénierie financière · Mesure des risques · Allocation d’actifs · Gestion d’actifs"
@@ -389,3 +392,4 @@ fr:
     download: "Télécharger"
     admin: "Gestion"
     upload: "Ajouter musique ou vidéo"
+    none: "Rien dans cette catégorie pour l’instant. Voir l’onglet Tout."
