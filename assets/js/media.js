@@ -26,13 +26,16 @@
     var audio = q('.mp-audio'), video = q('.mp-video'), yt = q('.mp-yt'), disc = q('.mp-disc');
     var title = q('.mp-title'), desc = q('.mp-desc'), err = q('.mp-err'), dl = q('.mp-dl'), auto = q('.mp-autobox');
     var items = [].slice.call(root.querySelectorAll('.mp-item')), cur = -1, filter = 'all';
-    var ytPlayer = null, seq = 0;
+    var ytPlayer = null, ytReady = false, ytPlain = false, seq = 0;
 
     function visible() { return items.filter(function (li) { return !li.hidden; }); }
     function stopAll() {
       audio.pause(); video.pause();
-      if (ytPlayer) { try { ytPlayer.destroy(); } catch (e) {} ytPlayer = null; }
-      yt.innerHTML = ''; yt.hidden = true;
+      /* 유튜브 플레이어는 지우지 않고 멈춰 둡니다: 아이폰은 새로 만든 플레이어의 자동 재생을 막지만,
+         이미 재생한 플레이어에서 다음 곡을 불러오는 것(loadVideoById)은 허용합니다 */
+      if (ytPlayer && ytPlayer.pauseVideo) { try { ytPlayer.pauseVideo(); } catch (e) {} }
+      if (ytPlain) { yt.innerHTML = ''; ytPlain = false; }
+      yt.hidden = true;
       root.classList.remove('is-playing');
     }
     function load(i, play) {
@@ -53,19 +56,31 @@
         if (!id) { yt.innerHTML = '<p class="mp-ytbad"><a href="' + encodeURI(src) + '" target="_blank" rel="noopener">' + src + '</a></p>'; return; }
         var plain = function () {
           if (my !== seq) return;
+          ytPlain = true;
           yt.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1' + (play ? '&autoplay=1' : '') + '" title="' + safeTitle + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
         };
+        if (ytPlayer && ytReady) {                                     // 같은 플레이어로 다음 곡
+          if (play) ytPlayer.loadVideoById(id); else ytPlayer.cueVideoById(id);
+          return;
+        }
+        if (ytPlayer) { ytPlayer._next = { id: id, play: play }; return; }   // 아직 준비 중
         yt.innerHTML = '<div class="mp-ytp"></div>';
         loadYtApi().then(function (YT) {
-          if (my !== seq) return;
+          if (ytPlayer) return;
           ytPlayer = new YT.Player(yt.querySelector('.mp-ytp'), {
             videoId: id,
             host: 'https://www.youtube-nocookie.com',
             playerVars: { rel: 0, playsinline: 1, autoplay: play ? 1 : 0 },
             events: {
-              onReady: function (e) { try { e.target.getIframe().title = title.textContent; } catch (x) {} if (play && my === seq) e.target.playVideo(); },
+              onReady: function (e) {
+                ytReady = true;
+                try { e.target.getIframe().title = title.textContent; e.target.getIframe().setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen'); } catch (x) {}
+                var nx = ytPlayer._next; ytPlayer._next = null;
+                if (nx) { if (nx.play) e.target.loadVideoById(nx.id); else e.target.cueVideoById(nx.id); }
+                else if (play && items[cur] && items[cur].getAttribute('data-kind') === 'youtube') e.target.playVideo();
+              },
               onStateChange: function (e) {
-                if (my !== seq) return;
+                if (!items[cur] || items[cur].getAttribute('data-kind') !== 'youtube') return;
                 if (e.data === 1) root.classList.add('is-playing');
                 else root.classList.remove('is-playing');
                 if (e.data === 0 && auto.checked) step(1);          // 끝나면 다음 곡
@@ -79,6 +94,15 @@
       el.src = src;
       if (play) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
     }
+    /* 아이폰: 사용자가 처음 누를 때 오디오·비디오 요소를 한 번 깨워 두면 이후 자동으로 다음 곡을 틀 수 있습니다 */
+    var unlocked = false;
+    function unlock() {
+      if (unlocked) return; unlocked = true;
+      [audio, video].forEach(function (el) {
+        if (el.getAttribute('src')) return;
+        try { el.muted = true; var p = el.play(); if (p && p.catch) p.catch(function () {}); el.pause(); el.muted = false; } catch (e) {}
+      });
+    }
     function step(d) {
       var vis = visible(); if (!vis.length) return;
       var pos = vis.indexOf(items[cur]);
@@ -88,12 +112,13 @@
 
     items.forEach(function (li, i) {
       li.querySelector('.mp-play').addEventListener('click', function () {
+        unlock();
         load(i, true);
         if (window.matchMedia('(max-width: 900px)').matches) root.querySelector('.mp-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
-    q('.mp-prev').addEventListener('click', function () { step(-1); });
-    q('.mp-next').addEventListener('click', function () { step(1); });
+    q('.mp-prev').addEventListener('click', function () { unlock(); step(-1); });
+    q('.mp-next').addEventListener('click', function () { unlock(); step(1); });
     [audio, video].forEach(function (el) {
       el.addEventListener('play', function () { root.classList.add('is-playing'); });
       el.addEventListener('pause', function () { root.classList.remove('is-playing'); });
