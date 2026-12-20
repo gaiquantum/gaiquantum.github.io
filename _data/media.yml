@@ -3,6 +3,12 @@
 #   file: media/ 폴더 안의 파일 이름 (youtube 는 url)
 #   (media/ 에 직접 올린 파일은 이 목록에 없어도 자동 표시. mp3·m4a·wav·ogg·aac·flac → 음악, mp4·webm·mov·m4v → 동영상)
 
+- id: "2026-12-20-winter-without-you-jazz-duet-4x3-lkrq"
+  kind: video
+  file: "2026-12-20-winter-without-you-jazz-duet-4x3-lkrq.mp4"
+  size: "36.1MB"
+  date: 2026-12-20
+  title: {"ko": "네가 없는 쪽에서 겨울이 온다", "en": "네가 없는 쪽에서 겨울이 온다", "ja": "네가 없는 쪽에서 겨울이 온다", "fr": "네가 없는 쪽에서 겨울이 온다"}
 - id: "2026-12-18-remastered-z1n4"
   kind: audio
   file: "2026-12-18-remastered-z1n4.mp3"
