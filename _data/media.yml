@@ -3,6 +3,12 @@
 #   file: media/ 폴더 안의 파일 이름 (youtube 는 url)
 #   (media/ 에 직접 올린 파일은 이 목록에 없어도 자동 표시. mp3·m4a·wav·ogg·aac·flac → 음악, mp4·webm·mov·m4v → 동영상)
 
+- id: "2026-12-21-5-nucg"
+  kind: audio
+  file: "2026-12-21-5-nucg.mp3"
+  size: "5.6MB"
+  date: 2026-12-21
+  title: {"ko": "지금처럼 니가 필요한 밤은 없었어", "en": "지금처럼 니가 필요한 밤은 없었어", "ja": "지금처럼 니가 필요한 밤은 없었어", "fr": "지금처럼 니가 필요한 밤은 없었어"}
 - id: "2026-12-21-1-hhif"
   kind: audio
   file: "2026-12-21-1-hhif.mp3"
