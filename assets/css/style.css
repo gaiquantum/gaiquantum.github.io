@@ -773,3 +773,10 @@ html[lang="en"] .hero__lead, html[lang="fr"] .hero__lead { font-weight: 700 !imp
 .pwm [hidden] { display: none !important; }
 .adm-field > .pwm-row { display: flex; }
 .pwm-row input { font-size: 1rem; }
+
+/* Mobile menu: fit every item (9 with 음악·영상) and scroll if the screen is short */
+@media (max-width: 900px) {
+  .nav.is-open { max-height: calc(100vh - 110px); max-height: calc(100dvh - 110px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  .nav ul { padding: 6px 16px 12px; }
+  .nav a { padding: 10px 14px; }
+}
