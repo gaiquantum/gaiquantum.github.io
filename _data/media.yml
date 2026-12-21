@@ -3,6 +3,11 @@
 #   file: media/ 폴더 안의 파일 이름 (youtube 는 url)
 #   (media/ 에 직접 올린 파일은 이 목록에 없어도 자동 표시. mp3·m4a·wav·ogg·aac·flac → 음악, mp4·webm·mov·m4v → 동영상)
 
+- id: "2026-12-21-media-9i8v"
+  kind: youtube
+  url: "https://youtu.be/oBP731GNxck?si=AZQL2VFDeCAhpwB0"
+  date: 2026-12-21
+  title: {"ko": "닫힌 밤의 너를 불러", "en": "닫힌 밤의 너를 불러", "ja": "닫힌 밤의 너를 불러", "fr": "닫힌 밤의 너를 불러"}
 - id: "2026-12-20-because-of-you-caqt"
   kind: youtube
   url: "https://youtu.be/gk6DTO1a1uQ?si=kQ4haYRk33pLm_oq"
