@@ -30,7 +30,7 @@ Pour juger si un rendement anormal relève du hasard, on le compare à l’écar
 
 $$t_i=\frac{CAR_i(\tau_1,\tau_2)}{\hat\sigma_{\varepsilon,i}\sqrt{L}}$$
 
-et, en gros, \\(|t|>1{,}96\\) est significatif au seuil de 5 %. Regrouper \\(N\\) titres touchés par le même événement et utiliser la moyenne \\(\overline{CAR}=\frac{1}{N}\sum_i CAR_i\\) réduit le bruit.
+et, en gros, \\(\lvert t\rvert >1{,}96\\) est significatif au seuil de 5 %. Regrouper \\(N\\) titres touchés par le même événement et utiliser la moyenne \\(\overline{CAR}=\frac{1}{N}\sum_i CAR_i\\) réduit le bruit.
 
 ## 3. Un exemple hypothétique — avec les rendements d’hier
 
@@ -43,7 +43,7 @@ Les rendements effectifs reposent sur les clôtures d’hier ; \\(\hat\alpha=0\\
 | SK hynix | −5,21 % | 1,4 | −3,09 % | −2,12 % | 2,5 % | −0,85 |
 | Samsung Electronics | −3,61 % | 1,1 | −2,43 % | −1,18 % | 1,8 % | −0,66 |
 
-Le rendement anormal de Nvidia (−3,84 %) paraît important, mais si sa volatilité habituelle est élevée, une seule journée donne \\(|t|<1{,}96\\) et n’est pas statistiquement nette. Cadence, en revanche, a subi un choc bien plus fort que d’habitude. Une grande partie des −5,21 % de SK hynix s’explique par la baisse générale du KOSPI (le facteur de marché), ne laissant qu’un choc spécifique de −2,12 %.
+Le rendement anormal de Nvidia (−3,84 %) paraît important, mais si sa volatilité habituelle est élevée, une seule journée donne \\(\lvert t\rvert <1{,}96\\) et n’est pas statistiquement nette. Cadence, en revanche, a subi un choc bien plus fort que d’habitude. Une grande partie des −5,21 % de SK hynix s’explique par la baisse générale du KOSPI (le facteur de marché), ne laissant qu’un choc spécifique de −2,12 %.
 
 ## 4. Points pratiques
 

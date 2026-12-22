@@ -30,7 +30,7 @@ To judge whether an abnormal return is chance, compare it with the standard devi
 
 $$t_i=\frac{CAR_i(\tau_1,\tau_2)}{\hat\sigma_{\varepsilon,i}\sqrt{L}}$$
 
-and roughly \\(|t|>1.96\\) is significant at the 5% level. Pooling \\(N\\) stocks hit by the same event and using the average \\(\overline{CAR}=\frac{1}{N}\sum_i CAR_i\\) reduces noise.
+and roughly \\(\lvert t\rvert >1.96\\) is significant at the 5% level. Pooling \\(N\\) stocks hit by the same event and using the average \\(\overline{CAR}=\frac{1}{N}\sum_i CAR_i\\) reduces noise.
 
 ## 3. A hypothetical example — using yesterday's returns
 
@@ -43,7 +43,7 @@ Actual returns are based on yesterday's closes; \\(\hat\alpha=0\\) and the \\(\h
 | SK hynix | −5.21% | 1.4 | −3.09% | −2.12% | 2.5% | −0.85 |
 | Samsung Electronics | −3.61% | 1.1 | −2.43% | −1.18% | 1.8% | −0.66 |
 
-Nvidia's −3.84% abnormal return looks large, but if its usual volatility is high, a single day gives \\(|t|<1.96\\) and is not statistically clear. Cadence, by contrast, took a far larger shock than usual. Much of SK hynix's −5.21% is explained by the KOSPI's overall decline (the market factor), leaving a stock-specific shock of only −2.12%.
+Nvidia's −3.84% abnormal return looks large, but if its usual volatility is high, a single day gives \\(\lvert t\rvert <1.96\\) and is not statistically clear. Cadence, by contrast, took a far larger shock than usual. Much of SK hynix's −5.21% is explained by the KOSPI's overall decline (the market factor), leaving a stock-specific shock of only −2.12%.
 
 ## 4. Practical points
 
