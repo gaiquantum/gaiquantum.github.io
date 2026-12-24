@@ -5,6 +5,22 @@
 #   file: downloads/ 폴더 안의 파일 이름
 #   (downloads/ 에 직접 올린 파일은 이 목록에 없어도 자료실에 자동 표시. 이름 끝이 _pw.zip 이면 비밀번호 자료로 표시.
 #    이름 앞에 2026-12-08- 처럼 날짜를 붙이면 등록일로 표시. 파일 이름은 영문·숫자 권장)
+- id: weekly-issue-rates-equity-2026-12-25
+  file: weekly-issue-rates-equity-2026-12-25.zip
+  size: "0.5MB"
+  date: 2026-12-25
+  access: password
+  related: /posts/2026-12-25-weekly-issue-rates-5pct-stocks.html
+  title: { ko: "미 10년물 5%·근원 PCE 3.4%와 다우 50,000 — 주가와 금리 (주간 이슈 12.25)", en: "The US 10-year at 5%, core PCE at 3.4% and the Dow at 50,000 — stocks and rates (weekly issue 12.25)", ja: "米10年債5%・コアPCE 3.4%とダウ5万ドル — 株価と金利（週間イシュー12.25）", fr: "Le 10 ans US à 5 %, le PCE sous-jacent à 3,4 % et le Dow à 50 000 — actions et taux (enjeu de la semaine 25.12)" }
+  desc: { ko: "주가-금리 롤링·EWMA 상관, 실질금리·기대인플레이션 분해 회귀, 주식-채권 상관 국면별 60/40 분산감소 몬테카를로 — 파이썬 코드와 셀 수식 엑셀", en: "Rolling and EWMA stock–rate correlation, real-yield vs breakeven regression, variance-reduced Monte Carlo of a 60/40 portfolio by stock–bond correlation regime — Python code and live-formula Excel", ja: "株価・金利のローリング／EWMA相関、実質金利・期待インフレ分解回帰、株式・債券相関の局面別60/40分散減少モンテカルロ — Pythonコードとセル数式入りExcel", fr: "Corrélation actions–taux glissante et EWMA, régression taux réel / inflation anticipée, Monte-Carlo à variance réduite d’un 60/40 par régime de corrélation actions–obligations — code Python et Excel à formules" }
+- id: erp-bl-weekly-2026-12-25
+  file: erp-bl-weekly-2026-12-25.zip
+  size: "4.7MB"
+  date: 2026-12-25
+  access: password
+  related: /posts/2026-12-25-weekly-erp-bl-forecast-combination.html
+  title: { ko: "AI ERP 예측 결합·과거평균 축소와 구조변화 검정 (주간 리포트 12.25)", en: "Forecast combination, shrinkage and structural-break tests for the AI ERP forecast (weekly report 12.25)", ja: "AIによるERP予測の予測結合・過去平均への縮小と構造変化検定（週間レポート12.25）", fr: "Combinaison de prévisions, rétrécissement et tests de rupture pour la prévision IA de la prime de risque (rapport hebdo 25.12)" }
+  desc: { ko: "단일변수 예측 결합(동일가중·DMSPE), 과거평균 축소, sup-Wald 구조변화 검정, 블랙-리터만, 분산감소 몬테카를로 — 파이썬 코드와 셀 수식 엑셀", en: "Single-predictor forecast combination (equal-weight, DMSPE), shrinkage to the historical mean, sup-Wald break test, Black-Litterman, variance-reduced Monte Carlo — Python code and live-formula Excel", ja: "単一変数予測の結合（等ウェイト・DMSPE）、過去平均への縮小、sup-Wald構造変化検定、ブラック・リターマン、分散減少モンテカルロ — Pythonコードとセル数式入りExcel", fr: "Combinaison de prévisions à un prédicteur (équipondérée, DMSPE), rétrécissement vers la moyenne historique, test de rupture sup-Wald, Black-Litterman, Monte-Carlo à variance réduite — code Python et Excel à formules" }
 - id: weekly-issue-chip-shock-2026-12-18
   file: weekly-issue-chip-shock-2026-12-18.zip
   size: "0.05MB"
