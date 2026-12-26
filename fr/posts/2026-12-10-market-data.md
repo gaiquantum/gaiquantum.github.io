@@ -67,6 +67,39 @@ Le jour de la hausse, les taux longs ont davantage reculé que les taux courts, 
 | Taux hypothécaire fixe à 30 ans | environ 7,37 % |
 | Prochaine échéance | CPI américain de novembre (jeudi ; +3,7 % attendu) |
 
+## Commentaire
+
+- **Les taux longs baissent malgré une « hausse restrictive »** : la Fed a relevé son taux de 0,25 point à 4,00–4,25 % et signalé deux hausses de plus en 2027, mais le 10 ans a perdu 9 pb. Le marché estime qu’un resserrement fort finira par freiner la croissance et faire baisser l’inflation de long terme.
+- **Écart resserré** : l’écart 10 ans − 2 ans s’est réduit à +14 pb. Une courbe qui s’aplatit à mesure que le taux directeur monte est typique de la fin d’un cycle de resserrement.
+- **L’immobilier se refroidit** : ventes de logements anciens −6,2 %, taux hypothécaire à 30 ans vers 7,37 % : les taux élevés frappent d’abord le logement. Le KOSPI a cédé 1,27 % sur fond de ventes étrangères.
+
+## Analyse par modèle
+
+Analyse ajoutée le 2026-12-26 avec les seules données publiées à la date de cet article. Les formules et hypothèses du modèle figurent dans [l’article de données de marché du 25 décembre](/fr/posts/2026-12-25-market-data.html).
+
+**① Courbe de Nelson-Siegel**
+
+| Niveau β0 | Pente β1 | Courbure β2 | λ | Erreur (RMSE) | Terme dans 1 an | Terme dans 5 ans |
+|---|---|---|---|---|---|---|
+| 5,54 % | −1,01 | 0,01 | 0,134 | 9,3 pb | 4,65 % | 5,02 % |
+
+La maturité la moins chère par rapport à la courbe (taux au-dessus de l’ajustement) est le 2 ans (+13,1 pb), la plus chère le 3 mois (−16,0 pb).
+
+**② Prévision du 10 ans par retour à la moyenne (OU)**
+
+Estimé sur le 10 ans mensuel (janvier 2000 à novembre 2026, n=322) : b=0,9786, moyenne de long terme θ=3,11 %, demi-vie d’environ 32 mois. Le point de départ est le 10 ans de cet article, 4,92 %.
+
+| Moyenne à 3 mois (intervalle à 90 %) | Moyenne à 12 mois (intervalle à 90 %) | Probabilité de toucher 5,25 % ou plus en 12 mois | Facteur de réduction de variance |
+|---|---|---|---|
+| 4,81 % (4,22–5,40 %) | 4,51 % (3,43–5,58 %) | 34,0 % (± 0,10 pt) | 2,12× |
+
+La probabilité repose sur 100 000 trajectoires de Monte-Carlo observées en fin de mois. Les variables antithétiques et une variable de contrôle (l’indicatrice « au moins 5,25 % dans 12 mois », de probabilité connue exactement) donnent la précision d’environ 211 869 trajectoires de Monte-Carlo simple. La moyenne de long terme θ est très marquée par les taux bas des années 2000 et 2010 : cette prévision est donc **un scénario qui suppose que le retour à la moyenne tient**.
+
+## Pistes d’investissement
+
+- **Allonger la duration ?** : en fin de cycle, les taux longs culminent souvent avant le taux directeur. Dans le scénario OU ci-dessous, la moyenne à 12 mois est aussi inférieure au niveau actuel : renforcer progressivement les obligations longues mérite réflexion, à condition d’acheter par étapes vu l’intervalle à 90 % très large.
+- **Secteurs** : des taux durablement élevés pèsent sur le logement, la construction et les foncières. Si l’idée d’un pic des taux gagne, les valeurs de croissance de longue duration pourraient réagir les premières.
+
 **Sources :** [Sisa Journal e](https://www.sisajournal-e.com/news/articleView.html?idxno=425678), [Vistap Global](https://vistapglobal.com/sp-500-dow-and-nasdaq-close-little-changed-as-the-fed-signals-more-hikes-bitcoin-gold-micron-and-chewy-in-focus-december-9-2026-ant-avgo-chwy-coin-eprx-jpm-modd-mu-nvda-ser-s/), [Eurasia Business News](https://eurasiabusinessnews.com/2026/12/09/stock-market-today-december-9-2026-fed-raises-rates-to-4-00-4-25-and-stocks-slip-as-warsh-speaks/), [Taux du Trésor américain](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve), [FMP (SPY, or, taux du Trésor)](https://site.financialmodelingprep.com/)
 
 > Ce document est fourni à des fins de recherche et d’information et ne constitue pas un conseil en investissement.

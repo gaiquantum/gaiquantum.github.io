@@ -67,6 +67,39 @@ On the day of the hike, long-dated yields fell more than short-dated ones, narro
 | 30-year fixed mortgage rate | about 7.37% |
 | Next | US November CPI (Thursday; +3.7% expected) |
 
+## Commentary
+
+- **Long yields fell despite a "hawkish hike"**: The Fed raised the policy rate by 0.25 pp to 4.00–4.25% and signalled two more hikes in 2027, yet the 10-year fell 9 bp. The market read strong tightening as something that will eventually slow growth and lower long-run inflation.
+- **Spread narrowing**: The 10-year minus 2-year spread narrowed to +14 bp. A curve that flattens as the policy rate rises is typical of the late stage of tightening.
+- **Housing cools**: Existing home sales fell 6.2% and the 30-year mortgage rate is about 7.37%; high rates are hurting housing first. The KOSPI fell 1.27% amid foreign selling.
+
+## Model analysis
+
+This analysis was added on 2026-12-26 using only data published by this post's date. The model formulas and assumptions are set out in the [December 25 market-data post](/en/posts/2026-12-25-market-data.html).
+
+**① Nelson–Siegel yield curve**
+
+| Level β0 | Slope β1 | Curvature β2 | λ | Error (RMSE) | 1y-ahead forward | 5y-ahead forward |
+|---|---|---|---|---|---|---|
+| 5.54% | −1.01 | 0.01 | 0.134 | 9.3bp | 4.65% | 5.02% |
+
+The cheapest maturity against the curve (yield above the fit) is the 2-year (+13.1bp), and the richest is the 3-month (−16.0bp).
+
+**② Mean-reversion (OU) forecast of the 10-year yield**
+
+Estimated on monthly 10-year yields (January 2000 to November 2026, n=322): b=0.9786, long-run mean θ=3.11%, half-life about 32 months. The starting value is this post's 10-year yield of 4.92%.
+
+| 3-month mean (90% interval) | 12-month mean (90% interval) | Chance of touching 5.25% or more within 12 months | Variance-reduction factor |
+|---|---|---|---|
+| 4.81% (4.22–5.40%) | 4.51% (3.43–5.58%) | 34.0% (± 0.10 pp) | 2.12× |
+
+The probability uses 100,000 Monte Carlo paths with month-end monitoring. Antithetic variates plus a control variate (the indicator "at or above 5.25% after 12 months", whose probability is known exactly) give the precision of about 211,869 plain-MC paths. The long-run mean θ is heavily shaped by the low-rate 2000s and 2010s, so this forecast is **a scenario that assumes mean reversion holds**.
+
+## Investment insights
+
+- **Time to extend bond duration?**: Late in a tightening cycle, long yields often peak before the policy rate. In the OU scenario below, the 12-month mean is also lower than today, so gradually adding long bonds is worth considering. The 90% interval is wide, though, so buying in stages is essential.
+- **Sectors**: Prolonged high rates weigh on housing, construction and REITs. If expectations of a rate peak grow, long-duration growth stocks may react first.
+
 **Sources:** [Sisa Journal e](https://www.sisajournal-e.com/news/articleView.html?idxno=425678), [Vistap Global](https://vistapglobal.com/sp-500-dow-and-nasdaq-close-little-changed-as-the-fed-signals-more-hikes-bitcoin-gold-micron-and-chewy-in-focus-december-9-2026-ant-avgo-chwy-coin-eprx-jpm-modd-mu-nvda-ser-s/), [Eurasia Business News](https://eurasiabusinessnews.com/2026/12/09/stock-market-today-december-9-2026-fed-raises-rates-to-4-00-4-25-and-stocks-slip-as-warsh-speaks/), [US Treasury yields](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve), [FMP (SPY, gold futures, Treasury rates)](https://site.financialmodelingprep.com/)
 
 > This material is provided for research and information purposes only and is not investment advice.

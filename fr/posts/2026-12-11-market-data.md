@@ -66,6 +66,39 @@ Malgré la chute des actions, les taux ont à peine bougé. L’écart 10 ans �
 
 Les deux chiffres étaient globalement conformes aux attentes du marché (AP, Vistap Global).
 
+## Commentaire
+
+- **Une chute des actions sans lien avec les taux** : le S&P 500 a perdu 2,91 % et le Dow 3,13 %, mais les taux du Trésor ont à peine bougé. Le CPI de novembre était aussi proche des attentes : la baisse semble venir d’un risque propre aux actions (valorisations, sentiment) plutôt que des taux ou de l’inflation.
+- **L’indice de la peur s’envole** : le VIX a bondi de 26,5 % en un jour, à 26,23. Même l’or a reculé de 1,47 % et le bitcoin de plus de 5 % : les investisseurs ont liquidé sur l’ensemble des actifs risqués.
+- **Le KOSPI a résisté** : lors de la séance précédant la chute américaine, le KOSPI a gagné 1,71 %. Le risque était que le choc américain se répercute le lendemain.
+
+## Analyse par modèle
+
+Analyse ajoutée le 2026-12-26 avec les seules données publiées à la date de cet article. Les formules et hypothèses du modèle figurent dans [l’article de données de marché du 25 décembre](/fr/posts/2026-12-25-market-data.html).
+
+**① Courbe de Nelson-Siegel**
+
+| Niveau β0 | Pente β1 | Courbure β2 | λ | Erreur (RMSE) | Terme dans 1 an | Terme dans 5 ans |
+|---|---|---|---|---|---|---|
+| 5,48 % | −0,97 | 0,00 | 0,158 | 9,6 pb | 4,65 % | 5,04 % |
+
+La maturité la moins chère par rapport à la courbe (taux au-dessus de l’ajustement) est le 2 ans (+13,1 pb), la plus chère le 3 mois (−16,9 pb).
+
+**② Prévision du 10 ans par retour à la moyenne (OU)**
+
+Estimé sur le 10 ans mensuel (janvier 2000 à novembre 2026, n=322) : b=0,9786, moyenne de long terme θ=3,11 %, demi-vie d’environ 32 mois. Le point de départ est le 10 ans de cet article, 4,93 %.
+
+| Moyenne à 3 mois (intervalle à 90 %) | Moyenne à 12 mois (intervalle à 90 %) | Probabilité de toucher 5,25 % ou plus en 12 mois | Facteur de réduction de variance |
+|---|---|---|---|
+| 4,82 % (4,23–5,41 %) | 4,51 % (3,44–5,59 %) | 34,8 % (± 0,10 pt) | 2,14× |
+
+La probabilité repose sur 100 000 trajectoires de Monte-Carlo observées en fin de mois. Les variables antithétiques et une variable de contrôle (l’indicatrice « au moins 5,25 % dans 12 mois », de probabilité connue exactement) donnent la précision d’environ 214 012 trajectoires de Monte-Carlo simple. La moyenne de long terme θ est très marquée par les taux bas des années 2000 et 2010 : cette prévision est donc **un scénario qui suppose que le retour à la moyenne tient**.
+
+## Pistes d’investissement
+
+- **L’inflation envoie un signal de stabilité** : un CPI sous-jacent à 2,9 % sur un an approche l’objectif de la Fed. Si la chute ne vient pas des taux et que les fondamentaux ont peu changé, les niveaux de survente peuvent offrir une occasion d’achats échelonnés.
+- **Repenser les couvertures** : dans une chute brutale comme celle-ci, l’or et le bitcoin peuvent baisser aussi. Ce sont la trésorerie et les bons du Trésor courts qui ont réellement protégé : garder une part stable d’actifs quasi monétaires compte.
+
 **Sources :** [Newspim (en coréen)](https://www.newspim.com/news/view/20261210001022), [Vistap Global](https://vistapglobal.com/stock-market-today-december-10-2026-dow-falls-1587-points-as-sticky-cpi-a-hawkish-fed-and-ai-funding-worries-rattle-wall-street-aapl-ant-avgo-bmy-cat-cost-eprx-googl-modd-nvda-psky/), [AP via 947QDR](https://www.947qdr.com/2026/12/10/19866/), [Taux du Trésor américain](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve), [FMP (SPY, or à terme, taux du Trésor)](https://site.financialmodelingprep.com/)
 
 > Ce document est fourni à des fins de recherche et d’information et ne constitue pas un conseil en investissement.

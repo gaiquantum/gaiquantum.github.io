@@ -67,6 +67,39 @@ L’écart 10 ans − 2 ans est resté inchangé à +22 pb. Dans l’attente d�
 | Date limite du 10-Q de Nvidia (mer.) | Dépôt retardé pour faiblesses de contrôle interne |
 | Inflation américaine de novembre, résultats de Broadcom, échéance de dérivés | Facteurs de prudence pour les actions coréennes (Newspim) |
 
+## Commentaire
+
+- **Chute des puces** : l’indice des semi-conducteurs de Philadelphie a perdu 3,96 %, entraînant le Nasdaq 100 (−1,64 %). La même semaine pesait aussi la question du retard du dépôt du 10-Q de Nvidia (faiblesse du contrôle interne).
+- **Seuls les taux courts montent avant le FOMC** : les bons à 3 et 6 mois ont gagné 3 pb, le 10 ans est resté stable. La hausse est jugée certaine, mais les perspectives de croissance et d’inflation de long terme n’ont pas changé.
+- **Dollar plus faible, won plus fort** : l’indice dollar est tombé à 104,67 et le won s’est raffermi à 1 314,4 pour un dollar, mais les étrangers ont vendu 775,7 milliards de wons d’actions du KOSPI. La crainte sur le cycle des puces a pesé plus que le change.
+
+## Analyse par modèle
+
+Analyse ajoutée le 2026-12-26 avec les seules données publiées à la date de cet article. Les formules et hypothèses du modèle figurent dans [l’article de données de marché du 25 décembre](/fr/posts/2026-12-25-market-data.html).
+
+**① Courbe de Nelson-Siegel**
+
+| Niveau β0 | Pente β1 | Courbure β2 | λ | Erreur (RMSE) | Terme dans 1 an | Terme dans 5 ans |
+|---|---|---|---|---|---|---|
+| 5,51 % | −1,02 | 0,00 | 0,208 | 8,4 pb | 4,68 % | 5,14 % |
+
+La maturité la moins chère par rapport à la courbe (taux au-dessus de l’ajustement) est le 2 ans (+11,8 pb), la plus chère le 3 mois (−14,3 pb).
+
+**② Prévision du 10 ans par retour à la moyenne (OU)**
+
+Estimé sur le 10 ans mensuel (janvier 2000 à novembre 2026, n=322) : b=0,9786, moyenne de long terme θ=3,11 %, demi-vie d’environ 32 mois. Le point de départ est le 10 ans de cet article, 5,01 %.
+
+| Moyenne à 3 mois (intervalle à 90 %) | Moyenne à 12 mois (intervalle à 90 %) | Probabilité de toucher 5,25 % ou plus en 12 mois | Facteur de réduction de variance |
+|---|---|---|---|
+| 4,89 % (4,30–5,48 %) | 4,58 % (3,50–5,65 %) | 42,4 % (± 0,10 pt) | 2,29× |
+
+La probabilité repose sur 100 000 trajectoires de Monte-Carlo observées en fin de mois. Les variables antithétiques et une variable de contrôle (l’indicatrice « au moins 5,25 % dans 12 mois », de probabilité connue exactement) donnent la précision d’environ 228 980 trajectoires de Monte-Carlo simple. La moyenne de long terme θ est très marquée par les taux bas des années 2000 et 2010 : cette prévision est donc **un scénario qui suppose que le retour à la moyenne tient**.
+
+## Pistes d’investissement
+
+- **Revoir l’exposition aux puces** : la Bourse coréenne pèse lourd en semi-conducteurs et réagit fortement aux chutes de l’indice américain du secteur. Tant qu’on ne sait pas si le problème d’une entreprise s’étend au secteur, mieux vaut observer que renforcer d’un coup.
+- **Risque lié au FOMC** : une hausse de 0,5 point (environ 5 % de probabilité) est peu probable, mais un graphique à points restrictif pourrait encore faire monter les taux courts. Garder de la liquidité en titres courts avant la décision est une stratégie judicieuse.
+
 **Sources :** [Newspim](https://www.newspim.com/news/view/20261207000893), [JBizNews](https://jbiznews.com/stocks-fall-as-nvidia-tesla-lead-declines-before-fed-decision/), [Reuters via Euronext](https://live.euronext.com/en/financial-news/stocks-drop-tesla-nvidia-yields-and-dollar-ease-ahead-fed), [Taux du Trésor américain](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve), [FMP (SPY, or, taux du Trésor)](https://site.financialmodelingprep.com/)
 
 > Ce document est fourni à des fins de recherche et d’information et ne constitue pas un conseil en investissement.
