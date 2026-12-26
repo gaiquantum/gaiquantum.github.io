@@ -74,6 +74,39 @@ L’écart 10 ans − 2 ans est de +18 pb, légèrement plus étroit que la veil
 |---|---|
 | Inscriptions hebdomadaires au chômage | 181 000 |
 
+## Commentaire
+
+- **Rallye des puces d’IA** : l’indice des semi-conducteurs a bondi de 8,65 %, mené par Nvidia (+11,75 %) et AMD (+11,6 %), et le Nasdaq a gagné 4,14 %. Le VIX est retombé à 20,38 : la peur s’est nettement apaisée.
+- **Aplatissement haussier des taux** : le 2 ans a pris 10 pb et le 10 ans 9 pb, à 4,99 %. Le rebond des actions a dissipé la peur de la récession et fait remonter les taux.
+- **La Corée suit** : le KOSPI a gagné 2,26 %, mais les étrangers ont vendu net pour la 10e séance d’affilée. Les institutionnels (+837,4 milliards de wons) ont porté le rebond.
+
+## Analyse par modèle
+
+Analyse ajoutée le 2026-12-26 avec les seules données publiées à la date de cet article. Les formules et hypothèses du modèle figurent dans [l’article de données de marché du 25 décembre](/fr/posts/2026-12-25-market-data.html).
+
+**① Courbe de Nelson-Siegel**
+
+| Niveau β0 | Pente β1 | Courbure β2 | λ | Erreur (RMSE) | Terme dans 1 an | Terme dans 5 ans |
+|---|---|---|---|---|---|---|
+| 5,61 % | −1,06 | 0,01 | 0,139 | 9,2 pb | 4,69 % | 5,09 % |
+
+La maturité la moins chère par rapport à la courbe (taux au-dessus de l’ajustement) est le 2 ans (+12,1 pb), la plus chère le 3 mois (−17,2 pb).
+
+**② Prévision du 10 ans par retour à la moyenne (OU)**
+
+Estimé sur le 10 ans mensuel (janvier 2000 à novembre 2026, n=322) : b=0,9786, moyenne de long terme θ=3,11 %, demi-vie d’environ 32 mois. Le point de départ est le 10 ans de cet article, 4,99 %.
+
+| Moyenne à 3 mois (intervalle à 90 %) | Moyenne à 12 mois (intervalle à 90 %) | Probabilité de toucher 5,25 % ou plus en 12 mois | Facteur de réduction de variance |
+|---|---|---|---|
+| 4,87 % (4,28–5,46 %) | 4,56 % (3,49–5,64 %) | 40,5 % (± 0,10 pt) | 2,25× |
+
+La probabilité repose sur 100 000 trajectoires de Monte-Carlo observées en fin de mois. Les variables antithétiques et une variable de contrôle (l’indicatrice « au moins 5,25 % dans 12 mois », de probabilité connue exactement) donnent la précision d’environ 224 670 trajectoires de Monte-Carlo simple. La moyenne de long terme θ est très marquée par les taux bas des années 2000 et 2010 : cette prévision est donc **un scénario qui suppose que le retour à la moyenne tient**.
+
+## Pistes d’investissement
+
+- **Tester la solidité du rebond** : des hausses de plus de 3 % en un jour sont fréquentes même dans les rebonds de marché baissier. Il faut un retour des achats nets étrangers et un VIX durablement sous 20 pour parler de retournement.
+- **Actions et taux en hausse ensemble** : si la reprise des actions fait remonter les taux, les valorisations des valeurs de croissance en souffrent. Dans le scénario OU ci-dessous, la probabilité que le 10 ans dépasse 5,25 % en 12 mois est d’environ 40 % : le risque d’une remontée des taux est difficile à ignorer.
+
 **Sources :** [Market Times (en coréen)](https://markettimes.co.kr/2026/12/17/krx-%EB%A7%88%EA%B0%90-12%EC%9B%94-17%EC%9D%BC-%EB%B0%98%EB%8F%84%EC%B2%B4-%ED%9B%88%ED%92%8D%EC%97%90-%EC%BD%94%EC%8A%A4%ED%94%BC-226-%EC%83%81%EC%8A%B9%EC%BD%94%EC%8A%A4%EB%8B%A5-149/), [Asia Economy (en coréen)](https://view.asiae.co.kr/article/2026121715333344276), [The Company Chronicle](https://thecompanychronicle.com/story/stocks-close-sp500-up-3-2-percent-nasdaq-4-1-percent-chips-december-17-2026), [Taux du Trésor américain](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve), [FMP (SPY, or à terme, taux du Trésor)](https://site.financialmodelingprep.com/)
 
 > Ce document est fourni à des fins de recherche et d’information et ne constitue pas un conseil en investissement.

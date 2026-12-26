@@ -66,6 +66,39 @@ Les taux courts ont monté tandis que les taux à moyen et long terme ont baiss�
 | Mardi 15 décembre | Prix à la production (PPI) |
 | Mercredi 16 décembre | Ventes au détail |
 
+## Commentaire
+
+- **Wall Street entre en correction** : le S&P 500 et le Dow sont environ 11 % sous leurs sommets et le Nasdaq 15,5 %, au-delà du seuil habituel de « correction » de 10 %. L’indice des puces a perdu plus de 3 %, prolongeant la faiblesse de la tech.
+- **Une courbe qui se tord** : les taux courts ont monté, les taux moyens et longs ont baissé. Les taux directeurs restent hauts, mais les attentes de croissance à long terme faiblissent.
+- **Le KOSDAQ mène en Corée** : le KOSDAQ (+3,71 %) a bien plus progressé que le KOSPI (+1,32 %). Les étrangers ont encore vendu 964,3 milliards de wons.
+
+## Analyse par modèle
+
+Analyse ajoutée le 2026-12-26 avec les seules données publiées à la date de cet article. Les formules et hypothèses du modèle figurent dans [l’article de données de marché du 25 décembre](/fr/posts/2026-12-25-market-data.html).
+
+**① Courbe de Nelson-Siegel**
+
+| Niveau β0 | Pente β1 | Courbure β2 | λ | Erreur (RMSE) | Terme dans 1 an | Terme dans 5 ans |
+|---|---|---|---|---|---|---|
+| 5,68 % | −1,14 | 0,03 | 0,075 | 8,4 pb | 4,63 % | 4,90 % |
+
+La maturité la moins chère par rapport à la courbe (taux au-dessus de l’ajustement) est le 1 ans (+10,5 pb), la plus chère le 3 mois (−16,3 pb).
+
+**② Prévision du 10 ans par retour à la moyenne (OU)**
+
+Estimé sur le 10 ans mensuel (janvier 2000 à novembre 2026, n=322) : b=0,9786, moyenne de long terme θ=3,11 %, demi-vie d’environ 32 mois. Le point de départ est le 10 ans de cet article, 4,86 %.
+
+| Moyenne à 3 mois (intervalle à 90 %) | Moyenne à 12 mois (intervalle à 90 %) | Probabilité de toucher 5,25 % ou plus en 12 mois | Facteur de réduction de variance |
+|---|---|---|---|
+| 4,75 % (4,16–5,34 %) | 4,46 % (3,38–5,54 %) | 29,2 % (± 0,10 pt) | 2,02× |
+
+La probabilité repose sur 100 000 trajectoires de Monte-Carlo observées en fin de mois. Les variables antithétiques et une variable de contrôle (l’indicatrice « au moins 5,25 % dans 12 mois », de probabilité connue exactement) donnent la précision d’environ 201 585 trajectoires de Monte-Carlo simple. La moyenne de long terme θ est très marquée par les taux bas des années 2000 et 2010 : cette prévision est donc **un scénario qui suppose que le retour à la moyenne tient**.
+
+## Pistes d’investissement
+
+- **Acheter par étapes en correction** : une baisse de 10 à 15 % depuis le sommet peut être une zone d’achats échelonnés pour l’investisseur de long terme, mais avec une volatilité aussi forte (VIX à 24,61), espacez davantage les achats.
+- **Les obligations protègent de nouveau** : les taux longs ont baissé quand les actions chutaient, compensant en partie les pertes. La diversification actions-obligations fonctionne à nouveau.
+
 **Sources :** [Seoul Shinmun (en coréen)](https://www.seoul.co.kr/news/economy/securities/2026/12/14/20261214500235), [The Company Chronicle](https://thecompanychronicle.com/story/stocks-close-sp500-back-in-correction-banks-slide-oracle-december-14-2026), [CEO Economy](https://ceoeconomy.com/article/nyse-market-close-2026-12-14), [Taux du Trésor américain](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve), [FMP (SPY, or à terme, taux du Trésor)](https://site.financialmodelingprep.com/)
 
 > Ce document est fourni à des fins de recherche et d’information et ne constitue pas un conseil en investissement.
