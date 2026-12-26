@@ -60,6 +60,31 @@ Oil fell on news that US commercial crude inventories rose by 3.3 million barrel
 | Initial jobless claims | 181,000 | 195,000 |
 | October factory orders | +1.0% | +0.4% |
 
+## Commentary
+
+- **KOSPI jumps 3%**: The KOSPI (+3.17%) and KOSDAQ (+3.27%) surged together, and the won strengthened to 1,321.3 per dollar, a 26-month high. A stronger won and foreign buying are reinforcing each other.
+- **Strong US data**: ISM services at 55.8 (forecast 54.5) and jobless claims of 181K (forecast 195K) show a solid economy, and the 10-year rose to around 5.1%.
+- **Divergence within risk assets**: Bitcoin plunged 9% while gold rose 2.5%. Money moved from speculative assets to traditional havens.
+
+## Model analysis
+
+This analysis was added on 2026-12-26 using only data published by this post's date. The model formulas and assumptions are set out in the [December 25 market-data post](/en/posts/2026-12-25-market-data.html).
+
+**Mean-reversion (OU) forecast of the 10-year yield**
+
+Estimated on monthly 10-year yields (January 2000 to November 2026, n=322): b=0.9786, long-run mean θ=3.11%, half-life about 32 months. The starting value is this post's 10-year yield of 5.10%.
+
+| 3-month mean (90% interval) | 12-month mean (90% interval) | Chance of touching 5.25% or more within 12 months | Variance-reduction factor |
+|---|---|---|---|
+| 4.97% (4.38–5.56%) | 4.64% (3.57–5.72%) | 51.9% (± 0.10 pp) | 2.38× |
+
+The probability uses 100,000 Monte Carlo paths with month-end monitoring. Antithetic variates plus a control variate (the indicator "at or above 5.25% after 12 months", whose probability is known exactly) give the precision of about 238,273 plain-MC paths. The long-run mean θ is heavily shaped by the low-rate 2000s and 2010s, so this forecast is **a scenario that assumes mean reversion holds**.
+
+## Investment insights
+
+- **Korean stocks**: When the won strengthens, foreign investors gain from both share prices and currency, which improves flows. A 3% one-day jump can still signal overheating, so add exposure in stages.
+- **Rate risk**: Solid US data raise expectations of Fed hikes. In the OU scenario below, the chance that the 10-year exceeds 5.25% within 12 months is about one in two, so avoid stretching duration (rate sensitivity) too far.
+
 **Sources:** [investingLive (Dec 3 Americas FX wrap)](https://investinglive.com/news/investinglive-americas-fx-news-wrap-3-dec-bitcoin-breaks-november-low-as-u-s-stocks-rebound/), [The Motley Fool](https://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-cybersecurity-stocks-soar-as-nvidia-faces-congress-and-the-dow-slips/), [Asia Economy](https://www.asiae.co.kr/article/2026120315330529181), [News1](https://www.news1.kr/finance/general-stock/6375275), US Treasury official yields, SPY and gold futures prices (FMP data)
 
 > This material is provided for research and information purposes only and is not investment advice.

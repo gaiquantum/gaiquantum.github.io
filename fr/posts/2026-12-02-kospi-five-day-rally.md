@@ -42,6 +42,17 @@ Les étrangers sont acheteurs nets depuis quatre séances consécutives (depuis 
 
 Par secteur, les instruments médicaux de précision (+4,7 %) et les télécoms (+2,41 %) ont été solides, tandis que les maisons de titres et les services aux collectivités ont reculé de plus de 1 %. Les achats étrangers de semi-conducteurs et le retour de l’appétit pour l’IA ont porté la hausse.
 
+## Commentaire
+
+- **Cinq séances de hausse menées par les puces** : le KOSPI est monté à 5 348,86, porté par la chaîne de valeur des puces d’IA, comme SK Hynix (+2,46 %) et Samsung Electro-Mechanics (+5,74 %).
+- **Étrangers contre institutions et particuliers locaux** : pendant que les étrangers achetaient plus de 6 000 milliards de wons en quatre séances, institutions et particuliers prenaient leurs bénéfices. Ces ventes expliquent aussi le recul de l’indice après un pic à 5 461 en séance.
+- **Change stable** : le won a peu bougé, vers 1 326 pour un dollar, limitant les pertes de change des acheteurs étrangers.
+
+## Pistes d’investissement
+
+- **Entre tendance et surchauffe** : les achats étrangers massifs soutiennent la tendance, mais un repli de près de 2 % depuis le plus haut de séance signale aussi une surchauffe à court terme. Acheter par étapes sur les replis vaut mieux, à risque égal, que courir après la hausse.
+- **Choix des secteurs** : la hausse est centrée sur les puces et les composants ; mieux vaut se concentrer sur la chaîne de valeur des puces d’IA, où les résultats s’améliorent, que sur l’indice entier. Les secteurs délaissés comme l’automobile et les batteries pourront être visés une fois taux et change stabilisés.
+
 **Sources :** [Newspim](https://www.newspim.com/news/view/20261202001089), [Money Today](https://www.mt.co.kr/stock/2026/12/02/2026120216044027735), [Dailian](https://www.dailian.co.kr/news/view/1722602/%EC%99%B8%EA%B5%AD%EC%9D%B8-1%EC%A1%B0-%EA%B0%80%EA%B9%8C%EC%9D%B4-%EC%83%80%EB%8B%A4%EC%BD%94%EC%8A%A4%ED%94%BC-534-2026)
 
 > Ce document est fourni à des fins de recherche et d’information et ne constitue pas un conseil en investissement.

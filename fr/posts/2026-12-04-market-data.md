@@ -60,6 +60,31 @@ Le pétrole a reculé après l’annonce d’une hausse de 3,3 millions de baril
 | Inscriptions hebdomadaires au chômage | 181 000 | 195 000 |
 | Commandes à l’industrie d’octobre | +1,0 % | +0,4 % |
 
+## Commentaire
+
+- **Le KOSPI bondit de 3 %** : le KOSPI (+3,17 %) et le KOSDAQ (+3,27 %) ont flambé ensemble, et le won s’est apprécié à 1 321,3 pour un dollar, au plus haut depuis 26 mois. Won fort et achats étrangers se renforcent mutuellement.
+- **Données américaines solides** : ISM des services à 55,8 (attendu 54,5) et 181 000 inscriptions au chômage (attendu 195 000) montrent une économie robuste ; le 10 ans est monté vers 5,1 %.
+- **Divergence au sein des actifs risqués** : le bitcoin a chuté de 9 % pendant que l’or gagnait 2,5 %. L’argent est passé des actifs spéculatifs aux valeurs refuges traditionnelles.
+
+## Analyse par modèle
+
+Analyse ajoutée le 2026-12-26 avec les seules données publiées à la date de cet article. Les formules et hypothèses du modèle figurent dans [l’article de données de marché du 25 décembre](/fr/posts/2026-12-25-market-data.html).
+
+**Prévision du 10 ans par retour à la moyenne (OU)**
+
+Estimé sur le 10 ans mensuel (janvier 2000 à novembre 2026, n=322) : b=0,9786, moyenne de long terme θ=3,11 %, demi-vie d’environ 32 mois. Le point de départ est le 10 ans de cet article, 5,10 %.
+
+| Moyenne à 3 mois (intervalle à 90 %) | Moyenne à 12 mois (intervalle à 90 %) | Probabilité de toucher 5,25 % ou plus en 12 mois | Facteur de réduction de variance |
+|---|---|---|---|
+| 4,97 % (4,38–5,56 %) | 4,64 % (3,57–5,72 %) | 51,9 % (± 0,10 pt) | 2,38× |
+
+La probabilité repose sur 100 000 trajectoires de Monte-Carlo observées en fin de mois. Les variables antithétiques et une variable de contrôle (l’indicatrice « au moins 5,25 % dans 12 mois », de probabilité connue exactement) donnent la précision d’environ 238 273 trajectoires de Monte-Carlo simple. La moyenne de long terme θ est très marquée par les taux bas des années 2000 et 2010 : cette prévision est donc **un scénario qui suppose que le retour à la moyenne tient**.
+
+## Pistes d’investissement
+
+- **Actions coréennes** : quand le won monte, les étrangers gagnent à la fois sur les cours et sur le change, ce qui améliore les flux. Une hausse de 3 % en un jour peut toutefois signaler une surchauffe : mieux vaut renforcer par étapes.
+- **Risque de taux** : des données américaines solides renforcent les attentes de hausse de la Fed. Dans le scénario OU ci-dessous, la probabilité que le 10 ans dépasse 5,25 % en 12 mois est d’environ une sur deux : évitez d’allonger trop la duration (sensibilité aux taux).
+
 **Sources :** [investingLive (synthèse FX Amériques du 3 déc.)](https://investinglive.com/news/investinglive-americas-fx-news-wrap-3-dec-bitcoin-breaks-november-low-as-u-s-stocks-rebound/), [The Motley Fool](https://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-cybersecurity-stocks-soar-as-nvidia-faces-congress-and-the-dow-slips/), [Asia Economy](https://www.asiae.co.kr/article/2026120315330529181), [News1](https://www.news1.kr/finance/general-stock/6375275), taux officiels du Trésor, cours du SPY et des contrats à terme sur l’or (données FMP)
 
 > Ce document est fourni à des fins de recherche et d’information et ne constitue pas un conseil en investissement.

@@ -22,6 +22,17 @@ ko_url: /posts/2026-12-01-kospi-december-first-day.html
 
 Foreign buying is quickly filling in the late-November sell-off. But with US rates rising again, this week's US jobs data will decide whether the rebound lasts.
 
+## Commentary
+
+- **Fourth straight gain**: The KOSPI rose to 5,284.58, recovering most of the late-November slump. More than ₩1 trillion of foreign net buying drove the move.
+- **KOSPI and KOSDAQ diverged**: The KOSDAQ turned lower late in the session. Foreign money went mainly into large-cap chipmakers, and the warmth did not reach smaller stocks.
+- **External risk**: US yields began to rise again the same day, so the rebound needed US jobs data that would not push rates higher.
+
+## Investment insights
+
+- **Limits of following the flows**: When foreign buying lifts the index, focusing on large caps pays, but the same money can leave quickly if US rates or the won turn.
+- **Checklist**: Whether foreign net buying continues, the won–dollar rate, and whether the US 10-year breaks 5% together show how durable the rebound is.
+
 **Sources:** [Asia Economy](https://view.asiae.co.kr/article/2026120115344231959), [Global Economic](https://www.g-enews.com/article/Securities/2026/12/202612011546488032923c501012_1), [Newspim](https://www.newspim.com/news/view/20261202001089)
 
 > This material is provided for research and information purposes only and is not investment advice.
