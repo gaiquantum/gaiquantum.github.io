@@ -86,6 +86,39 @@ L’écart 10 ans − 2 ans est de +17 pb.
 | Mer. 23 | PIB américain du troisième trimestre |
 | Mer. 23 | Inscriptions hebdomadaires au chômage aux États-Unis |
 
+## Commentaire
+
+- **Redressement hebdomadaire aux États-Unis** : le Nasdaq a gagné 5,51 % et le S&P 500 3,33 % sur la semaine, effaçant une bonne part de la chute de mi-décembre. Le VIX est retombé à 17,39, hors de la « zone de peur ».
+- **Le leadership tourne** : Micron a perdu 6,2 %, tandis que la cybersécurité (CrowdStrike et Fortinet +5,8 %) et la consommation (Darden +6,0 %) progressaient. Le rallye s’élargit au-delà des puces.
+- **Pause en Corée** : le KOSPI est stable (−0,06 %) et les étrangers vendent net pour la 11e séance d’affilée. L’automobile, avec Hyundai Motor et Hyundai Mobis, s’est distinguée.
+
+## Analyse par modèle
+
+Analyse ajoutée le 2026-12-26 avec les seules données publiées à la date de cet article. Les formules et hypothèses du modèle figurent dans [l’article de données de marché du 25 décembre](/fr/posts/2026-12-25-market-data.html).
+
+**① Courbe de Nelson-Siegel**
+
+| Niveau β0 | Pente β1 | Courbure β2 | λ | Erreur (RMSE) | Terme dans 1 an | Terme dans 5 ans |
+|---|---|---|---|---|---|---|
+| 5,62 % | −1,05 | 0,00 | 0,129 | 8,9 pb | 4,70 % | 5,07 % |
+
+La maturité la moins chère par rapport à la courbe (taux au-dessus de l’ajustement) est le 2 ans (+11,6 pb), la plus chère le 3 mois (−16,7 pb).
+
+**② Prévision du 10 ans par retour à la moyenne (OU)**
+
+Estimé sur le 10 ans mensuel (janvier 2000 à novembre 2026, n=322) : b=0,9786, moyenne de long terme θ=3,11 %, demi-vie d’environ 32 mois. Le point de départ est le 10 ans de cet article, 4,98 %.
+
+| Moyenne à 3 mois (intervalle à 90 %) | Moyenne à 12 mois (intervalle à 90 %) | Probabilité de toucher 5,25 % ou plus en 12 mois | Facteur de réduction de variance |
+|---|---|---|---|
+| 4,86 % (4,27–5,45 %) | 4,55 % (3,48–5,63 %) | 39,5 % (± 0,10 pt) | 2,23× |
+
+La probabilité repose sur 100 000 trajectoires de Monte-Carlo observées en fin de mois. Les variables antithétiques et une variable de contrôle (l’indicatrice « au moins 5,25 % dans 12 mois », de probabilité connue exactement) donnent la précision d’environ 222 786 trajectoires de Monte-Carlo simple. La moyenne de long terme θ est très marquée par les taux bas des années 2000 et 2010 : cette prévision est donc **un scénario qui suppose que le retour à la moyenne tient**.
+
+## Pistes d’investissement
+
+- **L’élargissement est bon signe** : quand un rallye passe de quelques fabricants de puces à de nombreux secteurs, il tend à durer. Mieux vaut répartir entre logiciel, consommation et automobile que tout concentrer sur les puces.
+- **Rester vigilant sur les taux** : le 10 ans est à 4,98 %, juste sous 5 %. Un PIB du 3e trimestre solide la semaine prochaine pourrait le faire repasser au-dessus : gardez une duration neutre.
+
 **Sources :** [BusinessKorea (en coréen)](https://www.businesskorea.co.kr/news/articleView.html?idxno=284173), [Economic Times (en coréen)](https://www.ket.kr/news/article.html?no=42788), [Sisa Journal-e (en coréen)](https://www.sisajournal-e.com/news/articleView.html?idxno=425890), [The Company Chronicle](https://thecompanychronicle.com/story/stocks-close-nasdaq-up-1-9-percent-sp500-3-3-percent-week-micron-falls-6-2-percent-december-18-2026), [Taux du Trésor américain](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve), [FMP (SPY, or à terme, taux du Trésor)](https://site.financialmodelingprep.com/)
 
 > Ce document est fourni à des fins de recherche et d’information et ne constitue pas un conseil en investissement.

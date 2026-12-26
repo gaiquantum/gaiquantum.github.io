@@ -94,6 +94,39 @@ The 10-year minus 2-year spread is +17bp.
 | Thu 24 | US stock markets close early at 1:00 p.m. ET |
 | Fri 25 | US stock markets closed for Christmas |
 
+## Commentary
+
+- **Chip-design and equipment stocks slump**: Chip-design software and equipment names such as Cadence (−13.9%) and Synopsys (−10.7%) plunged, and the chip index fell 4.57%. Tech (XLK −2.3%) was weak, while energy (+1.5%) and consumer staples (+0.8%) rose.
+- **Direct hit to Korean chips**: SK Hynix (−5.21%) and Samsung Electronics (−3.61%) fell, and the KOSPI dropped 2.21%. Foreigners sold ₩1.13 trillion, their 13th straight session of net selling.
+- **Oil rebounds**: Brent rose 3.2%, back above $91. The equal-weight S&P 500 (−0.1%) beat the cap-weighted index (−0.42%), so the decline was concentrated in mega-cap tech.
+
+## Model analysis
+
+This analysis was added on 2026-12-26 using only data published by this post's date. The model formulas and assumptions are set out in the [December 25 market-data post](/en/posts/2026-12-25-market-data.html).
+
+**① Nelson–Siegel yield curve**
+
+| Level β0 | Slope β1 | Curvature β2 | λ | Error (RMSE) | 1y-ahead forward | 5y-ahead forward |
+|---|---|---|---|---|---|---|
+| 5.65% | −1.05 | −0.01 | 0.139 | 8.6bp | 4.73% | 5.12% |
+
+The cheapest maturity against the curve (yield above the fit) is the 2-year (+12.4bp), and the richest is the 3-month (−16.2bp).
+
+**② Mean-reversion (OU) forecast of the 10-year yield**
+
+Estimated on monthly 10-year yields (January 2000 to November 2026, n=322): b=0.9786, long-run mean θ=3.11%, half-life about 32 months. The starting value is this post's 10-year yield of 5.02%.
+
+| 3-month mean (90% interval) | 12-month mean (90% interval) | Chance of touching 5.25% or more within 12 months | Variance-reduction factor |
+|---|---|---|---|
+| 4.90% (4.31–5.49%) | 4.58% (3.51–5.66%) | 43.5% (± 0.10 pp) | 2.31× |
+
+The probability uses 100,000 Monte Carlo paths with month-end monitoring. Antithetic variates plus a control variate (the indicator "at or above 5.25% after 12 months", whose probability is known exactly) give the precision of about 230,544 plain-MC paths. The long-run mean θ is heavily shaped by the low-rate 2000s and 2010s, so this forecast is **a scenario that assumes mean reversion holds**.
+
+## Investment insights
+
+- **Chip concentration risk**: Korea's market is heavy in chips, so shocks to the US chip sector pass straight through. Spreading part of a portfolio into defensives (staples, utilities) and energy can cut losses on days like this.
+- **Use equal-weight signals**: When the cap-weighted index falls but the equal-weight one holds, the problem lies with a few large stocks, not the whole market. Adjusting sector weights is more efficient than selling the whole index.
+
 **Sources:** [Newspim (in Korean)](https://www.newspim.com/news/view/20261222000968), [Market Signal via Nate (in Korean)](https://m.news.nate.com/view/20261222n26260), [The Company Chronicle](https://thecompanychronicle.com/story/stocks-close-chips-nvidia-cadence-sp500-december-22-2026), [US Treasury yields](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve), [FMP (SPY, gold futures, Treasury yields)](https://site.financialmodelingprep.com/)
 
 > This material is provided for research and information purposes only and is not investment advice.

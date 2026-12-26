@@ -89,6 +89,39 @@ The 10-year minus 2-year spread is +16bp. The move was close to a parallel rise 
 | Thu 24 | US stock markets close early at 1:00 p.m. ET |
 | Fri 25 | US stock markets closed for Christmas |
 
+## Commentary
+
+- **Hyundai Motor +15%, KOSPI +2.7%**: Hyundai Motor (+15.23%) and Samsung Electronics (+4.21%) lifted the index, and in the US GM (+7.44%) and Ford (+5.40%) jumped too: autos were strong across the board.
+- **A rise without foreigners**: Institutions bought ₩1.30 trillion while foreigners were net sellers for a 12th straight session. As last week, the rise was led by local institutions.
+- **Parallel rise in yields**: Treasury yields rose about 4 bp across the curve, pushing the 10-year back above 5% at 5.02%. As risk appetite returned, demand for safe assets eased.
+
+## Model analysis
+
+This analysis was added on 2026-12-26 using only data published by this post's date. The model formulas and assumptions are set out in the [December 25 market-data post](/en/posts/2026-12-25-market-data.html).
+
+**① Nelson–Siegel yield curve**
+
+| Level β0 | Slope β1 | Curvature β2 | λ | Error (RMSE) | 1y-ahead forward | 5y-ahead forward |
+|---|---|---|---|---|---|---|
+| 5.65% | −1.05 | 0.01 | 0.134 | 9.1bp | 4.73% | 5.11% |
+
+The cheapest maturity against the curve (yield above the fit) is the 2-year (+12.9bp), and the richest is the 3-month (−16.9bp).
+
+**② Mean-reversion (OU) forecast of the 10-year yield**
+
+Estimated on monthly 10-year yields (January 2000 to November 2026, n=322): b=0.9786, long-run mean θ=3.11%, half-life about 32 months. The starting value is this post's 10-year yield of 5.02%.
+
+| 3-month mean (90% interval) | 12-month mean (90% interval) | Chance of touching 5.25% or more within 12 months | Variance-reduction factor |
+|---|---|---|---|
+| 4.90% (4.31–5.49%) | 4.58% (3.51–5.66%) | 43.5% (± 0.10 pp) | 2.31× |
+
+The probability uses 100,000 Monte Carlo paths with month-end monitoring. Antithetic variates plus a control variate (the indicator "at or above 5.25% after 12 months", whose probability is known exactly) give the precision of about 230,544 plain-MC paths. The long-run mean θ is heavily shaped by the low-rate 2000s and 2010s, so this forecast is **a scenario that assumes mean reversion holds**.
+
+## Investment insights
+
+- **A rerating of autos?**: Korean and US automakers rising together hints at a rerating of the whole sector. After a 15% one-day jump volatility rises, though, so waiting for a pullback beats chasing.
+- **10-year back above 5%**: In the OU scenario below, the chance of exceeding 5.25% within 12 months is over 40%. Buy long bonds gradually above 5%, but do not extend duration sharply in one step.
+
 **Sources:** [Seoul Shinmun (in Korean)](https://www.seoul.co.kr/news/economy/securities/2026/12/21/20261221500215), [Newspim (in Korean)](https://www.newspim.com/news/view/20261221000944), [The Company Chronicle](https://thecompanychronicle.com/story/stocks-close-sp500-fourth-gain-10-year-back-above-5-percent-december-21-2026), [aktiencheck](https://aktiencheck.de/en/artikel/sp-500-analyse-des-tages-21-12-2026), [US Treasury yields](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve), [FMP (SPY, gold futures, Treasury yields)](https://site.financialmodelingprep.com/)
 
 > This material is provided for research and information purposes only and is not investment advice.

@@ -86,6 +86,39 @@ The 10-year minus 2-year spread is +17bp.
 | Wed 23 | US third-quarter GDP |
 | Wed 23 | US weekly initial jobless claims |
 
+## Commentary
+
+- **US weekly recovery**: The Nasdaq rose 5.51% and the S&P 500 3.33% on the week, recovering much of the mid-December slump. The VIX fell to 17.39, leaving the "fear zone".
+- **Leadership is rotating**: Micron fell 6.2%, while cybersecurity (CrowdStrike and Fortinet +5.8%) and consumer names (Darden +6.0%) rose. The rally is broadening beyond chips.
+- **Korea pauses**: The KOSPI was flat (−0.06%) and foreigners were net sellers for an 11th straight session. Autos such as Hyundai Motor and Hyundai Mobis were strong.
+
+## Model analysis
+
+This analysis was added on 2026-12-26 using only data published by this post's date. The model formulas and assumptions are set out in the [December 25 market-data post](/en/posts/2026-12-25-market-data.html).
+
+**① Nelson–Siegel yield curve**
+
+| Level β0 | Slope β1 | Curvature β2 | λ | Error (RMSE) | 1y-ahead forward | 5y-ahead forward |
+|---|---|---|---|---|---|---|
+| 5.62% | −1.05 | 0.00 | 0.129 | 8.9bp | 4.70% | 5.07% |
+
+The cheapest maturity against the curve (yield above the fit) is the 2-year (+11.6bp), and the richest is the 3-month (−16.7bp).
+
+**② Mean-reversion (OU) forecast of the 10-year yield**
+
+Estimated on monthly 10-year yields (January 2000 to November 2026, n=322): b=0.9786, long-run mean θ=3.11%, half-life about 32 months. The starting value is this post's 10-year yield of 4.98%.
+
+| 3-month mean (90% interval) | 12-month mean (90% interval) | Chance of touching 5.25% or more within 12 months | Variance-reduction factor |
+|---|---|---|---|
+| 4.86% (4.27–5.45%) | 4.55% (3.48–5.63%) | 39.5% (± 0.10 pp) | 2.23× |
+
+The probability uses 100,000 Monte Carlo paths with month-end monitoring. Antithetic variates plus a control variate (the indicator "at or above 5.25% after 12 months", whose probability is known exactly) give the precision of about 222,786 plain-MC paths. The long-run mean θ is heavily shaped by the low-rate 2000s and 2010s, so this forecast is **a scenario that assumes mean reversion holds**.
+
+## Investment insights
+
+- **Broadening is a good sign**: When a rally spreads from a few chipmakers to many sectors, it tends to last longer. Rather than concentrating in chips, spreading across software, consumer and autos makes sense.
+- **Stay alert on rates**: The 10-year is at 4.98%, just under 5%. A strong Q3 GDP next week could push it back above 5%, so keep duration neutral.
+
 **Sources:** [BusinessKorea (in Korean)](https://www.businesskorea.co.kr/news/articleView.html?idxno=284173), [Economic Times (in Korean)](https://www.ket.kr/news/article.html?no=42788), [Sisa Journal-e (in Korean)](https://www.sisajournal-e.com/news/articleView.html?idxno=425890), [The Company Chronicle](https://thecompanychronicle.com/story/stocks-close-nasdaq-up-1-9-percent-sp500-3-3-percent-week-micron-falls-6-2-percent-december-18-2026), [US Treasury yields](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve), [FMP (SPY, gold futures, Treasury yields)](https://site.financialmodelingprep.com/)
 
 > This material is provided for research and information purposes only and is not investment advice.
