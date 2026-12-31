@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[週間レポート] AIで株式リスクプレミアム（ERP）を予測し、ブラック・リターマンの見通しとして使う方法 — 例題データで実践 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="[週間レポート] AIで株式リスクプレミアム（ERP）を予測し、ブラック・リターマンの見通しとして使う方法 — 例題データで実践 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2026-12-04-weekly-ai-erp-black-litterman">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2026-12-04-weekly-ai-erp-black-litterman.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-04-weekly-ai-erp-black-litterman.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-04-weekly-ai-erp-black-litterman.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2026-12-04-weekly-ai-erp-black-litterman.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html" aria-current="page">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[週間レポート] AIで株式リスクプレミアム（ERP）を予測し、ブラック・リターマンの見通しとして使う方法 — 例題データで実践">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[週間レポート] AIで株式リスクプレミアム（ERP）を予測し、ブラック・リターマンの見通しとして使う方法 — 例題データで実践</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html" aria-current="page">週間レポート</a><a data-i="7" href="/ja/practice.html">ベストプラクティス</a><a data-i="5" href="/ja/board.html">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[週間レポート] AIで株式リスクプレミアム（ERP）を予測し、ブラック・リターマンの見通しとして使う方法 — 例題データで実践","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[週間レポート] AIで株式リスクプレミアム（ERP）を予測し、ブラック・リターマンの見通しとして使う方法 — 例題データで実践","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[週間レポート] AIで株式リスクプレミアム（ERP）を予測し、ブラック・リターマンの見通しとして使う方法 — 例題データで実践","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[週間レポート] AIで株式リスクプレミアム（ERP）を予測し、ブラック・リターマンの見通しとして使う方法 — 例題データで実践","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/weekly.html">← 週間レポート 一覧</a>
+    <span>2026.12.04</span>
+    <span>リサーチセンター</span>
+    <span class="badge">週間レポート</span>
+    <a class="orig" href="/posts/2026-12-04-weekly-ai-erp-black-litterman.html" lang="ko">韓国語原文</a>
+  </div><div class="prose">
+  <p>先日の<a href="/ja/posts/2026-12-03-equity-risk-premium.html">12月3日の学術記事</a>で「AIでERPを予測し、ブラック・リターマンのAI見通しとして使う」と紹介しました。今回の週間レポートでは、その過程を<strong>例題データで最初から最後まで</strong>計算してみます。</p>
+
+<blockquote>
+  <p>⚠️ この記事のデータは、方法を説明するために作成した<strong>仮想（シミュレーション）データ</strong>です。実際の市場予測や投資意見ではありません。Excel（セル数式入り）とPythonコードは、記事末尾の<a href="#download">付属資料</a>から入手できます。</p>
+</blockquote>
+
+<h2 id="結果の早見表">結果の早見表</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>ステップ</th>
+      <th>成果物</th>
+      <th>例題の値</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>① AI予測</td>
+      <td>米国株の今後12か月の超過リターン \(Q_{\text{AI}}\)</td>
+      <td><strong>−1.15%</strong></td>
+    </tr>
+    <tr>
+      <td>② モデル検証</td>
+      <td>サンプル外決定係数 \(R^2_{OS}\) / 予測誤差 \(\hat\sigma_e\)</td>
+      <td><strong>22.5% / 11.48%</strong></td>
+    </tr>
+    <tr>
+      <td>③ 不確実性</td>
+      <td>見通しの分散 \(\Omega=\tau\hat\sigma_e^2\)</td>
+      <td><strong>0.00066</strong></td>
+    </tr>
+    <tr>
+      <td>④ ブラック・リターマン</td>
+      <td>米国株の期待超過リターン（均衡 → 事後）</td>
+      <td><strong>4.71% → 0.81%</strong></td>
+    </tr>
+    <tr>
+      <td>⑤ 資産配分</td>
+      <td>米国株の比率（市場 → ±15%p制限のBL）</td>
+      <td><strong>60% → 45%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>金利が高くイールドギャップがマイナス（−1.08%p）の状況で、AIモデルは米国株の超過リターンを低く見ています。ブラック・リターマンはこの見通しをモデルの精度の分だけ反映し、株式比率を減らして債券比率を増やす方向に傾けます。</p>
+
+<hr />
+
+<h2 id="ステップ1-何を予測するか--ターゲットの定義">ステップ1. 何を予測するか — ターゲットの定義</h2>
+
+<p>予測対象は、\(t\) 月末時点の<strong>今後12か月の累積株式超過リターン</strong>（株式リターン − 無リスク金利）です。</p>
+
+\[y_t=R^{e}_{t\rightarrow t+12}=\sum_{k=1}^{12} r^{e}_{t+k}\]
+
+<p>この値の期待値がまさに<strong>事前（ex-ante）ERP</strong>です。ゴードン・モデルやイールドギャップはERPを1つの公式で推定しますが、AIモデルは複数の指標と非線形な関係を同時に学習してERPを推定します。</p>
+
+<h2 id="ステップ2-特徴量入力変数の設計">ステップ2. 特徴量（入力変数）の設計</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>特徴量</th>
+      <th>意味</th>
+      <th>現在の入力値（例題）</th>
+      <th>期待される効果</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>イールドギャップ \(E/P-y^{(10)}\)</td>
+      <td>株式の益利回り − 10年債利回り</td>
+      <td>4.00% − 5.08% = <strong>−1.08%p</strong></td>
+      <td>高いほど株式に有利</td>
+    </tr>
+    <tr>
+      <td>金利の傾き \(S^{10-2}\)</td>
+      <td>10年債 − 2年債</td>
+      <td><strong>+0.22%p</strong></td>
+      <td>急なほど景気拡大</td>
+    </tr>
+    <tr>
+      <td>信用スプレッド \(\mathrm{CS}\)</td>
+      <td>社債 − 国債の利回り差</td>
+      <td><strong>0.90%p</strong></td>
+      <td>広いほどリスク報酬が大きい</td>
+    </tr>
+    <tr>
+      <td>ボラティリティ指数 \(\mathrm{VIX}\)</td>
+      <td>市場の恐怖の水準</td>
+      <td><strong>17.0</strong></td>
+      <td>極端に高いときは反発</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>例題データは各特徴量がAR(1)過程に従うよう60年（720か月）分を作成し、実際のリターンは次の「真のモデル」にノイズを加えて生成しました。恐怖局面（VIXが26を超えるとき）の反発効果は、線形モデルでは捉えにくい<strong>非線形</strong>項です。</p>
+
+\[\mu_t=2.5+3.5\,\mathrm{GAP}_t+3.0\,S^{10-2}_t+6.0\,(\mathrm{CS}_t-1)+1.2\,\max(\mathrm{VIX}_t-26,\,0)\]
+
+\[r^{e}_{t+1}=\frac{\mu_t}{12}+\varepsilon_{t+1},\qquad \varepsilon_{t+1}\sim\mathcal N(0,\;2.6\%^2)\]
+
+<p>実際の研究では \(\mu_t\) はわからないため、それをデータから学ぶのがAIモデルの役割です。</p>
+
+<h2 id="ステップ3-モデルの学習--線形ツリーのアンサンブル">ステップ3. モデルの学習 — 線形＋ツリーのアンサンブル</h2>
+
+<p>2つのモデルを学習して平均をとります。</p>
+
+<ul>
+  <li><strong>リッジ回帰</strong>：解釈しやすい線形の基準モデル
+\(\hat\beta=\arg\min_\beta\sum_t\big(y_t-x_t^{\top}\beta\big)^2+\lambda\lVert\beta\rVert^2\)</li>
+  <li><strong>勾配ブースティング（GBM）</strong>：浅いツリー（深さ2）を順に加えて非線形性・交互作用を捉える
+\(F_m(x)=F_{m-1}(x)+\nu\,h_m(x),\qquad h_m=\arg\min_h\sum_t\big(y_t-F_{m-1}(x_t)-h(x_t)\big)^2\)</li>
+  <li><strong>アンサンブル</strong>：\(\hat y_t=\tfrac12\hat y^{\text{Ridge}}_t+\tfrac12\hat y^{\text{GBM}}_t\)</li>
+</ul>
+
+<h2 id="ステップ4-検証--未来を見ないウォークフォワード">ステップ4. 検証 — 未来を見ないウォークフォワード</h2>
+
+<p>12か月リターンは毎月重なるため、単純にシャッフルして検証すると未来の情報が漏れ込みます（look-ahead bias）。そこで次のルールを守りました。</p>
+
+<ol>
+  <li><strong>拡大ウィンドウのウォークフォワード</strong>：最初の20年で学習し、その後は毎月1ステップずつ予測します。モデルは1年ごとに再学習します。</li>
+  <li><strong>12か月のパージ（purge）</strong>：\(t\) 月の予測には、\(t\) 月までに<strong>すでに実現した</strong>ターゲット（\(t-12\) 月以前の開始分）だけを使います。</li>
+  <li><strong>基準モデルとの比較</strong>：「過去平均をそのまま使う」単純な予測より優れているかを、Campbell–Thompsonのサンプル外 \(R^2\) で確認します。</li>
+</ol>
+
+\[R^2_{OS}=1-\frac{\sum_t\big(y_t-\hat y_t\big)^2}{\sum_t\big(y_t-\bar y_t^{\text{hist}}\big)^2}\]
+
+<p><strong>サンプル外の成績（468か月）</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>モデル</th>
+      <th>RMSE</th>
+      <th>\(R^2_{OS}\)</th>
+      <th>予測と実現の相関</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>過去平均（基準）</td>
+      <td>13.04%</td>
+      <td>0.0%</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>Ridge</td>
+      <td>11.39%</td>
+      <td>23.7%</td>
+      <td>0.49</td>
+    </tr>
+    <tr>
+      <td>GBM</td>
+      <td>11.80%</td>
+      <td>18.2%</td>
+      <td>0.40</td>
+    </tr>
+    <tr>
+      <td><strong>アンサンブル</strong></td>
+      <td><strong>11.48%</strong></td>
+      <td><strong>22.5%</strong></td>
+      <td><strong>0.47</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>アンサンブルの方向的中率（上がるか下がるか）は72.6%で、<strong>予測誤差の標準偏差は \(\hat\sigma_e=11.48\%\)</strong>です。この数値がステップ6でブラック・リターマンの不確実性 \(\Omega\) になります。</p>
+
+<blockquote>
+  <p>頑健性の点検：同じ設定で乱数シードだけを変えて6回データを作ると、アンサンブルの \(R^2<em>{OS}\) は<strong>−7.5%～+22.5%</strong>と大きくばらつきます（シード1・2・3・4・5・2026：22.5%、9.4%、−7.3%、−3.2%、−7.5%、13.5%。この記事はシード1の結果）。リターン予測はシグナルよりノイズがはるかに大きく、良いモデルでもサンプルによって成績が変わります。だからこそ、AI予測を鵜呑みにせず<strong>予測誤差の分だけ割り引いて</strong>使うブラック・リターマンが必要です。（実際の市場での12か月ERP予測の \(R^2</em>{OS}\) は通常これよりはるかに低い1桁台です。）</p>
+</blockquote>
+
+<h2 id="ステップ5-現時点の予測とその根拠">ステップ5. 現時点の予測とその根拠</h2>
+
+<p>最終モデル（全期間で再学習）に現在の入力値を入れると、次のようになります。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>モデル</th>
+      <th>今後12か月の超過リターン予測</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ridge</td>
+      <td>−0.62%</td>
+    </tr>
+    <tr>
+      <td>GBM</td>
+      <td>−1.68%</td>
+    </tr>
+    <tr>
+      <td><strong>アンサンブル \(Q_{\text{AI}}\)</strong></td>
+      <td><strong>−1.15%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>仮想データなので真の値がわかりますが、真のモデルの値は−1.22%で予測に近い値です。</p>
+
+<p><strong>なぜ低く見るのか — リッジの寄与度分解</strong>（係数 ×（現在値 − 平均））</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>特徴量</th>
+      <th>現在 − 平均</th>
+      <th>寄与度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>イールドギャップ</td>
+      <td>−1.08 − (−0.04)</td>
+      <td><strong>−2.26%p</strong></td>
+    </tr>
+    <tr>
+      <td>金利の傾き</td>
+      <td>0.22 − 1.18</td>
+      <td><strong>−2.33%p</strong></td>
+    </tr>
+    <tr>
+      <td>信用スプレッド</td>
+      <td>0.90 − 1.00</td>
+      <td>−0.58%p</td>
+    </tr>
+    <tr>
+      <td>VIX</td>
+      <td>17.0 − 20.35</td>
+      <td>−1.89%p</td>
+    </tr>
+    <tr>
+      <td>基準値（平均的な状態での予測）</td>
+      <td> </td>
+      <td>+6.45%</td>
+    </tr>
+    <tr>
+      <td><strong>合計（リッジ予測）</strong></td>
+      <td> </td>
+      <td><strong>−0.62%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>平均的な状態なら6.45%が期待できますが、<strong>債券利回りが益利回りより高く（イールドギャップがマイナス）、利回り曲線が平坦で、リスク報酬（スプレッド・VIX）が小さいため</strong>、期待リターンが大きく削られました。GBMモデルでは同じ分解をシャープレイ値（SHAP）で行います（<a href="/ja/methodology.html#stock">分析方法論01</a>参照）。</p>
+
+<hr />
+
+<h2 id="ステップ6-ブラックリターマンにaiの見通しを入れる">ステップ6. ブラック・リターマンにAIの見通しを入れる</h2>
+
+<h3 id="6-1-出発点市場均衡リターン">6-1. 出発点：市場均衡リターン</h3>
+
+<p>3つの資産（米国株、韓国株、米10年国債）で例を示します。以下の入力値も例題です。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>資産</th>
+      <th>年率ボラティリティ</th>
+      <th>市場比率 \(w_{\text{mkt}}\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>米国株</td>
+      <td>16%</td>
+      <td>60%</td>
+    </tr>
+    <tr>
+      <td>韓国株</td>
+      <td>22%</td>
+      <td>15%</td>
+    </tr>
+    <tr>
+      <td>米10年国債</td>
+      <td>8%</td>
+      <td>25%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>相関係数：米国株–韓国株0.6、米国株–国債0.1、韓国株–国債0.0。リスク回避係数 \(\delta=2.5\)、不確実性の尺度 \(\tau=0.05\)。</p>
+
+<p>市場参加者全体が保有する比率が最適だと考えて逆算すると、均衡超過リターンが得られます。</p>
+
+\[\Pi=\delta\,\Sigma\,w_{\text{mkt}}=\begin{bmatrix}4.71\%\\4.98\%\\0.59\%\end{bmatrix}\]
+
+<h3 id="6-2-aiの見通しを行列で表すpqω">6-2. AIの見通しを行列で表す：P、Q、Ω</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>見通し</th>
+      <th>内容</th>
+      <th>\(P\) の行</th>
+      <th>\(Q\)</th>
+      <th>予測誤差 \(\hat\sigma_e\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>① 絶対的見通し（AI ERPモデル）</td>
+      <td>米国株の超過リターン = −1.15%</td>
+      <td>[1, 0, 0]</td>
+      <td>−1.15%</td>
+      <td>11.48%（ステップ4の検証値）</td>
+    </tr>
+    <tr>
+      <td>② 相対的見通し（AI国別モデル、仮定）</td>
+      <td>韓国株が米国株より2.0%p高い</td>
+      <td>[−1, 1, 0]</td>
+      <td>+2.00%</td>
+      <td>10.00%（仮定）</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>核心は \(\Omega\) です。</strong> 見通しの不確実性を「勘」ではなく、<strong>ウォークフォワード検証で測った予測誤差</strong>で決めます。事前の不確実性を \(\tau\Sigma\) としたのと同じ尺度を使うため、\(\tau\) を掛けます。</p>
+
+\[\Omega_{\text{AI}}=\tau\cdot\operatorname{diag}\big(\hat\sigma_{e,1}^2,\;\hat\sigma_{e,2}^2\big)=\operatorname{diag}(0.00066,\;0.00050)\]
+
+<p>予測が正確なモデルほど \(\hat\sigma_e\) が小さくなり、その見通しがより大きな比重で反映されます。</p>
+
+<h3 id="6-3-事後期待リターン">6-3. 事後期待リターン</h3>
+
+\[\mu_{\text{BL}}=\Big[(\tau\Sigma)^{-1}+P^{\top}\Omega_{\text{AI}}^{-1}P\Big]^{-1}\Big[(\tau\Sigma)^{-1}\Pi+P^{\top}\Omega_{\text{AI}}^{-1}Q_{\text{AI}}\Big]\]
+
+<table>
+  <thead>
+    <tr>
+      <th>資産</th>
+      <th>均衡 \(\Pi\)</th>
+      <th>AIの見通し</th>
+      <th>事後 \(\mu_{\text{BL}}\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>米国株</td>
+      <td>4.71%</td>
+      <td>−1.15%</td>
+      <td><strong>0.81%</strong></td>
+    </tr>
+    <tr>
+      <td>韓国株</td>
+      <td>4.98%</td>
+      <td>（米国比+2.0%p）</td>
+      <td><strong>2.55%</strong></td>
+    </tr>
+    <tr>
+      <td>米10年国債</td>
+      <td>0.59%</td>
+      <td>–</td>
+      <td><strong>0.37%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>米国株の期待リターンは、均衡値4.71%からAIの見通し−1.15%の方向へ<strong>約67%</strong>移動して0.81%になりました。韓国株も米国株との相関（0.6）によって一緒に下がりましたが、相対的見通しのおかげで米国より1.74%p高く保たれています。</p>
+
+<h3 id="6-4-資産配分">6-4. 資産配分</h3>
+
+\[w^\ast=\arg\max_w\;w^{\top}\mu_{\text{BL}}-\frac{\delta}{2}\,w^{\top}\Sigma w\quad\text{s.t.}\quad \mathbf 1^{\top}w=1,\;\;w\ge0,\;\;|w-w_{\text{mkt}}|\le 15\%\text{p}\]
+
+<table>
+  <thead>
+    <tr>
+      <th>資産</th>
+      <th>市場比率</th>
+      <th>BL（ロングオンリー、制限なし）</th>
+      <th><strong>BL（市場比率±15%p制限）</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>米国株</td>
+      <td>60%</td>
+      <td>0%</td>
+      <td><strong>45%</strong></td>
+    </tr>
+    <tr>
+      <td>韓国株</td>
+      <td>15%</td>
+      <td>27.6%</td>
+      <td><strong>15%</strong></td>
+    </tr>
+    <tr>
+      <td>米10年国債</td>
+      <td>25%</td>
+      <td>72.4%</td>
+      <td><strong>40%</strong></td>
+    </tr>
+    <tr>
+      <td>期待超過リターン / ボラティリティ</td>
+      <td>0.96% / 12.20%</td>
+      <td>0.97% / 8.39%</td>
+      <td>0.89% / 10.30%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>制限がないと、平均分散最適化は米国株を0%まで減らす極端な解を出します。実務では<strong>市場比率に対するティルト上限（例：±15%p）やトラッキングエラーの上限</strong>を設け、AIの見通しが外れたときの損失を限定します。</p>
+
+<h3 id="6-5-モデル精度に対する感応度">6-5. モデル精度に対する感応度</h3>
+
+<p>同じ見通しでも、モデルがどれだけ正確か（\(\hat\sigma_e\)）によって反映の程度が変わります。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>予測誤差 \(\hat\sigma_e\)</th>
+      <th>事後の米国株 \(\mu_{\text{BL}}\)</th>
+      <th>無制約の比率（米国／韓国／国債）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>5%（非常に正確）</td>
+      <td>−0.63%</td>
+      <td>−29.9% / 22.7% / 25%</td>
+    </tr>
+    <tr>
+      <td><strong>11.48%（今回のモデル）</strong></td>
+      <td><strong>0.81%</strong></td>
+      <td>−9.5% / 25.2% / 25%</td>
+    </tr>
+    <tr>
+      <td>25%（不正確）</td>
+      <td>2.90%</td>
+      <td>20.3% / 28.8% / 25%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>モデルが不正確なほど、事後期待リターンは均衡値（4.71%）に戻ります。検証で \(R^2_{OS}\le0\) となったモデルは、見通しそのものを入れないのが原則です。</p>
+
+<hr />
+
+<h2 id="実務チェックリスト">実務チェックリスト</h2>
+
+<ol>
+  <li><strong>ターゲットと特徴量の時点を合わせる</strong> — 公表の遅れがある指標（利益、マクロ指標）は実際の公表日ベースで入れます。</li>
+  <li><strong>重なるリターンはパージ・エンバーゴで検証する</strong> — サンプル外 \(R^2\) が過去平均より優れているときだけ見通しとして使います。</li>
+  <li><strong>\(\Omega\) は検証誤差で決める</strong> — 直近36～60か月のローリング予測誤差を使えば、モデルの成績が悪化したとき自動的に見通しの比重が下がります。</li>
+  <li><strong>学習範囲外の入力に注意する</strong> — ツリーモデル（GBM）は過去になかった水準（例：非常に低いイールドギャップ）をうまく外挿できません。線形モデルとのアンサンブルがこれを補います。</li>
+  <li><strong>ティルト上限を設ける</strong> — ブラック・リターマンも結局は平均分散最適化なので、比率の上限やトラッキングエラーの制約が必要です。</li>
+</ol>
+
+<h2 id="download">付属資料のダウンロード</h2>
+
+<p><a href="/downloads/erp-bl-example-2026-12-04.zip">📦 ERP_BL_example 資料をダウンロード（zip、約100KB）</a></p>
+
+<ul>
+  <li><strong>ERP_BlackLitterman_Example.xlsx</strong> — 要約・Data・OOS検証・Ridge・BL・感応度の6シート。すべての計算がセル数式（MMULT・MINVERSEの配列数式を含む）で入っており、入力値を変えると再計算されます。</li>
+  <li><strong>erp_bl_example.py</strong> — データ生成からウォークフォワード検証、ブラック・リターマン、制約付き最適化までの全Pythonコード</li>
+  <li><strong>build_excel.py</strong> — 分析を実行して上記のExcelを作り直すコード</li>
+  <li><strong>README.txt</strong>、<strong>requirements.txt</strong></li>
+</ul>
+
+<p>🔒 AES-256で暗号化された圧縮ファイルです。パスワードは研究センターにお問い合わせください。Windows標準の解凍機能はAES暗号に対応していないため、<strong>7-Zip</strong>、<strong>Bandizip</strong>（Macは<strong>Keka</strong>）で開いてください。ワークブックは韓国語です。</p>
+
+<h2 id="来週の予告">来週の予告</h2>
+
+<p>実際の米国データ（シラーCAPEの益利回り、米国債、社債スプレッド、VIX）に同じ手順を適用した結果と、ローリング \(\Omega\) を使った動的ブラック・リターマンのバックテストを紹介する予定です。</p>
+
+<p><strong>参考：</strong> Black &amp; Litterman (1992), <em>Global Portfolio Optimization</em>; He &amp; Litterman (1999), <em>The Intuition Behind Black-Litterman Model Portfolios</em>; Campbell &amp; Thompson (2008), <em>Predicting Excess Stock Returns Out of Sample</em>; Gu, Kelly &amp; Xiu (2020), <em>Empirical Asset Pricing via Machine Learning</em>.</p>
+
+<blockquote>
+  <p>本レポートは研究目的の情報提供資料であり、特定の金融商品の売買を勧誘するものではありません。例題のすべての数値は仮想データで計算したものです。</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

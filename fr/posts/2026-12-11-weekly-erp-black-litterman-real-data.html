@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[Rapport hebdo] Prévision IA de la prime de risque et Black-Litterman sur données américaines réelles — que faire quand le modèle ne bat pas la moyenne historique | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:title" content="[Rapport hebdo] Prévision IA de la prime de risque et Black-Litterman sur données américaines réelles — que faire quand le modèle ne bat pas la moyenne historique | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/fr/posts/2026-12-11-weekly-erp-black-litterman-real-data">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/fr/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Accueil">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choisir la langue"><a href="/posts/2026-12-11-weekly-erp-black-litterman-real-data.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-11-weekly-erp-black-litterman-real-data.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-11-weekly-erp-black-litterman-real-data.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-11-weekly-erp-black-litterman-real-data.html" hreflang="fr" lang="fr" title="Français" aria-current="true">FR</a></nav>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Menu principal">
+  <button class="fmenu__close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/greeting.html">Le Centre</a></h2>
+      
+      <ul><li><a data-i="0" href="/fr/greeting.html">Mot du directeur</a></li><li><a data-i="1" href="/fr/about.html">Histoire & organisation</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/research.html">Nos recherches</a></h2>
+      
+      <ul><li><a data-i="2" href="/fr/research.html">Domaines de recherche</a></li><li><a data-i="3" href="/fr/methodology.html">Méthodologie</a></li><li><a data-i="4" href="/fr/systems.html">Outils & systèmes</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/weekly.html">Nos publications</a></h2>
+      
+      <ul><li><a data-i="6" href="/fr/weekly.html" aria-current="page">Rapports hebdo</a></li><li><a data-i="7" href="/fr/practice.html">Bonnes pratiques</a></li><li><a data-i="5" href="/fr/board.html">Actualités</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/library.html">Fichiers et médias</a></h2>
+      
+      <ul><li><a data-i="8" href="/fr/library.html">Documents</a></li><li><a data-i="9" href="/fr/media.html">Médias</a></li><li><a href="/fr/app.html">Application</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[Rapport hebdo] Prévision IA de la prime de risque et Black-Litterman sur données américaines réelles — que faire quand le modèle ne bat pas la moyenne historique">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[Rapport hebdo] Prévision IA de la prime de risque et Black-Litterman sur données américaines réelles — que faire quand le modèle ne bat pas la moyenne historique</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="Nos publications"><div><a data-i="6" href="/fr/weekly.html" aria-current="page">Rapports hebdo</a><a data-i="7" href="/fr/practice.html">Bonnes pratiques</a><a data-i="5" href="/fr/board.html">Actualités</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[Rapport hebdo] Prévision IA de la prime de risque et Black-Litterman sur données américaines réelles — que faire quand le modèle ne bat pas la moyenne historique","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[Rapport hebdo] Prévision IA de la prime de risque et Black-Litterman sur données américaines réelles — que faire quand le modèle ne bat pas la moyenne historique","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[Rapport hebdo] Prévision IA de la prime de risque et Black-Litterman sur données américaines réelles — que faire quand le modèle ne bat pas la moyenne historique","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[Rapport hebdo] Prévision IA de la prime de risque et Black-Litterman sur données américaines réelles — que faire quand le modèle ne bat pas la moyenne historique","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/fr/weekly.html">← Rapports hebdo liste</a>
+    <span>2026.12.11</span>
+    <span>Centre de recherche</span>
+    <span class="badge">Rapport hebdo</span>
+    <a class="orig" href="/posts/2026-12-11-weekly-erp-black-litterman-real-data.html" lang="ko">original coréen</a>
+  </div><div class="prose">
+  <p>Dans <a href="/fr/posts/2026-12-04-weekly-ai-erp-black-litterman.html">le rapport hebdomadaire de la semaine dernière</a>, nous avons suivi sur des données simulées la procédure consistant à « prévoir la prime de risque actions (ERP) par l’IA et l’utiliser comme vue Black-Litterman ». Cette semaine, nous avons appliqué <strong>la même procédure, sans rien changer, à des données américaines réelles</strong>. La structure du modèle, les règles de validation et les paramètres de Black-Litterman sont identiques.</p>
+
+<blockquote>
+  <p>La conclusion d’abord : sur données réelles, le \(R^2<em>{OS}\) hors échantillon de l’ensemble IA est de <strong>−26,4 %</strong>, moins bon que la prévision naïve consistant à « utiliser simplement la moyenne historique ». Selon la règle fixée la semaine dernière (si \(R^2</em>{OS}\le0\), aucune vue n’est utilisée), <strong>l’allocation actuelle reste aux pondérations de marché</strong>. Nous montrons ci-dessous, chiffres à l’appui, que ce n’est pas un échec mais précisément la raison d’utiliser Black-Litterman.</p>
+</blockquote>
+
+<h2 id="les-résultats-en-un-coup-dœil">Les résultats en un coup d’œil</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Étape</th>
+      <th>Résultat</th>
+      <th>Sur données réelles</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>① Données</td>
+      <td>Période / variables</td>
+      <td>Mensuel, 1990.01–2026.11 / écart de rendement, 10 ans − 2 ans, VIX (spread de crédit exclu)</td>
+    </tr>
+    <tr>
+      <td>② Validation</td>
+      <td>\(R^2_{OS}\) de l’ensemble (2000.01–2025.11, 311 mois)</td>
+      <td><strong>−26,4 %</strong> (Ridge −32,7 %, GBM −37,0 %)</td>
+    </tr>
+    <tr>
+      <td>③ Prévision actuelle</td>
+      <td>Rendement excédentaire à 12 mois des actions américaines \(Q_{\text{AI}}\) (données de 2026.11)</td>
+      <td><strong>+8,08 %</strong></td>
+    </tr>
+    <tr>
+      <td>④ Incertitude</td>
+      <td>\(\hat\sigma_e\) sur les 60 derniers mois / \(R^2_{OS}\) glissant</td>
+      <td><strong>14,31 % / −51,4 %</strong></td>
+    </tr>
+    <tr>
+      <td>⑤ Décision</td>
+      <td>Vue utilisée seulement si \(R^2_{OS}&gt;0\)</td>
+      <td><strong>Pas de vue → pondérations de marché 60/15/25 maintenues</strong></td>
+    </tr>
+    <tr>
+      <td>⑥ Backtest dynamique</td>
+      <td>Sharpe 2006.01–2026.10 (toujours / filtré / 60-40)</td>
+      <td><strong>0,71 / 0,79 / 0,80</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="1-données">1. Données</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Variable</th>
+      <th>Définition</th>
+      <th>Source</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Cible \(y_t\)</td>
+      <td>Rendement excédentaire cumulé du S&amp;P 500 sur les 12 mois suivants (dividendes inclus, taux à 3 mois déduit)</td>
+      <td>Données de Shiller</td>
+    </tr>
+    <tr>
+      <td>Écart de rendement</td>
+      <td>Rendement bénéficiaire \(E/P\) − taux à 10 ans. Les bénéfices sont utilisés <strong>avec 3 mois de retard</strong> pour tenir compte des délais de publication</td>
+      <td>Données de Shiller</td>
+    </tr>
+    <tr>
+      <td>Pente des taux</td>
+      <td>10 ans − 2 ans</td>
+      <td>Shiller (10 ans), données sources FRED DGS2</td>
+    </tr>
+    <tr>
+      <td>VIX</td>
+      <td>Moyenne mensuelle des clôtures quotidiennes</td>
+      <td>CBOE</td>
+    </tr>
+    <tr>
+      <td>Taux sans risque</td>
+      <td>Moyenne mensuelle du taux à 3 mois</td>
+      <td>Données sources FRED DTB3</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>L’échantillon va de <strong>janvier 1990, début du VIX, à novembre 2026 : 443 mois</strong>.</li>
+  <li><strong>Nous n’avons pas pu inclure cette fois le spread de crédit (Moody’s Baa − 10 ans).</strong> L’environnement utilisé pour ce rapport ne pouvait pas se connecter au serveur FRED. Plutôt que d’inventer des chiffres, nous avons fait le calcul sans cette variable. Avec <code>USE_CS = True</code> dans le code fourni, elle est téléchargée depuis FRED et ajoutée directement.</li>
+</ul>
+
+<p><strong>Valeurs actuelles (novembre 2026)</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Variable</th>
+      <th>Valeur</th>
+      <th>Plage dans la fenêtre d’apprentissage 1990–2025</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Rendement bénéficiaire \(E/P\)</td>
+      <td>3,85 %</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>10 ans / 2 ans</td>
+      <td>4,97 % / 4,68 %</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Écart de rendement</td>
+      <td><strong>−1,12 pt</strong></td>
+      <td>−3,62 à +5,16</td>
+    </tr>
+    <tr>
+      <td>10 ans − 2 ans</td>
+      <td><strong>+0,29 pt</strong></td>
+      <td>−0,93 à +2,83</td>
+    </tr>
+    <tr>
+      <td>VIX moyen mensuel</td>
+      <td><strong>23,7</strong></td>
+      <td>10,1 à 62,7</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Un écart de rendement négatif signifie que le taux des obligations d’État dépasse le rendement bénéficiaire des actions. Dans les années 1990, période de taux élevés, il est descendu jusqu’à −3 pt environ : la valeur actuelle se situe donc dans la fenêtre d’apprentissage.</p>
+
+<h2 id="2-modèle-et-validation--les-mêmes-règles-que-la-semaine-dernière">2. Modèle et validation — les mêmes règles que la semaine dernière</h2>
+
+<ul>
+  <li><strong>Modèle</strong> : ensemble à moyenne simple d’un Ridge (standardisé, \(\lambda=5\)) et d’un gradient boosting (profondeur 2)</li>
+  <li><strong>Walk-forward</strong> : apprentissage sur les 10 premières années (1990–1999), prévision chaque mois à partir de janvier 2000, réentraînement annuel</li>
+  <li><strong>Purge de 12 mois</strong> : la prévision du mois \(t\) n’utilise que les cibles réalisées au mois \(t\) (celles qui commencent au mois \(t-12\) ou avant)</li>
+  <li><strong>Référence</strong> : la moyenne historique \(\bar y^{\text{hist}}_t\) des cibles réalisées à la même date</li>
+</ul>
+
+\[R^2_{OS}=1-\frac{\sum_t\big(y_t-\hat y_t\big)^2}{\sum_t\big(y_t-\bar y_t^{\text{hist}}\big)^2}\]
+
+<p><strong>Performance hors échantillon (2000.01–2025.11, 311 mois)</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Modèle</th>
+      <th>RMSE</th>
+      <th>\(R^2_{OS}\)</th>
+      <th>Corrélation prévision–réalisation</th>
+      <th>Taux de bonne direction</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Moyenne historique (référence)</td>
+      <td>17,33 %</td>
+      <td>0,0 %</td>
+      <td>–</td>
+      <td>77,2 %</td>
+    </tr>
+    <tr>
+      <td>Ridge</td>
+      <td>19,96 %</td>
+      <td>−32,7 %</td>
+      <td>−0,35</td>
+      <td>74,9 %</td>
+    </tr>
+    <tr>
+      <td>GBM</td>
+      <td>20,29 %</td>
+      <td>−37,0 %</td>
+      <td>−0,17</td>
+      <td>54,3 %</td>
+    </tr>
+    <tr>
+      <td><strong>Ensemble</strong></td>
+      <td><strong>19,48 %</strong></td>
+      <td><strong>−26,4 %</strong></td>
+      <td><strong>−0,29</strong></td>
+      <td><strong>65,3 %</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>\(R^2_{OS}\) de l’ensemble par période</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>2000–2007</th>
+      <th>2008–2012</th>
+      <th>2013–2019</th>
+      <th>2020–2025</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>−26,0 %</td>
+      <td>−36,5 %</td>
+      <td>−24,7 %</td>
+      <td>−9,9 %</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Le modèle ne bat la moyenne historique sur aucune période — l’exact opposé des \(+22{,}5\ \%\) obtenus la semaine dernière sur données simulées. Les données simulées contenaient un « vrai signal » que nous y avions placé ; le marché réel n’offrait pas de signal aussi stable.</p>
+
+<h3 id="pourquoi-léchec--des-relations-qui-changent-avec-le-temps">Pourquoi l’échec — des relations qui changent avec le temps</h3>
+
+<p>Découper par période la corrélation entre chaque variable et le rendement excédentaire des 12 mois suivants en montre la raison.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Période</th>
+      <th>Écart de rendement</th>
+      <th>10 ans − 2 ans</th>
+      <th>VIX</th>
+      <th>Rendement excédentaire moyen à 12 mois</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1990–1999</td>
+      <td>+0,37</td>
+      <td>−0,36</td>
+      <td>+0,12</td>
+      <td>12,6 %</td>
+    </tr>
+    <tr>
+      <td>2000–2012</td>
+      <td>+0,34</td>
+      <td>+0,39</td>
+      <td>+0,18</td>
+      <td>2,0 %</td>
+    </tr>
+    <tr>
+      <td>2013–2026</td>
+      <td>+0,04</td>
+      <td>−0,12</td>
+      <td>+0,29</td>
+      <td>12,1 %</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>Le pouvoir prédictif de l’<strong>écart de rendement</strong> a presque disparu après 2013 (corrélation +0,04).</li>
+  <li>Pour la <strong>pente des taux</strong>, le signe de la corrélation était opposé dans les années 1990 et 2000. Quand le sens appris sur la fenêtre d’apprentissage s’inverse sur la suivante, les erreurs hors échantillon augmentent au lieu de diminuer.</li>
+  <li>Par exemple, en janvier 2012, l’écart de rendement était de +4,7 pt et les actions paraissaient très bon marché ; l’ensemble prévoyait pourtant −8,4 % sur 12 mois, alors que le résultat a été +15,4 %. En janvier 2022, il prévoyait +13,0 % ; le résultat a été −13,8 %.</li>
+</ul>
+
+<p>Ce résultat va dans le même sens que Goyal &amp; Welch (2008), selon qui « la plupart des prédicteurs de la prime de risque ne battent pas la moyenne historique hors échantillon ». L’absence du spread de crédit a pu aussi peser sur la performance : il faudra revérifier avec les données FRED.</p>
+
+<h2 id="3-prévision-actuelle-et-décision-black-litterman">3. Prévision actuelle et décision Black-Litterman</h2>
+
+<p>En appliquant les données de novembre 2026 au modèle final (réentraîné sur toutes les cibles réalisées jusqu’en novembre 2025), on obtient :</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Modèle</th>
+      <th>Prévision du rendement excédentaire à 12 mois</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ridge</td>
+      <td>+8,06 %</td>
+    </tr>
+    <tr>
+      <td>GBM</td>
+      <td>+8,10 %</td>
+    </tr>
+    <tr>
+      <td><strong>Ensemble \(Q_{\text{AI}}\)</strong></td>
+      <td><strong>+8,08 %</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Décomposition des contributions du Ridge</strong> (coefficient × (valeur actuelle − moyenne))</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Variable</th>
+      <th>Coefficient (% par unité)</th>
+      <th>Actuel − moyenne</th>
+      <th>Contribution</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Écart de rendement</td>
+      <td>+1,15</td>
+      <td>−1,12 − 0,23</td>
+      <td><strong>−1,56 pt</strong></td>
+    </tr>
+    <tr>
+      <td>10 ans − 2 ans</td>
+      <td>−0,24</td>
+      <td>0,29 − 1,01</td>
+      <td>+0,17 pt</td>
+    </tr>
+    <tr>
+      <td>VIX</td>
+      <td>+0,20</td>
+      <td>23,7 − 19,5</td>
+      <td><strong>+0,87 pt</strong></td>
+    </tr>
+    <tr>
+      <td>Valeur de base (état moyen)</td>
+      <td> </td>
+      <td> </td>
+      <td>+8,58 %</td>
+    </tr>
+    <tr>
+      <td><strong>Total</strong></td>
+      <td> </td>
+      <td> </td>
+      <td><strong>+8,06 %</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>L’écart de rendement faible réduit le rendement attendu, mais la hausse récente du VIX (historiquement, un VIX élevé a été suivi de rendements plus élevés) le compense en partie, si bien que le résultat est <strong>presque identique à la moyenne historique (environ 8 %)</strong>. Autrement dit, la vue actuelle du modèle est en pratique « moyenne », et rien ne permet de s’y fier, même à ce niveau.</p>
+
+<h3 id="application-de-la-règle">Application de la règle</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Élément</th>
+      <th>Valeur</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Erreur réalisée sur les 60 derniers mois \(\hat\sigma_e\) (prévisions de 2020.12 à 2025.11)</td>
+      <td>14,31 %</td>
+    </tr>
+    <tr>
+      <td>\(R^2_{OS}\) glissant sur la même période</td>
+      <td><strong>−51,4 %</strong></td>
+    </tr>
+    <tr>
+      <td>\(\Omega=\tau\hat\sigma_e^2\)</td>
+      <td>0,00102</td>
+    </tr>
+    <tr>
+      <td><strong>Décision</strong></td>
+      <td><strong>\(R^2_{OS}\le0\) → pas de vue, pondérations de marché maintenues</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>À titre indicatif, si nous avions ignoré la règle et utilisé la vue, le résultat serait le suivant. Σ, les pondérations de marché, \(\delta=2{,}5\) et \(\tau=0{,}05\) reprennent les hypothèses de l’exemple de la semaine dernière ; la vue supposée de la semaine dernière (vue relative sur les actions coréennes) a été retirée, faute de fondement réel.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Actif</th>
+      <th>Équilibre \(\Pi\)</th>
+      <th>\(\mu_{\text{BL}}\) a posteriori (avec vue)</th>
+      <th>Pondérations BL ±15 pt (avec vue)</th>
+      <th><strong>Pondérations selon la règle</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Actions américaines</td>
+      <td>4,71 %</td>
+      <td>6,58 %</td>
+      <td>75 %</td>
+      <td><strong>60 %</strong></td>
+    </tr>
+    <tr>
+      <td>Actions coréennes</td>
+      <td>4,98 %</td>
+      <td>6,53 %</td>
+      <td>15 %</td>
+      <td><strong>15 %</strong></td>
+    </tr>
+    <tr>
+      <td>Trésor américain 10 ans</td>
+      <td>0,59 %</td>
+      <td>0,69 %</td>
+      <td>10 %</td>
+      <td><strong>25 %</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Avec la vue, le rendement attendu des actions américaines se déplace de 56 % vers \(Q\) et la pondération actions monte jusqu’à sa limite (75 %). La règle sert précisément à empêcher cela : <strong>qu’un modèle qui n’a pas battu la moyenne historique en validation pousse le portefeuille jusqu’au bout de sa limite</strong>.</p>
+
+<h2 id="4-backtest-dynamique-black-litterman-à-ω-glissant">4. Backtest dynamique Black-Litterman à Ω glissant</h2>
+
+<p>Faute d’avoir utilisé des données de rendement réelles pour les actions coréennes, le backtest porte sur <strong>deux actifs : les actions américaines et le Trésor américain à 10 ans</strong>. Chaque mois, les pondérations sont fixées dans l’ordre suivant, puis le rendement du mois suivant est enregistré.</p>
+
+<ol>
+  <li>Estimer la covariance \(\Sigma_t\) sur les 60 mois de rendements précédents ; avec des pondérations de marché 60/40, \(\Pi_t=\delta\Sigma_t w_{\text{mkt}}\)</li>
+  <li>Prendre la prévision de l’ensemble du mois comme \(Q_t\), et fixer \(\Omega_t=\tau\hat\sigma_{e,t}^2\) à partir des <strong>60 dernières erreurs de prévision réalisées à cette date</strong></li>
+  <li>À partir de \(\mu_t\) a posteriori, calculer la pondération actions optimale à deux actifs et la limiter à 45–75 % (±15 pt)</li>
+  <li><strong>Version filtrée</strong> : si le \(R^2_{OS}\) glissant calculé sur ces mêmes 60 erreurs est nul ou négatif, aucune vue n’est utilisée et l’on tient 60/40</li>
+</ol>
+
+<p>L’a posteriori à vue unique et la pondération optimale à deux actifs entièrement investie ont des solutions explicites ; chaque mois est donc aussi recalculé par des formules dans Excel.</p>
+
+\[\mu_t=\Pi_t+\frac{\tau\Sigma_{t,\cdot1}}{\tau\Sigma_{t,11}+\Omega_t}\big(Q_t-\Pi_{t,1}\big),\qquad w^{\text{eq}}_t=\frac{(\mu_{t,1}-\mu_{t,2})/\delta+\Sigma_{t,22}-\Sigma_{t,12}}{\Sigma_{t,11}+\Sigma_{t,22}-2\Sigma_{t,12}}\]
+
+<p>Le rendement mensuel du Trésor à 10 ans est approché par « taux/12 − duration modifiée (7,5) × variation du taux ».</p>
+
+<p><strong>Performance (2006.01–2026.10, 250 mois, rendement excédentaire par rapport au taux à 3 mois)</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Stratégie</th>
+      <th>Rendement excédentaire annuel</th>
+      <th>Volatilité annuelle</th>
+      <th>Sharpe</th>
+      <th>Perte maximale</th>
+      <th>Pondération actions moyenne</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>BL (vue toujours utilisée)</td>
+      <td>6,19 %</td>
+      <td>8,68 %</td>
+      <td>0,71</td>
+      <td>−35,7 %</td>
+      <td>67,9 %</td>
+    </tr>
+    <tr>
+      <td><strong>BL + filtre</strong></td>
+      <td><strong>6,05 %</strong></td>
+      <td><strong>7,62 %</strong></td>
+      <td><strong>0,79</strong></td>
+      <td><strong>−29,2 %</strong></td>
+      <td><strong>60,8 %</strong></td>
+    </tr>
+    <tr>
+      <td>60/40 fixe</td>
+      <td>6,02 %</td>
+      <td>7,53 %</td>
+      <td>0,80</td>
+      <td>−29,2 %</td>
+      <td>60,0 %</td>
+    </tr>
+    <tr>
+      <td>(Référence) 100 % actions américaines</td>
+      <td>9,37 %</td>
+      <td>12,77 %</td>
+      <td>0,73</td>
+      <td>−50,2 %</td>
+      <td>100 %</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Par période (Sharpe / rendement excédentaire annuel)</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Période</th>
+      <th>BL (toujours)</th>
+      <th>BL + filtre</th>
+      <th>60/40</th>
+      <th>Mois avec filtre actif</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2006–2007</td>
+      <td>0,25 / 1,7 %</td>
+      <td>0,36 / 1,9 %</td>
+      <td>0,36 / 1,9 %</td>
+      <td>0 %</td>
+    </tr>
+    <tr>
+      <td>2008–2012</td>
+      <td>0,22 / 2,3 %</td>
+      <td>0,51 / 5,0 %</td>
+      <td>0,51 / 5,0 %</td>
+      <td>0 %</td>
+    </tr>
+    <tr>
+      <td>2013–2019</td>
+      <td>1,62 / 9,8 %</td>
+      <td>1,70 / 8,5 %</td>
+      <td>1,70 / 8,5 %</td>
+      <td>0 %</td>
+    </tr>
+    <tr>
+      <td>2020–2026</td>
+      <td>0,66 / 6,6 %</td>
+      <td>0,64 / 5,6 %</td>
+      <td>0,65 / 5,5 %</td>
+      <td>41 %</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>Le BL utilisant toujours la vue</strong> avait sa pondération actions à la limite (75 %) dans 66 % des mois, car le modèle prévoyait le plus souvent des rendements supérieurs à la moyenne. Sa perte a donc été plus forte pendant la crise financière de 2008 (−35,7 %), et son ratio d’information face au 60/40 n’a été que de 0,08 (tracking error de 2,1 %).</li>
+  <li><strong>La version filtrée</strong> n’a utilisé la vue que pendant les 13,6 % de mois où le \(R^2_{OS}\) glissant était positif (34 mois, tous en 2021–2023) ; le reste du temps, elle était identique au 60/40. Sa performance est donc presque la même que celle du 60/40. Cela montre que le mieux que puisse faire un modèle sans pouvoir prédictif est de « ne pas nuire ».</li>
+  <li>L’\(\Omega\) glissant a lui aussi fonctionné : quand les erreurs étaient grandes, \(\hat\sigma_{e}\) est monté jusqu’à 27,6 % (juin 2013) et le poids de la vue a diminué. Mais il ne peut pas arrêter un modèle dont les erreurs sont petites mais <strong>de mauvais sens</strong>. \(\Omega\) contrôle la « taille de l’erreur », le filtre « l’avantage sur la référence » : les deux sont nécessaires.</li>
+</ul>
+
+<h2 id="5-synthèse-et-prochaines-étapes">5. Synthèse et prochaines étapes</h2>
+
+<ol>
+  <li><strong>Sur données réelles, le modèle de la semaine dernière n’a pas battu la moyenne historique.</strong> La vue actuelle (+8,08 %) n’est pas utilisée, et les pondérations de marché sont maintenues.</li>
+  <li><strong>Black-Litterman joue son rôle dans cette situation.</strong> Sans vue, il revient à l’équilibre de marché, et l’\(\Omega\) glissant ainsi que le filtre sur le \(R^2_{OS}\) limitent les dégâts des mauvaises vues.</li>
+  <li>Prochaines améliorations :
+    <ul>
+      <li><strong>Ajouter le spread de crédit (Baa − 10 ans)</strong> — recalculer dans un environnement ayant accès à FRED</li>
+      <li>Ramener la cible de 12 mois à 1–3 mois, et comparer un rendement bénéficiaire fondé sur le CAPE (bénéfices moyens sur 10 ans) avec l’écart de rendement</li>
+      <li>Face à des relations qui changent avec le temps, tester un <strong>apprentissage sur fenêtre glissante</strong> (au lieu d’une fenêtre croissante) et des contraintes de signe sur les coefficients de régression</li>
+    </ul>
+  </li>
+</ol>
+
+<h2 id="download">Télécharger les documents</h2>
+
+<p><a href="/downloads/erp-bl-real-data-2026-12-11.zip">📦 Télécharger les documents ERP_BL sur données réelles (zip, environ 340 Ko)</a></p>
+
+<ul>
+  <li><strong>ERP_BL_RealData.xlsx</strong> — cinq feuilles : Synthèse, Données réelles, Validation OOS, BL et Backtest dynamique. Variables, cibles, prévisions par la moyenne historique, indicateurs de validation, σe glissant, Black-Litterman et backtest sur 250 mois sont tous des formules de cellule : modifier les données sources relance le calcul. (Seules les prévisions Ridge et GBM réentraînées chaque année et les pondérations de l’optimisation sous contraintes sont des valeurs Python.)</li>
+  <li><strong>erp_bl_real.py</strong> — le code complet, de la préparation des données à la validation walk-forward, à Black-Litterman et au backtest dynamique</li>
+  <li><strong>build_excel.py</strong>, <strong>data/</strong> (les CSV sources utilisés), <strong>README.txt</strong>, <strong>requirements.txt</strong></li>
+</ul>
+
+<p>🔒 Ce fichier zip est chiffré en AES-256. Pour obtenir le mot de passe, contactez le Centre de recherche. L’outil de décompression intégré à Windows ne prend pas en charge le chiffrement AES : ouvrez-le avec <strong>7-Zip</strong> ou <strong>Bandizip</strong> (<strong>Keka</strong> sur Mac).</p>
+
+<p><strong>Sources des données :</strong> <a href="https://github.com/datasets/s-and-p-500">Données S&amp;P 500 de Shiller (datasets/s-and-p-500)</a>, <a href="https://github.com/datasets/finance-vix">CBOE VIX (datasets/finance-vix)</a>, données sources <a href="https://fred.stlouisfed.org/series/DGS2">FRED DGS2</a> et <a href="https://fred.stlouisfed.org/series/DTB3">DTB3</a> (via Alpha Vantage)</p>
+
+<p><strong>Références :</strong> Goyal &amp; Welch (2008), <em>A Comprehensive Look at the Empirical Performance of Equity Premium Prediction</em>; Campbell &amp; Thompson (2008), <em>Predicting Excess Stock Returns Out of Sample</em>; Black &amp; Litterman (1992); He &amp; Litterman (1999).</p>
+
+<blockquote>
+  <p>Ce rapport est fourni à des fins de recherche et d’information et ne recommande l’achat ou la vente d’aucun produit financier. Les résultats de backtest calculés sur des données historiques ne garantissent pas les performances futures.</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Centre de recherche financière GLOBAL AIQUANTUM</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Directeur du centre de recherche</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Raison sociale</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Adresse</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Activité</span> Services professionnels, scientifiques et techniques · conseil en gestion</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Les documents de recherche de ce site sont fournis à titre d’information et ne constituent pas un conseil en investissement.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

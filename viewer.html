@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A1430">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>GAFRC PDF</title>
+<style>
+  :root { --navy: #0A1430; --navy2: #13224A; --gold: #F3D27A; --gold2: #C9A13B; --ink: #F6EFD9; --bg: #2A3247; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Hiragino Sans", system-ui, sans-serif; color: var(--ink); }
+  body { display: flex; flex-direction: column; overscroll-behavior: none; }
+  .bar { flex: none; display: flex; align-items: center; gap: 6px; padding: calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left)); background: var(--navy); border-bottom: 1px solid rgba(232,189,79,.4); box-shadow: 0 4px 14px rgba(0,0,0,.35); z-index: 5; flex-wrap: wrap; }
+  .bar button, .bar a { appearance: none; border: 1px solid rgba(232,189,79,.35); background: var(--navy2); color: var(--ink); height: 38px; min-width: 38px; padding: 0 11px; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .bar button:hover, .bar a:hover { border-color: var(--gold); }
+  .bar .home { background: linear-gradient(135deg, var(--gold), var(--gold2)); color: var(--navy); border: 0; }
+  .bar .ttl { flex: 1 1 160px; min-width: 0; font-size: 14px; color: #d9d2bd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 6px; }
+  .grp { display: inline-flex; gap: 4px; align-items: center; }
+  .zoomv { min-width: 58px !important; font-variant-numeric: tabular-nums; }
+  .pg { font-size: 14px; color: #d9d2bd; font-variant-numeric: tabular-nums; padding: 0 4px; white-space: nowrap; }
+  .pg input { width: 44px; height: 32px; border-radius: 8px; border: 1px solid rgba(232,189,79,.35); background: var(--navy2); color: var(--ink); text-align: center; font: inherit; }
+  #view { flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; position: relative; }
+  #pages { padding: 18px 12px calc(28px + env(safe-area-inset-bottom)); transform-origin: 0 0; }
+  .page { position: relative; margin: 0 auto 16px; background: #fff; box-shadow: 0 6px 22px rgba(0,0,0,.45); }
+  .page canvas { display: block; width: 100%; height: 100%; }
+  .page a.lnk { position: absolute; display: block; }
+  .page a.lnk:hover { background: rgba(243,210,122,.18); }
+  .msg { padding: 40px 20px; text-align: center; color: #d9d2bd; }
+  .msg a { color: var(--gold); }
+  @media (max-width: 640px) {
+    .bar .ttl { order: 9; flex-basis: 100%; padding: 2px 4px 0; font-size: 12px; }
+    .bar .lbl { display: none; }
+    .bar button, .bar a { height: 36px; min-width: 36px; padding: 0 9px; }
+  }
+</style>
+</head>
+<body>
+<div class="bar" role="toolbar">
+  <a class="home" id="home" href="/">⌂ <span class="lbl" id="tHome">홈</span></a>
+  <button type="button" id="back">‹ <span class="lbl" id="tBack">뒤로</span></button>
+  <span class="ttl" id="ttl"></span>
+  <span class="grp">
+    <button type="button" id="zout" aria-label="−">−</button>
+    <button type="button" class="zoomv" id="zval">100%</button>
+    <button type="button" id="zin" aria-label="+">+</button>
+    <button type="button" id="fitw" title="">↔ <span class="lbl" id="tFitW">폭 맞춤</span></button>
+    <button type="button" id="fitp" title="">⤢ <span class="lbl" id="tFitP">쪽 맞춤</span></button>
+  </span>
+  <span class="pg"><input id="pno" inputmode="numeric" value="1" aria-label="page"> / <span id="pcount">–</span></span>
+  <a id="dl" href="#" download>⬇ <span class="lbl" id="tDl">내려받기</span></a>
+</div>
+<div id="view"><div id="pages"><p class="msg" id="msg">…</p></div></div>
+<script type="module">
+import * as pdfjsLib from '/assets/vendor/pdfjs/pdf.min.mjs';
+pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdfjs/pdf.worker.min.mjs';
+
+const Q = new URLSearchParams(location.search);
+const file = Q.get('file') || '';
+const okFile = /^\/downloads\/[\w.\-]+\.pdf(\?v=\d+)?$/.test(file);
+const L = (Q.get('lang') || (file.match(/-(ko|en|ja|fr)\.pdf(\?|$)/) || [])[1] || 'ko');
+const TX = {
+  ko: { home: '홈', back: '뒤로', fitw: '폭 맞춤', fitp: '쪽 맞춤', dl: '내려받기', load: '불러오는 중…', err: 'PDF를 열 수 없습니다.', raw: '파일 직접 열기', zin: '확대', zout: '축소', reset: '100%로' },
+  en: { home: 'Home', back: 'Back', fitw: 'Fit width', fitp: 'Fit page', dl: 'Download', load: 'Loading…', err: 'The PDF could not be opened.', raw: 'Open the file directly', zin: 'Zoom in', zout: 'Zoom out', reset: 'Reset to 100%' },
+  ja: { home: 'ホーム', back: '戻る', fitw: '幅に合わせる', fitp: 'ページに合わせる', dl: 'ダウンロード', load: '読み込み中…', err: 'PDFを開けませんでした。', raw: 'ファイルを直接開く', zin: '拡大', zout: '縮小', reset: '100%に戻す' },
+  fr: { home: 'Accueil', back: 'Retour', fitw: 'Largeur', fitp: 'Page entière', dl: 'Télécharger', load: 'Chargement…', err: 'Impossible d’ouvrir le PDF.', raw: 'Ouvrir le fichier', zin: 'Agrandir', zout: 'Réduire', reset: 'Revenir à 100 %' }
+}[L] || null;
+const T = TX || { home: '홈', back: '뒤로', fitw: '폭 맞춤', fitp: '쪽 맞춤', dl: '내려받기', load: '…', err: 'PDF를 열 수 없습니다.', raw: '파일 직접 열기', zin: '+', zout: '−', reset: '100%' };
+document.documentElement.lang = L;
+const HOME = L === 'ko' ? '/' : '/' + L + '/';
+const $ = (id) => document.getElementById(id);
+$('home').href = HOME; $('tHome').textContent = T.home; $('tBack').textContent = T.back;
+$('tFitW').textContent = T.fitw; $('tFitP').textContent = T.fitp; $('tDl').textContent = T.dl;
+$('zin').title = T.zin; $('zin').setAttribute('aria-label', T.zin);
+$('zout').title = T.zout; $('zout').setAttribute('aria-label', T.zout);
+$('zval').title = T.reset; $('fitw').title = T.fitw; $('fitp').title = T.fitp;
+$('msg').textContent = T.load;
+$('back').addEventListener('click', () => { if (history.length > 1 && document.referrer.indexOf(location.host) > -1) history.back(); else location.href = HOME; });
+
+const view = $('view'), box = $('pages');
+let doc = null, pages = [], base = [], scale = 1, rendered = new Map(), io = null;
+const DPR = () => Math.min(window.devicePixelRatio || 1, 3);
+const MIN = 0.25, MAX = 5;
+
+function fail() {
+  box.innerHTML = '';
+  const p = document.createElement('p'); p.className = 'msg'; p.textContent = T.err + ' ';
+  if (okFile) { const a = document.createElement('a'); a.href = file; a.textContent = T.raw; p.appendChild(a); }
+  box.appendChild(p);
+}
+
+function fitWidthScale() { const w = view.clientWidth - 24; return Math.max(MIN, Math.min(MAX, w / base[0].w)); }
+function fitPageScale() { const w = view.clientWidth - 24, h = view.clientHeight - 36; return Math.max(MIN, Math.min(MAX, Math.min(w / base[0].w, h / base[0].h))); }
+
+function layout() {
+  pages.forEach((d, i) => { d.style.width = Math.floor(base[i].w * scale) + 'px'; d.style.height = Math.floor(base[i].h * scale) + 'px'; });
+  $('zval').textContent = Math.round(scale * 100) + '%';
+}
+
+async function renderPage(i) {
+  const key = i, want = scale;
+  if (rendered.get(key) === want) return;
+  rendered.set(key, want);
+  const page = await doc.getPage(i + 1);
+  const vp = page.getViewport({ scale: want * DPR() });
+  const c = document.createElement('canvas'); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+  await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise.catch(() => {});
+  if (rendered.get(key) !== want) return;
+  const d = pages[i]; const old = d.querySelector('canvas'); if (old) old.replaceWith(c); else d.prepend(c);
+  if (!d.dataset.links) {
+    d.dataset.links = '1';
+    const anns = await page.getAnnotations().catch(() => []);
+    const v1 = page.getViewport({ scale: 1 });
+    anns.filter(a => a.subtype === 'Link' && (a.url || a.unsafeUrl || a.dest)).forEach(a => {
+      const r = pdfjsLib.Util.normalizeRect(v1.convertToViewportRectangle(a.rect));
+      const el = document.createElement('a'); el.className = 'lnk';
+      el.style.left = (r[0] / v1.width * 100) + '%'; el.style.top = (r[1] / v1.height * 100) + '%';
+      el.style.width = ((r[2] - r[0]) / v1.width * 100) + '%'; el.style.height = ((r[3] - r[1]) / v1.height * 100) + '%';
+      if (a.url || a.unsafeUrl) {
+        let u = a.url || a.unsafeUrl;
+        try { const x = new URL(u); if (x.host === 'gaiquantum.github.io') u = x.pathname + x.search + x.hash; else el.target = '_blank', el.rel = 'noopener'; } catch (e) {}
+        el.href = u;
+      } else {
+        el.href = '#'; el.addEventListener('click', async (e) => { e.preventDefault(); try { const dest = typeof a.dest === 'string' ? await doc.getDestination(a.dest) : a.dest; const idx = await doc.getPageIndex(dest[0]); goPage(idx + 1); } catch (er) {} });
+      }
+      d.appendChild(el);
+    });
+  }
+}
+
+function observe() {
+  if (io) io.disconnect();
+  io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) renderPage(+e.target.dataset.i); }), { root: view, rootMargin: '600px 0px' });
+  pages.forEach(p => io.observe(p));
+}
+
+let zt = null;
+function setScale(s, cx, cy) {
+  s = Math.max(MIN, Math.min(MAX, s));
+  if (Math.abs(s - scale) < 1e-3) return;
+  const r = view.getBoundingClientRect();
+  if (cx == null) { cx = r.width / 2; cy = r.height / 2; }
+  const fx = (view.scrollLeft + cx) / box.scrollWidth, fy = (view.scrollTop + cy) / box.scrollHeight;
+  scale = s; layout();
+  view.scrollLeft = fx * box.scrollWidth - cx; view.scrollTop = fy * box.scrollHeight - cy;
+  try { localStorage.setItem('gfrc-pdf-zoom', String(scale)); } catch (e) {}
+  clearTimeout(zt); zt = setTimeout(() => { rendered.clear(); observe(); }, 160);
+}
+function goPage(n) { n = Math.max(1, Math.min(pages.length, n)); view.scrollTop = pages[n - 1].offsetTop - 8; }
+
+$('zin').onclick = () => setScale(scale * 1.25);
+$('zout').onclick = () => setScale(scale / 1.25);
+$('zval').onclick = () => setScale(1);
+$('fitw').onclick = () => setScale(fitWidthScale());
+$('fitp').onclick = () => setScale(fitPageScale());
+$('pno').addEventListener('change', (e) => goPage(parseInt(e.target.value, 10) || 1));
+view.addEventListener('scroll', () => {
+  const y = view.scrollTop + view.clientHeight / 3; let n = 1;
+  for (let i = 0; i < pages.length; i++) { if (pages[i].offsetTop <= y) n = i + 1; else break; }
+  if (document.activeElement !== $('pno')) $('pno').value = n;
+}, { passive: true });
+view.addEventListener('wheel', (e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); const r = view.getBoundingClientRect(); setScale(scale * Math.exp(-e.deltaY * 0.0022), e.clientX - r.left, e.clientY - r.top); } }, { passive: false });
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+  if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '=')) { e.preventDefault(); setScale(scale * 1.25); }
+  else if ((e.ctrlKey || e.metaKey) && e.key === '-') { e.preventDefault(); setScale(scale / 1.25); }
+  else if ((e.ctrlKey || e.metaKey) && e.key === '0') { e.preventDefault(); setScale(fitWidthScale()); }
+});
+// pinch zoom (two fingers)
+let pinch = null;
+view.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 2) {
+    const [a, b] = e.touches, r = view.getBoundingClientRect();
+    pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), s: scale, cx: (a.clientX + b.clientX) / 2 - r.left, cy: (a.clientY + b.clientY) / 2 - r.top, k: 1 };
+  }
+}, { passive: true });
+view.addEventListener('touchmove', (e) => {
+  if (!pinch || e.touches.length !== 2) return;
+  e.preventDefault();
+  const [a, b] = e.touches; const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+  pinch.k = Math.max(MIN / pinch.s, Math.min(MAX / pinch.s, d / pinch.d));
+  box.style.transformOrigin = (view.scrollLeft + pinch.cx) + 'px ' + (view.scrollTop + pinch.cy) + 'px';
+  box.style.transform = 'scale(' + pinch.k + ')';
+}, { passive: false });
+view.addEventListener('touchend', () => {
+  if (!pinch) return;
+  const p = pinch; pinch = null; box.style.transform = ''; box.style.transformOrigin = '';
+  setScale(p.s * p.k, p.cx, p.cy);
+});
+let rt = null;
+window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (base.length && localStorage.getItem('gfrc-pdf-zoom') == null) setScale(fitWidthScale()); }, 200); });
+
+(async () => {
+  if (!okFile) { fail(); return; }
+  $('dl').href = file; $('dl').setAttribute('download', file.split('/').pop().split('?')[0]);
+  $('ttl').textContent = file.split('/').pop().split('?')[0];
+  try {
+    doc = await pdfjsLib.getDocument({ url: file }).promise;
+    const meta = await doc.getMetadata().catch(() => null);
+    const t = meta && meta.info && meta.info.Title; if (t) { $('ttl').textContent = t; document.title = t; }
+    $('pcount').textContent = doc.numPages;
+    box.innerHTML = '';
+    for (let i = 0; i < doc.numPages; i++) {
+      const pg = await doc.getPage(i + 1); const v = pg.getViewport({ scale: 1 });
+      base.push({ w: v.width, h: v.height });
+      const d = document.createElement('div'); d.className = 'page'; d.dataset.i = i; box.appendChild(d); pages.push(d);
+    }
+    let z = null; try { z = parseFloat(localStorage.getItem('gfrc-pdf-zoom')); } catch (e) {}
+    scale = (z && z >= MIN && z <= MAX) ? z : Math.min(fitWidthScale(), 1.5);
+    layout(); observe();
+    const h = parseInt((location.hash.match(/page=(\d+)/) || [])[1], 10); if (h) goPage(h);
+  } catch (e) { console.error(e); fail(); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>분석방법론 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:title" content="분석방법론 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/methodology">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="alternate" hreflang="ko" href="https://gaiquantum.github.io/methodology.html">
+<link rel="alternate" hreflang="en" href="https://gaiquantum.github.io/en/methodology.html">
+<link rel="alternate" hreflang="ja" href="https://gaiquantum.github.io/ja/methodology.html">
+<link rel="alternate" hreflang="fr" href="https://gaiquantum.github.io/fr/methodology.html">
+<link rel="alternate" hreflang="x-default" href="https://gaiquantum.github.io/methodology.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER 홈">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="언어 선택"><a href="/methodology.html" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/en/methodology.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/methodology.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/methodology.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="주 메뉴">
+  <button class="fmenu__close" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/greeting.html">연구센터</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/greeting.html">센터장 인사말</a></li><li><a data-i="1" href="/about.html">연혁 및 조직</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/research.html">연구</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/research.html">주요 연구분야</a></li><li><a data-i="3" href="/methodology.html" aria-current="page">분석방법론</a></li><li><a data-i="4" href="/systems.html">패키지 & 시스템</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/weekly.html">인사이트</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/weekly.html">주간 리포팅</a></li><li><a data-i="7" href="/practice.html">베스트 프랙티스</a></li><li><a data-i="5" href="/board.html">게시판</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/library.html">자료·미디어</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/library.html">자료실</a></li><li><a data-i="9" href="/media.html">음악·영상</a></li><li><a href="/app.html">앱 설치</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" data-deck data-scene="3" data-photos='[{"src":"/assets/img/pixabay/px-911619-1600.jpg"},{"src":"/assets/img/pixabay/px-5475664-1600.jpg"},{"src":"/assets/img/pixabay/px-4937349-1600.jpg"},{"src":"/assets/img/pixabay/px-767776-1600.jpg"},{"src":"/assets/img/pixabay/px-6525084-1600.jpg"},{"src":"/assets/img/pixabay/px-1905225-1600.jpg"},{"src":"/assets/img/pixabay/px-544956-1600.jpg"},{"src":"/assets/img/pixabay/px-4937349-1600.jpg"},{"src":"/assets/img/pixabay/px-767776-1600.jpg"},{"src":"/assets/img/pixabay/px-1853262-1600.jpg"},{"src":"/assets/img/pixabay/px-5475664-1600.jpg"},{"src":"/assets/img/pixabay/px-1853262-1600.jpg"},{"src":"/assets/img/pixabay/px-767776-1600.jpg"},{"src":"/assets/img/pixabay/px-767776-1600.jpg"}]' aria-label="분석방법론">
+  <div class="deck__bg" data-bg><canvas class="stage__gl" aria-hidden="true"></canvas><img class="stage__poster" src="/assets/img/emblem.svg" alt="" width="124" height="120"></div>
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb"><p class="pb__en" lang="en">Methodology</p>
+    <h1 class="hero__title--page">분석방법론</h1>
+    <p class="pb__lead">금융이론의 구조와 AI의 학습 능력을 결합한 연구분야별 융합 방법론과 핵심 수식</p>
+  </div>
+  <a class="stage__scroll" href="#main" aria-label="아래로"><i></i></a>
+</section>
+<nav class="pb__tabs" aria-label="연구"><div><a data-i="2" href="/research.html">주요 연구분야</a><a data-i="3" href="/methodology.html" aria-current="page">분석방법론</a><a data-i="4" href="/systems.html">패키지 & 시스템</a></div></nav>
+
+
+<main id="main">
+<section class="section">
+  <div class="container">
+    <nav class="toc" aria-label="방법론 바로가기"><a href="#stock">01 AI 기반 주식 종목선택</a><a href="#allocation">02 자산배분 및 운용</a><a href="#risk">03 시장 및 신용리스크</a><a href="#fineng">04 금융공학</a><a href="#structured">05 구조화 상품분석</a><a href="#timeseries">06 시계열 분석</a><a href="#artifact">07 AI 금융 아티팩트</a><a href="#assistant">08 AI 비서 업무 자동화</a></nav>
+
+    <div class="card reveal" style="margin-bottom:56px">
+      <h3>공통 연구 프로세스</h3>
+      <p>모든 연구는 <strong>① 금융이론에 근거한 가설·모형 설정 → ② AI 모델을 통한 비선형 패턴 학습 → ③ 이론 제약과 결합한 의사결정 → ④ 표본 외(Out-of-sample) 검증과 설명</strong>의 네 단계를 거칩니다. 데이터 누수(look-ahead bias)를 막기 위해 시간 순서를 지키는 워크포워드(walk-forward) 검증과 퍼지드 교차검증(Purged K-Fold)을 기본으로 사용합니다.</p>
+    </div>
+
+    <!-- 01 ─────────────────────────────── -->
+    <article class="method reveal" id="stock">
+      <div class="method__head"><div class="card__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-8"/><path d="M16 6h4v4"/><circle cx="9" cy="11" r="1.2"/><circle cx="13" cy="14" r="1.2"/></svg>
+</div><div><h2>01 AI 기반 주식 종목선택</h2><div class="en">Factor Investing × Machine Learning</div></div></div>
+
+      <p class="lead">전통적 멀티팩터 모형이 선형 관계를 가정하는 한계를, 그래디언트 부스팅과 트랜스포머 기반 횡단면 모형으로 보완합니다. LLM으로 추출한 텍스트 감성지표를 새로운 팩터로 편입하고, SHAP으로 종목별 선택 근거를 설명합니다.</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>멀티팩터 모형 · 액티브 운용 기본법칙</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>GBM · Transformer · LLM 감성분석 · SHAP</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>설명 가능한 종목 랭킹과 팩터 중립 포트폴리오</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>특성 구성과 학습 목표</h4>
+          <p>가치·모멘텀·퀄리티·수급 팩터와 LLM 감성점수 \(s_{i,t}\)로 특성벡터 \(x_{i,t}\)를 만들고, 다음 기간 초과수익률을 예측합니다.</p>
+          <div class="eq">$$\hat r_{i,t+1}=f_\theta(x_{i,t}),\qquad \min_\theta\;\frac{1}{T}\sum_{t}\frac{1}{N_t}\sum_{i}\big(r_{i,t+1}-f_\theta(x_{i,t})\big)^2+\lambda\lVert\theta\rVert^2$$</div>
+        </div>
+        <div class="step"><h4>예측력 평가: 정보계수(IC)</h4>
+          <p>매 시점 예측값과 실현수익률의 순위상관으로 모델의 종목 변별력을 측정합니다.</p>
+          <div class="eq">$$\mathrm{IC}_t=\rho_{\text{rank}}\big(\hat r_{\cdot,t+1},\,r_{\cdot,t+1}\big),\qquad \mathrm{ICIR}=\frac{\overline{\mathrm{IC}}}{\sigma(\mathrm{IC})},\qquad \mathrm{IR}\approx\mathrm{IC}\sqrt{\mathrm{Breadth}}$$</div>
+        </div>
+        <div class="step"><h4>팩터 중립 포트폴리오 구성</h4>
+          <p>AI 예측 알파를 기대수익으로 두고, 시장·업종 노출 \(B\)를 0으로 묶은 평균-분산 최적화를 수행합니다.</p>
+          <div class="eq">$$w^\ast=\arg\max_{w}\;w^{\top}\hat r-\frac{\gamma}{2}\,w^{\top}\Sigma w\quad\text{s.t.}\quad B^{\top}w=0,\;\;\lVert w\rVert_1\le L$$</div>
+        </div>
+        <div class="step"><h4>선택 근거 설명: SHAP</h4>
+          <p>각 특성의 기여도 \(\phi_j\)를 섀플리 값으로 분해하여 “왜 이 종목인가”를 정량적으로 제시합니다.</p>
+          <div class="eq">$$\phi_j=\sum_{S\subseteq F\setminus\{j\}}\frac{|S|!\,(|F|-|S|-1)!}{|F|!}\Big[f\big(S\cup\{j\}\big)-f(S)\Big],\qquad f(x)=\phi_0+\sum_{j}\phi_j$$</div>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- 02 ─────────────────────────────── -->
+    <article class="method reveal" id="allocation">
+      <div class="method__head"><div class="card__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9l7.8 4.5"/><circle cx="12" cy="12" r="9"/><path d="M12 12L4.2 16.5"/></svg>
+</div><div><h2>02 자산배분 및 운용</h2><div class="en">Bayesian Portfolio Theory × AI Views × Reinforcement Learning</div></div></div>
+
+      <p class="lead">평균-분산 최적화는 기대수익률 추정오차에 매우 민감합니다. 공분산은 축소추정으로 안정화하고, 기대수익률은 시장 균형과 AI 전망을 베이지안으로 결합하며, 시점 간 의사결정은 강화학습으로 최적화합니다.</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>평균-분산 · 블랙-리터만 · 리스크 패리티</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>수익률 전망 모델 · 강화학습 · 계층적 군집</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>안정적 전략·전술 자산배분과 동적 리밸런싱</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>공분산 축소추정</h4>
+          <p>표본공분산 \(S\)를 구조적 목표행렬 \(F\)로 축소하여 추정오차를 줄입니다(Ledoit-Wolf).</p>
+          <div class="eq">$$\hat\Sigma=\delta^\ast F+(1-\delta^\ast)\,S,\qquad 0\le\delta^\ast\le 1$$</div>
+        </div>
+        <div class="step"><h4>AI 전망을 결합한 블랙-리터만</h4>
+          <p>균형수익률 \(\Pi=\lambda\Sigma w_{\text{mkt}}\)에 AI 모델의 전망 \(Q_{\text{AI}}\)를 결합합니다. 전망의 불확실성 \(\Omega_{\text{AI}}\)는 모델의 검증 구간 예측오차 분산으로 추정하여, 잘 맞는 모델일수록 더 큰 비중을 받게 합니다.</p>
+          <div class="eq">$$\mu_{\text{BL}}=\Big[(\tau\Sigma)^{-1}+P^{\top}\Omega_{\text{AI}}^{-1}P\Big]^{-1}\Big[(\tau\Sigma)^{-1}\Pi+P^{\top}\Omega_{\text{AI}}^{-1}Q_{\text{AI}}\Big],\qquad \Omega_{\text{AI}}=\operatorname{diag}\big(\hat\sigma^2_{e,1},\dots,\hat\sigma^2_{e,K}\big)$$</div>
+        </div>
+        <div class="step"><h4>거래비용을 고려한 최적화</h4>
+          <div class="eq">$$\max_{w}\;w^{\top}\mu_{\text{BL}}-\frac{\lambda}{2}\,w^{\top}\hat\Sigma w-\kappa\,\lVert w-w_{t-1}\rVert_1\quad\text{s.t.}\quad \mathbf 1^{\top}w=1,\;\;w\ge 0$$</div>
+          <p class="note">대안으로 계층적 리스크 패리티(HRP): 자산을 상관거리 \(d_{ij}=\sqrt{\tfrac12(1-\rho_{ij})}\)로 군집화한 뒤 군집 내 역분산 \(w_i\propto 1/\sigma_i^2\)으로 배분합니다.</p>
+        </div>
+        <div class="step"><h4>강화학습 기반 동적 자산배분</h4>
+          <p>시장 상태 \(s_t\)(거시지표, 변동성 국면, AI 시그널)에서 비중 \(a_t=w_t\)를 선택하는 정책 \(\pi_\theta\)를 위험조정 효용을 최대화하도록 학습합니다.</p>
+          <div class="eq">$$J(\theta)=\mathbb E_{\pi_\theta}\Big[\sum_{t=0}^{T}\gamma^{t}\big(R_{p,t+1}-\tfrac{\lambda}{2}R_{p,t+1}^{2}-\kappa\lVert w_t-w_{t-1}\rVert_1\big)\Big],\qquad \nabla_\theta J=\mathbb E\big[\nabla_\theta\log\pi_\theta(a_t\mid s_t)\,\hat A_t\big]$$</div>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- 03 ─────────────────────────────── -->
+    <article class="method reveal" id="risk">
+      <div class="method__head"><div class="card__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M12 8v5"/><circle cx="12" cy="16" r=".6" fill="currentColor"/></svg>
+</div><div><h2>03 시장 및 신용리스크</h2><div class="en">Risk Measures × Hybrid Volatility × ML Credit Scoring</div></div></div>
+
+      <p class="lead">변동성 군집을 포착하는 GARCH의 구조에 신경망 보정항을 결합해 VaR·ES의 정확도를 높이고, 신용리스크는 머튼 구조모형의 부도거리와 머신러닝 부도확률 모형을 함께 사용합니다.</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>VaR · Expected Shortfall · 머튼 구조모형 · 바젤 기대손실</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>신경망 변동성 보정 · GBM 부도예측 · 생성형 시나리오</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>조기경보형 시장·신용 리스크 대시보드</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>GARCH-신경망 하이브리드 변동성</h4>
+          <p>GARCH(1,1) 조건부분산에 시장 특성 \(z_t\)(옵션 내재변동성, 거래량, 뉴스 강도)를 입력으로 하는 신경망 \(g_\phi\)의 승법 보정을 적용합니다.</p>
+          <div class="eq">$$\sigma^2_{G,t}=\omega+\alpha\,\varepsilon^2_{t-1}+\beta\,\sigma^2_{G,t-1},\qquad \sigma^2_{t}=\sigma^2_{G,t}\cdot\exp\big(g_\phi(z_t)\big)$$</div>
+        </div>
+        <div class="step"><h4>VaR와 기대손실(ES)</h4>
+          <div class="eq">$$\mathrm{VaR}_\alpha(L)=\inf\{\ell:\;P(L>\ell)\le 1-\alpha\},\qquad \mathrm{ES}_\alpha(L)=\mathbb E\big[L\mid L\ge\mathrm{VaR}_\alpha(L)\big]$$</div>
+          <p>모형 적합성은 초과손실 횟수 \(x\)에 대한 Kupiec 비조건부 커버리지 검정으로 사후검증합니다.</p>
+          <div class="eq">$$\mathrm{LR}_{uc}=-2\ln\!\big[(1-p)^{T-x}p^{x}\big]+2\ln\!\Big[\big(1-\tfrac{x}{T}\big)^{T-x}\big(\tfrac{x}{T}\big)^{x}\Big]\;\sim\;\chi^2_1$$</div>
+        </div>
+        <div class="step"><h4>구조모형과 AI 부도확률</h4>
+          <p>머튼 모형의 부도거리(DD)를 핵심 특성으로 포함한 머신러닝 분류기로 부도확률을 추정합니다.</p>
+          <div class="eq">$$\mathrm{DD}=\frac{\ln(V/D)+\big(\mu-\tfrac12\sigma_V^2\big)T}{\sigma_V\sqrt T},\qquad \mathrm{PD}_i=\Pr(D_i=1\mid x_i)=\sigma\big(\beta^{\top}x_i+h_\psi(x_i)\big)$$</div>
+          <div class="eq">$$\mathrm{EL}=\mathrm{PD}\times\mathrm{LGD}\times\mathrm{EAD}$$</div>
+        </div>
+        <div class="step"><h4>생성형 AI 스트레스 시나리오</h4>
+          <p>위기 국면 \(c\)를 조건으로 한 생성모형 \(p_\theta\)에서 리스크요인 시나리오를 샘플링하여 꼬리위험을 측정합니다.</p>
+          <div class="eq">$$X^{(m)}\sim p_\theta(x\mid c=\text{crisis}),\qquad \widehat{\mathrm{ES}}_\alpha=\frac{1}{\lceil(1-\alpha)M\rceil}\sum_{m\in\text{tail}}L\big(X^{(m)}\big)$$</div>
+        </div>
+      </div>
+
+      <section class="tailm" id="risk-tail">
+  <h3 class="tailm__h">조절안정 레비 모형과 AI 꼬리위험</h3>
+  <p class="lead">안정분포는 급락의 두꺼운 꼬리를 잘 나타내지만 분산이 무한대라 위험을 재기 어렵습니다. 조절안정분포는 가까운 꼬리의 모양은 두고 먼 꼬리만 지수적으로 줄여 분산과 VaR, ES를 유한하게 만듭니다. 밀도에 간단한 식이 없으므로 모든 계산은 푸리에 변환을 거칩니다.</p>
+  <figure class="tcmp" data-temper data-words='{&quot;a&quot;:&quot;안정분포&quot;,&quot;b&quot;:&quot;조절안정분포&quot;,&quot;c&quot;:&quot;정규분포&quot;,&quot;x&quot;:&quot;일간 수익률&quot;}'>
+  <figcaption><h3>레비 과정의 푸리에 역변환(Inverse Fourier Transform of the Lévy Process)으로 본 세 분포</h3><p>푸리에 역변환으로 구한 안정분포(Stable Distribution, 금색)와 조절안정분포(Tempered Stable Distribution, 흰색)를 정규분포(Normal Distribution, 하늘색)와 나란히 세웠습니다. 흰 표지가 99% VaR이고 그 바깥 손실은 붉은색입니다. 꼬리 확대를 누르면 급락 쪽의 차이가 크게 보입니다. 그림을 끌면 돌아갑니다.</p></figcaption>
+  <div class="tcmp__view"><canvas role="img" aria-label="일간 수익률에 대한 정규분포, 조절안정분포, 안정분포의 밀도를 나란히 세운 입체 그림"></canvas></div>
+  <div class="tcmp__side">
+    <div class="tcmp__modes"><button type="button" data-mode aria-pressed="true">확률밀도</button><button type="button" data-mode aria-pressed="false">꼬리 확대(로그)</button></div>
+    <label>절단 속도 λ = <output data-o="lam">0.40</output><input type="range" min="0.01" max="1" step="0.01" value="0.4"></label>
+    <div class="tcmp__scroll"><table>
+      <thead><tr><td></td><th scope="col" class="is-a">안정분포</th><th scope="col" class="is-b">조절안정분포</th><th scope="col" class="is-c">정규분포</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">99% VaR</th><td data-o="av"></td><td data-o="bv"></td><td data-o="cv"></td></tr>
+        <tr><th scope="row">99% ES</th><td data-o="ae"></td><td data-o="be"></td><td data-o="ce"></td></tr>
+        <tr><th scope="row">8% 넘는 손실 확률</th><td data-o="ap"></td><td data-o="bp"></td><td data-o="cp"></td></tr>
+        <tr><th scope="row">표준편차</th><td data-o="as"></td><td data-o="bs"></td><td data-o="cs"></td></tr>
+      </tbody>
+    </table></div>
+    <p class="tcmp__note">예시 모수 α = 1.5이고 두 분포의 α와 C는 같습니다. 정규분포는 조절안정분포와 분산을 맞췄습니다. 두 안정분포의 값은 특성함수의 푸리에 적분으로 이 화면에서 바로 계산합니다.</p>
+  </div>
+</figure>
+<figure class="tcmp tvar" data-variance data-words='{&quot;a&quot;:&quot;안정분포&quot;,&quot;b&quot;:&quot;조절안정분포&quot;,&quot;c&quot;:&quot;정규분포&quot;,&quot;cut&quot;:&quot;잘려 나간 꼬리&quot;,&quot;x&quot;:&quot;일간 수익률&quot;,&quot;range&quot;:&quot;수익률 범위 ±c&quot;,&quot;sum&quot;:&quot;쌓인 분산(%²)&quot;}'>
+  <figcaption><h3>조절안정분포가 무한대 분산을 줄이는 과정</h3><p>분산은 수익률의 제곱에 확률을 곱해 모두 더한 값입니다. 정규분포의 분산은 원래 유한하고, 무한대가 되는 것은 꼬리가 긴 안정분포입니다. 조절안정분포는 그 꼬리에서 붉은 부분을 잘라내 분산을 유한하게 만듭니다.</p>
+    <label>절단 속도 λ = <output data-o="lam">0.40</output><input type="range" min="0.15" max="1" step="0.01" value="0.4"></label>
+  </figcaption>
+  <div class="tvar__col"><h4>① 수익률마다 분산에 더하는 몫 \(x^2f(x)\)</h4><div class="tcmp__view"><canvas role="img" aria-label="수익률별로 분산에 더하는 몫을 안정분포, 조절안정분포, 정규분포로 나누어 보여주는 입체 그림"></canvas></div></div>
+  <div class="tvar__col"><h4>② 범위를 ±c까지 넓힐 때 쌓이는 분산 \(V(c)\)</h4><svg viewBox="0 0 460 316" role="img" aria-label="범위를 넓힐수록 쌓이는 분산을 비교한 선 그래프"></svg></div>
+  <ul class="tvar__list">
+    <li class="is-a"><h4>안정분포</h4><strong>분산 ∞</strong><p>꼬리가 \(|x|^{-1-\alpha}\)로 천천히 줄어, 제곱을 곱해도 \(|x|^{1-\alpha}\)만큼 남습니다. 범위를 넓힐수록 합이 끝없이 커집니다.</p></li>
+    <li class="is-b"><h4>조절안정분포</h4><strong>분산 <span data-o="var"></span>%²</strong><p>꼬리에 \(e^{-\lambda|x|}\)가 곱해져 몫이 0으로 떨어집니다. 합이 \(2C\,\Gamma(2-\alpha)\lambda^{\alpha-2}\)에서 멈춥니다.</p></li>
+    <li class="is-c"><h4>정규분포</h4><strong>분산 <span data-o="var"></span>%²</strong><p>비교 기준입니다. 분산을 조절안정분포와 같게 맞췄지만 꼬리가 얇아, 더 좁은 범위에서 합이 멈춥니다.</p></li>
+  </ul>
+</figure>
+
+  <div class="steps">
+    <div class="step"><h4>원래의 안정분포를 조절하기</h4>
+      <p>레비 측도 \(\nu(x)\)는 크기 \(x\)의 점프가 얼마나 자주 오는지를 나타냅니다. 안정분포의 멱법칙에 지수 절단을 곱하면 큰 점프가 드물어집니다. \(\alpha\)는 꼬리의 두께, \(\lambda_+\)와 \(\lambda_-\)는 상승과 하락 꼬리의 절단 속도입니다.</p>
+      <div class="eq">$$\nu_{\text{S}}(x)=\frac{C}{|x|^{1+\alpha}}\;\longrightarrow\;\nu_{\text{TS}}(x)=\frac{C\,e^{-\lambda_+x}}{x^{1+\alpha}}\mathbf 1_{\{x\gt 0\}}+\frac{C\,e^{-\lambda_-|x|}}{|x|^{1+\alpha}}\mathbf 1_{\{x\lt 0\}}$$</div>
+      <p class="note">여기서는 \(1\lt\alpha\lt 2\)인 경우를 다룹니다. 안정분포는 이 구간에서 평균은 있지만 분산은 없습니다.</p>
+    </div>
+    <div class="step"><h4>푸리에 변환: 특성함수</h4>
+      <p>특성함수는 밀도의 푸리에 변환입니다. 레비-힌친 공식의 적분을 풀면 닫힌 식이 되고, \(\lambda_\pm\)를 0으로 보내면 원래의 안정분포로 돌아갑니다. \(\mu\)는 단위 시간의 평균입니다.</p>
+      <div class="eq">$$\varphi_t(u)=\int_{-\infty}^{\infty}e^{iux}f_t(x)\,dx=e^{\,t\,\psi(u)},\qquad \psi(u)=iu\mu+\int_{-\infty}^{\infty}\big(e^{iux}-1-iux\big)\,\nu_{\text{TS}}(x)\,dx$$</div>
+      <div class="eq">$$\begin{aligned}\psi(u)=iu\mu+C\,\Gamma(-\alpha)\Big[&(\lambda_+-iu)^{\alpha}-\lambda_+^{\alpha}+iu\,\alpha\lambda_+^{\alpha-1}\\+\,&(\lambda_-+iu)^{\alpha}-\lambda_-^{\alpha}-iu\,\alpha\lambda_-^{\alpha-1}\Big]\end{aligned}$$</div>
+      <div class="eq">$$\lambda_\pm\to 0:\quad \psi(u)\to iu\mu+2C\,\Gamma(-\alpha)\cos\!\Big(\frac{\pi\alpha}{2}\Big)|u|^{\alpha}$$</div>
+    </div>
+    <div class="step"><h4>레비 과정의 푸리에 역변환(Inverse Fourier Transform of the Lévy Process)과 FFT로 밀도 구하기</h4>
+      <p>특성함수를 역변환하면 밀도가 나옵니다. 적분을 \(N\)개 점으로 나누면 이산 푸리에 변환이 되어, FFT가 \(N\)개 수익률의 밀도를 \(O(N\log N)\)번의 연산으로 한꺼번에 계산합니다.</p>
+      <div class="eq">$$f(x)=\frac1\pi\int_0^{\infty}\operatorname{Re}\big[e^{-iux}\varphi(u)\big]\,du$$</div>
+      <div class="eq">$$f(x_k)\approx\frac{\Delta u}{\pi}\operatorname{Re}\sum_{j=0}^{N-1}w_j\,e^{iu_jb}\,\varphi(u_j)\,e^{-2\pi i\,jk/N},\qquad u_j=j\Delta u,\;\;x_k=-b+k\Delta x,\;\;\Delta u\,\Delta x=\frac{2\pi}{N}$$</div>
+      <p class="note">\(w_0=\tfrac12\), 나머지는 1입니다(사다리꼴 공식). \(\Delta u\)가 크면 먼 꼬리가 겹쳐 들어오는 앨리어싱이 생기므로, 격자 폭 \(N\Delta x\)를 꼬리보다 충분히 넓게 잡습니다.</p>
+    </div>
+    <div class="step"><h4>분포함수의 반전으로 VaR와 ES 구하기</h4>
+      <p>Gil-Pelaez 반전식으로 분포함수를 구하고, 값이 1%가 되는 지점을 찾아 99% VaR로 씁니다. ES도 손실 \(L=-X\)의 특성함수를 한 번 적분해 얻으므로 시뮬레이션이 필요 없습니다.</p>
+      <div class="eq">$$F(x)=\frac12-\frac1\pi\int_0^{\infty}\frac{\operatorname{Im}\big[e^{-iux}\varphi(u)\big]}{u}\,du,\qquad F(-\mathrm{VaR}_{99\%})=1\%$$</div>
+      <div class="eq">$$\mathrm{ES}_{99\%}=\mathrm{VaR}+\frac{1}{0.01}\cdot\frac12\Big\{\mathbb E[L]-\mathrm{VaR}+\frac2\pi\int_0^{\infty}\frac{1-\operatorname{Re}\big[e^{-iu\,\mathrm{VaR}}\varphi_L(u)\big]}{u^2}\,du\Big\},\qquad \varphi_L(u)=\varphi(-u)$$</div>
+    </div>
+    <div class="step"><h4>최대우도 추정과 AI 대리모형</h4>
+      <p>모수를 바꿀 때마다 FFT를 다시 돌려야 해서 추정이 느립니다. 신경망 \(\mathcal N_\eta\)가 FFT로 계산한 로그밀도를 미리 배우고, 밀도의 합이 1이 되도록 벌점을 줍니다. 최종 추정치는 FFT 우도로 다시 확인합니다.</p>
+      <div class="eq">$$\hat\theta=\arg\max_{\theta}\sum_{t}\ln f(r_t;\theta),\qquad \theta=(\mu,C,\alpha,\lambda_+,\lambda_-)$$</div>
+      <div class="eq">$$\min_{\eta}\;\mathbb E_{\theta,x}\Big[\big(\mathcal N_\eta(x,\theta)-\ln f_{\text{FFT}}(x;\theta)\big)^2\Big]+\kappa\Big(\int e^{\mathcal N_\eta(x,\theta)}dx-1\Big)^2$$</div>
+    </div>
+    <div class="step"><h4>시장 상태에 따라 움직이는 꼬리</h4>
+      <p>GARCH가 변동성 \(\sigma_t\)를, 신경망 \(g_\phi\)가 VIX, 신용스프레드, 금리 같은 상태변수 \(z_t\)로 꼬리 모수를 정합니다. \(C_t\)는 충격의 분산이 1이 되도록 맞추고, VIX가 오르면 하락 꼬리가 얇아지지 않도록 단조 제약을 둡니다.</p>
+      <div class="eq">$$r_t=\mu_t+\sigma_t\varepsilon_t,\qquad \varepsilon_t\sim\mathrm{TS}(\alpha_t,\lambda_{+,t},\lambda_{-,t}),\qquad (\alpha_t,\lambda_{+,t},\lambda_{-,t})=g_\phi(z_t)$$</div>
+      <div class="eq">$$C_t=\Big[\Gamma(2-\alpha_t)\big(\lambda_{+,t}^{\alpha_t-2}+\lambda_{-,t}^{\alpha_t-2}\big)\Big]^{-1},\qquad \frac{\partial\lambda_{-,t}}{\partial\,\mathrm{VIX}_t}\le 0$$</div>
+    </div>
+    <div class="step"><h4>스트레스 테스트와 분산감소</h4>
+      <p>에셔 변환은 특성지수를 \(\psi(u-ih)-\psi(-ih)\)로 옮기며, 결과도 평균과 절단 속도만 바뀐 조절안정분포입니다. \(h\)를 음수로 잡아 하락 꼬리를 더 자주 뽑고 가중치로 되돌리면 적은 경로로 극단 손실을 추정합니다. 난수 \(U\)와 \(1-U\)를 짝지은 대조변량도 함께 씁니다.</p>
+      <div class="eq">$$\frac{d\mathbb P_h}{d\mathbb P}=e^{hX_t-t\,\psi(-ih)},\qquad (\lambda_+,\lambda_-)\to(\lambda_+-h,\;\lambda_-+h),\qquad -\lambda_-\lt h\lt 0$$</div>
+      <div class="eq">$$\widehat{\Pr}(X_t\lt -k)=\frac1M\sum_{m=1}^{M}\mathbf 1\{X^{(m)}\lt -k\}\,e^{-hX^{(m)}+t\,\psi(-ih)},\qquad X^{(m)}\sim\mathbb P_h$$</div>
+    </div>
+    <div class="step"><h4>검증</h4>
+      <p>수치 반전은 밀도의 합이 1인지, 적률이 누율 \(\kappa_n\)의 이론값과 맞는지로 점검합니다. 예측력은 표본 외 구간에서 VaR는 Kupiec과 Christoffersen 검정, ES는 Acerbi-Székely 검정으로 정규분포, t분포와 비교합니다.</p>
+      <div class="eq">$$\int f\,dx=1,\qquad \kappa_n=C\,\Gamma(n-\alpha)\big(\lambda_+^{\alpha-n}+(-1)^n\lambda_-^{\alpha-n}\big),\quad n\ge 2$$</div>
+    </div>
+  </div>
+</section>
+
+    </article>
+
+    <!-- 04 ─────────────────────────────── -->
+    <article class="method reveal" id="fineng">
+      <div class="method__head"><div class="card__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c4 0 4-14 8-14s4 14 8 14"/><path d="M3 12h18" stroke-dasharray="2 2"/></svg>
+</div><div><h2>04 금융공학</h2><div class="en">Stochastic Calculus × Deep Learning</div></div></div>
+
+      <p class="lead">무차익 가격결정 이론을 출발점으로, 편미분방정식은 물리정보신경망(PINN)으로 풀고, 거래비용과 시장 마찰이 있는 현실의 헤지는 딥 헤징으로 최적화하며, 변동성 동학은 신경망 SDE로 보정합니다.</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>블랙-숄즈 PDE · 위험중립 가격결정 · 헤징</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>PINN · Deep Hedging · Neural SDE · 자동미분</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>마찰을 반영한 가격결정·헤지 엔진</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>가격결정 편미분방정식</h4>
+          <div class="eq">$$\frac{\partial V}{\partial t}+\frac12\sigma^2S^2\frac{\partial^2V}{\partial S^2}+rS\frac{\partial V}{\partial S}-rV=0,\qquad V(T,S)=\Phi(S)$$</div>
+        </div>
+        <div class="step"><h4>물리정보신경망(PINN) 해법</h4>
+          <p>신경망 \(V_\theta(t,S)\)가 PDE 잔차와 만기조건을 동시에 만족하도록 학습합니다. 고차원 바스켓 상품에서 격자법의 차원의 저주를 피할 수 있습니다.</p>
+          <div class="eq">$$\mathcal L(\theta)=\frac{1}{N_r}\sum_{k=1}^{N_r}\Big|\mathcal N[V_\theta](t_k,S_k)\Big|^2+\frac{1}{N_b}\sum_{j=1}^{N_b}\Big|V_\theta(T,S_j)-\Phi(S_j)\Big|^2$$</div>
+        </div>
+        <div class="step"><h4>딥 헤징(Deep Hedging)</h4>
+          <p>헤지 비율 \(\delta_t=\delta_\theta(t,S_t,\dots)\)를 신경망으로 두고, 거래비용 \(c\)를 포함한 헤지 손익의 CVaR를 최소화합니다.</p>
+          <div class="eq">$$\min_{\theta}\;\rho_\alpha\Big(-Z+p_0+\sum_{t=0}^{T-1}\delta_t\,(S_{t+1}-S_t)-\sum_{t=0}^{T-1}c\,S_t\,|\delta_t-\delta_{t-1}|\Big),\qquad \rho_\alpha(X)=\inf_{w}\Big\{w+\frac{\mathbb E[(-X-w)^+]}{1-\alpha}\Big\}$$</div>
+        </div>
+        <div class="step"><h4>신경망 SDE 보정(Calibration)</h4>
+          <div class="eq">$$dS_t=\mu_\theta(t,S_t)\,dt+\sigma_\theta(t,S_t)\,dW_t,\qquad \min_\theta\sum_{i}\Big(C_\theta(K_i,T_i)-C^{\text{mkt}}(K_i,T_i)\Big)^2$$</div>
+          <p class="note">그릭스는 몬테카를로 경로 전체에 대해 자동미분(AAD)으로 한 번에 계산합니다: \(\Delta=\partial V/\partial S_0,\;\Gamma=\partial^2 V/\partial S_0^2,\;\mathcal V=\partial V/\partial\sigma\).</p>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- 05 ─────────────────────────────── -->
+    <article class="method reveal" id="structured">
+      <div class="method__head"><div class="card__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="14" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/><rect x="8.5" y="4" width="7" height="6" rx="1"/><path d="M12 10v2M6.5 14v-2h11v2"/></svg>
+</div><div><h2>05 구조화 상품분석</h2><div class="en">Stochastic Volatility Monte Carlo × Neural Surrogates</div></div></div>
+
+      <p class="lead">스텝다운 ELS처럼 경로의존적인 상품은 몬테카를로 시뮬레이션이 필수지만 계산 비용이 큽니다. 헤스턴 모형 기반 시뮬레이션 결과로 신경망 대리모형을 학습시켜, 가격과 그릭스를 밀리초 단위로 산출합니다.</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>헤스턴 확률변동성 · 자동조기상환 · 낙인 구조</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>신경망 대리모형 · 자동미분 그릭스 · 분산감소</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>실시간 가격·그릭스·손실확률 리포트</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>헤스턴 확률변동성 모형</h4>
+          <div class="eq">$$dS_t=rS_t\,dt+\sqrt{v_t}\,S_t\,dW^{1}_t,\qquad dv_t=\kappa(\theta-v_t)\,dt+\xi\sqrt{v_t}\,dW^{2}_t,\qquad d\langle W^1,W^2\rangle_t=\rho\,dt$$</div>
+        </div>
+        <div class="step"><h4>스텝다운 ELS 현금흐름</h4>
+          <p>조기상환 평가일 \(t_k\)에 기초자산이 상환배리어 \(B_k\) 이상이면 쿠폰 \(c\)와 함께 상환되고, 만기까지 상환되지 않으면 낙인(KI) 여부에 따라 손익이 결정됩니다.</p>
+          <div class="eq">$$\text{CF}_{t_k}=N(1+c\,k)\,\mathbf 1\Big\{\tfrac{S_{t_k}}{S_0}\ge B_k,\;\tau>t_{k-1}\Big\},\qquad \text{CF}_{T}=\begin{cases}N(1+c\,K), & \min_{t\le T}\tfrac{S_t}{S_0}>\mathrm{KI}\\[4pt] N\,\tfrac{S_T}{S_0}, & \text{otherwise}\end{cases}$$</div>
+          <div class="eq">$$V_0=\mathbb E^{\mathbb Q}\Big[\sum_{k}e^{-rt_k}\,\text{CF}_{t_k}\Big]\approx\frac1M\sum_{m=1}^{M}\sum_{k}e^{-rt_k}\,\text{CF}^{(m)}_{t_k},\qquad \text{s.e.}=\frac{\hat\sigma}{\sqrt M}$$</div>
+        </div>
+        <div class="step"><h4>신경망 대리모형과 그릭스</h4>
+          <p>시장·상품 파라미터 \(\vartheta=(S_0,v_0,\kappa,\theta,\xi,\rho,B,\mathrm{KI},c)\)에서 가격으로 가는 사상을 학습하고, 자동미분으로 민감도를 구합니다.</p>
+          <div class="eq">$$\min_\eta\sum_{n}\big(\mathcal N_\eta(\vartheta_n)-\hat V_0(\vartheta_n)\big)^2,\qquad \Delta\approx\frac{\partial\mathcal N_\eta}{\partial S_0},\quad \mathrm{Vega}\approx\frac{\partial\mathcal N_\eta}{\partial v_0}$$</div>
+        </div>
+        <div class="step"><h4>투자자 관점 손실확률</h4>
+          <p>실제확률측도 \(\mathbb P\) 하에서 원금손실 확률과 조건부 기대손실을 함께 제시하여 상품 적정성 판단을 돕습니다.</p>
+          <div class="eq">$$\mathrm{PL}=\mathbb P\Big(\min_{t\le T}\tfrac{S_t}{S_0}\le\mathrm{KI},\;\tau=T,\;S_T\lt S_0\Big),\qquad \mathbb E\Big[1-\tfrac{S_T}{S_0}\,\Big|\,\text{loss}\Big]$$</div>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- 06 ─────────────────────────────── -->
+    <article class="method reveal" id="timeseries">
+      <div class="method__head"><div class="card__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l2-6 3 12 3-9 2 5h5"/></svg>
+</div><div><h2>06 시계열 분석</h2><div class="en">Econometrics × Sequence Models</div></div></div>
+
+      <p class="lead">계량경제 모형으로 추세·계절성·변동성 구조를 먼저 설명하고, 남은 비선형 패턴을 순환신경망과 트랜스포머로 학습합니다. 국면전환 모형과 컨포멀 예측으로 예측의 불확실성까지 정량화합니다.</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>ARIMA-GARCH · 상태공간 · 국면전환</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>LSTM · Temporal Fusion Transformer · 컨포멀 예측</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>구간 예측과 시장 국면 신호</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>ARIMA-GARCH 기본 구조</h4>
+          <div class="eq">$$\phi(L)(1-L)^{d}\,y_t=\theta(L)\,\varepsilon_t,\qquad \varepsilon_t=\sigma_t z_t,\;\; z_t\sim\text{i.i.d.}(0,1)$$</div>
+        </div>
+        <div class="step"><h4>상태공간 모형과 칼만필터</h4>
+          <div class="eq">$$x_t=Fx_{t-1}+w_t,\quad y_t=Hx_t+v_t,\qquad K_t=P_{t\mid t-1}H^{\top}\big(HP_{t\mid t-1}H^{\top}+R\big)^{-1},\quad \hat x_{t\mid t}=\hat x_{t\mid t-1}+K_t\big(y_t-H\hat x_{t\mid t-1}\big)$$</div>
+        </div>
+        <div class="step"><h4>트랜스포머 분위수 예측</h4>
+          <p>어텐션으로 장기 의존성을 포착하고, 분위수 손실로 예측분포를 직접 학습합니다. 계량모형의 잔차를 입력으로 하는 하이브리드 구조 \(y_t=\hat y^{\text{ARIMA}}_t+\hat e^{\text{NN}}_t\)도 함께 사용합니다.</p>
+          <div class="eq">$$\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\!\Big(\frac{QK^{\top}}{\sqrt{d_k}}\Big)V,\qquad \rho_\tau(u)=u\big(\tau-\mathbf 1\{u\lt 0\}\big)$$</div>
+        </div>
+        <div class="step"><h4>은닉마르코프 국면전환</h4>
+          <div class="eq">$$\Pr(s_t=j\mid s_{t-1}=i)=p_{ij},\qquad y_t\mid s_t=j\sim\mathcal N(\mu_j,\sigma_j^2),\qquad \xi_{t\mid t}\propto\big(P^{\top}\xi_{t-1\mid t-1}\big)\odot\eta_t$$</div>
+        </div>
+        <div class="step"><h4>컨포멀 예측 구간</h4>
+          <p>분포 가정 없이 표본 외 커버리지를 보장하는 예측구간을 제공합니다.</p>
+          <div class="eq">$$\hat C_{1-\alpha}(x)=\big[\hat y(x)-\hat q_{1-\alpha},\;\hat y(x)+\hat q_{1-\alpha}\big],\qquad \Pr\big(y\in\hat C_{1-\alpha}(x)\big)\ge 1-\alpha$$</div>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- 07 ─────────────────────────────── -->
+    <article class="method reveal" id="artifact">
+      <div class="method__head"><div class="card__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h4"/><path d="M4 7v14h3" opacity=".6"/></svg>
+</div><div><h2>07 AI 금융 아티팩트</h2><div class="en">Retrieval-Augmented Generation × Financial Verification</div></div></div>
+
+      <p class="lead">AI 금융 아티팩트란 LLM이 생성하되 사람이 검증하고 재사용할 수 있는 리포트, 대시보드, 분석 코드 같은 산출물을 말합니다. 공시·리포트·시장데이터를 검색해 근거를 인용하는 RAG 구조와 수치 검증 단계를 결합하여 신뢰도를 확보합니다.</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE</b>공시·재무제표·리서치 리포트·시장데이터</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>LLM · 임베딩 검색(RAG) · 자동 검증</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>근거가 인용된 재현 가능한 리서치 산출물</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>의미 기반 검색</h4>
+          <div class="eq">$$\operatorname{sim}(q,d)=\frac{e_q^{\top}e_d}{\lVert e_q\rVert\,\lVert e_d\rVert},\qquad \mathcal Z_k(q)=\operatorname{top\text{-}k}_{d\in\mathcal D}\;\operatorname{sim}(q,d)$$</div>
+        </div>
+        <div class="step"><h4>검색증강 생성</h4>
+          <div class="eq">$$p(y\mid x)=\sum_{z\in\mathcal Z_k(x)}p_\eta(z\mid x)\;p_\theta(y\mid x,z)$$</div>
+        </div>
+        <div class="step"><h4>수치 정합성과 근거 충실도 검증</h4>
+          <p>생성문의 모든 수치 \(v\)를 원천 데이터 \(v^{\text{src}}\)와 대조하고, 주장(claim) 단위로 근거 문서의 지지 여부를 판정합니다. 기준 미달 시 재생성하거나 사람 검토로 넘깁니다.</p>
+          <div class="eq">$$\mathrm{NumAcc}=\frac{1}{|V|}\sum_{v\in V}\mathbf 1\Big\{\tfrac{|v-v^{\text{src}}|}{|v^{\text{src}}|}\le\epsilon\Big\},\qquad \mathrm{Faith}=\frac{\#\{\text{근거로 지지되는 주장}\}}{\#\{\text{전체 주장}\}}\ge\tau$$</div>
+        </div>
+        <div class="step"><h4>재현 가능성</h4>
+          <p>모든 아티팩트는 데이터 스냅샷·코드·파라미터의 조합으로 정의되어 언제든 동일한 결과를 재생성할 수 있습니다: \(\mathcal A=\mathrm{Run}(\mathcal D_{t},\,\text{code}@\text{commit},\,\Theta)\).</p>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- 08 ─────────────────────────────── -->
+    <article class="method reveal" id="assistant">
+      <div class="method__head"><div class="card__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4"/><circle cx="9" cy="13" r="1.2" fill="currentColor"/><circle cx="15" cy="13" r="1.2" fill="currentColor"/><path d="M9.5 16.5h5"/></svg>
+</div><div><h2>08 AI 비서 업무 자동화</h2><div class="en">Agentic AI × Operations Research</div></div></div>
+
+      <p class="lead">도구를 호출할 수 있는 AI 에이전트를 순차적 의사결정 문제로 정식화하고, 위험도와 확신도에 따라 사람의 검토 지점을 배치합니다. 자동화의 효과는 처리시간과 오류율로 측정합니다.</p>
+      <div class="fusion">
+        <div class="fusion__box"><b>FINANCE OPS</b>리서치·운용·리스크 보고 업무 프로세스</div><div class="fusion__op">+</div>
+        <div class="fusion__box"><b>AI</b>LLM 에이전트 · 도구 호출 · 워크플로 오케스트레이션</div><div class="fusion__op">=</div>
+        <div class="fusion__box fusion__box--out"><b>OUTPUT</b>사람이 승인하는 자동화된 리서치 업무</div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>에이전트의 정식화</h4>
+          <p>관측 이력 \(h_t\)를 바탕으로 데이터 조회, 계산, 문서 작성 같은 도구 호출 \(a_t\)를 선택하는 정책으로 표현합니다.</p>
+          <div class="eq">$$h_t=(o_1,a_1,\dots,o_t),\qquad a_t\sim\pi(a\mid h_t),\qquad a^\ast=\arg\max_{a}\;\mathbb E\big[U(\text{결과})\mid h_t,a\big]-\lambda\,\mathrm{Cost}(a)$$</div>
+        </div>
+        <div class="step"><h4>사람 검토(Human-in-the-loop) 라우팅</h4>
+          <p>모델 확신도 \(c(x)\)가 낮거나 업무 위험도 \(\mathrm{risk}(x)\)가 높으면 사람에게 넘깁니다. 임계값 \(\tau\)는 전체 오류율과 검토 비용의 균형으로 정합니다.</p>
+          <div class="eq">$$\text{route}(x)=\begin{cases}\text{human}, & c(x)\lt\tau\;\;\text{or}\;\;\mathrm{risk}(x)>r\\ \text{auto}, & \text{otherwise}\end{cases},\qquad \min_{\tau}\;\Pr(\text{err})+\mu\,\Pr\big(c(x)\lt\tau\big)$$</div>
+        </div>
+        <div class="step"><h4>자동화 효과 측정</h4>
+          <div class="eq">$$\Delta T=\sum_{k}n_k\Big(t^{\text{manual}}_k-t^{\text{auto}}_k-t^{\text{review}}_k\Big),\qquad \text{자동화율}=\frac{\#\{\text{auto 처리}\}}{\#\{\text{전체 업무}\}}$$</div>
+        </div>
+      </div>
+
+    </article>
+  </div>
+</section>
+
+</main>
+<nav class="pager2" aria-label="주 메뉴">
+  <a href="/research.html" rel="prev"><img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async"><span>이전 페이지</span><strong>주요 연구분야</strong></a>
+  <a href="/systems.html" rel="next"><img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async"><span>다음 페이지</span><strong>패키지 & 시스템</strong></a>
+</nav>
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>글로벌 AIQUANTUM 금융연구센터</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">리서치 센터장</span> Ph.D. 이홍재 · Ph.D. Lee Hong Jae (Charles)</p><p><span class="muted">상호</span> 글로벌에이아이퀀텀연구소 (GLOBAL AIQUANTUM RESEARCH)</p>
+      <p><span class="muted">소재지</span> 서울특별시 강남구 테헤란로70길 12, 402-C65호 (대치동, H타워)</p>
+      <p><span class="muted">업태·종목</span> 전문, 과학 및 기술서비스업 · 경영 컨설팅업</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">010-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 본 사이트의 연구 자료는 정보 제공 목적이며 투자 권유가 아닙니다.<br>© 2026 Lee Hong Jae. 무단 복제·변형·배포 금지</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+<script type="module" src="/assets/js/intro.js?v=1798735477"></script>
+
+</body>
+</html>

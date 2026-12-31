@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>기술 문서 GAFRC-TD-2026-12-CHP — 반도체 변동성 군집(EWMA)·베타·Kupiec VaR 검증·꼬리위험 몬테카를로: 데이터·수식·파이썬·엑셀 명세 (v1.0) | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:title" content="기술 문서 GAFRC-TD-2026-12-CHP — 반도체 변동성 군집(EWMA)·베타·Kupiec VaR 검증·꼬리위험 몬테카를로: 데이터·수식·파이썬·엑셀 명세 (v1.0) | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/posts/2026-12-18-techdoc-chip-shock.html">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER 홈">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="언어 선택"><a href="/posts/2026-12-18-techdoc-chip-shock.html" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/en/posts/2026-12-18-techdoc-chip-shock.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-18-techdoc-chip-shock.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-18-techdoc-chip-shock.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="주 메뉴">
+  <button class="fmenu__close" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/greeting.html">연구센터</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/greeting.html">센터장 인사말</a></li><li><a data-i="1" href="/about.html">연혁 및 조직</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/research.html">연구</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/research.html">주요 연구분야</a></li><li><a data-i="3" href="/methodology.html">분석방법론</a></li><li><a data-i="4" href="/systems.html">패키지 & 시스템</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/weekly.html">인사이트</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/weekly.html" aria-current="page">주간 리포팅</a></li><li><a data-i="7" href="/practice.html">베스트 프랙티스</a></li><li><a data-i="5" href="/board.html">게시판</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/library.html">자료·미디어</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/library.html">자료실</a></li><li><a data-i="9" href="/media.html">음악·영상</a></li><li><a href="/app.html">앱 설치</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="기술 문서 GAFRC-TD-2026-12-CHP — 반도체 변동성 군집(EWMA)·베타·Kupiec VaR 검증·꼬리위험 몬테카를로: 데이터·수식·파이썬·엑셀 명세 (v1.0)">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">기술 문서 GAFRC-TD-2026-12-CHP — 반도체 변동성 군집(EWMA)·베타·Kupiec VaR 검증·꼬리위험 몬테카를로: 데이터·수식·파이썬·엑셀 명세 (v1.0)</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="인사이트"><div><a data-i="6" href="/weekly.html" aria-current="page">주간 리포팅</a><a data-i="7" href="/practice.html">베스트 프랙티스</a><a data-i="5" href="/board.html">게시판</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__sum">The technology document for the 12/18 weekly issue on the AI chip whipsaw and the KOSPI shock: SOXX and SPY daily data (split-adjusted), EWMA (λ=0.94) volatility, correlation and beta, OLS chip beta, Kupiec test of the 99% VaR, and a 20-day Monte Carlo with EWMA-updating volatility (antithetic and control variates), with the Python and Excel structure and validation results.</p><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__sum">12/18の週間イシュー「AI半導体の急騰落とKOSPIショック」の技術文書です。SOXX・SPY日次データ（分割補正）、EWMA（λ=0.94）ボラティリティ・相関・ベータ、OLS半導体ベータ、99% VaRのKupiec検定、EWMAボラティリティが更新される20営業日モンテカルロ（対称変量・制御変量）の数式とPython・Excelの構成、検証結果をまとめました。</p><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__sum">Le document technique de l’enjeu du 18/12 sur le yo-yo des puces IA et le choc du KOSPI : données quotidiennes SOXX et SPY (ajustées du fractionnement), volatilité, corrélation et bêta EWMA (λ=0,94), bêta puces par MCO, test de Kupiec de la VaR à 99 %, Monte-Carlo à 20 séances avec volatilité EWMA mise à jour (antithétiques et variable de contrôle), structure Python et Excel et résultats de validation.</p><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"기술 문서 GAFRC-TD-2026-12-CHP — 반도체 변동성 군집(EWMA)·베타·Kupiec VaR 검증·꼬리위험 몬테카를로: 데이터·수식·파이썬·엑셀 명세 (v1.0)","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Technology Document GAFRC-TD-2026-12-CHP — Chip volatility clustering (EWMA), beta, Kupiec VaR backtest and tail-risk Monte Carlo: data, formulas, Python and Excel specification (v1.0)","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"技術文書 GAFRC-TD-2026-12-CHP — 半導体のボラティリティ・クラスタリング（EWMA）・ベータ・Kupiec VaR検証・テールリスク・モンテカルロ：データ・数式・Python・Excel仕様（v1.0）","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Document technique GAFRC-TD-2026-12-CHP — Regroupement de volatilité des puces (EWMA), bêta, backtest de VaR de Kupiec et Monte-Carlo de risque de queue : spécification des données, formules, Python et Excel (v1.0)","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--techdoc">
+  <div class="post__meta">
+    <a class="post__back" href="/weekly.html">← 주간 리포팅 목록</a>
+    <span>2026.12.18</span>
+    <span>리서치 센터 (GAFRC 리스크 분석팀)</span>
+    <span class="badge">기술 문서</span>
+    
+  </div><header class="rn rn--techdoc">
+    <div class="rn__bar"><span class="rn__series">GAFRC 글로벌 매크로·자산배분 리서치</span><span class="rn__type">기술 문서 (Technology Document)</span></div>
+    <div class="rn__meta">
+      <span>2026-12-18</span>
+      <span>작성: 리서치 센터 (GAFRC 리스크 분석팀)</span><span>문서 번호: GAFRC-TD-2026-12-CHP</span><span>판 1.0 (2026-12-18, 문서화 2026-12-28)</span></div><p class="rn__call">정규 EWMA VaR는 반도체 꼬리를 과소평가했다(Kupiec p=0.0097). 꼬리위험은 변동성이 경로마다 갱신되는 몬테카를로로 다시 잰다.</p><div class="rn__stats"><div class="tn-b"><b>0.0097</b><span>Kupiec p값 (SOXX)</span></div><div class="tn-n"><b>63.3%</b><span>SOXX 연 변동성</span></div><div class="tn-n"><b>0.244</b><span>반도체 베타 (SPY)</span></div><div class="tn-g"><b>3.5–7.8×</b><span>MC 분산감소</span></div></div><div class="rn__kp">
+      <h2>핵심 요약</h2>
+      <ul><li><strong>범위:</strong> 반도체 ETF(SOXX)와 S&amp;P 500 ETF(SPY)의 변동성 군집, 반도체 베타, 정규 EWMA VaR의 사후검증, 20거래일 꼬리위험.</li><li><strong>자료:</strong> Alpha Vantage 일별 종가 100일(2026-07-29~12-17, 수익률 99개), SOXX 3:1 분할(2026-11-05) 보정. 코스피 주간 표는 게시판 기사 기준.</li><li><strong>핵심 수식:</strong> EWMA 분산 재귀식(σ²ₜ = λσ²ₜ₋₁ + (1−λ)r²ₜ₋₁), Kupiec 우도비(χ² 1자유도), 경로마다 변동성이 갱신되는 MC + 변동성 고정 경로를 대조변수로.</li><li><strong>검증:</strong> 엑셀 EWMA 셀 수식 = 파이썬(차이 0), 오류 셀 0. MC 분산감소 3.5~7.8배.</li></ul>
+    </div><a class="rn__comp" href="/posts/2026-12-18-weekly-issue-chip-shock.html">📘 이 문서가 뒷받침하는 리서치 노트 →</a></header><div class="prose">
+  <p class="tcap">표 0: 문서 정보</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>항목</th>
+      <th>내용</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>문서 번호 / 판</td>
+      <td>GAFRC-TD-2026-12-CHP / v1.0 (분석 2026-12-18, 기술 문서화 2026-12-28)</td>
+    </tr>
+    <tr>
+      <td>대상 리서치 노트</td>
+      <td><a href="/posts/2026-12-18-weekly-issue-chip-shock.html">AI 반도체 급등락과 코스피 쇼크</a></td>
+    </tr>
+    <tr>
+      <td>패키지</td>
+      <td><code>weekly-issue-chip-shock-2026-12-18.zip</code> (AES-256, 8개 파일)</td>
+    </tr>
+    <tr>
+      <td>실행 환경</td>
+      <td>Python 3.10+, numpy · pandas · scipy · openpyxl</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="데이터-명세">데이터 명세</h2>
+
+<p class="tcap">표 1: 입력 자료</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>파일</th>
+      <th>내용</th>
+      <th>원천</th>
+      <th>처리</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>data/soxx_spy_daily.csv</td>
+      <td>SOXX·SPY 일별 종가</td>
+      <td>Alpha Vantage TIME_SERIES_DAILY (compact, 100일)</td>
+      <td>SOXX 2026-11-05 이전 가격 ÷ 3 (3:1 분할), 수익률 \(r_t=100(P_t/P_{t-1}-1)\)</td>
+    </tr>
+    <tr>
+      <td>data/kospi_week.csv</td>
+      <td>코스피 종가·외국인 순매수(십억 원)·원/달러</td>
+      <td>센터 게시판 핫뉴스 원문 기사</td>
+      <td>달러 환산 수익률</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>조정종가 계열(유료)은 쓰지 않았습니다. 분배금 의심 구간이 있는 EWY는 제외했습니다.</p>
+
+<h2 id="방법론">방법론</h2>
+
+<ul>
+  <li><strong>EWMA (RiskMetrics, λ=0.94):</strong> \(\sigma^2<em>t=\lambda\sigma^2</em>{t-1}+(1-\lambda)r_{t-1}^2\), 공분산도 같은 식. 처음 20일의 제곱(곱) 평균으로 시작. t일 값은 t−1일까지의 정보만 사용. 상관 \(\rho_t=\sigma_{sm,t}/(\sigma_{s,t}\sigma_{m,t})\), 베타 \(\sigma_{sm,t}/\sigma^2_{s,t}\), 표준화 수익 \(z_t=r_t/\sigma_t\).</li>
+  <li><strong>OLS 베타:</strong> \(r^{SPY}=a+\beta\,r^{SOXX}+e\) → β=0.244, R²=0.675.</li>
+  <li><strong>99% VaR 사후검증 (Kupiec 1995):</strong> 초과 \(r_t&lt;-z_{0.99}\sigma_t\), \(LR=-2[\ln((1-p)^{N-k}p^k)-\ln((1-\hat p)^{N-k}\hat p^k)]\sim\chi^2_1\). SOXX: N=79, k=4, LR=6.69, p=0.0097(기각).</li>
+  <li><strong>20거래일 MC:</strong> 경로마다 \(r_k=\sigma_kZ_k\), \(\sigma^2_{k+1}=\lambda\sigma^2_k+(1-\lambda)r_k^2\) (변동성 군집). 대칭변수 \(\pm Z\). 대조변수 \(X=\mathbf 1{\sigma_0\sum Z_k&lt;\ln(1+c)}\)(같은 난수의 변동성 고정 경로, 정확히 정규) → \(E[X]=\Phi(\ln(1+c)/(\sigma_0\sqrt{20}))\). 경로 40,000.</li>
+</ul>
+
+<h2 id="파이썬엑셀-구현">파이썬·엑셀 구현</h2>
+
+<p class="tcap">표 2: 코드와 시트</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>구성</th>
+      <th>내용</th>
+      <th>대표 함수·수식</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>chip_shock.py <code>ewma()</code></td>
+      <td>EWMA 분산·공분산 재귀</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td><code>kupiec()</code></td>
+      <td>초과 횟수, LR, p값</td>
+      <td><code>scipy.stats.chi2</code></td>
+    </tr>
+    <tr>
+      <td><code>mc()</code></td>
+      <td>20일 손실확률, VaR·ES</td>
+      <td><code>norm.cdf</code></td>
+    </tr>
+    <tr>
+      <td>엑셀 데이터</td>
+      <td>분할 보정, 수익률</td>
+      <td>셀 수식</td>
+    </tr>
+    <tr>
+      <td>엑셀 EWMA</td>
+      <td>분산·공분산·변동성·상관·베타·z·VaR·초과 여부</td>
+      <td>λ 입력 셀(B2), <code>SUMSQ</code>, <code>SQRT</code>, <code>NORM.S.INV</code></td>
+    </tr>
+    <tr>
+      <td>엑셀 반도체베타</td>
+      <td>회귀, 충격 시나리오</td>
+      <td><code>SLOPE</code>, <code>INTERCEPT</code>, <code>RSQ</code>, <code>CORREL</code>, <code>STDEV.S</code></td>
+    </tr>
+    <tr>
+      <td>엑셀 VaR검증</td>
+      <td>Kupiec</td>
+      <td><code>COUNTIF</code>, <code>CHISQ.DIST.RT</code></td>
+    </tr>
+    <tr>
+      <td>엑셀 몬테카를로</td>
+      <td>분산감소 배수, 대조변수 정확확률</td>
+      <td><code>NORM.S.DIST</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code>python chip_shock.py     # 약 5초 → results.json, ewma_daily.csv
+python build_excel.py    # → Chip_Shock_Weekly_Issue_2026-12-18.xlsx
+</code></pre>
+
+<h2 id="검증-결과">검증 결과</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>항목</th>
+      <th>결과</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>EWMA 변동성 (엑셀 vs 파이썬)</td>
+      <td>차이 0</td>
+    </tr>
+    <tr>
+      <td>오류 셀</td>
+      <td>0개</td>
+    </tr>
+    <tr>
+      <td>MC 분산감소</td>
+      <td>SOXX 3.5~7.2배, SPY 4.8~7.8배</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>알려진 문제 (2026-12-28 문서화 중 확인):</strong> 비교용 단순 MC는 경로 절반(20,000개)으로 추정값을 내고 표준오차는 40,000개 기준으로 표시했습니다. 대조변수 추정값과 분산감소 배수의 정의(같은 경로 수 기준)에는 영향이 없지만, 단순 MC 추정값 자체는 표시된 표준오차보다 √2배 더 흔들립니다. 12/25 판부터는 독립 경로 40,000개로 비교합니다.</p>
+
+<h2 id="한계">한계</h2>
+
+<ul>
+  <li>표본이 99일로 짧고, SOXX는 배당 미조정 종가입니다.</li>
+  <li>정규 EWMA VaR는 이 표본에서 반도체 꼬리를 과소평가했습니다(Kupiec 기각).</li>
+  <li>코스피 관측치 6일은 참고용입니다.</li>
+</ul>
+
+<h2 id="내려받기">내려받기</h2>
+
+<p><a href="/downloads/weekly-issue-chip-shock-2026-12-18.zip">📦 weekly-issue-chip-shock-2026-12-18.zip</a> — 🔒 AES-256 암호 파일이며 비밀번호는 연구센터에 문의해 주세요.</p>
+
+<div class="disclosure">본 문서는 GAFRC 리서치의 방법론 기록이며 투자 권유가 아닙니다.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>글로벌 AIQUANTUM 금융연구센터</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">리서치 센터장</span> Ph.D. 이홍재 · Ph.D. Lee Hong Jae (Charles)</p><p><span class="muted">상호</span> 글로벌에이아이퀀텀연구소 (GLOBAL AIQUANTUM RESEARCH)</p>
+      <p><span class="muted">소재지</span> 서울특별시 강남구 테헤란로70길 12, 402-C65호 (대치동, H타워)</p>
+      <p><span class="muted">업태·종목</span> 전문, 과학 및 기술서비스업 · 경영 컨설팅업</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">010-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 본 사이트의 연구 자료는 정보 제공 목적이며 투자 권유가 아닙니다.<br>© 2026 Lee Hong Jae. 무단 복제·변형·배포 금지</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

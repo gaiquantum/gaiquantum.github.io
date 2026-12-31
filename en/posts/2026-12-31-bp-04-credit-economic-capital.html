@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Global Best Practice Case Analysis ④ Credit risk — computing credit VaR and economic capital for a corporate bond book with the CreditMetrics (MSCI) methodology, and comparing it with Basel IRB regulatory capital | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:title" content="Global Best Practice Case Analysis ④ Credit risk — computing credit VaR and economic capital for a corporate bond book with the CreditMetrics (MSCI) methodology, and comparing it with Basel IRB regulatory capital | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/en/posts/2026-12-31-bp-04-credit-economic-capital">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/en/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Home">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choose language"><a href="/posts/2026-12-31-bp-04-credit-economic-capital.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-bp-04-credit-economic-capital.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/posts/2026-12-31-bp-04-credit-economic-capital.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-31-bp-04-credit-economic-capital.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Main menu">
+  <button class="fmenu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/greeting.html">About the Center</a></h2>
+      
+      <ul><li><a data-i="0" href="/en/greeting.html">Director's Greeting</a></li><li><a data-i="1" href="/en/about.html">History & Organization</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/research.html">What we study</a></h2>
+      
+      <ul><li><a data-i="2" href="/en/research.html">Research Areas</a></li><li><a data-i="3" href="/en/methodology.html">Methodology</a></li><li><a data-i="4" href="/en/systems.html">Packages & Systems</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/weekly.html">What we publish</a></h2>
+      
+      <ul><li><a data-i="6" href="/en/weekly.html">Weekly Reports</a></li><li><a data-i="7" href="/en/practice.html" aria-current="page">Best Practice</a></li><li><a data-i="5" href="/en/board.html">Board</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/library.html">Files and media</a></h2>
+      
+      <ul><li><a data-i="8" href="/en/library.html">Library</a></li><li><a data-i="9" href="/en/media.html">Media</a></li><li><a href="/en/app.html">Get the app</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Global Best Practice Case Analysis ④ Credit risk — computing credit VaR and economic capital for a corporate bond book with the CreditMetrics (MSCI) methodology, and comparing it with Basel IRB regulatory capital">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Global Best Practice Case Analysis ④ Credit risk — computing credit VaR and economic capital for a corporate bond book with the CreditMetrics (MSCI) methodology, and comparing it with Basel IRB regulatory capital</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="What we publish"><div><a data-i="6" href="/en/weekly.html">Weekly Reports</a><a data-i="7" href="/en/practice.html" aria-current="page">Best Practice</a><a data-i="5" href="/en/board.html">Board</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Global Best Practice Case Analysis ④ Credit risk — computing credit VaR and economic capital for a corporate bond book with the CreditMetrics (MSCI) methodology, and comparing it with Basel IRB regulatory capital","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Global Best Practice Case Analysis ④ Credit risk — computing credit VaR and economic capital for a corporate bond book with the CreditMetrics (MSCI) methodology, and comparing it with Basel IRB regulatory capital","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Global Best Practice Case Analysis ④ Credit risk — computing credit VaR and economic capital for a corporate bond book with the CreditMetrics (MSCI) methodology, and comparing it with Basel IRB regulatory capital","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Global Best Practice Case Analysis ④ Credit risk — computing credit VaR and economic capital for a corporate bond book with the CreditMetrics (MSCI) methodology, and comparing it with Basel IRB regulatory capital","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/en/practice.html">← Best Practice list</a>
+    <span>2026.12.31</span>
+    <span>Research Center (GAFRC Credit Risk)</span>
+    <span class="badge">Case Analysis</span>
+    <a class="orig" href="/posts/2026-12-31-bp-04-credit-economic-capital.html" lang="ko">Korean original</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC Global Best Practice</span><span class="rn__type">Global Best Practice Case Analysis</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>Authors: Research Center (GAFRC Credit Risk)</span><span>Document no.: GAFRC-BP-2026-12-04</span><span>Version 1.0 (2026-12-31)</span></div><p class="rn__call">For a 20-name corporate bond book with $990m face value, CreditMetrics 99.9% economic capital is $96.2m, 1.9 times the Basel IRB regulatory capital of $49.9m. Most of the gap (about $59m) comes from single-name concentration, $150m in one issuer, a risk that IRB does not capture and that belongs in Pillar 2 (ICAAP).</p><div class="rn__stats"><div class="tn-h"><b>$96.2m</b><span>Economic capital 99.9%</span></div><div class="tn-n"><b>$49.9m</b><span>Basel IRB regulatory capital</span></div><div class="tn-b"><b>+$59m</b><span>Capital added by single-name concentration</span></div><div class="tn-g"><b>1×10⁻¹²</b><span>Max Excel − Python difference</span></div></div><div class="rn__kp">
+      <h2>Key points</h2>
+      <ul><li><strong>Problem:</strong> A bank’s ALM and risk team must compute the one-year credit VaR and 99.9% economic capital of a corporate bond book (20 issuers, $990m face) and explain the gap to regulatory capital (Basel IRB) to the board risk committee.</li><li><strong>Solution:</strong> CreditMetrics: a rating transition matrix gives the rating distribution in one year, forward Treasury rates plus rating spreads give the value in each rating, and asset-return thresholds with a correlation model joint migration. Two bonds are solved exactly with 64 bivariate normal probabilities; the 20-name book by Monte Carlo with importance sampling, antithetic and control variates (1 million paths).</li><li><strong>Result:</strong> Expected value $1,045.35m, standard deviation $10.17m, credit VaR 99% $40.58m, economic capital 99.9% $96.18m (standard error about $1.1m). Decomposition: ASRF default-only $25.06m → IRB (maturity adjusted) $49.94m → 20-name default-only $83.96m → with migration $96.18m.</li><li><strong>Takeaway:</strong> One $150m BBB name has a default probability (0.148%) above the 99.9% tolerance (0.1%), so that single name sets the capital. Splitting it into five $30m names cuts capital by 20% to $76.67m. Limits and a Pillar 2 concentration add-on are the practical remedy.</li></ul>
+    </div></header><div class="prose">
+  <p><strong>In one line.</strong> Regulatory capital (Basel IRB) assumes an ‘infinitely granular hypothetical portfolio’, so the concentration and downgrade losses of the real book must be measured by the bank itself as economic capital. This case works the standard method for that, CreditMetrics, end to end with a real transition matrix and market rates, and lays it out in the validation format supervisors expect.</p>
+
+<div class="callout"><b>Case overview</b>Model: CreditMetrics migration-based credit VaR (J.P. Morgan 1997, now MSCI) · Supervisory standards: Basel Framework CRE31 (IRB risk-weight functions) and CRE32 (PD floor), Pillar 2 ICAAP and credit concentration risk, model risk management SR 11-7 · Data: S&amp;P Global 2024 transition study (1981–2024 average), FRED Treasury yields and ICE BofA rating OAS (2026-12-29) · Outputs: Python <code>creditmetrics.py</code>, 8-sheet Excel</div>
+
+<h2 id="1-the-business-problem">1. The business problem</h2>
+
+<p>Consider a bank’s foreign-currency corporate bond book: 20 issuers (AA 2, A 5, BBB 6, BB 4, B 2, CCC 1), $990m face in total, with the largest single exposure $150m to BBB issuer O08. The risk team has three tasks.</p>
+
+<ol>
+  <li><strong>Credit VaR and economic capital (EC):</strong> compute the unexpected loss at 99.9% confidence from the distribution of book value in one year (Pillar 2 internal capital adequacy assessment, ICAAP).</li>
+  <li><strong>Comparison with regulatory capital:</strong> compute Basel IRB capital (Pillar 1) for the same book and explain the gap.</li>
+  <li><strong>Auditability:</strong> reproduce every key step in Excel cell formulas and document the precision of the Monte Carlo (the validation requirement of SR 11-7).</li>
+</ol>
+
+<p>The book is a hypothetical teaching portfolio, but transition probabilities, rates, spreads and recoveries are all real published data.</p>
+
+<h2 id="2-theoretical-background">2. Theoretical background</h2>
+
+<h3 id="21-the-three-building-blocks-of-creditmetrics">2.1 The three building blocks of CreditMetrics</h3>
+
+<p>CreditMetrics (Gupton, Finger &amp; Bhatia 1997) measures credit risk as <strong>the change in value from rating changes, not only from default</strong>. Over a one-year horizon it combines three things.</p>
+
+<p>① <strong>Transition matrix</strong> \(P=[p_{rs}]\): the probability that an issuer rated r today is rated s in one year.</p>
+
+<p>② <strong>Revaluation by rating:</strong> if the rating in one year is s, the remaining cash flows are discounted at ‘the forward risk-free rate starting in one year + the spread of rating s’.</p>
+
+\[V_s=c+\sum_{k=1}^{T-1}\frac{CF_k}{\big(1+f(1,1+k)+s_s\big)^{k}},\qquad V_D=\bar R\times\text{face}\]
+
+<p>③ <strong>Correlation:</strong> the rating changes when issuer i’s standardised asset return \(A_i\) crosses thresholds (the structural model of Merton 1974). The band for rating s is the normal quantile of probabilities cumulated from default upwards.</p>
+
+\[Z_D=\Phi^{-1}(p_{rD}),\quad Z_{CCC}=\Phi^{-1}(p_{rD}+p_{r,CCC}),\ \ldots,\qquad A_i\in(Z_{s}^{\text{low}},Z_{s}^{\text{high}}]\Rightarrow\text{rating } s\]
+
+<p>With asset correlation ρ between two issuers, the joint migration probability is a rectangle probability of the bivariate normal.</p>
+
+\[\Pr(s_1,s_2)=\Phi_2(b_1,b_2;\rho)-\Phi_2(a_1,b_2;\rho)-\Phi_2(b_1,a_2;\rho)+\Phi_2(a_1,a_2;\rho)\]
+
+<h3 id="22-credit-var-and-economic-capital">2.2 Credit VaR and economic capital</h3>
+
+<p>From the distribution of book value \(V\), with expected value \(\mu=E[V]\) and quantile \(q_\alpha\):</p>
+
+\[\text{Credit VaR}_{\alpha}=\mu-q_{1-\alpha}(V),\qquad EC_{99.9\%}=\mu-q_{0.001}(V)\]
+
+<p>Expected loss (EL) is covered by pricing and provisions; economic capital covers the <strong>unexpected loss</strong>. The 99.9% level is the same as Basel IRB, so the two numbers can be compared directly.</p>
+
+<h3 id="23-monte-carlo-and-the-one-factor-model">2.3 Monte Carlo and the one-factor model</h3>
+
+<p>With many issuers the joint probabilities cannot be enumerated, so we simulate. In the one-factor model</p>
+
+\[A_i=\sqrt{\rho_i}\,Z+\sqrt{1-\rho_i}\,\varepsilon_i,\qquad Z,\varepsilon_i\overset{iid}{\sim}N(0,1)\]
+
+<p>and \(\rho_i\) is the Basel IRB supervisory correlation \(R(PD_i)\) (so that the causes of the gap to regulatory capital can be isolated under the same correlation). Recovery on default is drawn from a beta distribution with mean 51.13% and standard deviation 25.45%.</p>
+
+<p><strong>Variance reduction (centre rule).</strong> ① Importance sampling that draws the systematic factor Z with mean −2.0 and multiplies by the weight \(w=\varphi(Z)/\varphi(Z+2)=e^{2Z+2}\) (Glasserman &amp; Li 2005); ② antithetic pairs \((\varepsilon,-\varepsilon)\) for the idiosyncratic shocks; ③ for the expected value, the conditional expected value \(E[V\mid Z]\) (closed form, with known mean) as a control variate.</p>
+
+<h3 id="24-basel-irb-regulatory-capital-cre315316">2.4 Basel IRB regulatory capital (CRE31.5–31.6)</h3>
+
+<p>IRB is a closed formula derived from the one-factor model of an infinitely granular portfolio (ASRF; Gordy 2003; Vasicek 2002).</p>
+
+\[R=0.12\,\frac{1-e^{-50PD}}{1-e^{-50}}+0.24\left(1-\frac{1-e^{-50PD}}{1-e^{-50}}\right),\qquad b=(0.11852-0.05478\ln PD)^2\]
+
+\[K=\left[LGD\cdot\Phi\!\left(\frac{\Phi^{-1}(PD)+\sqrt R\,\Phi^{-1}(0.999)}{\sqrt{1-R}}\right)-PD\cdot LGD\right]\frac{1+(M-2.5)\,b}{1-1.5\,b},\qquad RWA=12.5\,K\cdot EAD\]
+
+<p>The corporate PD floor is 0.05% (CRE32.3). The last factor is the maturity adjustment (MA), which approximates <strong>downgrade risk</strong>, not default, inside the formula. IRB capital is the simple sum of exposure-level capital (portfolio invariance), so it <strong>does not reflect concentration risk</strong>. The Basel Committee requires this to be handled in Pillar 2 (BCBS 2006, studies on credit concentration risk).</p>
+
+<h2 id="3-data-and-empirical-design">3. Data and empirical design</h2>
+
+<p class="tcap">Table 1: S&amp;P global corporate average one-year transition rates (1981–2024, after NR redistribution, %)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>From \ To</th>
+      <th>AAA</th>
+      <th>AA</th>
+      <th>A</th>
+      <th>BBB</th>
+      <th>BB</th>
+      <th>B</th>
+      <th>CCC</th>
+      <th>D</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>AAA</td>
+      <td>90.05</td>
+      <td>9.20</td>
+      <td>0.53</td>
+      <td>0.03</td>
+      <td>0.10</td>
+      <td>0.03</td>
+      <td>0.05</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>AA</td>
+      <td>0.47</td>
+      <td>91.13</td>
+      <td>7.79</td>
+      <td>0.46</td>
+      <td>0.05</td>
+      <td>0.06</td>
+      <td>0.02</td>
+      <td>0.02</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>0.02</td>
+      <td>1.54</td>
+      <td>93.19</td>
+      <td>4.84</td>
+      <td>0.24</td>
+      <td>0.10</td>
+      <td>0.01</td>
+      <td>0.05</td>
+    </tr>
+    <tr>
+      <td>BBB</td>
+      <td>0.00</td>
+      <td>0.07</td>
+      <td>3.23</td>
+      <td><strong>92.62</strong></td>
+      <td>3.40</td>
+      <td>0.42</td>
+      <td>0.10</td>
+      <td>0.15</td>
+    </tr>
+    <tr>
+      <td>BB</td>
+      <td>0.01</td>
+      <td>0.02</td>
+      <td>0.11</td>
+      <td>4.89</td>
+      <td>86.91</td>
+      <td>6.89</td>
+      <td>0.55</td>
+      <td>0.62</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>0.00</td>
+      <td>0.02</td>
+      <td>0.07</td>
+      <td>0.16</td>
+      <td>5.10</td>
+      <td>85.83</td>
+      <td>5.47</td>
+      <td>3.35</td>
+    </tr>
+    <tr>
+      <td>CCC</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.08</td>
+      <td>0.15</td>
+      <td>0.47</td>
+      <td>15.51</td>
+      <td>53.04</td>
+      <td>30.74</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: S&amp;P Global Ratings, 2024 Annual Global Corporate Default And Rating Transition Study (2025-03-27). Withdrawn ratings (NR) redistributed proportionally by row (e.g. BBB→D = 0.14/(100 − 5.71) = 0.148%).</p>
+
+<ul>
+  <li><strong>Rates:</strong> FRED Treasury CMT (1, 2, 3, 5, 7, 10 years, 2026-12-29: 4.75–5.07%) interpolated annually and bootstrapped; forwards starting in one year f(1,2) = 4.955%, f(1,5) = 4.930%.</li>
+  <li><strong>Spreads:</strong> ICE BofA rating OAS (same day): AAA 0.46, AA 0.67, A 0.79, BBB 1.21, BB 2.04, B 3.91, CCC 13.35 pp, assumed flat across maturities.</li>
+  <li><strong>Recovery:</strong> senior unsecured mean 51.13%, standard deviation 25.45% (CreditMetrics Technical Document Table 7.4). The IRB comparison uses the same LGD of 48.87% (the F-IRB supervisory LGD for senior unsecured non-financial corporates is 40%).</li>
+</ul>
+
+<h2 id="4-analytical-solution--two-bonds">4. Analytical solution — two bonds</h2>
+
+<p>Bond 1: BBB, 5-year maturity, 6.1% coupon. Bond 2: A, 3-year maturity, 5.6% coupon. Asset correlation ρ = 0.30.</p>
+
+<h3 id="step-1-revaluation-by-rating">Step 1: revaluation by rating</h3>
+
+<p>If bond 1 is still BBB in one year, the discount rate is f(1,1+k) + 1.21 pp.</p>
+
+\[V_{BBB}=6.1+\frac{6.1}{1.06165}+\frac{6.1}{1.06128^2}+\frac{6.1}{1.06130^3}+\frac{106.1}{1.06140^4}=105.96\]
+
+<p class="tcap">Table 2: Bond value in one year by rating (face 100)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Rating in 1 year</th>
+      <th>AAA</th>
+      <th>AA</th>
+      <th>A</th>
+      <th>BBB</th>
+      <th>BB</th>
+      <th>B</th>
+      <th>CCC</th>
+      <th>D</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Bond 1 (BBB, 5y)</td>
+      <td>108.60</td>
+      <td>107.85</td>
+      <td>107.43</td>
+      <td><strong>105.96</strong></td>
+      <td>103.15</td>
+      <td>97.19</td>
+      <td>73.51</td>
+      <td>51.13</td>
+    </tr>
+    <tr>
+      <td>Bond 2 (A, 3y)</td>
+      <td>106.01</td>
+      <td>105.62</td>
+      <td><strong>105.40</strong></td>
+      <td>104.63</td>
+      <td>103.14</td>
+      <td>99.91</td>
+      <td>85.83</td>
+      <td>51.13</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. The Excel sheet <code>재평가</code> (revaluation) computes every value with discounting formulas.</p>
+
+<h3 id="step-2-the-distribution-of-one-bond">Step 2: the distribution of one bond</h3>
+
+<p>The expected value and variance of bond 1 are</p>
+
+\[\mu_1=\sum_s p_{BBB,s}V_s=105.77,\qquad \sigma_1^2=\sum_s p_sV_s^2+p_D\,\sigma_{R}^2-\mu_1^2\;\Rightarrow\;\sigma_1=2.66\]
+
+<p>(\(\sigma_R=25.45\) is the recovery uncertainty). The 1% percentile is the BB value 103.15, where cumulative probability first exceeds 1%, so <strong>credit VaR 99% = 105.77 − 103.15 = 2.61</strong> per 100 face. Bond 2: μ = 105.32, σ = 1.41.</p>
+
+<h3 id="step-3-asset-return-thresholds">Step 3: asset-return thresholds</h3>
+
+<p>Bond 1’s (BBB) thresholds are the normal quantiles of probabilities cumulated from default.</p>
+
+\[Z_D=\Phi^{-1}(0.00148)=-2.971,\quad Z_{CCC}=\Phi^{-1}(0.00243)=-2.816,\quad Z_{B}=\Phi^{-1}(0.00667)=-2.475,\quad Z_{BB}=\Phi^{-1}(0.04071)=-1.743\]
+
+<p>An asset return between −1.743 and +1.837 keeps the BBB rating.</p>
+
+<h3 id="step-4-joint-migration-probabilities">Step 4: joint migration probabilities</h3>
+
+<p>The probabilities of the 64 states are bivariate normal rectangle probabilities. For example, the probability that both bonds keep their ratings is <strong>86.68%</strong>, and that both default <strong>0.0012%</strong>. Under independence it would be 0.148% × 0.052% = 0.000077%, so a correlation of 0.30 makes joint default about 16 times more likely. The Excel sheet <code>결합전이</code> (joint migration) computes \(\Phi_2\) directly in cells with 48-point Gauss–Legendre quadrature; the difference from Python (SciPy) is below \(10^{-12}\).</p>
+
+<h3 id="step-5-the-two-bond-portfolio">Step 5: the two-bond portfolio</h3>
+
+\[\mu=\sum_{s_1,s_2}\Pr(s_1,s_2)\,(V_{1,s_1}+V_{2,s_2})=211.09,\qquad \sigma=3.04\ (\text{3.01 if independent}),\qquad q_{0.01}=207.78\]
+
+<p>Credit VaR 99% is 211.09 − 207.78 = 3.31. For two high-grade bonds, correlation barely raises the standard deviation but greatly fattens the tail (joint default). <strong>This is why capital must be measured by a quantile, not a standard deviation.</strong></p>
+
+<h2 id="5-empirical-results--the-20-name-book">5. Empirical results — the 20-name book</h2>
+
+<h3 id="51-basel-irb-capital-o08-by-hand">5.1 Basel IRB capital: O08 by hand</h3>
+
+<p>O08 (BBB, EAD 150, M = 5): PD = 0.148%, \(R=0.2314\), \(b=0.2259\).</p>
+
+\[\frac{\Phi^{-1}(0.00148)+\sqrt{0.2314}\times3.090}{\sqrt{0.7686}}=\frac{-2.971+1.487}{0.8767}=-1.693,\qquad \Phi(-1.693)=0.0452\]
+
+\[K=(0.4887\times0.0452-0.00148\times0.4887)\times\frac{1+2.5\times0.2259}{1-1.5\times0.2259}=0.02136\times2.367=5.06\%\]
+
+<p>O08 capital = 150 × 5.06% = $7.59m. The total for 20 names is <strong>$49.94m</strong> (RWA $624m).</p>
+
+<h3 id="52-monte-carlo-results">5.2 Monte Carlo results</h3>
+
+<figure class="exhibit"><figcaption>Exhibit 1: The loss distribution has a long right tail — 99% VaR ($40.6m) is far from 99.9% capital ($96.2m)</figcaption><img src="/assets/img/reports/2026-12-31/en/bp-credit-loss.svg" alt="Log-scale histogram of the one-year loss of a 20-name corporate bond book, with VaR 99% and economic capital 99.9% marked" /><p class="exhibit__src">Source: GAFRC calculations. Loss = expected value − value in one year. Histogram of 600,000 paths with importance-sampling weights.</p></figure>
+
+<p class="tcap">Table 3: Credit risk measures of the book ($m)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Value</th>
+      <th>Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Total face</td>
+      <td>990.0</td>
+      <td>20 issuers</td>
+    </tr>
+    <tr>
+      <td>Expected value (analytic)</td>
+      <td>1,045.35</td>
+      <td>Σ over issuers of Σ p·V</td>
+    </tr>
+    <tr>
+      <td>Value with no migration</td>
+      <td>1,050.51</td>
+      <td>every issuer keeps its rating</td>
+    </tr>
+    <tr>
+      <td>Expected loss: value-based / PD·LGD</td>
+      <td>5.16 / 2.91</td>
+      <td>difference = expected downgrade loss</td>
+    </tr>
+    <tr>
+      <td>Standard deviation of value</td>
+      <td>10.17</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Credit VaR 95% / 99%</td>
+      <td>17.21 / 40.58</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><strong>Economic capital 99.9%</strong></td>
+      <td><strong>96.18</strong></td>
+      <td>standard error about 1.1</td>
+    </tr>
+    <tr>
+      <td>Basel IRB capital (Pillar 1)</td>
+      <td>49.94</td>
+      <td>with maturity adjustment</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. 1 million paths. Variance reduction: tail-probability variance cut 2.0×, expected-value variance 1.9×; over 10 independent repetitions (60,000 paths each), the SD of EC fell from 4.99 to 4.61.</p>
+
+<h3 id="53-decomposing-the-gap">5.3 Decomposing the gap</h3>
+
+<figure class="exhibit"><figcaption>Exhibit 2: Most of the gap between economic and regulatory capital comes from single-name concentration</figcaption><img src="/assets/img/reports/2026-12-31/en/bp-credit-ec.svg" alt="Bar chart of 99.9% capital under ASRF, Basel IRB, default-only MC, CreditMetrics and a less concentrated book" /><p class="exhibit__src">Source: GAFRC calculations. All bars use the same PD, LGD and correlation (Basel R(PD)).</p></figure>
+
+<p class="tcap">Table 4: Step-by-step decomposition of 99.9% capital ($m)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Step</th>
+      <th>Capital</th>
+      <th>Increment</th>
+      <th>What is added</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>① ASRF: default-only, infinitely granular, no maturity adjustment</td>
+      <td>25.06</td>
+      <td>–</td>
+      <td>core of the IRB formula (conditional EL − EL)</td>
+    </tr>
+    <tr>
+      <td>② Basel IRB (with maturity adjustment)</td>
+      <td>49.94</td>
+      <td>+24.9</td>
+      <td>downgrade risk approximated by MA</td>
+    </tr>
+    <tr>
+      <td>③ 20-name book, default-only (MC)</td>
+      <td>83.96</td>
+      <td>+58.9 (vs ①)</td>
+      <td><strong>single-name concentration</strong> (finite book)</td>
+    </tr>
+    <tr>
+      <td>④ CreditMetrics, with migration</td>
+      <td>96.18</td>
+      <td>+12.2</td>
+      <td>downgrade loss measured at real spreads</td>
+    </tr>
+    <tr>
+      <td>Memo: O08 split into 5 × 30</td>
+      <td>76.67</td>
+      <td>−19.5</td>
+      <td>effect of less concentration</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. Correlation sensitivity (same ρ for all issuers): 0.10 → 82.0, 0.20 → 96.1, 0.30 → 110.1, 0.40 → 131.3.</p>
+
+<h2 id="6-research-model-and-discussion-of-results">6. Research model and discussion of results</h2>
+
+<p><strong>① 99.9% capital is set by ‘one name’.</strong> O08’s default probability of 0.148% exceeds the 0.1% that the 99.9% level tolerates. So the once-in-a-thousand-years loss scenario almost always contains O08’s default (a loss of about $82m relative to expected value). The $58.9m gap between ASRF, which assumes infinite granularity ($25.06m), and the 20-name default-only MC ($83.96m) is exactly the cost of single-name concentration. Splitting O08 into five $30m names cuts capital by $19.5m (20%).</p>
+
+<p><strong>② The IRB maturity adjustment reflects migration ‘on average’.</strong> The maturity adjustment doubled ASRF capital ($25.06m → $49.94m). In CreditMetrics, migration added $12.2m. The IRB maturity adjustment is an average assumption calibrated with KMV-type models, whereas CreditMetrics measures downgrade losses directly at today’s spreads (e.g. BBB 1.21 pp, B 3.91 pp, CCC 13.35 pp). This part grows when spreads widen.</p>
+
+<p><strong>③ The correlation assumption moves capital a lot.</strong> With the same correlation for every issuer, capital rises 60% from $82.0m to $131.3m as ρ goes from 0.10 to 0.40. Correlation is not observed, so supervisors require the basis for its estimate and a sensitivity analysis in the model documentation.</p>
+
+<p><strong>④ The limit of variance reduction is also a result.</strong> Shifting the systematic factor (IS) halved the tail-probability variance, but because the tail is driven by <strong>large idiosyncratic defaults</strong> rather than systematic shocks, the gain is limited. The practical standard is two-step importance sampling (factor shift + exponential twisting of the conditional default probabilities, Glasserman &amp; Li 2005), recommended especially for concentrated books like this one.</p>
+
+<p><strong>⑤ Practical conclusion.</strong> On regulatory capital of $49.9m alone the book looks well capitalised, but internal economic capital is $96.2m. A board report should present (1) a single-exposure limit (e.g. as a share of capital), (2) a Pillar 2 concentration add-on, and (3) the capital saving from selling part of the O08 exposure or hedging it with CDS (up to about $19.5m).</p>
+
+<h2 id="7-excel-and-python-implementation">7. Excel and Python implementation</h2>
+
+<p class="tcap">Table 5: Excel sheets (yellow cells = inputs, all others = cell formulas)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Sheet</th>
+      <th>Contents</th>
+      <th>Key formulas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>입력 (inputs)</td>
+      <td>raw S&amp;P matrix, NR-redistributed matrix, FRED rates and spreads, recovery</td>
+      <td>p / Σp (excluding NR)</td>
+    </tr>
+    <tr>
+      <td>금리곡선 (curve)</td>
+      <td>interpolation, bootstrapped discount factors, zero rates, forwards</td>
+      <td>DF_t = (1 − c·ΣDF)/(1 + c)</td>
+    </tr>
+    <tr>
+      <td>재평가 (revaluation)</td>
+      <td>value of the two bonds in one year by rating</td>
+      <td>discounting formulas</td>
+    </tr>
+    <tr>
+      <td>단일채권 (single bond)</td>
+      <td>mean, standard deviation (with recovery variance), thresholds</td>
+      <td><code>NORM.S.INV</code></td>
+    </tr>
+    <tr>
+      <td>결합전이 (joint migration)</td>
+      <td>81-point Φ₂ grid (48-point Gauss–Legendre), 64 joint probabilities, two-bond mean</td>
+      <td><code>SUMPRODUCT</code>, <code>NORM.S.DIST</code></td>
+    </tr>
+    <tr>
+      <td>바젤IRB (Basel IRB)</td>
+      <td>R, b, K, capital, RWA and ASRF for 20 issuers</td>
+      <td>CRE31 formulas as written</td>
+    </tr>
+    <tr>
+      <td>MC결과 (MC results)</td>
+      <td>Python Monte Carlo results, decomposition, sensitivity, chart</td>
+      <td>inputs</td>
+    </tr>
+    <tr>
+      <td>검증 (validation)</td>
+      <td>12 checks of Excel = Python</td>
+      <td>max difference 1.3×10⁻¹²</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">def simulate(rows, n, shift):                          # one factor + importance sampling + antithetic
+    Z = rng.standard_normal(n//2) - shift; Z = np.concatenate([Z, Z])
+    w = np.exp(shift*Z + 0.5*shift**2)                 # φ(Z)/φ(Z+shift)
+    eps = rng.standard_normal((n//2, k)); eps = np.vstack([eps, -eps])
+    A = np.sqrt(rho)*Z[:, None] + np.sqrt(1-rho)*eps
+    for j, r in enumerate(rows):                       # thresholds → rating in 1 year → value by rating
+        state = 7 - np.searchsorted(r['thr'], A[:, j])
+        V += r['v'][state]                             # default: beta recovery × face
+    return V, w
+
+EC = exact_mean - weighted_quantile(V, w, 0.001)       # 99.9% economic capital
+</code></pre>
+
+<h2 id="8-best-practice-checklist-supervisory-standard">8. Best practice checklist (supervisory standard)</h2>
+
+<ol>
+  <li><strong>Document data sources and periods</strong>: use the long-run average of a published study (1981–2024) for the transition matrix and state how NR is treated. Run stress tests with a downturn matrix alongside.</li>
+  <li><strong>Fix market inputs at the valuation date</strong>: align the Treasury curve and rating spreads on the same date and keep the curve construction (interpolation, bootstrapping) reproducible.</li>
+  <li><strong>Validate the Monte Carlo against analytic results</strong>: check the simulation code with the two-bond joint probabilities, the analytic expected value and the infinitely granular limit (ASRF).</li>
+  <li><strong>Report quantile precision</strong>: report the 99.9% quantile with its standard error, and document the variance reduction techniques such as importance sampling and their reduction factors.</li>
+  <li><strong>Reconcile with regulatory capital</strong>: decompose the gap between IRB and EC under the same PD, LGD and correlation step by step (concentration, migration, maturity) and explain it to the board and supervisors.</li>
+  <li><strong>Manage concentration risk in Pillar 2</strong>: measure single-name and sector concentration and tie it to limits and capital add-ons (BCBS 2006; ICAAP).</li>
+  <li><strong>Parameter sensitivity and model limits</strong>: present the sensitivity to correlation, recovery and spread term-structure assumptions, and state the limits of the one-factor assumption and flat spreads (SR 11-7).</li>
+</ol>
+
+<h2 id="references">References</h2>
+
+<ol>
+  <li>Gupton, G. M., Finger, C. C., &amp; Bhatia, M. (1997). <em>CreditMetrics — Technical Document</em>. J.P. Morgan (now provided by MSCI).</li>
+  <li>Basel Committee on Banking Supervision. <em>The Basel Framework</em>, CRE31 IRB approach: risk weight functions; CRE32 IRB approach: risk components (as in force from 2023).</li>
+  <li>Basel Committee on Banking Supervision (2005). <em>An Explanatory Note on the Basel II IRB Risk Weight Functions</em>.</li>
+  <li>Basel Committee on Banking Supervision (2006). <em>Studies on Credit Risk Concentration</em>, Working Paper No. 15.</li>
+  <li>Board of Governors of the Federal Reserve System &amp; OCC (2011). <em>Supervisory Guidance on Model Risk Management</em> (SR 11-7 / OCC 2011-12).</li>
+  <li>European Central Bank (2018). <em>ECB Guide to the Internal Capital Adequacy Assessment Process (ICAAP)</em>.</li>
+  <li>Merton, R. C. (1974). On the Pricing of Corporate Debt: The Risk Structure of Interest Rates. <em>Journal of Finance</em>, 29(2), 449–470.</li>
+  <li>Vasicek, O. (2002). The Distribution of Loan Portfolio Value. <em>Risk</em>, 15(12), 160–162.</li>
+  <li>Gordy, M. B. (2003). A Risk-Factor Model Foundation for Ratings-Based Bank Capital Rules. <em>Journal of Financial Intermediation</em>, 12(3), 199–232.</li>
+  <li>Glasserman, P., &amp; Li, J. (2005). Importance Sampling for Portfolio Credit Risk. <em>Management Science</em>, 51(11), 1643–1656.</li>
+  <li>Carty, L. V., &amp; Lieberman, D. (1996). <em>Defaulted Bank Loan Recoveries</em>. Moody’s Investors Service.</li>
+  <li>Data: S&amp;P Global Ratings (2025). <em>Default, Transition, and Recovery: 2024 Annual Global Corporate Default And Rating Transition Study</em>; FRED (DGS1–DGS10, ICE BofA rating OAS).</li>
+</ol>
+
+<div class="callout"><b>In this series</b><a href="/en/posts/2026-12-31-bp-01-ridge-regression.html">Case ① Ridge regression</a> · <a href="/en/posts/2026-12-31-bp-02-gradient-boosting.html">Case ② Gradient boosting</a> · <a href="/en/posts/2026-12-31-bp-03-ensemble.html">Case ③ Ensemble</a> · <a href="/en/posts/2026-12-31-bp-05-market-risk-frtb.html">Case ⑤ Market risk</a> · <a href="/en/posts/2026-12-31-bp-07-model-validation.html">Case ⑦ Model validation</a> · <a href="/en/posts/2026-12-31-bp-08-structural-breaks.html">Case ⑧ Structural breaks</a> · Code and Excel: <a href="/downloads/gafrc-best-practice-credit-2026-12.zip">gafrc-best-practice-credit-2026-12.zip</a> (password protected)</div>
+
+<div class="disclosure">This is a research and teaching case analysis by the GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER (GAFRC) and does not recommend buying or selling any financial product. The book is a hypothetical portfolio; market data and transition statistics are published data. CreditMetrics is a trademark of MSCI Inc.; this case is an independent implementation of the published methodology and is not affiliated with MSCI.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Global AIQUANTUM Financial Research Center</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Director, Research Center</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Business name</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Address</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Business type</span> Professional, scientific and technical services · management consulting</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Research materials on this site are for information only and do not constitute investment advice.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

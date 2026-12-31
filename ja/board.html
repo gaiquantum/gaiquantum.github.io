@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>掲示板 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="掲示板 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/board">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="alternate" hreflang="ko" href="https://gaiquantum.github.io/board.html">
+<link rel="alternate" hreflang="en" href="https://gaiquantum.github.io/en/board.html">
+<link rel="alternate" hreflang="ja" href="https://gaiquantum.github.io/ja/board.html">
+<link rel="alternate" hreflang="fr" href="https://gaiquantum.github.io/fr/board.html">
+<link rel="alternate" hreflang="x-default" href="https://gaiquantum.github.io/board.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/board.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/board.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/board.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/board.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html" aria-current="page">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" data-deck data-scene="2" data-photos='[{"src":"/assets/img/pixabay/px-911619-1600.jpg"},{"src":"/assets/img/pixabay/px-5475664-1600.jpg"},{"src":"/assets/img/pixabay/px-4937349-1600.jpg"},{"src":"/assets/img/pixabay/px-767776-1600.jpg"},{"src":"/assets/img/pixabay/px-6525084-1600.jpg"},{"src":"/assets/img/pixabay/px-1905225-1600.jpg"},{"src":"/assets/img/pixabay/px-544956-1600.jpg"},{"src":"/assets/img/pixabay/px-4937349-1600.jpg"},{"src":"/assets/img/pixabay/px-767776-1600.jpg"},{"src":"/assets/img/pixabay/px-1853262-1600.jpg"},{"src":"/assets/img/pixabay/px-5475664-1600.jpg"},{"src":"/assets/img/pixabay/px-1853262-1600.jpg"},{"src":"/assets/img/pixabay/px-767776-1600.jpg"},{"src":"/assets/img/pixabay/px-767776-1600.jpg"}]' aria-label="掲示板">
+  <div class="deck__bg" data-bg><canvas class="stage__gl" aria-hidden="true"></canvas><img class="stage__poster" src="/assets/img/emblem.svg" alt="" width="124" height="120"></div>
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb"><p class="pb__en" lang="en">Board</p>
+    <h1 class="hero__title--page">掲示板</h1>
+    <p class="pb__lead">証券・金融市場のホットニュース、マクロ指標、マーケットデータ、金融の知識・学術情報を毎日お届けします。</p>
+  </div>
+  <a class="stage__scroll" href="#main" aria-label="下へ"><i></i></a>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html">週間レポート</a><a data-i="7" href="/ja/practice.html">ベストプラクティス</a><a data-i="5" href="/ja/board.html" aria-current="page">掲示板</a></div></nav>
+
+
+<main id="main">
+<section class="section">
+  <div class="container" data-board data-page-size="6"><p class="mt-note">🌐 掲示板と週間レポートの記事は韓国語で作成し、日本語訳を掲載しています。各記事から韓国語の原文も確認できます。</p><div class="board-tools">
+      <div class="tabs" role="group" aria-label="分類">
+        <button type="button" data-filter="all" aria-pressed="true">すべて</button>
+        <button type="button" data-filter="핫뉴스" aria-pressed="false">ホットニュース</button>
+        <button type="button" data-filter="거시변수" aria-pressed="false">マクロ指標</button>
+        <button type="button" data-filter="마켓데이터" aria-pressed="false">マーケットデータ</button>
+        <button type="button" data-filter="지식·학술" aria-pressed="false">知識・学術</button>
+        <button type="button" data-filter="공지사항" aria-pressed="false">お知らせ</button>
+      </div>
+      <label class="search"><span class="skip">検索</span><input type="search" placeholder="タイトル・本文を検索" aria-label="検索"></label>
+    </div>
+    <table class="board">
+      <thead><tr><th class="c-no">番号</th><th class="c-cat">分類</th><th>タイトル</th><th class="c-date">登録日</th></tr></thead>
+      <tbody><tr data-item data-cat="지식·학술">
+          <td class="c-no">59</td>
+          <td class="c-cat">知識・学術</td>
+          <td><a href="/ja/posts/2026-12-31-volatility-drag.html" lang="ja">[知識・学術] +101%の後に−39%なら+23%になる理由 — ボラティリティ・ドラッグ、幾何平均とレバレッジの落とし穴</a><a class="orig" href="/posts/2026-12-31-volatility-drag.html" lang="ko">韓国語原文</a><span hidden>[지식·학술] +101% 뒤 −39%면 +23%인 이유 — 변동성 끌림(volatility drag), 기하평균과 레버리지의 함정 코스피는 2026년 상반기에 101.1% 오르고 하반기에 38.9% 내려, 한 해 동안 22.9% 상승으로 마감했습니다(파이낸셜뉴스). 두 반기 수익률의 단순 평균은 \((101.1-38.9)/2=31.1\%\)인데 실제 반기 평균 성장률은 10.8%에 그칩니다. 이 차이를 변동성...</span></td>
+          <td class="c-date">2026.12.31</td>
+        </tr><tr data-item data-cat="거시변수">
+          <td class="c-no">58</td>
+          <td class="c-cat">マクロ指標</td>
+          <td><a href="/ja/posts/2026-12-31-macro.html" lang="ja">[マクロ指標] 12月31日 — FOMC議事要旨と2027年の金利経路：市場は1年後の短期金利4.9%台を織り込み、モデルで見た3カ月物5%到達確率</a><a class="orig" href="/posts/2026-12-31-macro.html" lang="ko">韓国語原文</a><span hidden>[거시변수] 12월 31일 — FOMC 의사록과 2027년 금리 경로: 시장은 1년 뒤 단기금리 4.9%대를 반영, 모형으로 본 3개월물 5% 도달 확률 이번 주 주요 지표
+
+</span></td>
+          <td class="c-date">2026.12.31</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">57</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-31-hot-news.html" lang="ja">[ホットニュース] FOMC議事要旨「ほぼすべての参加者が追加利上げは適切」でNY株は3日続落（S&P500 −0.84%）— KOSPIは5,177.80で2026年の取引を終え、年間22.9%上昇</a><a class="orig" href="/posts/2026-12-31-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] FOMC 의사록 "거의 모든 위원이 추가 인상 적절"에 뉴욕증시 사흘째 하락(S&P 500 −0.84%) — 코스피는 5,177.80으로 2026년 폐장, 연간 22.9% 상승 1. 뉴욕증시, FOMC 의사록 공개 뒤 사흘째 하락
+
+</span></td>
+          <td class="c-date">2026.12.31</td>
+        </tr><tr data-item data-cat="마켓데이터">
+          <td class="c-no">56</td>
+          <td class="c-cat">マーケットデータ</td>
+          <td><a href="/ja/posts/2026-12-30-market-data.html" lang="ja">[マーケットデータ] 12月30日 — 1月利上げ確率82%：短期フォワード金利は4.7%台、2年−10年スプレッド22bpは再び逆転するか</a><a class="orig" href="/posts/2026-12-30-market-data.html" lang="ko">韓国語原文</a><span hidden>[마켓데이터] 12월 30일 — 1월 인상 확률 82%: 단기 선도금리 4.7%대, 2년−10년 스프레드 22bp는 다시 역전될까 주요 지표 (12월 29일 마감)
+
+</span></td>
+          <td class="c-date">2026.12.30</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">55</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-30-hot-news.html" lang="ja">[ホットニュース] マイクロン−4.7%など半導体安でNY株は2日続落（S&P500 −0.34%）— KOSPIは配当落ちでも個人の買いで1.93%反発し5,238.44</a><a class="orig" href="/posts/2026-12-30-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] 마이크론 −4.7% 등 반도체 약세에 뉴욕증시 이틀째 하락(S&P 500 −0.34%) — 코스피는 배당락에도 개인 매수로 1.93% 반등한 5,238.44 1. 뉴욕증시, 반도체주 약세로 이틀째 하락
+
+</span></td>
+          <td class="c-date">2026.12.30</td>
+        </tr><tr data-item data-cat="지식·학술">
+          <td class="c-no">54</td>
+          <td class="c-cat">知識・学術</td>
+          <td><a href="/ja/posts/2026-12-29-ex-dividend-drop.html" lang="ja">[知識・学術] 配当落ち日に株価はどれだけ下がるか — 配当落ちの理論、税の顧客効果、配当裁定取引</a><a class="orig" href="/posts/2026-12-29-ex-dividend-drop.html" lang="ko">韓国語原文</a><span hidden>[지식·학술] 배당락일에 주가는 얼마나 빠질까 — 배당락 이론, 세금 고객효과, 배당차익거래 오늘(12월 29일)은 국내 증시의 배당락일입니다. 어제까지 주식을 산 투자자는 12월 31일 기준 배당을 받고, 오늘 산 투자자는 받지 못합니다. 그렇다면 오늘 주가는 이론적으로 얼마나 내려야 할까요?
+
+</span></td>
+          <td class="c-date">2026.12.29</td>
+        </tr><tr data-item data-cat="마켓데이터">
+          <td class="c-no">53</td>
+          <td class="c-cat">マーケットデータ</td>
+          <td><a href="/ja/posts/2026-12-29-market-data.html" lang="ja">[マーケットデータ] 12月29日 — KOSPI −2.05%・米国株小幅安・米国債利回り・ドル・金をひと目で、VIX平均回帰モデルでみる年初のボラティリティ</a><a class="orig" href="/posts/2026-12-29-market-data.html" lang="ko">韓国語原文</a><span hidden>[마켓데이터] 12월 29일 — 코스피 −2.05%·미 증시 소폭 하락·국채금리·달러·금 한눈에, VIX 평균회귀 모형으로 본 연초 변동성 국내 증시 (12월 28일 종가)
+
+</span></td>
+          <td class="c-date">2026.12.29</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">52</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-29-hot-news.html" lang="ja">[ホットニュース] 米国のキューバ軍事施設攻撃と半導体輸出規制法の「署名なし成立」でNY株は小幅安（S&P500 −0.16%）— KOSPIは大株主の譲渡益課税回避で個人が2.2兆ウォン売り、2.05%安の5,139.09</a><a class="orig" href="/posts/2026-12-29-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] 미국 쿠바 군사시설 타격·반도체 수출통제법 '서명 없이 발효'에 뉴욕증시 소폭 하락(S&P 500 −0.16%) — 코스피는 대주주 양도세 회피 개인 2.2조 매도에 2.05% 내린 5,139.09 1. 뉴욕증시, 쿠바 타격·반도체 규제에도 낙폭 제한
+
+</span></td>
+          <td class="c-date">2026.12.29</td>
+        </tr><tr data-item data-cat="거시변수">
+          <td class="c-no">51</td>
+          <td class="c-cat">マクロ指標</td>
+          <td><a href="/ja/posts/2026-12-28-macro.html" lang="ja">[マクロ指標] 12月28日 — 2026年の米国債利回りを総括：2年物＋138bp・10年物＋86bp、カーブは「逆転」から「右上がり」へ</a><a class="orig" href="/posts/2026-12-28-macro.html" lang="ko">韓国語原文</a><span hidden>[거시변수] 12월 28일 — 2026년 미 국채금리 결산: 2년물 +138bp·10년물 +86bp, 곡선은 '역전'에서 '우상향'으로 미국 시장은 25일 성탄절에 쉬었고 오늘(28일) 다시 열립니다. 새 지표가 없는 주말을 맞아, 올해 미국 국채금리가 어떻게 움직였는지 정리하고 2027년을 모형으로 내다봅니다.
+
+</span></td>
+          <td class="c-date">2026.12.28</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">50</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-28-hot-news.html" lang="ja">[ホットニュース] 2026年最後の取引週 — 29日配当落ち・30日大納会、31日FOMC議事要旨公表、政府は2027年成長率3.9%を予測、ビットコインは「極度の恐怖」のなかクリスマスのオプション満期</a><a class="orig" href="/posts/2026-12-28-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] 2026년 마지막 거래 주간 — 29일 배당락·30일 폐장, 31일 FOMC 의사록 공개, 정부 2027년 성장률 3.9% 전망, 비트코인 '극단적 공포' 속 성탄 옵션만기 지난 금요일(25일)은 성탄절로 한국과 미국 증시가 모두 쉬었습니다. 오늘(28일) 두 시장이 다시 열리며 올해 마지막 거래 주간이 시작됩니다. 마지막 거래일 종가는 코스피 5,246.43(24일), S&amp;P 500 7,430.93(24일), 미 10년물 금리 5.04%(24...</span></td>
+          <td class="c-date">2026.12.28</td>
+        </tr><tr data-item data-cat="지식·학술">
+          <td class="c-no">49</td>
+          <td class="c-cat">知識・学術</td>
+          <td><a href="/ja/posts/2026-12-25-santa-rally-seasonality.html" lang="ja">[学術] サンタラリーは本当か — カレンダー効果の統計的検定と多重検定の落とし穴</a><a class="orig" href="/posts/2026-12-25-santa-rally-seasonality.html" lang="ko">韓国語原文</a><span hidden>[학술] 산타랠리는 진짜일까 — 캘린더 효과의 통계 검정과 다중검정의 함정 연말이면 ‘산타랠리’라는 말이 자주 나옵니다. Hirsch의 《Stock Trader’s Almanac》은 이를 12월 마지막 5거래일과 1월 첫 2거래일, 모두 7거래일의 상승으로 정의합니다. 그런데 특정 기간에 주가가 평균보다 높았다는 사실만으로 이 효과가 ‘진짜’라고 할 수 ...</span></td>
+          <td class="c-date">2026.12.25</td>
+        </tr><tr data-item data-cat="마켓데이터">
+          <td class="c-no">48</td>
+          <td class="c-cat">マーケットデータ</td>
+          <td><a href="/ja/posts/2026-12-25-market-data.html" lang="ja">[マーケットデータ] 12月25日 — KOSPI・米国株（クリスマスイブ）・米国債利回り・商品・為替をひと目で</a><a class="orig" href="/posts/2026-12-25-market-data.html" lang="ko">韓国語原文</a><span hidden>[마켓데이터] 12월 25일 — 코스피·미 증시(성탄 전야)·국채금리·원자재·환율 한눈에 국내 증시 (12월 24일 종가)
+
+</span></td>
+          <td class="c-date">2026.12.25</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">47</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-25-hot-news.html" lang="ja">[ホットニュース] 米中貿易休戦の7月までの延長でクリスマスイブの短縮取引は上昇 — ダウ+0.86%で50,539、S&P500+0.71%、KOSPIは機関1.5兆ウォン買いで0.44%高の5,246.43、ウォンは1,335.4</a><a class="orig" href="/posts/2026-12-25-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] 미·중 무역휴전 7월까지 연장에 성탄 전야 조기폐장 장에서 상승 — 다우 +0.86%로 50,539, S&P 500 +0.71%, 코스피는 기관 1.5조 매수에 0.44% 오른 5,246.43, 환율 1,335.4원 1. 성탄 전야 조기폐장장, 무역휴전 연장에 상승
+
+</span></td>
+          <td class="c-date">2026.12.25</td>
+        </tr><tr data-item data-cat="거시변수">
+          <td class="c-no">46</td>
+          <td class="c-cat">マクロ指標</td>
+          <td><a href="/ja/posts/2026-12-24-macro.html" lang="ja">[マクロ指標] 12月24日 — 11月PCE・7〜9月期GDP・失業保険申請・耐久財・住宅販売と市場指標をひと目で</a><a class="orig" href="/posts/2026-12-24-macro.html" lang="ko">韓国語原文</a><span hidden>[거시변수] 12월 24일 — 11월 PCE·3분기 GDP·실업수당·내구재·주택판매와 시장 지표 한눈에 미국 경제지표 (12월 23일 발표)
+
+</span></td>
+          <td class="c-date">2026.12.24</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">45</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-24-hot-news.html" lang="ja">[ホットニュース] ダウが5万ドル台で引ける、S&P500+0.82%・ナスダック+1.14% — コアPCEが3年ぶり高水準の3.4%も原油3.6%急落が相殺、KOSPIは外国人が14日ぶり買い越しで0.97%高の5,223.44</a><a class="orig" href="/posts/2026-12-24-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] 다우 사상 첫 50,000 돌파 마감, S&P 500 +0.82%·나스닥 +1.14% — 근원 PCE 3.4%로 3년 만에 최고에도 유가 3.6% 급락이 상쇄, 코스피는 외국인 14일 만에 순매수로 0.97% 오른 5,223.44 1. 다우 50,000선 위에서 마감 — 반도체 반등과 유가 급락
+
+</span></td>
+          <td class="c-date">2026.12.24</td>
+        </tr><tr data-item data-cat="지식·학술">
+          <td class="c-no">44</td>
+          <td class="c-cat">知識・学術</td>
+          <td><a href="/ja/posts/2026-12-23-event-study.html" lang="ja">[学術] 政策ニュースの衝撃をどう測るか — イベントスタディと超過リターン・累積超過リターン（CAR）</a><a class="orig" href="/posts/2026-12-23-event-study.html" lang="ko">韓国語原文</a><span hidden>[학술] 정책 뉴스의 충격을 어떻게 재는가 — 사건연구(이벤트 스터디)와 초과수익률·누적초과수익률(CAR) 어제(현지 22일) 미 의회가 대중 AI 반도체 수출통제 법안을 통과시키자 엔비디아는 4.6%, 케이던스는 13.9% 내렸습니다. 그런데 같은 날 S&amp;P 500도 0.42% 내렸습니다. 주가 하락 가운데 얼마가 이 뉴스 때문인지를 재는 표준 도구가 사건연구(event stu...</span></td>
+          <td class="c-date">2026.12.23</td>
+        </tr><tr data-item data-cat="마켓데이터">
+          <td class="c-no">43</td>
+          <td class="c-cat">マーケットデータ</td>
+          <td><a href="/ja/posts/2026-12-23-market-data.html" lang="ja">[マーケットデータ] 12月23日 — KOSPI・米国株・セクターETF・米国債利回り・商品・為替をひと目で</a><a class="orig" href="/posts/2026-12-23-market-data.html" lang="ko">韓国語原文</a><span hidden>[마켓데이터] 12월 23일 — 코스피·미 증시·업종 ETF·국채금리·원자재·환율 한눈에 국내 증시 (12월 22일 종가)
+
+</span></td>
+          <td class="c-date">2026.12.23</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">42</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-23-hot-news.html" lang="ja">[ホットニュース] 米議会の対中AI半導体輸出規制法案可決で半導体指数−4.57%、ケイデンス−13.9%・エヌビディア−4.6% — S&P500の4日続伸は止まる、KOSPIは外国人1.1兆ウォン売りで2.21%安の5,173.41、ウォンは1,339.3</a><a class="orig" href="/posts/2026-12-23-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] 미 의회 대중 AI 반도체 수출통제 법안 통과에 반도체지수 −4.57%, 케이던스 −13.9%·엔비디아 −4.6% — S&P 500 4일 연속 상승 마감, 코스피는 외국인 1.1조 매도에 2.21% 내린 5,173.41, 환율 1,339.3원 1. 반도체 급락에 S&amp;P 500 4일 연속 상승 마감
+
+</span></td>
+          <td class="c-date">2026.12.23</td>
+        </tr><tr data-item data-cat="마켓데이터">
+          <td class="c-no">41</td>
+          <td class="c-cat">マーケットデータ</td>
+          <td><a href="/ja/posts/2026-12-22-market-data.html" lang="ja">[マーケットデータ] 12月22日 — KOSPI・米国株・米国債利回り・商品・為替・クリスマス週の日程をひと目で</a><a class="orig" href="/posts/2026-12-22-market-data.html" lang="ko">韓国語原文</a><span hidden>[마켓데이터] 12월 22일 — 코스피·미 증시·국채금리·원자재·환율·성탄 주간 일정 한눈에 국내 증시 (12월 21일 종가)
+
+</span></td>
+          <td class="c-date">2026.12.22</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">40</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-22-hot-news.html" lang="ja">[ホットニュース] S&P500は4日続伸で7,349 — GMはナスダック100採用初日に+7.4%、米10年債利回りは再び5%超え、KOSPIは機関1.3兆ウォン買いで2.72%急伸の5,290.34・現代自動車+15%、ウォンは1,332.4</a><a class="orig" href="/posts/2026-12-22-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] S&P 500 4일 연속 상승해 7,349 — GM 나스닥100 편입 첫날 +7.4%, 미 10년물 금리 다시 5% 돌파, 코스피는 기관 1.3조 매수에 2.72% 급등한 5,290.34·현대차 +15%, 환율 1,332.4원 1. 뉴욕증시 4거래일 연속 상승 — 10월 이후 최장 상승 행진
+
+</span></td>
+          <td class="c-date">2026.12.22</td>
+        </tr><tr data-item data-cat="지식·학술">
+          <td class="c-no">39</td>
+          <td class="c-cat">知識・学術</td>
+          <td><a href="/ja/posts/2026-12-21-earnings-expectations.html" lang="ja">[学術] 株価は業績ではなく期待の変化に反応する — 決算サプライズ（SUE）と成長率修正の価格効果</a><a class="orig" href="/posts/2026-12-21-earnings-expectations.html" lang="ko">韓国語原文</a><span hidden>[학술] 주가는 실적이 아니라 기대의 변화에 반응한다 — 어닝 서프라이즈(SUE)와 성장률 수정의 가격 효과 지난 금요일 마이크론은 사상 최대 분기 매출(636.1억 달러)을 발표하고도 주가가 6.2% 내렸습니다. 다음 분기 매출 가이던스 680억 달러는 중간값 기준 성장률이 6.9%로, 직전 분기의 17.3%보다 크게 낮았기 때문입니다(The Company Chronicle). 좋은 실...</span></td>
+          <td class="c-date">2026.12.21</td>
+        </tr><tr data-item data-cat="마켓데이터">
+          <td class="c-no">38</td>
+          <td class="c-cat">マーケットデータ</td>
+          <td><a href="/ja/posts/2026-12-21-market-data.html" lang="ja">[マーケットデータ] 12月21日 — KOSPI・米国株の週間成績・米国債利回り・商品・為替をひと目で</a><a class="orig" href="/posts/2026-12-21-market-data.html" lang="ko">韓国語原文</a><span hidden>[마켓데이터] 12월 21일 — 코스피·미 증시 주간 성적·국채금리·원자재·환율 한눈에 국내 증시 (12월 18일 종가)
+
+</span></td>
+          <td class="c-date">2026.12.21</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">37</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-21-hot-news.html" lang="ja">[ホットニュース] NY株は3日続伸、週間でナスダック+5.51%・S&P500+3.33% — マイクロンはガイダンス失望で−6.2%、KOSPIは外国人11日連続売り越しで小幅安の5,150.48、ウォンは1,338.1</a><a class="orig" href="/posts/2026-12-21-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] 뉴욕증시 사흘 연속 상승, 주간 나스닥 +5.51%·S&P 500 +3.33% — 마이크론은 가이던스 실망에 −6.2%, 코스피는 외국인 11일째 매도에 약보합 5,150.48, 환율 1,338.1원 1. 뉴욕증시 사흘 연속 상승 — 한 주 동안 나스닥 5.51% 올라
+
+</span></td>
+          <td class="c-date">2026.12.21</td>
+        </tr><tr data-item data-cat="마켓데이터">
+          <td class="c-no">36</td>
+          <td class="c-cat">マーケットデータ</td>
+          <td><a href="/ja/posts/2026-12-18-market-data.html" lang="ja">[マーケットデータ] 12月18日 — KOSPI・米国株・米国債利回り・商品・為替をひと目で</a><a class="orig" href="/posts/2026-12-18-market-data.html" lang="ko">韓国語原文</a><span hidden>[마켓데이터] 12월 18일 — 코스피·미 증시·국채금리·원자재·환율 한눈에 국내 증시 (12월 17일 종가)
+
+</span></td>
+          <td class="c-date">2026.12.18</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">35</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-18-hot-news.html" lang="ja">[ホットニュース] 半導体指数8.65%急騰でS&P500+3.19%・ナスダック+4.14% — エヌビディア+11.75%、失業保険申請18.1万件、2年債利回り10bp急上昇、KOSPIは2.26%高の5,153.66、ウォンは1,344.8</a><a class="orig" href="/posts/2026-12-18-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] 반도체지수 8.65% 폭등에 S&P 500 +3.19%·나스닥 +4.14% — 엔비디아 +11.75%, 실업수당 청구 18.1만 건, 2년물 금리 10bp 급등, 코스피는 2.26% 오른 5,153.66, 환율 1,344.8원 1. 뉴욕증시 급등 — 반도체가 하루 만에 8.65% 뛰어
+
+</span></td>
+          <td class="c-date">2026.12.18</td>
+        </tr><tr data-item data-cat="지식·학술">
+          <td class="c-no">34</td>
+          <td class="c-cat">知識・学術</td>
+          <td><a href="/ja/posts/2026-12-17-fx-dollar-return.html" lang="ja">[学術] 外国人はKOSPIをドルで見る — 株価と為替が連動するときのリターンとボラティリティの分解</a><a class="orig" href="/posts/2026-12-17-fx-dollar-return.html" lang="ko">韓国語原文</a><span hidden>[학술] 외국인은 코스피를 달러로 본다 — 주가와 환율이 함께 움직일 때의 수익률·변동성 분해 외국인 투자자는 코스피 9거래일 연속 순매도를 이어 가고 있고, 원/달러 환율은 1,350원까지 올랐습니다. 달러로 투자하는 외국인에게는 주가 하락과 원화 약세가 겹쳐서 손실로 잡힙니다. 그 구조를 수식으로 정리합니다.
+
+</span></td>
+          <td class="c-date">2026.12.17</td>
+        </tr><tr data-item data-cat="마켓데이터">
+          <td class="c-no">33</td>
+          <td class="c-cat">マーケットデータ</td>
+          <td><a href="/ja/posts/2026-12-17-market-data.html" lang="ja">[マーケットデータ] 12月17日 — KOSPI・米国株・米国債利回り・商品・為替・小売売上高をひと目で</a><a class="orig" href="/posts/2026-12-17-market-data.html" lang="ko">韓国語原文</a><span hidden>[마켓데이터] 12월 17일 — 코스피·미 증시·국채금리·원자재·환율·소매판매 한눈에 국내 증시 (12월 16일 종가)
+
+</span></td>
+          <td class="c-date">2026.12.17</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">32</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-17-hot-news.html" lang="ja">[ホットニュース] 半導体指数6%急反発でS&P500+1.17%・ナスダック+1.48% — マイクロン+7.9%、小売売上高は横ばいもコアは予想上回る、KOSPIは一時4,862から0.59%高の5,039.69、ウォンは1,350</a><a class="orig" href="/posts/2026-12-17-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] 반도체지수 6% 급반등에 S&P 500 +1.17%·나스닥 +1.48% — 마이크론 +7.9%, 소매판매 보합·근원 예상 상회, 코스피는 장중 4,862 찍고 0.59% 오른 5,039.69, 환율 1,350원 1. 뉴욕증시 반등 — 반도체가 6% 급등하며 지수를 끌어올려
+
+</span></td>
+          <td class="c-date">2026.12.17</td>
+        </tr><tr data-item data-cat="마켓데이터">
+          <td class="c-no">31</td>
+          <td class="c-cat">マーケットデータ</td>
+          <td><a href="/ja/posts/2026-12-16-market-data.html" lang="ja">[マーケットデータ] 12月16日 — KOSPI・米国株・米国債利回り・商品・為替・PPIをひと目で</a><a class="orig" href="/posts/2026-12-16-market-data.html" lang="ko">韓国語原文</a><span hidden>[마켓데이터] 12월 16일 — 코스피·미 증시·국채금리·원자재·환율·PPI 한눈에 국내 증시 (12월 15일 종가)
+
+</span></td>
+          <td class="c-date">2026.12.16</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">30</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-16-hot-news.html" lang="ja">[ホットニュース] コアPPI0.4%上昇でダウ−786ドル（−1.62%）、年初来マイナスに転落、エヌビディア52週安値 — KOSPIは外国人2.8兆ウォン売りで2.36%安の5,010.04、ウォンは1,344.4</a><a class="orig" href="/posts/2026-12-16-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] 근원 PPI 0.4% 상승에 다우 −786p(−1.62%)·연간 마이너스 전환, 엔비디아 52주 최저 — 코스피는 외국인 2.8조 매도에 2.36% 내린 5,010.04, 환율 1,344.4원 1. 뉴욕증시 하락 — 근원 생산자물가 예상 상회, 다우·나스닥 연간 하락 전환
+
+</span></td>
+          <td class="c-date">2026.12.16</td>
+        </tr><tr data-item data-cat="지식·학술">
+          <td class="c-no">29</td>
+          <td class="c-cat">知識・学術</td>
+          <td><a href="/ja/posts/2026-12-15-drawdown-recovery.html" lang="ja">[学術] 「調整」とドローダウンの数学 — 10.7%下落すると回復に12.0%の上昇が必要な理由</a><a class="orig" href="/posts/2026-12-15-drawdown-recovery.html" lang="ko">韓国語原文</a><span hidden>[학술] '조정'과 낙폭의 수학 — 10.7% 떨어지면 12.0% 올라야 회복하는 이유 12월 14일 S&amp;P 500은 사상 최고 종가보다 10.7% 낮아져 다시 ‘조정’ 국면에 들어섰습니다. 시장에서 흔히 고점 대비 10% 이상 하락을 조정(correction), 20% 이상 하락을 약세장(bear market)이라고 부릅니다. 이 구분의 바탕에 있는 낙폭(d...</span></td>
+          <td class="c-date">2026.12.15</td>
+        </tr><tr data-item data-cat="마켓데이터">
+          <td class="c-no">28</td>
+          <td class="c-cat">マーケットデータ</td>
+          <td><a href="/ja/posts/2026-12-15-market-data.html" lang="ja">[マーケットデータ] 12月15日 — KOSPI・米国株・米国債利回り・商品・為替をひと目で</a><a class="orig" href="/posts/2026-12-15-market-data.html" lang="ko">韓国語原文</a><span hidden>[마켓데이터] 12월 15일 — 코스피·미 증시·국채금리·원자재·환율 한눈에 국내 증시 (12월 14일 종가)
+
+</span></td>
+          <td class="c-date">2026.12.15</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">27</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-15-hot-news.html" lang="ja">[ホットニュース] S&P500が1.15%安で再び「調整」局面、高値比−10.7% — JPモルガン−2.9%・半導体指数−3.1%、KOSPIは機関の買いで1.32%反発の5,131.24</a><a class="orig" href="/posts/2026-12-15-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] S&P 500 −1.15%로 다시 '조정' 국면, 고점 대비 −10.7% — JP모건 −2.9%·반도체지수 −3.1%, 코스피는 기관 매수에 1.32% 반등한 5,131.24 1. 뉴욕증시 하락 — 장 초반 반등이 꺾이며 S&amp;P 500 다시 조정 국면
+
+</span></td>
+          <td class="c-date">2026.12.15</td>
+        </tr><tr data-item data-cat="마켓데이터">
+          <td class="c-no">26</td>
+          <td class="c-cat">マーケットデータ</td>
+          <td><a href="/ja/posts/2026-12-14-market-data.html" lang="ja">[マーケットデータ] 12月14日 — KOSPI・米国株・米国債利回り・商品・為替をひと目で</a><a class="orig" href="/posts/2026-12-14-market-data.html" lang="ko">韓国語原文</a><span hidden>[마켓데이터] 12월 14일 — 코스피·미 증시·국채금리·원자재·환율 한눈에 국내 증시 (12월 11일 종가)
+
+</span></td>
+          <td class="c-date">2026.12.14</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">25</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-14-hot-news.html" lang="ja">[ホットニュース] KOSPIが5.36%急落し5,064.32 — 外国人2兆6,918億ウォン売り越し、NYはブロードコム8.7%反発の中まちまち、週間で3%前後下落</a><a class="orig" href="/posts/2026-12-14-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] 코스피 5.36% 급락해 5,064.32 — 외국인 2조 6,918억 순매도, 뉴욕은 브로드컴 8.7% 반등 속 혼조로 주간 3%대 하락 1. 코스피 5.36% 급락 — 반도체 대형주에 외국인 매도 집중
+
+</span></td>
+          <td class="c-date">2026.12.14</td>
+        </tr><tr data-item data-cat="지식·학술">
+          <td class="c-no">24</td>
+          <td class="c-cat">知識・学術</td>
+          <td><a href="/ja/posts/2026-12-11-vix-implied-move.html" lang="ja">[学術] VIX26は何を意味するか — インプライド・ボラティリティで読む1日・1カ月の想定変動幅</a><a class="orig" href="/posts/2026-12-11-vix-implied-move.html" lang="ko">韓国語原文</a><span hidden>[학술] VIX 26은 무슨 뜻인가 — 내재변동성으로 읽는 하루·한 달 예상 변동폭 12월 10일 S&amp;P 500이 2.91% 떨어지는 동안 변동성지수(VIX)는 20.73에서 26.23으로 26.5% 뛰었습니다. VIX가 무엇을 재는지, 그리고 이 숫자를 “앞으로 얼마나 움직일 수 있나”로 바꾸는 방법을 정리합니다.
+
+</span></td>
+          <td class="c-date">2026.12.11</td>
+        </tr><tr data-item data-cat="마켓데이터">
+          <td class="c-no">23</td>
+          <td class="c-cat">マーケットデータ</td>
+          <td><a href="/ja/posts/2026-12-11-market-data.html" lang="ja">[マーケットデータ] 12月11日 — KOSPI・米国株・米国債利回り・商品・為替をひと目で</a><a class="orig" href="/posts/2026-12-11-market-data.html" lang="ko">韓国語原文</a><span hidden>[마켓데이터] 12월 11일 — 코스피·미 증시·국채금리·원자재·환율 한눈에 국내 증시 (12월 10일 종가)
+
+</span></td>
+          <td class="c-date">2026.12.11</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">22</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-11-hot-news.html" lang="ja">[ホットニュース] NY急落 — ダウ−1,587ドル（−3.13%）・S&P500−2.91%、11月CPI3.7%とAI投資資金への懸念、KOSPIは1.71%高の5,351.09</a><a class="orig" href="/posts/2026-12-11-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] 뉴욕 급락 — 다우 −1,587p(−3.13%)·S&P 500 −2.91%, 11월 CPI 3.7%·AI 투자 자금 우려, 코스피는 1.71% 오른 5,351.09 1. 뉴욕증시 급락 — 다우 하루 1,587포인트 하락
+
+</span></td>
+          <td class="c-date">2026.12.11</td>
+        </tr><tr data-item data-cat="마켓데이터">
+          <td class="c-no">21</td>
+          <td class="c-cat">マーケットデータ</td>
+          <td><a href="/ja/posts/2026-12-10-market-data.html" lang="ja">[マーケットデータ] 12月10日 — FOMC後のKOSPI・米国株・米国債利回り・商品・為替をひと目で</a><a class="orig" href="/posts/2026-12-10-market-data.html" lang="ko">韓国語原文</a><span hidden>[마켓데이터] 12월 10일 — FOMC 이후 코스피·미 증시·국채금리·원자재·환율 한눈에 국내 증시 (12월 9일 종가)
+
+</span></td>
+          <td class="c-date">2026.12.10</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">20</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-10-hot-news.html" lang="ja">[ホットニュース] FRBが0.25%ポイント利上げで4.00〜4.25%、来年2回の追加利上げを示唆、NYは横ばい・マイクロン+11%、KOSPIは1.27%安の5,260.88</a><a class="orig" href="/posts/2026-12-10-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] 연준 0.25%p 인상해 4.00~4.25%·내년 2회 추가 인상 시사, 뉴욕 보합 마감·마이크론 +11%, 코스피 1.27% 내린 5,260.88 1. 연준, 기준금리 4.00~4.25%로 인상
+
+</span></td>
+          <td class="c-date">2026.12.10</td>
+        </tr><tr data-item data-cat="지식·학술">
+          <td class="c-no">19</td>
+          <td class="c-cat">知識・学術</td>
+          <td><a href="/ja/posts/2026-12-09-rate-hike-duration.html" lang="ja">[学術] 0.25%ポイントの利上げは債券と株式の価格をどれだけ動かすか — デュレーション・コンベクシティとゴードン成長モデル</a><a class="orig" href="/posts/2026-12-09-rate-hike-duration.html" lang="ko">韓国語原文</a><span hidden>[학술] 금리 0.25%p 인상은 채권과 주식 가격을 얼마나 바꾸나 — 듀레이션·볼록성과 고든 성장모형 오늘 밤 FOMC는 정책금리를 0.25%p 올릴 것으로 예상됩니다. 금리가 오르면 채권과 주식 가격이 왜, 얼마나 움직이는지 듀레이션과 고든 성장모형으로 정리합니다.
+
+</span></td>
+          <td class="c-date">2026.12.09</td>
+        </tr><tr data-item data-cat="마켓데이터">
+          <td class="c-no">18</td>
+          <td class="c-cat">マーケットデータ</td>
+          <td><a href="/ja/posts/2026-12-09-market-data.html" lang="ja">[マーケットデータ] 12月9日 — KOSPI・米国株・米国債利回り・商品・為替をひと目で</a><a class="orig" href="/posts/2026-12-09-market-data.html" lang="ko">韓国語原文</a><span hidden>[마켓데이터] 12월 9일 — 코스피·미 증시·국채금리·원자재·환율 한눈에 국내 증시 (12월 8일 종가)
+
+</span></td>
+          <td class="c-date">2026.12.09</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">17</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-09-hot-news.html" lang="ja">[ホットニュース] KOSPIは機関の買いで2%反発し5,328.41、NYはFOMCを前にソフトウェア株高で3指数そろって上昇</a><a class="orig" href="/posts/2026-12-09-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] 코스피 2% 반등해 5,328.41·기관 매수, 뉴욕은 FOMC 앞두고 소프트웨어주 강세에 3대 지수 상승 1. 코스피 2% 반등, 고가로 마감
+
+</span></td>
+          <td class="c-date">2026.12.09</td>
+        </tr><tr data-item data-cat="마켓데이터">
+          <td class="c-no">16</td>
+          <td class="c-cat">マーケットデータ</td>
+          <td><a href="/ja/posts/2026-12-08-market-data.html" lang="ja">[マーケットデータ] 12月8日 — KOSPI・米国株・米国債利回り・商品・為替をひと目で</a><a class="orig" href="/posts/2026-12-08-market-data.html" lang="ko">韓国語原文</a><span hidden>[마켓데이터] 12월 8일 — 코스피·미 증시·국채금리·원자재·환율 한눈에 국내 증시 (12월 7일 종가)
+
+</span></td>
+          <td class="c-date">2026.12.08</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">15</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-08-hot-news.html" lang="ja">[ホットニュース] KOSPIは1.9%高で始まるも反落し5,223.94、NYはエヌビディア−5.7%・テスラ−10.4%でナスダック−1.49%</a><a class="orig" href="/posts/2026-12-08-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] 코스피 1.9% 상승 출발 뒤 반락해 5,223.94, 뉴욕은 엔비디아 −5.7%·테슬라 −10.4%에 나스닥 −1.49% 1. 코스피, 장 초반 반등분 반납하고 0.34% 하락
+
+</span></td>
+          <td class="c-date">2026.12.08</td>
+        </tr><tr data-item data-cat="지식·학술">
+          <td class="c-no">14</td>
+          <td class="c-cat">知識・学術</td>
+          <td><a href="/ja/posts/2026-12-07-var-expected-shortfall.html" lang="ja">[学術] 1日5%の急落はどれほど珍しいか — VaRと期待ショートフォール（ES）、そして厚い裾</a><a class="orig" href="/posts/2026-12-07-var-expected-shortfall.html" lang="ko">韓国語原文</a><span hidden>[학술] 하루 5% 급락은 얼마나 드문가 — VaR와 기대손실(ES), 그리고 두꺼운 꼬리 12월 4일 코스피는 하루에 5.01% 떨어졌습니다. 이런 하락이 얼마나 드문 일인지, 그리고 위험을 어떻게 숫자로 관리하는지 VaR(Value at Risk)와 기대손실(ES, Expected Shortfall)로 정리합니다.
+
+</span></td>
+          <td class="c-date">2026.12.07</td>
+        </tr><tr data-item data-cat="마켓데이터">
+          <td class="c-no">13</td>
+          <td class="c-cat">マーケットデータ</td>
+          <td><a href="/ja/posts/2026-12-07-market-data.html" lang="ja">[マーケットデータ] 12月7日 — KOSPI・米国株・米国債利回り・商品・為替をひと目で</a><a class="orig" href="/posts/2026-12-07-market-data.html" lang="ko">韓国語原文</a><span hidden>[마켓데이터] 12월 7일 — 코스피·미 증시·국채금리·원자재·환율 한눈에 국내 증시 (12월 4일 종가)
+
+</span></td>
+          <td class="c-date">2026.12.07</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">12</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-07-hot-news.html" lang="ja">[ホットニュース] KOSPIが5%急落の5,241で売りサイドカー発動、NYはAI株投げ売りでナスダック−2.37%、米11月雇用は6千人減</a><a class="orig" href="/posts/2026-12-07-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] 코스피 5% 급락 5,241·매도 사이드카, 뉴욕은 AI주 투매에 나스닥 −2.37%, 미 11월 고용 6천 명 감소 1. 코스피 7거래일 만에 하락 전환, 하루 5% 급락
+
+</span></td>
+          <td class="c-date">2026.12.07</td>
+        </tr><tr data-item data-cat="마켓데이터">
+          <td class="c-no">11</td>
+          <td class="c-cat">マーケットデータ</td>
+          <td><a href="/ja/posts/2026-12-04-market-data.html" lang="ja">[マーケットデータ] 12月4日 — 米国株・金利・商品・為替をひと目で</a><a class="orig" href="/posts/2026-12-04-market-data.html" lang="ko">韓国語原文</a><span hidden>[마켓데이터] 12월 4일 — 미 증시·금리·원자재·환율 한눈에 국내 증시 (12월 3일 종가)
+
+</span></td>
+          <td class="c-date">2026.12.04</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">10</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-04-hot-news.html" lang="ja">[ホットニュース] KOSPIが3.17%急騰の5,518で引け、ダウの連騰止まりサイバーセキュリティ株が急伸、ビットコイン9%急落</a><a class="orig" href="/posts/2026-12-04-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] 코스피 3.17% 급등 5,518 마감, 다우 연속 상승 멈춤·사이버보안주 급등, 비트코인 9% 급락 1. 코스피 6거래일 연속 상승, 5,500선 탈환
+
+</span></td>
+          <td class="c-date">2026.12.04</td>
+        </tr><tr data-item data-cat="지식·학술">
+          <td class="c-no">9</td>
+          <td class="c-cat">知識・学術</td>
+          <td><a href="/ja/posts/2026-12-03-equity-risk-premium.html" lang="ja">[学術] 金利5%時代の株式リスクプレミアム — ゴードンモデルとイールドギャップ</a><a class="orig" href="/posts/2026-12-03-equity-risk-premium.html" lang="ko">韓国語原文</a><span hidden>[학술] 금리 5% 시대의 주식 위험 프리미엄 — 고든 모형과 일드 갭 미 10년물 금리가 5%를 넘어서면서 “주식이 채권보다 여전히 매력적인가”라는 질문이 다시 나오고 있습니다. 이를 정량적으로 따져 보는 대표적인 도구가 주식 위험 프리미엄(ERP)입니다.
+
+</span></td>
+          <td class="c-date">2026.12.03</td>
+        </tr><tr data-item data-cat="마켓데이터">
+          <td class="c-no">8</td>
+          <td class="c-cat">マーケットデータ</td>
+          <td><a href="/ja/posts/2026-12-03-market-data.html" lang="ja">[マーケットデータ] 12月3日 — 米国株・金利・商品・為替をひと目で</a><a class="orig" href="/posts/2026-12-03-market-data.html" lang="ko">韓国語原文</a><span hidden>[마켓데이터] 12월 3일 — 미 증시·금리·원자재·환율 한눈에 미국 증시 (12월 2일 종가)
+
+</span></td>
+          <td class="c-date">2026.12.03</td>
+        </tr><tr data-item data-cat="핫뉴스">
+          <td class="c-no">7</td>
+          <td class="c-cat">ホットニュース</td>
+          <td><a href="/ja/posts/2026-12-03-hot-news.html" lang="ja">[ホットニュース] ダウ7営業日続伸・ナスダック下落、ジェンスン・フアン氏の上院公聴会、バフェット氏死去</a><a class="orig" href="/posts/2026-12-03-hot-news.html" lang="ko">韓国語原文</a><span hidden>[핫뉴스] 다우 7거래일 연속 상승·나스닥 하락, 젠슨 황 상원 청문회, 버핏 별세 1. 뉴욕증시 혼조 — 다우는 7일째 상승, 기술주는 약세
+
+</span></td>
+          <td class="c-date">2026.12.03</td>
+        </tr><tr data-item data-cat="공지사항">
+          <td class="c-no">6</td>
+          <td class="c-cat">お知らせ</td>
+          <td><a href="/ja/posts/2026-12-03-homepage-open.html" lang="ja">グローバルAIQUANTUM金融研究センターのホームページを開設しました</a><a class="orig" href="/posts/2026-12-03-homepage-open.html" lang="ko">韓国語原文</a><span hidden>글로벌 AIQUANTUM 금융연구센터 홈페이지를 개설했습니다 글로벌 AIQUANTUM 금융연구센터 공식 홈페이지를 개설했습니다.
+
+</span></td>
+          <td class="c-date">2026.12.03</td>
+        </tr><tr data-item data-cat="마켓데이터">
+          <td class="c-no">5</td>
+          <td class="c-cat">マーケットデータ</td>
+          <td><a href="/ja/posts/2026-12-02-kospi-five-day-rally.html" lang="ja">KOSPIが5営業日続伸、5,348.86で引け — 外国人が4日間で6兆ウォンの買い越し</a><a class="orig" href="/posts/2026-12-02-kospi-five-day-rally.html" lang="ko">韓国語原文</a><span hidden>코스피 5거래일 연속 상승, 5,348.86 마감 — 외국인 4일간 6조 원 순매수 지수와 환율
+
+</span></td>
+          <td class="c-date">2026.12.02</td>
+        </tr><tr data-item data-cat="거시변수">
+          <td class="c-no">4</td>
+          <td class="c-cat">マクロ指標</td>
+          <td><a href="/ja/posts/2026-12-02-us-10y-tops-5pct.html" lang="ja">米10年債利回りが5.06%と再び5%超え — 10月の求人件数は2年5カ月ぶりの高水準</a><a class="orig" href="/posts/2026-12-02-us-10y-tops-5pct.html" lang="ko">韓国語原文</a><span hidden>미 10년물 금리 5.06%로 5% 재돌파 — 10월 구인건수 2년 5개월 만에 최고 간밤(미국 12월 1일) 미국 국채금리가 만기 전 구간에서 7~11bp 일제히 올랐습니다. 강한 고용·제조업 지표가 연준의 추가 인상 기대를 키웠습니다.
+
+</span></td>
+          <td class="c-date">2026.12.02</td>
+        </tr><tr data-item data-cat="마켓데이터">
+          <td class="c-no">3</td>
+          <td class="c-cat">マーケットデータ</td>
+          <td><a href="/ja/posts/2026-12-01-kospi-december-first-day.html" lang="ja">KOSPI、12月最初の取引日に1.21%上昇の5,284.58で引け</a><a class="orig" href="/posts/2026-12-01-kospi-december-first-day.html" lang="ko">韓国語原文</a><span hidden>코스피, 12월 첫 거래일 1.21% 상승한 5,284.58 마감 오늘의 국내 증시
+
+</span></td>
+          <td class="c-date">2026.12.01</td>
+        </tr><tr data-item data-cat="지식·학술">
+          <td class="c-no">2</td>
+          <td class="c-cat">知識・学術</td>
+          <td><a href="/ja/posts/2026-12-01-yield-curve-basics.html" lang="ja">[知識] 利回り曲線で景気と金融政策を読む — 2年・10年スプレッド</a><a class="orig" href="/posts/2026-12-01-yield-curve-basics.html" lang="ko">韓国語原文</a><span hidden>[지식] 수익률곡선으로 경기와 통화정책 읽기 — 2년·10년 스프레드 국채 수익률곡선은 만기별 금리를 이은 선입니다. 곡선의 수준·기울기·곡률은 각각 시장이 보는 평균 금리 수준, 경기와 통화정책 전망, 중기 구간의 위험 프리미엄을 담고 있습니다.
+
+</span></td>
+          <td class="c-date">2026.12.01</td>
+        </tr><tr data-item data-cat="거시변수">
+          <td class="c-no">1</td>
+          <td class="c-cat">マクロ指標</td>
+          <td><a href="/ja/posts/2026-11-30-weekly-rates-kospi-rebound.html" lang="ja">11月最終週のまとめ — KOSPIが5,221まで回復、米国債利回りは4.9%台で横ばい</a><a class="orig" href="/posts/2026-11-30-weekly-rates-kospi-rebound.html" lang="ko">韓国語原文</a><span hidden>11월 마지막 주 정리 — 코스피 5,221 회복, 미 국채금리 4.9%대 횡보 11월 마지막 주는 코스피가 급락 이후 빠르게 반등하고, 미국 국채금리는 4.9%대에서 다음 방향을 기다린 한 주였습니다.
+
+</span></td>
+          <td class="c-date">2026.11.30</td>
+        </tr><tr class="empty-row" hidden><td colspan="4" class="empty">条件に合う記事はありません。</td></tr>
+      </tbody>
+    </table>
+    <nav class="pager" aria-label="ページ"></nav>
+  </div>
+</section>
+
+
+</main>
+<nav class="pager2" aria-label="メインメニュー">
+  <a href="/ja/practice.html" rel="prev"><img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async"><span>前のページ</span><strong>ベストプラクティス</strong></a>
+  <a href="/ja/library.html" rel="next"><img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async"><span>次のページ</span><strong>資料室</strong></a>
+</nav>
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+<script type="module" src="/assets/js/intro.js?v=1798735477"></script>
+
+</body>
+</html>

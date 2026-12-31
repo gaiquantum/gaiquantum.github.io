@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>グローバル・ベストプラクティス事例分析 ⑤ 市場リスク — バーゼルFRTB内部モデル：ES 97.5%の算出、VaRバックテストと信号機、そして資本乗数 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="グローバル・ベストプラクティス事例分析 ⑤ 市場リスク — バーゼルFRTB内部モデル：ES 97.5%の算出、VaRバックテストと信号機、そして資本乗数 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2026-12-31-bp-05-market-risk-frtb">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2026-12-31-bp-05-market-risk-frtb.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-bp-05-market-risk-frtb.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-31-bp-05-market-risk-frtb.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2026-12-31-bp-05-market-risk-frtb.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html" aria-current="page">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="グローバル・ベストプラクティス事例分析 ⑤ 市場リスク — バーゼルFRTB内部モデル：ES 97.5%の算出、VaRバックテストと信号機、そして資本乗数">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">グローバル・ベストプラクティス事例分析 ⑤ 市場リスク — バーゼルFRTB内部モデル：ES 97.5%の算出、VaRバックテストと信号機、そして資本乗数</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html">週間レポート</a><a data-i="7" href="/ja/practice.html" aria-current="page">ベストプラクティス</a><a data-i="5" href="/ja/board.html">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"グローバル・ベストプラクティス事例分析 ⑤ 市場リスク — バーゼルFRTB内部モデル：ES 97.5%の算出、VaRバックテストと信号機、そして資本乗数","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"グローバル・ベストプラクティス事例分析 ⑤ 市場リスク — バーゼルFRTB内部モデル：ES 97.5%の算出、VaRバックテストと信号機、そして資本乗数","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"グローバル・ベストプラクティス事例分析 ⑤ 市場リスク — バーゼルFRTB内部モデル：ES 97.5%の算出、VaRバックテストと信号機、そして資本乗数","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"グローバル・ベストプラクティス事例分析 ⑤ 市場リスク — バーゼルFRTB内部モデル：ES 97.5%の算出、VaRバックテストと信号機、そして資本乗数","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/practice.html">← ベストプラクティス 一覧</a>
+    <span>2026.12.31</span>
+    <span>リサーチセンター（GAFRC 市場リスクチーム）</span>
+    <span class="badge">事例分析</span>
+    <a class="orig" href="/posts/2026-12-31-bp-05-market-risk-frtb.html" lang="ko">韓国語原文</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC グローバル・ベストプラクティス</span><span class="rn__type">グローバル・ベストプラクティス事例分析 (Global Best Practice Case Analysis)</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>執筆: リサーチセンター（GAFRC 市場リスクチーム）</span><span>文書番号: GAFRC-BP-2026-12-05</span><span>版 1.0 (2026-12-31)</span></div><p class="rn__call">2026年の250日間、最も単純な2モデル（HS、正規EWMA）は99% VaR超過が5〜6回でイエローゾーンに入り、資本乗数が1.70〜1.76に上がり、ES検定（Z2）でも裾損失を過小評価した。FHSは超過3回でグリーンだが、VaR自体が大きいため直近の窓での資本はむしろ最大（2,370万ドル）。しかしFRTBが求めるストレス期間ESを使うと乗数の差がそのまま資本の差となり、FHSが最も少ない資本（3,270万ドル）で済む。</p><div class="rn__stats"><div class="tn-b"><b>5·6·3</b><span>99% VaR超過（HS・正規・FHS）</span></div><div class="tn-h"><b>$21.8m</b><span>ストレスES 10日（2020年コロナ窓）</span></div><div class="tn-n"><b>37.1→32.7</b><span>FRTB資本 HS→FHS</span></div><div class="tn-g"><b>2×10⁻¹³</b><span>Excel−Pythonの最大差</span></div></div><div class="rn__kp">
+      <h2>要点</h2>
+      <ul><li><strong>課題：</strong> 銀行のトレーディングデスク（S&amp;P 500 6,000万＋NASDAQ-100 4,000万ドル）の内部モデルを監督基準で検証する。1日VaR 99%・ES 97.5%を毎日算出し、直近250日のバックテストで信号機ゾーンと資本乗数を決め、MAR33内部モデル資本を計算する。</li><li><strong>解法：</strong> 3モデル（250日ヒストリカル・シミュレーション、λ=0.94のEWMA正規、EWMAで標準化した500日FHS）を同じ損益に適用し、超過回数（MAR32信号機）、無条件カバレッジ（Kupiec）、超過の独立性（Christoffersen）、ESの大きさ（Acerbi-Szekely Z2）を検定する。10日ESは大型株の流動性ホライズン10日に合わせ√10倍し、ストレス窓はデータ期間中HS ESが最大の250日（2020年6月11日まで。FRTBは2007年からの探索を求めるため下限値）。</li><li><strong>結果：</strong> 超過 HS 5（イエロー、m_c 1.70）、正規 6（イエロー、1.76）、FHS 3（グリーン、1.50）。Kupiecは5%でいずれも棄却されず（正規 p=0.059）、Christoffersenはクラスターなし、Z2はHS −0.76・正規 −1.02で5%臨界値（−0.70）を下回りES過小、FHS −0.22は合格。資本：直近の窓のIMCC 1,484万・1,865万・2,365万ドル、ストレス窓 3,711万・3,843万・3,275万ドル。</li><li><strong>示唆：</strong> 超過が少ないモデルが常に良いモデルとは限らない。直近の窓ではFHSが最も高くつくが、規制資本はストレス期間ES × 乗数なので、バックテストの成績がそのまま資本コストになる。HSは2022年のようにボラティリティが長く高止まりする年に超過12回（レッド）を出す。</li></ul>
+    </div></header><div class="prose">
+  <p><strong>一行要約。</strong> バーゼルFRTBでは、市場リスク内部モデルの資本は「ストレス期間ES × バックテストで決まる乗数」です。本事例は同じデスクに3つのVaR・ESモデルを適用し、監督当局が使う検定で成績をつけ、その成績がどう資本に変わるかを数字で示します。</p>
+
+<div class="callout"><b>事例概要</b>対象モデル：ヒストリカル・シミュレーション（HS）、EWMA正規（RiskMetrics 1996）、フィルタード・ヒストリカル・シミュレーション（FHS、Barone-Adesiほか1999） ・ 規制基準：バーゼル枠組みMAR32（バックテスト・損益帰属）、MAR33（ES・資本算式）、モデルリスク管理SR 11-7 ・ データ：FRED SP500・NASDAQ100日次終値（2017-01-03〜2026-12-30、収益率2,511日） ・ 成果物：Python <code>marketrisk.py</code>、セル数式入りExcel</div>
+
+<h2 id="1-実務課題">1. 実務課題</h2>
+
+<p>銀行の米国株式トレーディングデスクを想定します。保有ポジションはS&amp;P 500 6,000万ドル、NASDAQ-100 4,000万ドル（指数先物・ETFで複製）で、年末まで固定します。市場リスク部門の課題は三つです。</p>
+
+<ol>
+  <li><strong>日次リスク計測：</strong> 1日VaR 99%（バックテスト用）とES 97.5%（資本用）を算出する。</li>
+  <li><strong>バックテストと信号機：</strong> 直近250営業日で実際の損益がVaRを超えた日（超過）を数え、グリーン・イエロー・レッドのゾーンと資本乗数を決める（MAR32）。</li>
+  <li><strong>内部モデル資本：</strong> 流動性ホライズンとストレス期間を反映したESでMAR33資本を計算し、モデル選択が資本に与える影響を取締役会に報告する。</li>
+</ol>
+
+<h2 id="2-理論的背景">2. 理論的背景</h2>
+
+<h3 id="21-varとes">2.1 VaRとES</h3>
+
+<p>損益 \(X\) の分布で、信頼水準αのVaRとESは</p>
+
+\[\text{VaR}_\alpha=-q_{1-\alpha}(X),\qquad \text{ES}_\alpha=-E\left[X\mid X\le -\text{VaR}_\alpha\right]\]
+
+<p>です。ESはVaRより悪い日の平均損失で、裾の「深さ」を見ます。バーゼル委員会はFRTBで資本の尺度をVaR 99%からES 97.5%に変更しました。正規分布では両者はほぼ同じです。</p>
+
+\[\text{VaR}_{99\%}=2.326\,\sigma,\qquad \text{ES}_{97.5\%}=\frac{\varphi(1.960)}{0.025}\,\sigma=2.338\,\sigma\]
+
+<p>裾が厚いとESはVaRより大きくなるため、同じ「正規相当」水準で裾リスクをより反映します。</p>
+
+<h3 id="22-3つのモデル">2.2 3つのモデル</h3>
+
+<p><strong>① ヒストリカル・シミュレーション（HS）：</strong> 直近250日の損益をそのままシナリオとして使います。VaR 99%は3番目に悪い損益、ES 97.5%は最悪7個（250 × 2.5% = 6.25を切り上げ）の平均です。</p>
+
+<p><strong>② EWMA正規：</strong> 共分散を指数加重で更新し、正規分布を仮定します（RiskMetrics 1996）。</p>
+
+\[\Sigma_{t}=\lambda\,\Sigma_{t-1}+(1-\lambda)\,r_{t-1}r_{t-1}^{\top},\quad \lambda=0.94,\qquad \sigma_{P,t}=\sqrt{w^{\top}\Sigma_t w}\]
+
+<p><strong>③ フィルタードHS（FHS）：</strong> 過去500日の損益をその日のEWMAボラティリティで割った標準化残差 \(z_s=X_s/\sigma_{P,s}\) の分位点に本日のボラティリティを掛けます。裾の形は経験分布から、水準は現在のボラティリティから取ります。</p>
+
+\[\text{VaR}^{FHS}_{t}=-q_{0.01}(z)\,\sigma_{P,t},\qquad \text{ES}^{FHS}_{t}=-\overline{z}_{(1..13)}\,\sigma_{P,t}\]
+
+<h3 id="23-バックテスト検定">2.3 バックテスト検定</h3>
+
+<p><strong>信号機（MAR32 表1）：</strong> 250日中の99% VaR超過が0〜4回ならグリーン、5〜9回イエロー、10回以上レッドです。乗数 \(m_c\) は基本1.5にバックテスト加算が付き（MAR33.42）、0〜4回1.50、5回1.70、6回1.76、7回1.83、8回1.88、9回1.92、10回以上2.00です。モデルが正しいとき（超過確率1%）、5回以上となる確率は10.8%、10回以上は0.025%です。</p>
+
+<p><strong>Kupiec（1995）カバレッジ検定：</strong> 超過x回、期間T日、目標確率pで</p>
+
+\[LR_{POF}=-2\ln\frac{(1-p)^{T-x}p^{x}}{(1-\hat p)^{T-x}\hat p^{x}},\quad \hat p=\frac{x}{T},\qquad LR_{POF}\sim\chi^2_1\ (5\%\ \text{臨界値 }3.84)\]
+
+<p><strong>Christoffersen（1998）独立性検定：</strong> 超過が連続して現れるか（クラスター）を2状態マルコフ連鎖で検定します。\(n_{ij}\) は状態iの翌日に状態jとなった回数です。</p>
+
+\[LR_{ind}=-2\ln\frac{(1-\hat\pi)^{n_{00}+n_{10}}\hat\pi^{\,n_{01}+n_{11}}}{(1-\hat\pi_{01})^{n_{00}}\hat\pi_{01}^{\,n_{01}}(1-\hat\pi_{11})^{n_{10}}\hat\pi_{11}^{\,n_{11}}}\sim\chi^2_1\]
+
+<p><strong>Acerbi-Szekely（2014）Z2検定：</strong> ESの大きさが正しいかを見ます。\(I_t\) は97.5% VaR超過の指示変数です。</p>
+
+\[Z_2=\sum_{t=1}^{T}\frac{X_t I_t}{T\,(1-\alpha)\,\text{ES}_t}+1\]
+
+<p>モデルが正しければ期待値は0で、大きく負になるとESが裾損失を過小評価していることを意味します。</p>
+
+<h3 id="24-frtb内部モデル資本mar33">2.4 FRTB内部モデル資本（MAR33）</h3>
+
+<p>FRTBのESは流動性ホライズン（LH）を反映します。大型株指数のLHは10日なので、1日ESを \(\sqrt{10}\) 倍します。またESは<strong>少なくとも2007年まで遡る観測期間で最もストレスの大きい12か月</strong>で較正します（MAR33.7）。縮小リスクファクター集合は全体ESの変動の75%以上を説明しなければならず、拡大比率は1以上に制限されます。</p>
+
+\[ES=ES_{R,S}\times\frac{ES_{F,C}}{ES_{R,C}},\qquad IMCC_t=\max\left(ES_{t-1},\;m_c\cdot\frac{1}{60}\sum_{i=1}^{60}ES_{t-i}\right)\]
+
+<p>このデスクはリスクファクターが株式2つだけなので、縮小集合＝全体集合で比率は1です。両指数ともモデル化可能なリスクファクターなので、モデル化不能リスクファクター資本（SES）は0です。</p>
+
+<h2 id="3-データと実証設計">3. データと実証設計</h2>
+
+<ul>
+  <li><strong>データ：</strong> FRED SP500、NASDAQ100の日次終値。両指数がそろう日のみ使用（2017-01-03〜2026-12-30、収益率2,511日）。損益 = 6,000万 × S&amp;P収益率 + 4,000万 × NASDAQ収益率（単純収益率）。</li>
+  <li><strong>予測時点：</strong> すべてのVaR・ESは前日までの情報で計算し、当日の損益と比較します（事前予測）。</li>
+  <li><strong>バックテスト期間：</strong> 2026-01-02〜2026-12-30（250営業日）。長期点検として2019〜2026年の年別超過も数えます。</li>
+  <li><strong>ストレス窓：</strong> 2017〜2026年のすべての250日窓のうちHS ESが最大の窓（2020年6月11日に終わる窓、コロナショックを含む）。FREDのS&amp;P 500日次データは直近10年分しか提供されず2008年の金融危機を含まないため、実際のFRTBストレスESはこれより大きい可能性があります（実務ではライセンスデータで2007年から探索）。</li>
+</ul>
+
+<h2 id="4-解析的解法--2026年12月30日の1日">4. 解析的解法 — 2026年12月30日の1日</h2>
+
+<h3 id="ステップ1ewmaボラティリティと相関">ステップ1：EWMAボラティリティと相関</h3>
+
+<p>12月30日朝のEWMA推定値は、S&amp;P 500の日次ボラティリティ1.392%、NASDAQ-100 1.984%、相関0.961です。</p>
+
+\[\sigma_P^2=(60\times0.01392)^2+(40\times0.01984)^2+2\times0.961\times0.8352\times0.7934\]
+
+\[\phantom{\sigma_P^2}=0.6976+0.6296+1.2737=2.601\]
+
+\[\sigma_P=\$1.613\text{百万}\]
+
+<h3 id="ステップ2正規varとes">ステップ2：正規VaRとES</h3>
+
+\[\text{VaR}_{99\%}=2.326\times1.613=\$3.75\text{百万},\qquad \text{ES}_{97.5\%}=2.338\times1.613=\$3.77\text{百万}\]
+
+<h3 id="ステップ310日esと資本">ステップ3：10日ESと資本</h3>
+
+\[ES_{10d}=3.77\times\sqrt{10}=\$11.92\text{百万}\]
+
+<p>直近60日平均の1日ESは335万ドル、10日では1,060万ドルです。正規モデルは超過6回で乗数1.76なので</p>
+
+\[IMCC=\max(11.92,\;1.76\times10.60)=\$18.65\text{百万}\]
+
+<h3 id="ステップ4kupiec検定の手計算hs超過5回">ステップ4：Kupiec検定の手計算（HS、超過5回）</h3>
+
+\[LR=-2\left[245\ln\frac{0.99}{0.98}+5\ln\frac{0.01}{0.02}\right]=-2\,[2.487-3.466]=1.957&lt;3.84\]
+
+<p>p値0.162で、5回は1%モデルでも10.8%の確率で起こる結果なので統計的には棄却されません。しかし<strong>信号機は検定より厳しく</strong>、5回から乗数を引き上げます。監督当局は第1種の誤り（良いモデルを罰する）をある程度受け入れ、第2種の誤り（悪いモデルを通す）を減らす方を選んだのです。</p>
+
+<h2 id="5-実証結果">5. 実証結果</h2>
+
+<figure class="exhibit"><figcaption>図表1：2026年の損益と3モデルの−VaR 99% — 11月の急落でHSの反応が最も遅かった</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-market-backtest.svg" alt="2026年の日次損益の棒とHS、正規EWMA、FHSの−VaR99の線、HS超過の表示" /><p class="exhibit__src">出所：FRED、GAFRC計算。赤い点 = HS超過。最大損失は2026-11-05の−516万ドル。</p></figure>
+
+<p class="tcap">表1：2026年250日バックテスト結果</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>項目</th>
+      <th>HS</th>
+      <th>正規EWMA</th>
+      <th>FHS</th>
+      <th>基準</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>99% VaR超過（期待2.5）</td>
+      <td>5</td>
+      <td>6</td>
+      <td><strong>3</strong></td>
+      <td>MAR32信号機</td>
+    </tr>
+    <tr>
+      <td>ゾーン / 乗数 m_c</td>
+      <td>イエロー / 1.70</td>
+      <td>イエロー / 1.76</td>
+      <td><strong>グリーン / 1.50</strong></td>
+      <td>表1</td>
+    </tr>
+    <tr>
+      <td>97.5% VaR超過（期待6.25）</td>
+      <td>9</td>
+      <td>10</td>
+      <td>8</td>
+      <td>デスク不適格基準30回</td>
+    </tr>
+    <tr>
+      <td>Kupiec LR（p値）</td>
+      <td>1.96 (0.162)</td>
+      <td>3.56 (0.059)</td>
+      <td>0.09 (0.758)</td>
+      <td>χ²(1) 3.84</td>
+    </tr>
+    <tr>
+      <td>Christoffersen LR（p値）</td>
+      <td>0.20 (0.651)</td>
+      <td>0.30 (0.586)</td>
+      <td>0.07 (0.787)</td>
+      <td>n11 = 0：連続超過なし</td>
+    </tr>
+    <tr>
+      <td>Acerbi-Szekely Z2</td>
+      <td><strong>−0.76</strong></td>
+      <td><strong>−1.02</strong></td>
+      <td>−0.22</td>
+      <td>5%臨界 −0.70（正規）、−0.72（t）</td>
+    </tr>
+    <tr>
+      <td>判定</td>
+      <td>ES過小（5%）</td>
+      <td>ES過小（5%、1%境界）</td>
+      <td>合格</td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。Z2臨界値はモデルが正しいという仮定の下で250日標本2万個を対称変量でシミュレーションして求めた（1%臨界 −1.04 正規、−1.08 t）。デスク不適格基準（MAR32）：99%超過12回超または97.5%超過30回超。</p>
+
+<figure class="exhibit"><figcaption>図表2：年別超過 — HSは2022年（長期のボラティリティ上昇）にレッド、正規EWMAは2020年（コロナ）にレッド</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-market-zones.svg" alt="2019年から2026年までの3モデルの年間99% VaR超過回数と信号機ゾーン" /><p class="exhibit__src">出所：GAFRC計算。2019年はFHSの窓（500日）確保以降から。</p></figure>
+
+<p class="tcap">表2：資本の算出（百万ドル、2026-12-30）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>項目</th>
+      <th>HS</th>
+      <th>正規EWMA</th>
+      <th>FHS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>本日のVaR 99%（1日）</td>
+      <td>3.49</td>
+      <td>3.75</td>
+      <td>5.29</td>
+    </tr>
+    <tr>
+      <td>本日のES 97.5%（1日）</td>
+      <td>3.29</td>
+      <td>3.77</td>
+      <td>5.50</td>
+    </tr>
+    <tr>
+      <td>60日平均ES（1日）</td>
+      <td>2.76</td>
+      <td>3.35</td>
+      <td>4.99</td>
+    </tr>
+    <tr>
+      <td>10日ES（本日）</td>
+      <td>10.41</td>
+      <td>11.92</td>
+      <td>17.40</td>
+    </tr>
+    <tr>
+      <td>IMCC、直近の窓 = max(本日, m_c × 平均)</td>
+      <td>14.84</td>
+      <td>18.65</td>
+      <td>23.65</td>
+    </tr>
+    <tr>
+      <td><strong>IMCC、ストレス窓（10日ES 21.83 × m_c）</strong></td>
+      <td><strong>37.11</strong></td>
+      <td><strong>38.42</strong></td>
+      <td><strong>32.75</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。ストレスESはHS基準で2020-06-11に終わる250日窓（1日690万、10日2,183万ドル）、本日のHS ESの2.10倍。</p>
+
+<figure class="exhibit"><figcaption>図表3：直近の窓ではFHSの資本が最大だが、ストレス窓では乗数の差でFHSが最小になる</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-market-capital.svg" alt="3モデルの10日ES、直近の窓のIMCC、ストレス窓のIMCCの棒グラフ" /><p class="exhibit__src">出所：GAFRC計算。ストレス窓の棒は同じストレスES（HS）に各モデルの乗数を掛けた値。</p></figure>
+
+<h3 id="51-厚い裾と10日esのモンテカルロ">5.1 厚い裾と10日ESのモンテカルロ</h3>
+
+<p>FHS標準化残差の超過尖度は2.17で、これに合うスチューデントtの自由度は ν = 6.8 です。単位分散のt分布では10日ESは正規より12%大きくなります。</p>
+
+<p class="tcap">表3：10日ES 97.5% — 正規 vs スチューデントt（百万ドル）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>方法</th>
+      <th>値</th>
+      <th>20回反復の標準偏差</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>正規（解析解）</td>
+      <td>11.92</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>t、ν = 6.8（解析解）</td>
+      <td>13.36</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>単純MC（20万パス）</td>
+      <td>13.36</td>
+      <td>0.050</td>
+    </tr>
+    <tr>
+      <td>分散減少MC（条件付きMC＋対称一様乱数＋制御変量）</td>
+      <td>13.35</td>
+      <td>0.023</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。分散減少倍率4.8。条件付きMC：t = 正規 ÷ √（カイ二乗/ν）でカイ二乗Wを固定すると裾確率と裾平均が閉じた式になるためWのみを抽出し、Wは対称一様乱数（U, 1−U）で、E[W] = ν を制御変量として使用。</p>
+
+<h2 id="6-研究モデルと分析結果の解説">6. 研究モデルと分析結果の解説</h2>
+
+<p><strong>① 単純なモデルは2026年の「ボラティリティの階段」に追いつけなかった。</strong> 11月5日（−516万）と11月20日の損失は、HSの250日窓にまだ類似の日がなかったため、VaR（約250万）を大きく超えました。正規EWMAはボラティリティに素早く追随しましたが、正規の裾が薄いため1月20日・10月22日にも超過が出ました。両モデルともイエローゾーンで、乗数が1.50から1.70〜1.76に上がります。</p>
+
+<p><strong>② 超過回数とES検定は別のものを見る。</strong> Kupiec検定は3モデルとも5%で棄却しませんが、Z2はHSと正規モデルが裾損失の大きさを過小評価していると判定します。FRTBがESで資本を測る以上、<strong>ES検定をバックテスト体系に併せて置くこと</strong>が実務標準です（監督上の承認要件はVaRバックテストですが、内部モデル検証SR 11-7は成果分析を幅広く求めます）。</p>
+
+<p><strong>③「超過が少ないモデル」のコスト。</strong> FHSは超過3回でグリーンですが、2025年10月10日（標準化−5.8σ）のような極端な残差を裾に抱えているため、VaRが529万ドルと最大です。直近の窓で資本を測るとFHSが2,365万ドルで最も高くつきます。保守的なモデルは乗数で報われなければ損に見えます。</p>
+
+<p><strong>④ FRTBでは乗数がそのまま資本である。</strong> FRTB資本はストレス期間ES（2020年コロナ窓、10日2,183万ドル）に乗数を掛けるので、同じストレスESで乗数1.50と1.76の差が資本568万ドル（1.76比15%）の差としてそのまま現れます。良いバックテスト成績が資本節減になる構造です。</p>
+
+<p><strong>⑤ 長期点検：HSの弱点は「レジーム転換」。</strong> 2022年のように利上げとともにボラティリティが1年中高止まりすると、HSの250日窓は低ボラティリティの時期を長く抱え続け、超過が12回（レッド）まで増えました。正規EWMAは2020年3月の急変で12回（レッド）でした。FHSは8年間で7回を超えませんでした。</p>
+
+<p><strong>⑥ 実務上の結論。</strong> (1) 資本・リスク限度のモデルとしてFHSを採用し、HSは比較モデルとして残す。(2) VaRバックテストとともにESバックテスト（Z2）と年別の長期点検をモデル検証報告書に含める。(3) ストレス窓は2007年からのデータで定期的に再選定し（本事例の2020年窓はデータ制約による下限）、縮小集合の75%説明力基準を管理する。</p>
+
+<h2 id="7-excelpython実装">7. Excel・Python実装</h2>
+
+<p class="tcap">表4：Excelシート構成（黄色のセル = 入力、その他 = セル数式）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>シート</th>
+      <th>内容</th>
+      <th>主要数式</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>검증（検証）</td>
+      <td>Excel = Python 26項目の照合</td>
+      <td>最大差 1.7×10⁻¹³</td>
+    </tr>
+    <tr>
+      <td>입력（入力）</td>
+      <td>ポジション、λ、信頼水準、窓の長さ、流動性ホライズン、信号機表</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>데이터（データ）</td>
+      <td>FRED日次終値2,512日</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>계산（計算）</td>
+      <td>収益率、損益、EWMA分散・共分散の再帰、σ_P、z、3モデルのVaR・ES、超過、Z2項</td>
+      <td><code>SMALL</code>, <code>PERCENTILE</code>, <code>NORM.S.INV</code></td>
+    </tr>
+    <tr>
+      <td>백테스트（バックテスト）</td>
+      <td>超過回数、ゾーン、乗数、Kupiec、Christoffersen、Z2、IMCC、ストレスES、二項確率</td>
+      <td><code>LOOKUP</code>, <code>CHISQ.DIST</code>, <code>BINOM.DIST</code></td>
+    </tr>
+    <tr>
+      <td>차트용（チャート用）</td>
+      <td>損益と−VaRのチャート</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>MC결과（MC結果）</td>
+      <td>10日ESモンテカルロ、年別超過</td>
+      <td>Python値</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">C = ewma_cov(R)                                          # Σ_t = λΣ_{t-1} + (1-λ) r r'
+sig = np.sqrt(np.einsum('i,nij,j-&gt;n', w, C, w))          # σ_P,t（百万ドル）
+for i in range(500, n):
+    win = P[i-250:i]
+    var_hs = -np.quantile(win, 0.01, method='lower'); es_hs = -np.sort(win)[:7].mean()
+    var_n, es_n = 2.326*sig[i], 2.338*sig[i]
+    z = P[i-500:i] / sig[i-500:i]                        # FHS：標準化残差 × 本日のσ
+    var_f = -np.quantile(z, 0.01)*sig[i]; es_f = -np.sort(z)[:13].mean()*sig[i]
+x = exceptions[-250:].sum(); m_c = multiplier(x)         # MAR32信号機
+IMCC = max(es_last*np.sqrt(10), m_c*es_avg60*np.sqrt(10))  # MAR33
+</code></pre>
+
+<h2 id="8-ベストプラクティスチェックリスト監督基準">8. ベストプラクティス・チェックリスト（監督基準）</h2>
+
+<ol>
+  <li><strong>事前予測のみを比較</strong>：VaR・ESは前日までの情報で作り、同じポジションの損益（実際・仮想損益）と比較する（MAR32）。</li>
+  <li><strong>VaR 99%と97.5%の両方をバックテスト</strong>：デスク単位で両信頼水準の超過を数え、不適格基準（12回、30回）を管理する。</li>
+  <li><strong>信号機と統計検定を併せて報告</strong>：超過回数・Kupiec・Christoffersenを併せて示し、偶然とモデル欠陥を区別する。</li>
+  <li><strong>ES自体を検定</strong>：Acerbi-Szekely Z2のようなESバックテストで裾の大きさを点検し、臨界値はシミュレーションで文書化する。</li>
+  <li><strong>流動性ホライズンとストレス較正</strong>：リスクファクター別の流動性ホライズンを適用し、2007年以降の観測期間でストレス窓を定期的に再選定する（MAR33.7、MAR33.12）。</li>
+  <li><strong>モデル比較と長期点検</strong>：代替モデルを同じ損益で並行運用し、年別超過でレジーム転換への頑健性を確認する（SR 11-7）。</li>
+  <li><strong>モンテカルロ精度の文書化</strong>：分布仮定（厚い裾）の影響を解析解と分散減少MCで確認し、減少倍率を報告する。</li>
+</ol>
+
+<h2 id="レファレンス">レファレンス</h2>
+
+<ol>
+  <li>Basel Committee on Banking Supervision. <em>The Basel Framework</em>, MAR32 Internal models approach: backtesting and P&amp;L attribution test requirements; MAR33 Internal models approach: capital requirements calculation.</li>
+  <li>Basel Committee on Banking Supervision (2019). <em>Minimum capital requirements for market risk</em> (FRTB, revised January 2019).</li>
+  <li>Basel Committee on Banking Supervision (1996). <em>Supervisory framework for the use of “backtesting” in conjunction with the internal models approach to market risk capital requirements</em>.</li>
+  <li>Board of Governors of the Federal Reserve System &amp; OCC (2011). <em>Supervisory Guidance on Model Risk Management</em> (SR 11-7).</li>
+  <li>J.P. Morgan/Reuters (1996). <em>RiskMetrics — Technical Document</em>, 4th ed.</li>
+  <li>Barone-Adesi, G., Giannopoulos, K., &amp; Vosper, L. (1999). VaR without Correlations for Portfolios of Derivative Securities. <em>Journal of Futures Markets</em>, 19(5), 583–602.</li>
+  <li>Kupiec, P. (1995). Techniques for Verifying the Accuracy of Risk Measurement Models. <em>Journal of Derivatives</em>, 3(2), 73–84.</li>
+  <li>Christoffersen, P. F. (1998). Evaluating Interval Forecasts. <em>International Economic Review</em>, 39(4), 841–862.</li>
+  <li>Acerbi, C., &amp; Szekely, B. (2014). Backtesting Expected Shortfall. <em>Risk</em>, December 2014.</li>
+  <li>Artzner, P., Delbaen, F., Eber, J.-M., &amp; Heath, D. (1999). Coherent Measures of Risk. <em>Mathematical Finance</em>, 9(3), 203–228.</li>
+  <li>Glasserman, P. (2003). <em>Monte Carlo Methods in Financial Engineering</em>. Springer.</li>
+  <li>データ：Federal Reserve Bank of St. Louis, FRED (SP500, NASDAQ100).</li>
+</ol>
+
+<div class="callout"><b>同じシリーズ</b><a href="/ja/posts/2026-12-31-bp-01-ridge-regression.html">事例① リッジ回帰</a> ・ <a href="/ja/posts/2026-12-31-bp-02-gradient-boosting.html">事例② 勾配ブースティング</a> ・ <a href="/ja/posts/2026-12-31-bp-03-ensemble.html">事例③ アンサンブル</a> ・ <a href="/ja/posts/2026-12-31-bp-04-credit-economic-capital.html">事例④ 信用リスク</a> ・ <a href="/ja/posts/2026-12-31-bp-06-irrbb.html">事例⑥ 金利リスク</a> ・ <a href="/ja/posts/2026-12-31-bp-07-model-validation.html">事例⑦ モデル検証</a> ・ <a href="/ja/posts/2026-12-31-bp-08-structural-breaks.html">事例⑧ 構造変化モニタリング</a> ・ コードとExcel：<a href="/downloads/gafrc-best-practice-market-2026-12.zip">gafrc-best-practice-market-2026-12.zip</a>（パスワード保護）</div>
+
+<div class="disclosure">本資料はGLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER（GAFRC）の研究・教育目的の事例分析であり、特定の金融商品の売買を勧誘するものではありません。デスクのポジションは仮想であり、指数データはFREDの公表データです。過去のデータで計算した結果は将来の成果を保証しません。</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[Research] How much does a 0.25-point rate hike move bond and stock prices? — Duration, convexity and the Gordon growth model | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:title" content="[Research] How much does a 0.25-point rate hike move bond and stock prices? — Duration, convexity and the Gordon growth model | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/en/posts/2026-12-09-rate-hike-duration">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/en/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Home">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choose language"><a href="/posts/2026-12-09-rate-hike-duration.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-09-rate-hike-duration.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/posts/2026-12-09-rate-hike-duration.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-09-rate-hike-duration.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Main menu">
+  <button class="fmenu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/greeting.html">About the Center</a></h2>
+      
+      <ul><li><a data-i="0" href="/en/greeting.html">Director's Greeting</a></li><li><a data-i="1" href="/en/about.html">History & Organization</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/research.html">What we study</a></h2>
+      
+      <ul><li><a data-i="2" href="/en/research.html">Research Areas</a></li><li><a data-i="3" href="/en/methodology.html">Methodology</a></li><li><a data-i="4" href="/en/systems.html">Packages & Systems</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/weekly.html">What we publish</a></h2>
+      
+      <ul><li><a data-i="6" href="/en/weekly.html">Weekly Reports</a></li><li><a data-i="7" href="/en/practice.html">Best Practice</a></li><li><a data-i="5" href="/en/board.html" aria-current="page">Board</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/library.html">Files and media</a></h2>
+      
+      <ul><li><a data-i="8" href="/en/library.html">Library</a></li><li><a data-i="9" href="/en/media.html">Media</a></li><li><a href="/en/app.html">Get the app</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[Research] How much does a 0.25-point rate hike move bond and stock prices? — Duration, convexity and the Gordon growth model">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[Research] How much does a 0.25-point rate hike move bond and stock prices? — Duration, convexity and the Gordon growth model</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="What we publish"><div><a data-i="6" href="/en/weekly.html">Weekly Reports</a><a data-i="7" href="/en/practice.html">Best Practice</a><a data-i="5" href="/en/board.html" aria-current="page">Board</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[Research] How much does a 0.25-point rate hike move bond and stock prices? — Duration, convexity and the Gordon growth model","back":"게시판 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[Research] How much does a 0.25-point rate hike move bond and stock prices? — Duration, convexity and the Gordon growth model","back":"Board list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[Research] How much does a 0.25-point rate hike move bond and stock prices? — Duration, convexity and the Gordon growth model","back":"掲示板 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[Research] How much does a 0.25-point rate hike move bond and stock prices? — Duration, convexity and the Gordon growth model","back":"Actualités liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/en/board.html">← Board list</a>
+    <span>2026.12.09</span>
+    <span>Research Center</span>
+    <span class="badge">Knowledge</span>
+    <a class="orig" href="/posts/2026-12-09-rate-hike-duration.html" lang="ko">Korean original</a>
+  </div><div class="prose">
+  <p>Tonight the FOMC is expected to raise its policy rate by 0.25 point. Here is why, and by how much, bond and stock prices move when rates rise, explained with <strong>duration</strong> and the <strong>Gordon growth model</strong>.</p>
+
+<h2 id="1-bonds-duration-and-convexity">1. Bonds: duration and convexity</h2>
+
+<p>When the yield of a bond priced \(P(y)\) changes by \(\Delta y\), a Taylor expansion gives</p>
+
+\[\frac{\Delta P}{P}\approx -D_{\mathrm{mod}}\,\Delta y+\tfrac12\,C\,(\Delta y)^2,\qquad D_{\mathrm{mod}}=\frac{D_{\mathrm{Mac}}}{1+y/m}\]
+
+<p>Here \(D_{\mathrm{Mac}}\) is the Macaulay duration, the present-value-weighted average timing of the cash flows; \(m\) is the number of coupon payments per year; and \(C=\frac{1}{P}\frac{\partial^2P}{\partial y^2}\) is convexity.</p>
+
+<p><strong>Example</strong>: a 10-year bond bought at par with a coupon (paid semiannually) equal to the December 8 10-year yield of 5.01% gives the following.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Macaulay duration</td>
+      <td>7.99 years</td>
+    </tr>
+    <tr>
+      <td>Modified duration</td>
+      <td>7.79</td>
+    </tr>
+    <tr>
+      <td>Convexity</td>
+      <td>73.6</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>Yield change</th>
+      <th>Duration only</th>
+      <th>Duration + convexity</th>
+      <th>Exact repricing</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>+0.25 pt</td>
+      <td>−1.95%</td>
+      <td>−1.92%</td>
+      <td>−1.92%</td>
+    </tr>
+    <tr>
+      <td>+1.00 pt</td>
+      <td>−7.79%</td>
+      <td>−7.42%</td>
+      <td>−7.44%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>For small changes duration alone is enough, but the larger the rate move, the more the convexity correction matters. Note, however, that a policy-rate hike does not lift long-term yields by the same amount. On December 8, the 2-year rose 4 bp while the 10-year was unchanged.</p>
+
+<h2 id="2-stocks-the-gordon-growth-model">2. Stocks: the Gordon growth model</h2>
+
+<p>If next year’s dividend \(D_1\) grows at \(g\) forever and the discount rate is \(r\),</p>
+
+\[P_0=\frac{D_1}{r-g},\qquad \frac{\partial P_0/\partial r}{P_0}=-\frac{1}{r-g}\]
+
+<p>So a stock’s “duration” is \(1/(r-g)\): the smaller \(r-g\) (the more growth-oriented the stock), the more rate-sensitive it is. If the discount rate rises by 0.25 point and growth is unchanged:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>\(r-g\)</th>
+      <th>Stock duration \(1/(r-g)\)</th>
+      <th>Price change (exact)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>3%</td>
+      <td>33.3</td>
+      <td>−7.69%</td>
+    </tr>
+    <tr>
+      <td>4%</td>
+      <td>25.0</td>
+      <td>−5.88%</td>
+    </tr>
+    <tr>
+      <td>5%</td>
+      <td>20.0</td>
+      <td>−4.76%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>This means that for the same 0.25 point, stock prices can react much more than a 10-year bond (−1.9%).</p>
+
+<h2 id="3-practical-points">3. Practical points</h2>
+
+<ul>
+  <li><strong>A hike that is already priced in does not move prices much.</strong> The calculations above apply to an unexpected change in the discount rate. If markets already price a hike at 95% probability, the real shock comes from the dot plot and the future path.</li>
+  <li>The discount rate \(r\) is the risk-free rate plus the equity risk premium (ERP). Even if rates rise, stock prices can hold up if the ERP shrinks (see the <a href="/en/posts/2026-12-03-equity-risk-premium.html">equity risk premium post</a>).</li>
+  <li>If a rate hike raises expectations of an economic slowdown, \(g\) falls as well, widening \(r-g\) further — a double effect. Why short- and long-term rates move differently is covered in the <a href="/en/posts/2026-12-01-yield-curve-basics.html">yield curve post</a>.</li>
+</ul>
+
+<p><strong>Sources and data:</strong> example yields from <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve">US Treasury yields</a> (December 8); FOMC expectations from <a href="https://vistapglobal.com/wall-street-closes-higher-as-tech-rebounds-ahead-of-wednesdays-fed-decision-daily-market-summary-for-tuesday-december-8-2026-amzn-ant-bug-eprx-gs-googl-modd-nvda-okta-panw-sail-ser/">Vistap Global</a>. The figures in the tables were calculated by the Research Center using the formulas above.</p>
+
+<blockquote>
+  <p>This material is provided for research and information purposes only and is not investment advice.</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Global AIQUANTUM Financial Research Center</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Director, Research Center</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Business name</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Address</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Business type</span> Professional, scientific and technical services · management consulting</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Research materials on this site are for information only and do not constitute investment advice.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

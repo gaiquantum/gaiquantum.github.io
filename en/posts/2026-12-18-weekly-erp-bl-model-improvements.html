@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[Weekly Report] Five improvement tests for the AI ERP forecast and Black-Litterman — can CAPE, rolling windows and sign constraints beat the historical mean? | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:title" content="[Weekly Report] Five improvement tests for the AI ERP forecast and Black-Litterman — can CAPE, rolling windows and sign constraints beat the historical mean? | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/en/posts/2026-12-18-weekly-erp-bl-model-improvements">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/en/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Home">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choose language"><a href="/posts/2026-12-18-weekly-erp-bl-model-improvements.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-18-weekly-erp-bl-model-improvements.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/posts/2026-12-18-weekly-erp-bl-model-improvements.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-18-weekly-erp-bl-model-improvements.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Main menu">
+  <button class="fmenu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/greeting.html">About the Center</a></h2>
+      
+      <ul><li><a data-i="0" href="/en/greeting.html">Director's Greeting</a></li><li><a data-i="1" href="/en/about.html">History & Organization</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/research.html">What we study</a></h2>
+      
+      <ul><li><a data-i="2" href="/en/research.html">Research Areas</a></li><li><a data-i="3" href="/en/methodology.html">Methodology</a></li><li><a data-i="4" href="/en/systems.html">Packages & Systems</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/weekly.html">What we publish</a></h2>
+      
+      <ul><li><a data-i="6" href="/en/weekly.html" aria-current="page">Weekly Reports</a></li><li><a data-i="7" href="/en/practice.html">Best Practice</a></li><li><a data-i="5" href="/en/board.html">Board</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/library.html">Files and media</a></h2>
+      
+      <ul><li><a data-i="8" href="/en/library.html">Library</a></li><li><a data-i="9" href="/en/media.html">Media</a></li><li><a href="/en/app.html">Get the app</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[Weekly Report] Five improvement tests for the AI ERP forecast and Black-Litterman — can CAPE, rolling windows and sign constraints beat the historical mean?">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[Weekly Report] Five improvement tests for the AI ERP forecast and Black-Litterman — can CAPE, rolling windows and sign constraints beat the historical mean?</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="What we publish"><div><a data-i="6" href="/en/weekly.html" aria-current="page">Weekly Reports</a><a data-i="7" href="/en/practice.html">Best Practice</a><a data-i="5" href="/en/board.html">Board</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[Weekly Report] Five improvement tests for the AI ERP forecast and Black-Litterman — can CAPE, rolling windows and sign constraints beat the historical mean?","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[Weekly Report] Five improvement tests for the AI ERP forecast and Black-Litterman — can CAPE, rolling windows and sign constraints beat the historical mean?","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[Weekly Report] Five improvement tests for the AI ERP forecast and Black-Litterman — can CAPE, rolling windows and sign constraints beat the historical mean?","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[Weekly Report] Five improvement tests for the AI ERP forecast and Black-Litterman — can CAPE, rolling windows and sign constraints beat the historical mean?","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/en/weekly.html">← Weekly Reports list</a>
+    <span>2026.12.18</span>
+    <span>Research Center</span>
+    <span class="badge">Weekly Report</span>
+    <a class="orig" href="/posts/2026-12-18-weekly-erp-bl-model-improvements.html" lang="ko">Korean original</a>
+  </div><div class="prose">
+  <p>In <a href="/en/posts/2026-12-11-weekly-erp-black-litterman-real-data.html">last week’s weekly report</a> we forecast the US equity risk premium (ERP) with an AI ensemble (Ridge + gradient boosting) and used it as a Black-Litterman view on real data from 1990 to 2026. The out-of-sample \(R^2_{OS}\) was −26.4%, worse than the historical mean. This week we tested the four “next improvements” we listed then, <strong>exactly as specified in advance</strong>. We also obtained the <strong>credit spread (Moody’s Baa − 10-year Treasury, FRED BAA10Y)</strong>, which had been missing because access was blocked, and added it as a fourth feature in all five models (updated 12/18).</p>
+
+<blockquote>
+  <p>Bottom line: adding the credit spread made the baseline worse, from −26.4% to <strong>−40.4%</strong> \(R^2<em>{OS}\). The best combination (CAPE earnings yield + 120-month rolling window + sign/monotonicity constraints) reached <strong>−9.8%</strong>, still below the historical mean, and its Clark–West p-value of 0.38 is not significant. All five models have a negative 60-month rolling \(R^2</em>{OS}\), so by our rule <strong>we again add no view and keep the 60/15/25 market weights</strong>. CAPE and the sign constraints cut the errors substantially, and one gated backtest beat 60/40. How to read that result is the core of this week’s report.</p>
+</blockquote>
+
+<h2 id="results-at-a-glance">Results at a glance</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Step</th>
+      <th>Output</th>
+      <th>This week</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>① Data</td>
+      <td>Period / latest input</td>
+      <td>1990.01–<strong>2026.12</strong> (December = month-to-date average to the 16th) / yield gap −1.08pp, CAPE 38.3, VIX 22.2, <strong>credit spread 1.58pp</strong></td>
+    </tr>
+    <tr>
+      <td>② Improvement tests</td>
+      <td>12-month \(R^2_{OS}\) (2000.01–2025.12, 312 months)</td>
+      <td>Baseline −40.4% → CAPE −17.8% · constraints −14.2% · rolling −31.8% · <strong>combined −9.8%</strong></td>
+    </tr>
+    <tr>
+      <td>③ Credit-spread effect</td>
+      <td>Same model, without → with spread</td>
+      <td>Baseline −26.4% → −40.4%, combined −9.4% → −9.8% (only rolling improves)</td>
+    </tr>
+    <tr>
+      <td>④ Significance</td>
+      <td>Clark–West one-sided p</td>
+      <td>0.38–0.84 — <strong>no variant is significant</strong></td>
+    </tr>
+    <tr>
+      <td>⑤ Horizon</td>
+      <td>1/3/12-month \(R^2_{OS}\) (baseline)</td>
+      <td>−12.0% / −28.8% / −40.4%</td>
+    </tr>
+    <tr>
+      <td>⑥ Current forecast</td>
+      <td>Next-12-month excess return \(Q\)</td>
+      <td>Baseline <strong>+8.36%</strong> (last week +8.08%), variants +7.3% to +13.1%</td>
+    </tr>
+    <tr>
+      <td>⑦ Decision</td>
+      <td>Use the view only if rolling \(R^2_{OS}&gt;0\)</td>
+      <td>All five negative → <strong>keep market weights 60/15/25</strong></td>
+    </tr>
+    <tr>
+      <td>⑧ Risk</td>
+      <td>12-month loss probability (variance-reduced MC)</td>
+      <td>27.8% (≤ −10%: 7.0%, VaR95 11.7%, ES95 15.7%)</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="1-data-update">1. Data update</h2>
+
+<p>Sources and definitions are unchanged from last week (Shiller S&amp;P 500, earnings, dividends and 10-year yield; CBOE VIX; FRED source data for 2-year and 3-month yields). This week the latest input is <strong>December 2026 month-to-date</strong> (to 16 December); it will be replaced by final values next week.</p>
+
+<p><strong>Credit spread added.</strong> Through the FRED API we downloaded the daily spread between Moody’s Baa corporate bond yields and the 10-year Treasury (BAA10Y) from 1989, and use <strong>the average over the month’s business days</strong> as the monthly value. The credit spread is the default and liquidity compensation demanded by bond investors; theory and evidence generally say that wider spreads (more risk aversion) go with higher subsequent equity excess returns (Fama &amp; French 1989).</p>
+
+<p><strong>Latest inputs (December 2026, month-to-date)</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Value</th>
+      <th>Position in the 1990–2025 distribution</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Earnings yield \(E/P\) (3-month reporting lag)</td>
+      <td>3.99%</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>10-year / 2-year / 3-month</td>
+      <td>5.07% / 4.78% / 4.36%</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Yield gap \(E/P-y_{10}\)</td>
+      <td><strong>−1.08pp</strong></td>
+      <td>bottom 34%</td>
+    </tr>
+    <tr>
+      <td>CAPE / CAPE earnings yield</td>
+      <td>38.3 / 2.57%</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>CAPE gap \(1/\text{CAPE}-y_{10}\)</td>
+      <td><strong>−2.50pp</strong></td>
+      <td>bottom 17%</td>
+    </tr>
+    <tr>
+      <td>10y − 2y</td>
+      <td>+0.29pp</td>
+      <td>bottom 29%</td>
+    </tr>
+    <tr>
+      <td>VIX monthly average</td>
+      <td>22.2</td>
+      <td>top 28%</td>
+    </tr>
+    <tr>
+      <td><strong>Credit spread Baa − 10y</strong></td>
+      <td><strong>1.58pp</strong></td>
+      <td><strong>bottom 10%</strong> (mean 2.29pp, range 1.29–6.01pp)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Measured by CAPE (price relative to 10-year average real earnings), equities look even more expensive than by the yield gap, because 10-year average earnings, which are less affected by the business cycle, are far below current earnings. CAPE is a computed value, not an observation, so we compute it ourselves from Shiller’s raw data (price, earnings, CPI) as real price ÷ average real earnings over the previous 120 months. The credit spread is also in the bottom 10% since 1990: the credit market, too, is priced to pay very little for risk.</p>
+
+<h2 id="2-test-design--exactly-as-fixed-last-week">2. Test design — exactly as fixed last week</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Variant</th>
+      <th>What changes</th>
+      <th>Rationale</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>V0 baseline</strong></td>
+      <td>12/11 features (yield gap, 10y−2y, VIX) + credit spread, expanding window</td>
+      <td>Benchmark</td>
+    </tr>
+    <tr>
+      <td><strong>V1 CAPE gap</strong></td>
+      <td>Yield gap → \(1/\text{CAPE}-y_{10}\)</td>
+      <td>Removes noise in one-year earnings (Campbell &amp; Shiller 1998)</td>
+    </tr>
+    <tr>
+      <td><strong>V2 rolling window</strong></td>
+      <td>Expanding → last 120 months only</td>
+      <td>Adapts faster to relationships that change over time</td>
+    </tr>
+    <tr>
+      <td><strong>V3 sign/monotone constraints</strong></td>
+      <td>Ridge coefficients \(\ge0\), monotone-increasing GBM, forecasts floored at 0</td>
+      <td>Blocks signs that contradict theory (Campbell &amp; Thompson 2008)</td>
+    </tr>
+    <tr>
+      <td><strong>V4 combined</strong></td>
+      <td>V1 + V2 + V3</td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<p>All five models use the credit spread as a fourth feature. Everything else (walk-forward, annual refit, 12-month purge, benchmark = historical mean up to that date) is unchanged. The sign-constrained Ridge is solved as non-negative least squares (NNLS) on standardized features. All four features have a positive theoretical sign (a larger gap, a steeper curve, a higher VIX and a wider spread all mean higher subsequent excess returns).</p>
+
+\[\min_{\beta\ge0}\ \sum_t\big(y_t-\bar y-z_t^\top\beta\big)^2+\lambda\lVert\beta\rVert^2,\qquad \hat y_t^{\,\text{CT}}=\max(\hat y_t,0)\]
+
+<p><strong>Significance test.</strong> To check whether an \(R^2_{OS}\) above zero could be luck, we added the Clark–West (2007) test, the standard test when the benchmark (historical mean) is nested in the competing model.</p>
+
+\[f_t=(y_t-\bar y_t)^2-\Big[(y_t-\hat y_t)^2-(\bar y_t-\hat y_t)^2\Big],\qquad t_{CW}=\frac{\bar f}{\widehat{\text{se}}_{NW}(\bar f)}\]
+
+<p>Because 12-month cumulative returns overlap, the standard error uses Newey–West with 11 lags.</p>
+
+<h2 id="3-results--better-but-still-negative">3. Results — better, but still negative</h2>
+
+<p><strong>12-month target, out of sample 2000.01–2025.12 (312 months), credit spread included</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Variant</th>
+      <th>RMSE</th>
+      <th>\(R^2_{OS}\)</th>
+      <th>Forecast–outcome corr.</th>
+      <th>Hit rate</th>
+      <th>CW \(t\)</th>
+      <th>One-sided p</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Historical mean (benchmark)</td>
+      <td>17.31%</td>
+      <td>0.0%</td>
+      <td>–</td>
+      <td>–</td>
+      <td>–</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>V0 baseline</td>
+      <td>20.51%</td>
+      <td>−40.4%</td>
+      <td>−0.22</td>
+      <td>60.9%</td>
+      <td>−0.99</td>
+      <td>0.84</td>
+    </tr>
+    <tr>
+      <td>V1 CAPE gap</td>
+      <td>18.78%</td>
+      <td>−17.8%</td>
+      <td>−0.08</td>
+      <td>69.6%</td>
+      <td>+0.10</td>
+      <td>0.46</td>
+    </tr>
+    <tr>
+      <td>V2 rolling 120 months</td>
+      <td>19.87%</td>
+      <td>−31.8%</td>
+      <td>−0.11</td>
+      <td>60.9%</td>
+      <td>−0.19</td>
+      <td>0.58</td>
+    </tr>
+    <tr>
+      <td>V3 sign/monotone</td>
+      <td>18.50%</td>
+      <td>−14.2%</td>
+      <td>−0.23</td>
+      <td>76.6%</td>
+      <td>−0.34</td>
+      <td>0.63</td>
+    </tr>
+    <tr>
+      <td><strong>V4 combined</strong></td>
+      <td><strong>18.13%</strong></td>
+      <td><strong>−9.8%</strong></td>
+      <td>−0.09</td>
+      <td>66.3%</td>
+      <td><strong>+0.30</strong></td>
+      <td><strong>0.38</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Ensemble \(R^2_{OS}\) by period</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Variant</th>
+      <th>2000–2007</th>
+      <th>2008–2012</th>
+      <th>2013–2019</th>
+      <th>2020–2025</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>V0 baseline</td>
+      <td>−17.3%</td>
+      <td>−75.5%</td>
+      <td>−104.8%</td>
+      <td>−18.6%</td>
+    </tr>
+    <tr>
+      <td>V1 CAPE gap</td>
+      <td>−22.7%</td>
+      <td>−21.8%</td>
+      <td>−8.8%</td>
+      <td>+0.5%</td>
+    </tr>
+    <tr>
+      <td>V2 rolling</td>
+      <td>−20.4%</td>
+      <td>−43.3%</td>
+      <td>−156.5%</td>
+      <td><strong>+9.3%</strong></td>
+    </tr>
+    <tr>
+      <td>V3 constraints</td>
+      <td>−19.1%</td>
+      <td>−8.3%</td>
+      <td>+2.8%</td>
+      <td>−17.5%</td>
+    </tr>
+    <tr>
+      <td>V4 combined</td>
+      <td>−22.4%</td>
+      <td>+4.6%</td>
+      <td>−2.5%</td>
+      <td>−0.8%</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="effect-of-adding-the-credit-spread">Effect of adding the credit spread</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Variant</th>
+      <th>Without spread</th>
+      <th>With spread</th>
+      <th>Change</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>V0 baseline</td>
+      <td>−26.4%</td>
+      <td>−40.4%</td>
+      <td><strong>−14.0pp</strong></td>
+    </tr>
+    <tr>
+      <td>V1 CAPE gap</td>
+      <td>−13.1%</td>
+      <td>−17.8%</td>
+      <td>−4.7pp</td>
+    </tr>
+    <tr>
+      <td>V2 rolling</td>
+      <td>−39.6%</td>
+      <td>−31.8%</td>
+      <td><strong>+7.8pp</strong></td>
+    </tr>
+    <tr>
+      <td>V3 constraints</td>
+      <td>−14.2%</td>
+      <td>−14.2%</td>
+      <td>0 (coefficient pinned at 0)</td>
+    </tr>
+    <tr>
+      <td>V4 combined</td>
+      <td>−9.4%</td>
+      <td>−9.8%</td>
+      <td>−0.4pp</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Correlation of each feature with the next-12-month excess return, by period</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Period</th>
+      <th>Yield gap</th>
+      <th>CAPE gap</th>
+      <th>10y−2y</th>
+      <th>VIX</th>
+      <th>Credit spread</th>
+      <th>Mean 12-month excess return</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1990–1999</td>
+      <td>+0.37</td>
+      <td><strong>−0.29</strong></td>
+      <td>−0.36</td>
+      <td>+0.12</td>
+      <td><strong>−0.44</strong></td>
+      <td>12.6%</td>
+    </tr>
+    <tr>
+      <td>2000–2012</td>
+      <td>+0.34</td>
+      <td><strong>+0.64</strong></td>
+      <td>+0.39</td>
+      <td>+0.18</td>
+      <td>+0.30</td>
+      <td>2.0%</td>
+    </tr>
+    <tr>
+      <td>2013–2026</td>
+      <td>+0.05</td>
+      <td><strong>+0.17</strong></td>
+      <td>−0.12</td>
+      <td>+0.29</td>
+      <td>+0.36</td>
+      <td>12.1%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>How to read this:</p>
+
+<ul>
+  <li><strong>Contrary to expectations, the credit spread made the baseline worse.</strong> Since 2000 its correlation has the theoretical positive sign (+0.30, +0.36), but in the 1990s, the first training period, it was −0.44, because stocks rose most in the late 1990s when spreads were narrow. The expanding-window model learned this opposite sign and was badly wrong in 2008–2019 (−104.8% in 2013–2019).</li>
+  <li><strong>The rolling window and the sign constraints fix this.</strong> V2, using only the last 120 months, forgets the opposite-sign period quickly and actually improved by 7.8pp with the spread; its \(R^2_{OS}\) since 2020 turned positive at +9.3%. The sign-constrained V3 pins the spread coefficient at 0 under the expanding window, so its results are the same as without the spread.</li>
+  <li><strong>The CAPE gap is still the largest single improvement</strong> (−40.4% → −17.8%). The yield gap lost its predictive power after 2013 (+0.05), while the CAPE gap kept +0.17. But the CAPE gap also had the opposite sign in the 1990s, when stocks kept getting more expensive and still delivered high returns.</li>
+  <li><strong>2000–2007 is strongly negative for every variant.</strong> Relationships learned in the 1990s bull market met the dot-com crash, and no simple fix rescues that period. The fact that relationships in the first ten years were the opposite of those afterwards is the main reason the overall \(R^2_{OS}\) is negative.</li>
+</ul>
+
+<h3 id="what-about-shorter-horizons">What about shorter horizons?</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Target</th>
+      <th>OOS months</th>
+      <th>V0 \(R^2_{OS}\) (p)</th>
+      <th>V4 \(R^2_{OS}\) (p)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1 month</td>
+      <td>323</td>
+      <td>−12.0% (0.92)</td>
+      <td>−9.7% (0.93)</td>
+    </tr>
+    <tr>
+      <td>3 months</td>
+      <td>321</td>
+      <td>−28.8% (0.84)</td>
+      <td>−20.9% (0.88)</td>
+    </tr>
+    <tr>
+      <td>12 months</td>
+      <td>312</td>
+      <td>−40.4% (0.84)</td>
+      <td>−9.8% (0.38)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>At shorter horizons the \(R^2_{OS}\) is smaller in absolute size but keeps its sign: monthly returns are so noisy that both the model’s and the benchmark’s errors grow. Shorter targets are not the answer.</p>
+
+<h2 id="4-current-forecast-and-the-black-litterman-decision">4. Current forecast and the Black-Litterman decision</h2>
+
+<p><strong>December 2026 inputs, next-12-month excess return forecasts</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Variant</th>
+      <th>Ridge</th>
+      <th>GBM</th>
+      <th>Ensemble \(Q\)</th>
+      <th>Rolling \(\hat\sigma_e\)</th>
+      <th>Rolling \(R^2_{OS}\)</th>
+      <th>Decision</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>V0 baseline</td>
+      <td>+9.60%</td>
+      <td>+7.12%</td>
+      <td><strong>+8.36%</strong></td>
+      <td>14.87%</td>
+      <td>−69.5%</td>
+      <td>excluded</td>
+    </tr>
+    <tr>
+      <td>V1 CAPE gap</td>
+      <td>+8.71%</td>
+      <td>+8.10%</td>
+      <td>+8.41%</td>
+      <td>15.05%</td>
+      <td>−73.9%</td>
+      <td>excluded</td>
+    </tr>
+    <tr>
+      <td>V2 rolling</td>
+      <td>+12.22%</td>
+      <td>+13.90%</td>
+      <td>+13.06%</td>
+      <td>13.40%</td>
+      <td>−37.7%</td>
+      <td>excluded</td>
+    </tr>
+    <tr>
+      <td>V3 constraints</td>
+      <td>+7.63%</td>
+      <td>+6.95%</td>
+      <td>+7.29%</td>
+      <td>14.90%</td>
+      <td>−70.3%</td>
+      <td>excluded</td>
+    </tr>
+    <tr>
+      <td>V4 combined</td>
+      <td>+7.82%</td>
+      <td>+7.81%</td>
+      <td>+7.82%</td>
+      <td>14.81%</td>
+      <td>−68.3%</td>
+      <td>excluded</td>
+    </tr>
+    <tr>
+      <td>(ref.) historical mean</td>
+      <td> </td>
+      <td> </td>
+      <td>+8.58%</td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Rolling statistics use the 60 forecast errors realized for forecasts made in 2021.01–2025.12.</p>
+
+<ul>
+  <li><strong>The baseline forecast of +8.36% is close to last week’s +8.08%, but its content is completely different.</strong> Without the credit spread, the same data give +6.99%. The spread adds 1.37pp because the model learned a <strong>negative coefficient</strong> in the 1990s (−3.5pp per 1pp of spread), so today’s narrow spread (1.58pp) <strong>raises</strong> the forecast — the opposite of theory.</li>
+  <li>Baseline Ridge contributions: yield gap −1.97pp, curve slope −0.62pp, VIX +1.11pp, <strong>credit spread +2.51pp</strong>. By contrast V4, trained on the last 120 months, gets the theoretical positive coefficient (+10.6pp per 1pp), so the narrow spread <strong>lowers</strong> its forecast by 5.5pp. The same variable is used in opposite directions depending on the training period.</li>
+  <li>Forecasts range from +7.3% to +13.1% across variants. That one observation or one variable can move the forecast this much is itself <strong>the reason not to use this model as a view</strong>.</li>
+</ul>
+
+<p><strong>Black-Litterman (Σ, market weights, \(\delta=2.5\), \(\tau=0.05\) as in the 12/04 example)</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Asset</th>
+      <th>Equilibrium \(\Pi\)</th>
+      <th>Posterior \(\mu_{\text{BL}}\) (with V0 view)</th>
+      <th>±15pp weights (with view)</th>
+      <th><strong>Weights under the rule</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>US equities</td>
+      <td>4.71%</td>
+      <td>6.67%</td>
+      <td>75%</td>
+      <td><strong>60%</strong></td>
+    </tr>
+    <tr>
+      <td>Korean equities</td>
+      <td>4.98%</td>
+      <td>6.60%</td>
+      <td>15%</td>
+      <td><strong>15%</strong></td>
+    </tr>
+    <tr>
+      <td>US 10-year Treasuries</td>
+      <td>0.59%</td>
+      <td>0.69%</td>
+      <td>10%</td>
+      <td><strong>25%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>With the view, the expected US equity return moves 54% of the way toward \(Q\) and the weight hits the 75% cap. Every one of the five models gives a \(Q\) above the 4.71% equilibrium, so the outcome is the same whichever is used (V1’s \(Q=8.41\%\) also gives 75%). <strong>This week’s conclusion is to keep market weights.</strong></p>
+
+<h2 id="5-dynamic-black-litterman-backtest--by-variant">5. Dynamic Black-Litterman backtest — by variant</h2>
+
+<p>Same method as last week (two assets, US equities and 10-year Treasuries; 60/40 centre ±15pp; monthly rolling Σ and Ω; gate = use the view only when rolling \(R^2_{OS}&gt;0\)), run for all five models. Period 2006.01–2026.11 (251 months).</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Strategy</th>
+      <th>Ann. excess return</th>
+      <th>Ann. volatility</th>
+      <th>Sharpe</th>
+      <th>Max drawdown</th>
+      <th>Gate on</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Fixed 60/40</td>
+      <td>5.98%</td>
+      <td>7.52%</td>
+      <td><strong>0.79</strong></td>
+      <td>−29.2%</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>V0 always / gated</td>
+      <td>6.18% / 6.00%</td>
+      <td>8.04% / 7.61%</td>
+      <td>0.77 / <strong>0.79</strong></td>
+      <td>−29.1% / −29.2%</td>
+      <td>4.8%</td>
+    </tr>
+    <tr>
+      <td>V1 always / gated</td>
+      <td>6.29% / <strong>6.36%</strong></td>
+      <td>8.80% / 7.78%</td>
+      <td>0.71 / <strong>0.82</strong></td>
+      <td>−32.9% / −29.2%</td>
+      <td>23.1%</td>
+    </tr>
+    <tr>
+      <td>V2 always / gated</td>
+      <td>5.77% / 6.04%</td>
+      <td>8.60% / 7.66%</td>
+      <td>0.67 / 0.79</td>
+      <td>−33.0% / −29.2%</td>
+      <td>6.8%</td>
+    </tr>
+    <tr>
+      <td>V3 always / gated</td>
+      <td>6.61% / 6.28%</td>
+      <td>9.25% / 7.83%</td>
+      <td>0.72 / 0.80</td>
+      <td>−37.8% / −29.2%</td>
+      <td>41.8%</td>
+    </tr>
+    <tr>
+      <td>V4 always / gated</td>
+      <td>6.65% / 5.75%</td>
+      <td>9.17% / 8.18%</td>
+      <td>0.73 / 0.70</td>
+      <td>−37.8% / −35.2%</td>
+      <td>54.6%</td>
+    </tr>
+    <tr>
+      <td>(ref.) 100% US equities</td>
+      <td>9.33%</td>
+      <td>12.74%</td>
+      <td>0.73</td>
+      <td>−50.2%</td>
+      <td>–</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>“Always use the view” was worse than 60/40 for all five models</strong> (Sharpe 0.67–0.77). The equity weight sat at the cap in 59–82% of months, which deepened the drawdowns.</li>
+  <li><strong>With the gate, V1 (CAPE) reached a Sharpe of 0.82, ahead of 60/40 (0.79).</strong> The gate was on for 58 months in 2021–2025, with an information ratio of 0.50 and tracking error of 0.8% versus 60/40.</li>
+  <li>We still do not switch the official model to V1: ① picking the best of five is itself a form of overfitting; ② its out-of-sample \(R^2<em>{OS}\) is still negative and Clark–West is not significant; ③ a Sharpe difference of 0.03 is hard to distinguish statistically over 20 years. Conversely, V4 had the best \(R^2</em>{OS}\) but the worst gated backtest (0.70) — <strong>an example of why a model must not be chosen on a single metric</strong>.</li>
+  <li>Common to all: the gate reduced the damage from a bad model to almost zero (V0, V2, V3 gated ≈ 60/40). Last week’s conclusion holds across the variants and with the credit spread.</li>
+</ul>
+
+<h2 id="6-12-month-loss-probability--variance-reduced-monte-carlo">6. 12-month loss probability — variance-reduced Monte Carlo</h2>
+
+<p>We simulated the next-12-month portfolio return under the current rule weights (60/15/25) and under the weights “if the view had been used” (75/15/10). Asset returns are multivariate lognormal; expected returns are the risk-free rate (3-month 4.36%) + equilibrium \(\Pi\) (or posterior \(\mu_{\text{BL}}\) with the view).</p>
+
+<p><strong>Variance reduction</strong> (centre rule: every Monte Carlo uses a variance-reduction method)</p>
+
+<ol>
+  <li><strong>Antithetic variates</strong>: use \(Z\) and \(-Z\) in pairs</li>
+  <li><strong>Control variate</strong>: the weighted sum of log returns \(L=\sum_i w_i\ln(1+R_i)\) is exactly normal, so \(P(L&lt;c)\) is known analytically. It is highly correlated with the loss indicator \(\mathbf 1{R_p&lt;c}\), so we use it as the control.</li>
+</ol>
+
+\[\hat p_{CV}=\frac1n\sum_{k=1}^n\Big[Y_k-\hat\beta\big(X_k-\Phi\big(\tfrac{\ln(1+c)-m_L}{s_L}\big)\big)\Big],\qquad Y_k=\mathbf 1\{R_{p,k}&lt;c\},\ X_k=\mathbf 1\{L_k&lt;\ln(1+c)\}\]
+
+<p><strong>Results (40,000 paths)</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Portfolio</th>
+      <th>Loss threshold</th>
+      <th>Plain MC (s.e.)</th>
+      <th>Antithetic + control (s.e.)</th>
+      <th>VR factor</th>
+      <th>Equivalent plain paths</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Rule 60/15/25</td>
+      <td>below 0%</td>
+      <td>27.91% (0.224pp)</td>
+      <td><strong>27.81%</strong> (0.046pp)</td>
+      <td><strong>24.3×</strong></td>
+      <td>≈ 970k</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>≤ −10%</td>
+      <td>6.93% (0.127pp)</td>
+      <td><strong>7.00%</strong> (0.039pp)</td>
+      <td>10.6×</td>
+      <td>≈ 420k</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>≤ −20%</td>
+      <td>0.65% (0.040pp)</td>
+      <td><strong>0.63%</strong> (0.020pp)</td>
+      <td>4.2×</td>
+      <td>≈ 170k</td>
+    </tr>
+    <tr>
+      <td>With view 75/15/10</td>
+      <td>below 0%</td>
+      <td>25.89% (0.219pp)</td>
+      <td><strong>25.77%</strong> (0.037pp)</td>
+      <td>35.3×</td>
+      <td>≈ 1.41m</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>≤ −10%</td>
+      <td>8.16% (0.137pp)</td>
+      <td><strong>8.19%</strong> (0.029pp)</td>
+      <td>22.3×</td>
+      <td>≈ 890k</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>≤ −20%</td>
+      <td>1.28% (0.056pp)</td>
+      <td><strong>1.27%</strong> (0.018pp)</td>
+      <td>9.9×</td>
+      <td>≈ 400k</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>Portfolio</th>
+      <th>Mean 12-month return (MC / exact)</th>
+      <th>VaR 95%</th>
+      <th>ES 95%</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Rule 60/15/25</td>
+      <td>8.42% / 8.44%</td>
+      <td>11.7%</td>
+      <td>15.7%</td>
+    </tr>
+    <tr>
+      <td>With view 75/15/10</td>
+      <td>10.98% / 11.00%</td>
+      <td>13.0%</td>
+      <td>17.7%</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>Antithetics alone reduce the variance only about 1.6× (whether a loss occurs is not symmetric). <strong>Most of the reduction comes from the control variate with a known exact probability.</strong> Further into the tail (−20%) more paths disagree between the two indicators, so the factor shrinks.</li>
+  <li>With the view the expected return rises 2.6pp, but the probability of a loss of −20% or worse doubles from 0.63% to 1.27% and ES worsens by 2.0pp. That higher expected return exists only if one trusts <strong>the view of a model that failed validation</strong>.</li>
+</ul>
+
+<h2 id="7-summary-and-next-week">7. Summary and next week</h2>
+
+<ol>
+  <li>We tested all four improvements fixed in advance. <strong>The CAPE gap and the sign constraints helped, the rolling window helped only partly (when the credit spread is included), and shorter horizons did not help.</strong></li>
+  <li>The credit spread’s correlation has opposite signs in the 1990s and after 2000, so it made the expanding-window baseline worse, from −26.4% to −40.4%. Adding a variable does not by itself create predictive power.</li>
+  <li>Even the best combination, at \(R^2_{OS}=-9.8\%\), does not beat the historical mean and is not significant. <strong>The allocation stays at the 60/15/25 market weights.</strong></li>
+  <li>The gated Black-Litterman prevented large losses for every variant and beat 60/40 with the CAPE model. Because of the risk of after-the-fact selection we keep the official model and <strong>report V1 every week as an observation model</strong>.</li>
+  <li>Next steps:
+    <ul>
+      <li><strong>Forecast combination and shrinkage toward the historical mean</strong> (Rapach, Strauss &amp; Zhou 2010): average several forecasts instead of one model and pull them toward the historical mean to reduce variance</li>
+      <li>Final December data</li>
+      <li>A <strong>structural-break test</strong> to detect periods, like the 1990s, when relationships (especially the signs of the credit spread and CAPE) flip</li>
+    </ul>
+  </li>
+</ol>
+
+<h2 id="download">Downloads</h2>
+
+<p><a href="/downloads/erp-bl-weekly-2026-12-18.zip">📦 Download the ERP·BL improvement-test files (zip, about 4.6 MB)</a></p>
+
+<ul>
+  <li><strong>ERP_BL_Weekly_2026-12-18.xlsx</strong> — Summary, real data, OOS validation, BL and dynamic backtest (last week’s structure, through December month-to-date) plus the <strong>variant forecasts, improvement tests and Monte Carlo</strong> sheets. Variant \(R^2_{OS}\), CAPE earnings yield, 1/3/12-month targets and the control variate’s exact probability (NORM.S.DIST) are live cell formulas. (Clark–West statistics and MC results are Python values.)</li>
+  <li><strong>Calculation sheets (updated 12/18)</strong> — <strong>신용스프레드 / credit spread</strong> (FRED BAA10Y daily → monthly AVERAGEIFS, linked to column W of the real-data sheet), <strong>CAPE계산</strong> (real price ÷ average real earnings of the previous 120 months from Shiller’s raw data; CAPE is computed, not observed), <strong>Ridge계산</strong> (for each of the 9 series — V0–V4 at 12 months and V0/V4 at 1 and 3 months — and each refit date, the coefficients are computed in formulas from means, standard deviations, correlations and covariances by solving the 4×4 system with Cramer’s rule; the sign-constrained version picks, in formulas, the solution with the smallest objective among the 15 feature subsets whose coefficients are all ≥ 0), <strong>GBM트리</strong> (split and leaf values of the 150 trained trees for each series and refit date) and <strong>예측계산</strong> (monthly Ridge, GBM and ensemble forecasts as cell formulas; difference from Python below 10⁻¹³)</li>
+  <li><strong>erp_bl_weekly.py</strong> — full code for the five-variant walk-forward, credit-spread download (FRED API; key read from the FRED_API_KEY environment variable), Clark–West test, Black-Litterman, dynamic backtest and variance-reduced Monte Carlo</li>
+  <li><strong>build_excel.py</strong>, <strong>calc_sheets.py</strong>, <strong>data/</strong> (raw CSVs), <strong>README.txt</strong>, <strong>requirements.txt</strong></li>
+</ul>
+
+<p>🔒 The archive is AES-256 encrypted; please contact the research centre for the password. Windows’ built-in extractor does not support AES, so use <strong>7-Zip</strong> or <strong>Bandizip</strong> (<strong>Keka</strong> on Mac).</p>
+
+<p><strong>Data sources:</strong> <a href="https://github.com/datasets/s-and-p-500">Shiller S&amp;P 500 data (datasets/s-and-p-500)</a>, <a href="https://github.com/datasets/finance-vix">CBOE VIX (datasets/finance-vix)</a>, FRED <a href="https://fred.stlouisfed.org/series/DGS2">DGS2</a> and <a href="https://fred.stlouisfed.org/series/DTB3">DTB3</a> source data (via Alpha Vantage), <a href="https://fred.stlouisfed.org/series/BAA10Y">FRED BAA10Y</a></p>
+
+<p><strong>References:</strong> Campbell &amp; Shiller (1998), <em>Valuation Ratios and the Long-Run Stock Market Outlook</em>; Campbell &amp; Thompson (2008), <em>Predicting Excess Stock Returns Out of Sample</em>; Clark &amp; West (2007), <em>Approximately Normal Tests for Equal Predictive Accuracy in Nested Models</em>; Fama &amp; French (1989), <em>Business Conditions and Expected Returns on Stocks and Bonds</em>; Goyal &amp; Welch (2008); Rapach, Strauss &amp; Zhou (2010), <em>Out-of-Sample Equity Premium Prediction: Combination Forecasts and Links to the Real Economy</em>; Black &amp; Litterman (1992); Glasserman (2003), <em>Monte Carlo Methods in Financial Engineering</em>.</p>
+
+<blockquote>
+  <p>This report is for research and information only and does not recommend buying or selling any financial product. Backtests and simulations on historical data do not guarantee future performance.</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Global AIQUANTUM Financial Research Center</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Director, Research Center</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Business name</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Address</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Business type</span> Professional, scientific and technical services · management consulting</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Research materials on this site are for information only and do not constitute investment advice.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

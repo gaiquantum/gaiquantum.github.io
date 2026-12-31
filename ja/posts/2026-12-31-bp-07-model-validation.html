@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>グローバル・ベストプラクティス事例分析 ⑦ モデル検証 — SR 11-7・PRA SS1/23の成果分析でAI株式リスクプレミアム予測モデルを独立検証し、使用範囲を決める | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="グローバル・ベストプラクティス事例分析 ⑦ モデル検証 — SR 11-7・PRA SS1/23の成果分析でAI株式リスクプレミアム予測モデルを独立検証し、使用範囲を決める | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2026-12-31-bp-07-model-validation">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2026-12-31-bp-07-model-validation.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-bp-07-model-validation.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-31-bp-07-model-validation.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2026-12-31-bp-07-model-validation.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html" aria-current="page">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="グローバル・ベストプラクティス事例分析 ⑦ モデル検証 — SR 11-7・PRA SS1/23の成果分析でAI株式リスクプレミアム予測モデルを独立検証し、使用範囲を決める">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">グローバル・ベストプラクティス事例分析 ⑦ モデル検証 — SR 11-7・PRA SS1/23の成果分析でAI株式リスクプレミアム予測モデルを独立検証し、使用範囲を決める</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html">週間レポート</a><a data-i="7" href="/ja/practice.html" aria-current="page">ベストプラクティス</a><a data-i="5" href="/ja/board.html">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"グローバル・ベストプラクティス事例分析 ⑦ モデル検証 — SR 11-7・PRA SS1/23の成果分析でAI株式リスクプレミアム予測モデルを独立検証し、使用範囲を決める","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"グローバル・ベストプラクティス事例分析 ⑦ モデル検証 — SR 11-7・PRA SS1/23の成果分析でAI株式リスクプレミアム予測モデルを独立検証し、使用範囲を決める","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"グローバル・ベストプラクティス事例分析 ⑦ モデル検証 — SR 11-7・PRA SS1/23の成果分析でAI株式リスクプレミアム予測モデルを独立検証し、使用範囲を決める","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"グローバル・ベストプラクティス事例分析 ⑦ モデル検証 — SR 11-7・PRA SS1/23の成果分析でAI株式リスクプレミアム予測モデルを独立検証し、使用範囲を決める","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/practice.html">← ベストプラクティス 一覧</a>
+    <span>2026.12.31</span>
+    <span>リサーチセンター（GAFRC モデル検証チーム）</span>
+    <span class="badge">事例分析</span>
+    <a class="orig" href="/posts/2026-12-31-bp-07-model-validation.html" lang="ko">韓国語原文</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC グローバル・ベストプラクティス</span><span class="rn__type">グローバル・ベストプラクティス事例分析 (Global Best Practice Case Analysis)</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>執筆: リサーチセンター（GAFRC モデル検証チーム）</span><span>文書番号: GAFRC-BP-2026-12-07</span><span>版 1.0 (2026-12-31)</span></div><p class="rn__call">公式モデルV0は26年間、単純な過去平均より予測誤差二乗が40%大きく（R²_OS −40.4%）、その劣後は統計的に有意である（DM有限標本p 0.047）。最良の挑戦モデルである縮小モデルS4も過去平均に勝てなかった（R²_OS −1.5%、CW p 0.38）。検証結論は「資産配分ビューとしての使用禁止、観察モデルとしてのみ維持」であり、週報がブラック・リッターマンにビューを入れていない現在の運用と一致する。</p><div class="rn__stats"><div class="tn-h"><b>−40.4%</b><span>V0 公式モデル R²_OS</span></div><div class="tn-n"><b>−1.5%</b><span>S4 縮小モデル R²_OS</span></div><div class="tn-b"><b>0.024 → 0.047</b><span>V0 劣後のDM p（漸近 → 有限標本）</span></div><div class="tn-g"><b>14〜19倍</b><span>MC 分散削減倍率</span></div></div><div class="rn__kp">
+      <h2>要点</h2>
+      <ul><li><strong>課題：</strong> 独立したモデル検証チームが、週報のAI株式リスクプレミアム予測モデル（公式V0、挑戦モデルV1・V4・S4）を、SR 11-7の3要素（概念的健全性、継続的モニタリング、成果分析）のうち成果分析を中心に検証し、ブラック・リッターマンのビューとして使ってよいかを決める。</li><li><strong>解法：</strong> リアルタイム標本外予測312個（2000-01〜2025-12）で過去平均に対するR²_OSを求め、12か月リターンの重なりのためNewey–West（ラグ11）長期分散でDiebold–Mariano・Clark–West tを計算する。小標本の歪みはHLN補正と分散削減モンテカルロで確認し、包含ウェイトλとMincer–Zarnowitzで「どう外れるか」を診断する。</li><li><strong>結果：</strong> V0 R²_OS −40.4%、DM t −2.26（有限標本両側p 0.047）、CW p 0.84、MZ傾き −0.40（Wald p &lt; 0.001）。V4 −9.8%（CW p 0.38）、S4 −1.5%。包含検定によるV4の最適結合ウェイトは0.14で、週報の縮小係数κ = 0.5よりはるかに小さい。4モデルともKPI総合信号は赤。</li><li><strong>示唆：</strong> 重なるリターンでは単純なtが3倍に誇張され、HAC tでさえ有限標本で裾が厚いため、p値はおよそ2倍と読むべきである。モデルが「使えるか」は精度だけでなくバイアス・傾き・安定性を含む信号で判断し、その判断（使用制限）を文書に残すことが監督当局の期待である。</li></ul>
+    </div></header><div class="prose">
+  <p><strong>一行要約。</strong> モデル検証とは「このモデルは本当に単純な代替より優れているか、そうでなければどこまで使ってよいか」を独立に問うことです。本事例はGAFRCが毎週公表するAI株式リスクプレミアム予測を監督指針の成果分析手順で検証し、結論（使用範囲の制限）まで手計算で示します。</p>
+
+<div class="callout"><b>事例概要</b>対象モデル：GAFRC週報のRidge＋GBMアンサンブルによる12か月S&amp;P 500超過リターン予測（V0 公式、V1 CAPEギャップ、V4 結合、S4 縮小） ・ 規制基準：米連銀・OCC SR 11-7（2011）モデルリスク管理指針、英PRA SS1/23（2024年5月17日施行）モデルリスク管理原則、OCC監督ハンドブック「Model Risk Management」（2021） ・ データ：GAFRC週報2026-12-25のリアルタイム標本外予測（2000-01〜2025-12、312か月；Shiller S&amp;P 500、FRED金利・信用スプレッド、CBOE VIX） ・ 成果物：Python <code>validation.py</code>、セル数式入りExcel 8シート</div>
+
+<h2 id="1-実務課題">1. 実務課題</h2>
+
+<p>GAFRC週報は毎週「AI予測 → ブラック・リッターマン資産配分」を公表しています。予測がブラック・リッターマンのビュー（view）として入るとポートフォリオのウェイトが変わるため、この予測モデルは監督当局のいう<strong>「意思決定に使われるモデル」</strong>です。独立検証チームの課題は次のとおりです。</p>
+
+<p class="tcap">表1：検証対象モデル</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>モデル</th>
+      <th>特徴量</th>
+      <th>学習窓</th>
+      <th>備考</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ベンチマーク：過去平均</td>
+      <td>–</td>
+      <td>拡張窓</td>
+      <td>予測時点までに実現した12か月超過リターンの平均</td>
+    </tr>
+    <tr>
+      <td>V0 公式モデル</td>
+      <td>イールドギャップ、10年−2年、VIX、信用スプレッド</td>
+      <td>拡張窓</td>
+      <td>週報の公式予測</td>
+    </tr>
+    <tr>
+      <td>V1 CAPEギャップ</td>
+      <td>イールドギャップの代わりに1/CAPE − 10年債</td>
+      <td>拡張窓</td>
+      <td>観察モデル</td>
+    </tr>
+    <tr>
+      <td>V4 結合</td>
+      <td>CAPEギャップ＋ローリング120か月＋符号・単調制約</td>
+      <td>ローリング</td>
+      <td>観察モデル</td>
+    </tr>
+    <tr>
+      <td>S4 縮小</td>
+      <td>過去平均＋κ（V4 − 過去平均）、κ = 0.5</td>
+      <td>–</td>
+      <td>12/25週報の第2観察モデル</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC週報2026-12-25。すべての予測は毎年1月に再学習し、予測時点で入手可能なデータのみを使ったリアルタイム（real-time）標本外予測です。</p>
+
+<ol>
+  <li><strong>成果分析：</strong> 312か月の予測を実現値と比べ、ベンチマーク（過去平均）より正確か、その差が統計的に有意かを判定する。</li>
+  <li><strong>診断：</strong> 外れるならどう外れるか（バイアス、傾き、時期別の安定性）と、ベンチマークと混ぜると改善するかを確認する。</li>
+  <li><strong>決定：</strong> KPI信号で使用範囲（正式使用／条件付き／使用制限）を決め、継続的モニタリングの基準を作る。</li>
+</ol>
+
+<h2 id="2-理論的背景">2. 理論的背景</h2>
+
+<h3 id="21-監督当局のいうモデル検証">2.1 監督当局のいうモデル検証</h3>
+
+<p>SR 11-7は検証を3要素に分けます。① <strong>概念的健全性</strong>（理論・設計・データが目的に合っているか）、② <strong>継続的モニタリング</strong>（使用中も性能が維持されるか、ベンチマーキングを含む）、③ <strong>成果分析</strong>（予測を実際の結果と比較、バックテストを含む）。PRA SS1/23はこれを5原則（モデルの識別・分類、ガバナンス、開発・実装・使用、独立検証、リスク軽減策）に広げ、基準に届かないモデルには<strong>使用制限や補正（post-model adjustment）</strong>を求めます。本事例は③と②を定量的に行います。</p>
+
+<h3 id="22-標本外rと損失差">2.2 標本外R²と損失差</h3>
+
+<p>予測時点 \(t\) の実現12か月超過リターンを \(y_t\)、ベンチマーク（過去平均）予測を \(\hat y_{0,t}\)、モデル予測を \(\hat y_{1,t}\) とすると、誤差は \(e_{0,t}=y_t-\hat y_{0,t}\)、\(e_{1,t}=y_t-\hat y_{1,t}\) です。</p>
+
+\[R^2_{OS}=1-\frac{\sum_t e_{1,t}^2}{\sum_t e_{0,t}^2},\qquad d_t=e_{0,t}^2-e_{1,t}^2\]
+
+<p>\(R^2_{OS}&gt;0\) ならモデルがベンチマークより正確で、損失差 \(d_t\) の平均が正であることと同じです（Campbell–Thompson, 2008）。</p>
+
+<h3 id="23-重なる予測とneweywest長期分散">2.3 重なる予測とNewey–West長期分散</h3>
+
+<p>12か月リターンを毎月予測すると、隣り合う実現値は11か月を共有します。\(d_t\) はラグ11まで自己相関を持つため、平均の分散は単純分散 \(\gamma_0/n\) ではなく長期分散で計算します。</p>
+
+\[\hat\sigma^2_{LR}=\hat\gamma_0+2\sum_{l=1}^{11}\left(1-\frac{l}{12}\right)\hat\gamma_l,\qquad \hat\gamma_l=\frac1n\sum_{t=l+1}^{n}(d_t-\bar d)(d_{t-l}-\bar d)\]
+
+<h3 id="24-dieboldmarianoとhln補正">2.4 Diebold–MarianoとHLN補正</h3>
+
+\[DM=\frac{\bar d}{\sqrt{\hat\sigma^2_{LR}/n}},\qquad HLN=DM\sqrt{\frac{n+1-2h+h(h-1)/n}{n}},\ \ HLN\sim t(n-1)\]
+
+<p>DMは「2つの予測の精度は等しい」を検定します。Harvey–Leybourne–Newbold（1997）の補正は、重なり（\(h=12\)）がある場合の小標本での過剰棄却を減らします。</p>
+
+<h3 id="25-clarkwest入れ子モデルの公平な比較">2.5 Clark–West：入れ子モデルの公平な比較</h3>
+
+<p>過去平均は「予測変数の係数が0」のモデルなので、AIモデルに入れ子（nested）になっています。帰無仮説が正しくても大きいモデルは不要な係数を推定するため誤差が大きくなり、DMは大きいモデルに不利です。Clark–West（2007）はそのノイズを足し戻します。</p>
+
+\[f_t=e_{0,t}^2-\left[e_{1,t}^2-(\hat y_{0,t}-\hat y_{1,t})^2\right],\qquad CW=\frac{\bar f}{\sqrt{\hat\sigma^2_{LR,f}/n}}\ \ (\text{片側、}N(0,1))\]
+
+<h3 id="26-予測包含encompassingとmincerzarnowitz">2.6 予測包含（encompassing）とMincer–Zarnowitz</h3>
+
+<p>結合予測 \(\hat y_0+\lambda(\hat y_1-\hat y_0)\) の誤差を最小にするウェイトは、回帰 \(e_{0,t}=\lambda(e_{0,t}-e_{1,t})+u_t\) の係数です（Harvey–Leybourne–Newbold, 1998）。</p>
+
+\[\hat\lambda=\frac{\sum_t e_{0,t}x_t}{\sum_t x_t^2},\quad x_t=e_{0,t}-e_{1,t}\]
+
+<p>\(\lambda=0\) ならベンチマークがモデルを包含します（モデルが加える情報はない）。Mincer–Zarnowitz回帰 \(y_t=a+b\,\hat y_{1,t}+u_t\) では良い予測は \(a=0,\ b=1\) で、HAC共分散 \(V=Q^{-1}SQ^{-1}/n\) でWald検定（\(\chi^2_2\)）を行います。</p>
+
+<h3 id="27-有限標本モンテカルロ">2.7 有限標本モンテカルロ</h3>
+
+<p>\(n=312\) でラグ11のHAC分散は過小推定されやすく、t統計量の裾が厚くなります。帰無仮説（\(E[d_t]=0\)）の下で、\(d\) を観測された自己共分散を持つガウス過程として生成し、HAC tの実際の分布を求めます。裾確率の推定には2つの分散削減を使います。</p>
+
+<ul>
+  <li><strong>重点サンプリング：</strong> すべての \(d_t\) の平均を \(\delta=c\,\sigma_{\bar d}\) だけ移して観測された裾の近くを集中的に抽出し、尤度比 \(w=\exp\!\left(-\delta\,\mathbf 1'\Gamma^{-1}d+\tfrac12\delta^2\,\mathbf 1'\Gamma^{-1}\mathbf 1\right)\) で補正します。</li>
+  <li><strong>制御変量：</strong> 真の標準偏差で標準化した平均 \(\bar d/\sigma_{\bar d}\) は厳密に \(N(0,1)\) なので、その裾の指示関数の期待値 \(\Phi(c)\) が分かります。HAC tの指示関数と相関が高く、分散を大きく減らします。</li>
+</ul>
+
+<h2 id="3-データと実証設計">3. データと実証設計</h2>
+
+<ul>
+  <li><strong>標本：</strong> 予測時点2000-01〜2025-12（312か月）。2026年の予測は12か月の実現値がまだないため除外しました。</li>
+  <li><strong>目的変数：</strong> S&amp;P 500の今後12か月の超過リターン（%、Shillerデータから計算）。予測とベンチマークは週報2026-12-25のウォークフォワード出力をそのまま使います（検証チームは開発チームのコードを再実行して数値を再現しました：V0 −40.4%、V4 −9.8%、S4 −1.5%）。</li>
+  <li><strong>検定：</strong> R²_OS、DM・HLN（両側）、CW（片側）、包含λ（片側）、MZ Wald、時期別R²_OS、60か月ローリングR²_OS、累積SSE差。</li>
+  <li><strong>モンテカルロ：</strong> V0とS4のDM・CW統計量、パス2万本×20回反復、重点サンプリング＋制御変量。</li>
+</ul>
+
+<h2 id="4-解析的解法">4. 解析的解法</h2>
+
+<h3 id="ステップ1最初の月の損失差2000年1月v0">ステップ1：最初の月の損失差（2000年1月、V0）</h3>
+
+<p>2000年1月時点の過去平均予測は13.50%、V0予測は12.29%で、実際の12か月超過リターンは−10.93%（ドットコム崩壊）でした。</p>
+
+\[e_0=-10.93-13.50=-24.43,\qquad e_1=-10.93-12.29=-23.21\]
+
+\[d=24.43^2-23.21^2=596.58-538.83=57.76\]
+
+\[f=57.76+(13.50-12.29)^2=57.76+1.47=59.23\]
+
+<p>この月はV0がやや正確でした（\(d&gt;0\)）。312か月の平均は \(\bar d=-121.10\) で、平均するとV0の誤差二乗が121大きいことになります。</p>
+
+<h3 id="ステップ2neweywest長期分散">ステップ2：Newey–West長期分散</h3>
+
+<p>\(d\) の標本自己共分散（ラグ0〜11）は178,050、144,136、118,391、95,479、65,666、34,550、17,867、1,548、−13,454、−26,037、−28,882、−30,237です。</p>
+
+\[\hat\sigma^2_{LR}=178{,}050+2\left(\tfrac{11}{12}144{,}136+\tfrac{10}{12}118{,}391+\cdots+\tfrac{1}{12}(-30{,}237)\right)=178{,}050+2\times357{,}575=893{,}200\]
+
+<p>長期分散は単純分散の5.0倍です。重なりを無視すると標準誤差が \(\sqrt{5.0}=2.24\) 倍小さく計算されます。</p>
+
+<h3 id="ステップ3dmとhln">ステップ3：DMとHLN</h3>
+
+\[DM=\frac{-121.10}{\sqrt{893{,}200/312}}=\frac{-121.10}{53.51}=-2.263,\qquad p=2\Phi(-2.263)=0.024\]
+
+\[HLN=-2.263\times\sqrt{\frac{313-24+132/312}{312}}=-2.263\times0.9631=-2.180,\qquad p_{t(311)}=0.030\]
+
+<p>（重なりを無視した単純なt、\(-121.10/\sqrt{178{,}050/312}=-5.07\) は劣後を2倍以上誇張します。）</p>
+
+<h3 id="ステップ4clarkwest">ステップ4：Clark–West</h3>
+
+\[\bar f=-42.69,\quad \hat\sigma^2_{LR,f}=581{,}966,\quad CW=\frac{-42.69}{\sqrt{581{,}966/312}}=-0.989,\quad p=1-\Phi(-0.989)=0.839\]
+
+<p>ノイズ補正をしても、V0はベンチマーク以上の情報を持っていません。</p>
+
+<h3 id="ステップ5縮小はcwを変えられない">ステップ5：縮小はCWを変えられない</h3>
+
+<p>S4 = 過去平均＋κ（V4 − 過去平均）で \(\Delta_t=\hat y_{V4,t}-\hat y_{0,t}\) とすると \(e_{1,t}=e_{0,t}-\kappa\Delta_t\) なので</p>
+
+\[f_t=e_0^2-\left[(e_0-\kappa\Delta)^2-\kappa^2\Delta^2\right]=2\kappa\,e_{0,t}\Delta_t\]
+
+<p>\(\kappa\) は分子と分母で約分されるため、CW tは<strong>縮小係数に依存しません</strong>（V4もS4も0.303）。縮小はMSE（R²_OS）を改善しますが、「モデルに情報があるか」という問いの答えは変えられません。</p>
+
+<h3 id="ステップ6最適結合ウェイト">ステップ6：最適結合ウェイト</h3>
+
+\[\hat\lambda_{V4}=\frac{\sum e_0x}{\sum x^2}=0.140\ (\text{HAC標準誤差 }0.449,\ p=0.38),\qquad \hat\lambda_{V0}=-0.272\ (0.250)\]
+
+<p>データが示すV4の最適ウェイトは14%で、週報のκ = 0.5よりはるかに小さく、0とも区別できません。V0は負、つまり「逆向きに使うほうがよい」という意味です。</p>
+
+<h3 id="ステップ7mincerzarnowitz">ステップ7：Mincer–Zarnowitz</h3>
+
+<p>V0：\(\hat a=9.22\ (2.69)\)、\(\hat b=-0.40\ (0.21)\)、Wald\((a=0,b=1)=47.3\)、\(p&lt;0.001\)。予測が高いほど実現値が低かった<strong>負の傾き</strong>が核心的な問題です（予測と実現の相関 −0.22）。</p>
+
+<p class="tcap">表2：成果分析の結果（2000-01〜2025-12、n = 312）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>指標</th>
+      <th>V0 公式</th>
+      <th>V1 CAPEギャップ</th>
+      <th>V4 結合</th>
+      <th>S4 縮小</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>RMSE（ベンチマーク17.31）</td>
+      <td>20.51</td>
+      <td>18.78</td>
+      <td>18.13</td>
+      <td>17.44</td>
+    </tr>
+    <tr>
+      <td>R²_OS</td>
+      <td><strong>−40.4%</strong></td>
+      <td>−17.8%</td>
+      <td>−9.8%</td>
+      <td><strong>−1.5%</strong></td>
+    </tr>
+    <tr>
+      <td>DM t（HLN p、両側）</td>
+      <td>−2.26 (0.030)</td>
+      <td>−1.32 (0.205)</td>
+      <td>−0.84 (0.417)</td>
+      <td>−0.25 (0.809)</td>
+    </tr>
+    <tr>
+      <td>CW t（p、片側）</td>
+      <td>−0.99 (0.839)</td>
+      <td>0.10 (0.461)</td>
+      <td>0.30 (0.381)</td>
+      <td>0.30 (0.381)</td>
+    </tr>
+    <tr>
+      <td>包含λ（標準誤差）</td>
+      <td>−0.27 (0.25)</td>
+      <td>0.04 (0.36)</td>
+      <td>0.14 (0.45)</td>
+      <td>0.28 (0.90)</td>
+    </tr>
+    <tr>
+      <td>MZ傾きb（Wald p）</td>
+      <td>−0.40 (&lt;0.001)</td>
+      <td>−0.17 (0.003)</td>
+      <td>−0.26 (0.010)</td>
+      <td>−1.16 (0.029)</td>
+    </tr>
+    <tr>
+      <td>直近60か月 R²_OS</td>
+      <td>−69.5%</td>
+      <td>−73.9%</td>
+      <td>−68.3%</td>
+      <td>−28.5%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。すべてのHAC統計量はNewey–Westラグ11。Excelの「検定」シートが同じ値をセル数式で再現します（差1.2×10⁻¹³）。</p>
+
+<h2 id="5-実証結果">5. 実証結果</h2>
+
+<h3 id="51-時期別の安定性">5.1 時期別の安定性</h3>
+
+<p class="tcap">表3：時期別R²_OS</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>時期</th>
+      <th>V0</th>
+      <th>V1</th>
+      <th>V4</th>
+      <th>S4</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2000–2007</td>
+      <td>−17.3%</td>
+      <td>−22.7%</td>
+      <td>−22.4%</td>
+      <td>−9.8%</td>
+    </tr>
+    <tr>
+      <td>2008–2012</td>
+      <td>−75.5%</td>
+      <td>−21.8%</td>
+      <td>+4.6%</td>
+      <td>+6.5%</td>
+    </tr>
+    <tr>
+      <td>2013–2019</td>
+      <td>−104.8%</td>
+      <td>−8.8%</td>
+      <td>−2.5%</td>
+      <td>+6.8%</td>
+    </tr>
+    <tr>
+      <td>2020–2025</td>
+      <td>−18.6%</td>
+      <td>+0.5%</td>
+      <td>−0.8%</td>
+      <td>+5.5%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。</p>
+
+<figure class="exhibit"><figcaption>図表1：累積SSE差 — V0は2009年と2012〜2013年に大きく崩れ、S4だけが0付近を保つ</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-valid-cumsse.svg" alt="4モデルの累積予測誤差二乗差の時系列" /><p class="exhibit__src">出所：GAFRC計算。Goyal–Welch（2008）方式。線が下がる区間はモデルが過去平均より外れた区間です。</p></figure>
+
+<figure class="exhibit"><figcaption>図表2：60か月ローリングR²_OS — 2025年に入り4モデルともモニタリング基準（−10%）を下回った</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-valid-rolling.svg" alt="4モデルの60か月ローリング標本外R二乗と−10%の基準線" /><p class="exhibit__src">出所：GAFRC計算。点線＝継続的モニタリング基準 −10%。</p></figure>
+
+<h3 id="52-有限標本p値分散削減モンテカルロ">5.2 有限標本p値（分散削減モンテカルロ）</h3>
+
+<p class="tcap">表4：漸近p値と有限標本p値</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>モデル・検定</th>
+      <th>漸近p</th>
+      <th>単純MC p（標準偏差）</th>
+      <th>IS＋制御変量 p（標準偏差）</th>
+      <th>分散削減倍率</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>V0 DM（両側）</td>
+      <td>0.024</td>
+      <td>0.0471 (0.0020)</td>
+      <td><strong>0.0473 (0.0005)</strong></td>
+      <td>19.4</td>
+    </tr>
+    <tr>
+      <td>V0 CW（片側）</td>
+      <td>0.839</td>
+      <td>0.8171 (0.0035)</td>
+      <td>0.8175 (0.0009)</td>
+      <td>14.0</td>
+    </tr>
+    <tr>
+      <td>S4 DM（両側）</td>
+      <td>0.802</td>
+      <td>0.8279 (0.0069)</td>
+      <td>0.8264 (0.0016)</td>
+      <td>18.1</td>
+    </tr>
+    <tr>
+      <td>S4 CW（片側）</td>
+      <td>0.381</td>
+      <td>0.3942 (0.0034)</td>
+      <td><strong>0.3950 (0.0008)</strong></td>
+      <td>17.7</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。パス2万本×20回反復。両側pとその標準偏差は片側の裾の2倍。分散削減倍率＝（単純MCの標準偏差 ÷ 分散削減MCの標準偏差）²。</p>
+
+<figure class="exhibit"><figcaption>図表3：帰無仮説の下でHAC tの実際の分布は標準正規より広い（標準偏差1.14）— V0のDM pは漸近の0.024ではなく0.047</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-valid-null.svg" alt="モンテカルロ帰無分布のヒストグラムと標準正規密度、V0の観測統計量" /><p class="exhibit__src">出所：GAFRC計算（パス4万本）。</p></figure>
+
+<h3 id="53-kpi信号と検証結論">5.3 KPI信号と検証結論</h3>
+
+<p class="tcap">表5：KPI信号（GAFRCモデルリスク方針の例）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>KPI</th>
+      <th>緑</th>
+      <th>黄</th>
+      <th>V0</th>
+      <th>V1</th>
+      <th>V4</th>
+      <th>S4</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>R²_OS</td>
+      <td>&gt; 0</td>
+      <td>&gt; −5%</td>
+      <td>赤</td>
+      <td>赤</td>
+      <td>赤</td>
+      <td>黄</td>
+    </tr>
+    <tr>
+      <td>CW p</td>
+      <td>&lt; 10%</td>
+      <td>&lt; 50%</td>
+      <td>赤</td>
+      <td>黄</td>
+      <td>黄</td>
+      <td>黄</td>
+    </tr>
+    <tr>
+      <td>直近60か月 R²_OS</td>
+      <td>&gt; 0</td>
+      <td>&gt; −10%</td>
+      <td>赤</td>
+      <td>赤</td>
+      <td>赤</td>
+      <td>赤</td>
+    </tr>
+    <tr>
+      <td>MZ Wald p</td>
+      <td>&gt; 10%</td>
+      <td>&gt; 1%</td>
+      <td>赤</td>
+      <td>赤</td>
+      <td>赤</td>
+      <td>黄</td>
+    </tr>
+    <tr>
+      <td><strong>総合</strong></td>
+      <td> </td>
+      <td> </td>
+      <td><strong>赤</strong></td>
+      <td><strong>赤</strong></td>
+      <td><strong>赤</strong></td>
+      <td><strong>赤</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。総合＝最も悪い信号。基準値は例示であり、各機関のモデルリスク選好に合わせて定めます。</p>
+
+<p><strong>検証結論：</strong> 4モデルとも「資産配分ビューとしての使用禁止（使用制限）」。V0はベンチマークより有意に劣るため公式予測としての地位を見直し、S4は観察モデルとして維持するものの、直近60か月R²_OSが−10%を回復するまでビュー投入を保留します。週報がブラック・リッターマンにビューを入れず均衡ウェイト（60/15/25）を維持してきた判断は、この検証によって裏付けられます。</p>
+
+<h2 id="6-研究モデルと分析結果の解説">6. 研究モデルと分析結果の解説</h2>
+
+<p><strong>① 精度の劣後は運ではない。</strong> V0のDM t −2.26は有限標本分布でも両側4.7%水準で有意です。26年のリアルタイム記録が過去平均より悪いのは「まだ運がなかった」のではなく、設計の問題（イールドギャップの構造変化、拡張窓学習）とみるべきです。事例⑧がその構造変化を扱います。</p>
+
+<p><strong>② 重なるリターンではt統計量が容易に誇張される。</strong> 単純なt（−5.07）はHAC t（−2.26）の2倍を超え、HAC tでさえ有限標本で裾が厚いため、p値は0.024から0.047へと2倍になります。開発チームの「有意」という主張も同じように膨らみうるため、検証チームはHLN補正とシミュレーションp値を併せて求めるべきです。</p>
+
+<p><strong>③ 縮小は損失を減らすが情報は生まない。</strong> S4のR²_OSは−1.5%とほぼベンチマーク並みですが、CW tはV4とまったく同じです。縮小は「モデルを信じすぎない」ためのリスク管理装置であり、予測力を生む装置ではありません。データが示す最適ウェイト（14%）も0と区別できません。</p>
+
+<p><strong>④ どう外れるかが処方を決める。</strong> MZの傾きが負であることは「方向が逆」という意味で、バイアス補正（切片調整）だけでは直せません。2013〜2019年の大きな損失（V0 −104.8%）は、低金利の下でイールドギャップが「株は割安」というシグナルを出し続ける一方、実際の超過リターンが予測と逆に動いたためです。</p>
+
+<p><strong>⑤ 実務上の結論。</strong> (1) V0・V1・V4・S4をすべてブラック・リッターマンのビュー投入禁止とし、使用制限をモデル台帳（model inventory）に記録する。(2) 継続的モニタリングKPI（60か月R²_OS &gt; −10%、CW p &lt; 50%）を毎月計算し、回復時に再検証する。(3) 開発チームには構造変化の検知と学習窓の再設定（事例⑧）を改善課題として課す。</p>
+
+<h2 id="7-excelpython実装">7. Excel・Python実装</h2>
+
+<p class="tcap">表6：Excelシート構成（黄色セル＝入力、青字＝Python値、その他＝セル数式）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>シート</th>
+      <th>内容</th>
+      <th>主な数式</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>요약（要約）</td>
+      <td>モデル別の主要指標と総合信号</td>
+      <td>検定シートを参照</td>
+    </tr>
+    <tr>
+      <td>입력（入力）</td>
+      <td>312か月の実現値・過去平均・予測、κ、h</td>
+      <td>S4 = 過去平均＋κ（V4 − 過去平均）</td>
+    </tr>
+    <tr>
+      <td>오차（誤差）</td>
+      <td>e0、e1、d、CW f、x、包含g、MZ残差u、予測・u</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>자기공분산（自己共分散）</td>
+      <td>ラグ0〜11の自己共分散（4モデル×6系列）、Bartlettウェイト</td>
+      <td><code>SUMPRODUCT(OFFSET(…))</code></td>
+    </tr>
+    <tr>
+      <td>검정（検定）</td>
+      <td>R²_OS、DM、HLN、CW、包含λ、MZ HAC Wald、時期別R²、KPI信号</td>
+      <td><code>NORM.S.DIST</code>、<code>T.DIST</code>、<code>CHISQ.DIST</code>、2×2逆行列</td>
+    </tr>
+    <tr>
+      <td>모니터링（モニタリング）</td>
+      <td>60か月ローリングR²_OS、累積SSE差</td>
+      <td><code>SUMXMY2</code></td>
+    </tr>
+    <tr>
+      <td>MC결과（MC結果）</td>
+      <td>有限標本p値、分散削減倍率</td>
+      <td>Python値</td>
+    </tr>
+    <tr>
+      <td>검증（照合）</td>
+      <td>Excel＝Python 56項目照合</td>
+      <td>最大差1.2×10⁻¹³</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">def nw_lrv(u, L=11):                                  # Newey–West長期分散（Bartlett）
+    s = u @ u / len(u)
+    for l in range(1, L + 1): s += 2 * (1 - l / (L + 1)) * (u[l:] @ u[:-l]) / len(u)
+    return s
+d = e0**2 - e1**2; dm = d.mean() / np.sqrt(nw_lrv(d - d.mean()) / n)
+hln = dm * np.sqrt((n + 1 - 2*h + h*(h - 1)/n) / n)   # t(n−1)
+f = e0**2 - (e1**2 - (p0 - p1)**2); cw = f.mean() / np.sqrt(nw_lrv(f - f.mean()) / n)
+lam = (e0 @ (e0 - e1)) / ((e0 - e1) @ (e0 - e1))     # 予測包含：最適結合ウェイト
+</code></pre>
+
+<h2 id="8-ベストプラクティスチェックリスト監督基準">8. ベストプラクティス・チェックリスト（監督基準）</h2>
+
+<ol>
+  <li><strong>独立性</strong>：検証は開発から分離された組織が行い、開発チームの数値を独立に再現してから始める（SR 11-7、SS1/23原則4）。</li>
+  <li><strong>リアルタイム標本外評価</strong>：予測時点で入手可能なデータと再学習スケジュールだけを使った予測で評価する。標本内の当てはまりは成果分析ではない。</li>
+  <li><strong>適切なベンチマーク</strong>：単純だが勝つのが難しい基準（過去平均）と比較し、入れ子ならCW、精度比較ならDM・HLNを使う。</li>
+  <li><strong>重なりと小標本の補正</strong>：多期間予測にはHAC（ラグh − 1）を使い、有限標本p値をシミュレーションで確認する。モンテカルロには分散削減を適用し、倍率を報告する。</li>
+  <li><strong>精度を超えた診断</strong>：バイアス・傾き（MZ）、結合ウェイト（包含）、時期別の安定性を併せて見る。</li>
+  <li><strong>事前に定めたKPIと信号</strong>：基準値を検証前に方針として定め、結果に応じて使用範囲を記録する（モデル台帳、使用制限、補正）。</li>
+  <li><strong>継続的モニタリングと再検証条件</strong>：ローリング成果指標を毎月計算し、基準逸脱・回復時に再検証手続きを自動的に開始する。</li>
+</ol>
+
+<h2 id="参考文献">参考文献</h2>
+
+<ol>
+  <li>Board of Governors of the Federal Reserve System &amp; OCC (2011). <em>Supervisory Guidance on Model Risk Management</em> (SR 11-7 / OCC 2011-12).</li>
+  <li>Prudential Regulation Authority (2023). <em>SS1/23 — Model risk management principles for banks</em> (effective 17 May 2024).</li>
+  <li>Office of the Comptroller of the Currency (2021). <em>Comptroller’s Handbook: Model Risk Management</em>.</li>
+  <li>Diebold, F. X., &amp; Mariano, R. S. (1995). Comparing Predictive Accuracy. <em>Journal of Business &amp; Economic Statistics</em>, 13(3), 253–263.</li>
+  <li>Harvey, D., Leybourne, S., &amp; Newbold, P. (1997). Testing the Equality of Prediction Mean Squared Errors. <em>International Journal of Forecasting</em>, 13(2), 281–291.</li>
+  <li>Harvey, D., Leybourne, S., &amp; Newbold, P. (1998). Tests for Forecast Encompassing. <em>Journal of Business &amp; Economic Statistics</em>, 16(2), 254–259.</li>
+  <li>Clark, T. E., &amp; West, K. D. (2007). Approximately Normal Tests for Equal Predictive Accuracy in Nested Models. <em>Journal of Econometrics</em>, 138(1), 291–311.</li>
+  <li>Campbell, J. Y., &amp; Thompson, S. B. (2008). Predicting Excess Stock Returns Out of Sample. <em>Review of Financial Studies</em>, 21(4), 1509–1531.</li>
+  <li>Goyal, A., &amp; Welch, I. (2008). A Comprehensive Look at the Empirical Performance of Equity Premium Prediction. <em>Review of Financial Studies</em>, 21(4), 1455–1508.</li>
+  <li>Mincer, J., &amp; Zarnowitz, V. (1969). The Evaluation of Economic Forecasts. In <em>Economic Forecasts and Expectations</em>, NBER.</li>
+  <li>Newey, W. K., &amp; West, K. D. (1987). A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix. <em>Econometrica</em>, 55(3), 703–708.</li>
+  <li>データ：GAFRC週報2026-12-25（Shiller S&amp;P 500、FRED DGS2・DGS3MO・BAA10Y、CBOE VIX）。</li>
+</ol>
+
+<div class="callout"><b>同じシリーズ</b><a href="/ja/posts/2026-12-31-bp-04-credit-economic-capital.html">事例④ 信用リスク</a> ・ <a href="/ja/posts/2026-12-31-bp-05-market-risk-frtb.html">事例⑤ 市場リスク</a> ・ <a href="/ja/posts/2026-12-31-bp-06-irrbb.html">事例⑥ 金利リスク</a> ・ <a href="/ja/posts/2026-12-31-bp-08-structural-breaks.html">事例⑧ 構造変化モニタリング</a> ・ コードとExcel：<a href="/downloads/gafrc-best-practice-validation-2026-12.zip">gafrc-best-practice-validation-2026-12.zip</a>（パスワード保護）</div>
+
+<div class="disclosure">本資料はGLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER（GAFRC）の研究・教育目的の事例分析であり、特定の金融商品の売買を勧誘するものではありません。KPI基準値は例示であり、予測データはGAFRC週報の公表成果物です。</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

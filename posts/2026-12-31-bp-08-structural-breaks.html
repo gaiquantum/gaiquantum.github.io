@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>글로벌 베스트 프랙티스 사례 분석 ⑧ 구조변화 모니터링 — Chow·sup-Wald 검정과 유한표본 몬테카를로로 예측모형의 '레짐 변화 경보'를 설계하기 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:title" content="글로벌 베스트 프랙티스 사례 분석 ⑧ 구조변화 모니터링 — Chow·sup-Wald 검정과 유한표본 몬테카를로로 예측모형의 '레짐 변화 경보'를 설계하기 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/posts/2026-12-31-bp-08-structural-breaks.html">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER 홈">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="언어 선택"><a href="/posts/2026-12-31-bp-08-structural-breaks.html" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/en/posts/2026-12-31-bp-08-structural-breaks.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-31-bp-08-structural-breaks.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-31-bp-08-structural-breaks.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="주 메뉴">
+  <button class="fmenu__close" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/greeting.html">연구센터</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/greeting.html">센터장 인사말</a></li><li><a data-i="1" href="/about.html">연혁 및 조직</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/research.html">연구</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/research.html">주요 연구분야</a></li><li><a data-i="3" href="/methodology.html">분석방법론</a></li><li><a data-i="4" href="/systems.html">패키지 & 시스템</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/weekly.html">인사이트</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/weekly.html">주간 리포팅</a></li><li><a data-i="7" href="/practice.html" aria-current="page">베스트 프랙티스</a></li><li><a data-i="5" href="/board.html">게시판</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/library.html">자료·미디어</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/library.html">자료실</a></li><li><a data-i="9" href="/media.html">음악·영상</a></li><li><a href="/app.html">앱 설치</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="글로벌 베스트 프랙티스 사례 분석 ⑧ 구조변화 모니터링 — Chow·sup-Wald 검정과 유한표본 몬테카를로로 예측모형의 &#39;레짐 변화 경보&#39;를 설계하기">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">글로벌 베스트 프랙티스 사례 분석 ⑧ 구조변화 모니터링 — Chow·sup-Wald 검정과 유한표본 몬테카를로로 예측모형의 '레짐 변화 경보'를 설계하기</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="인사이트"><div><a data-i="6" href="/weekly.html">주간 리포팅</a><a data-i="7" href="/practice.html" aria-current="page">베스트 프랙티스</a><a data-i="5" href="/board.html">게시판</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__sum">We applied structural-break detection, the core of the 'ongoing monitoring' required by SR 11-7 and PRA SS1/23, to the equity-premium predictive regression (next-12-month S&P 500 excess return on the yield gap, CAPE gap and credit spread, 1990-01 to 2025-12, 432 months). We solved the Chow test at a known date and the Andrews (1993) sup-Wald test at an unknown date by hand, measured with a finite-sample Monte Carlo (4,000 paths, control variates with analytically known means) how wrong the asymptotic critical values are because of the 12-month overlap, and back-tested over 2000–2025 an alarm rule that tests in real time every January and resets the training window.</p><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__sum">SR 11-7とPRA SS1/23が求める「継続的モニタリング」の中核である構造変化の検知を、株式リスクプレミアム予測回帰（今後12か月のS&P 500超過リターン ~ イールドギャップ・CAPEギャップ・信用スプレッド、1990-01〜2025-12、432か月）に適用しました。既知時点のChow検定と時点未知のAndrews（1993）sup-Wald検定を手計算で解き、12か月の重なりのために漸近臨界値がどれほど誤るかを有限標本モンテカルロ（パス4,000本、解析的期待値を持つ制御変量）で測定し、毎年1月にリアルタイムで検定して学習窓をリセットするアラーム規則を2000〜2025年でバックテストしました。</p><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__sum">Nous avons appliqué la détection des ruptures structurelles, cœur du « suivi continu » exigé par SR 11-7 et la PRA SS1/23, à la régression prédictive de la prime de risque actions (rendement excédentaire du S&P 500 sur 12 mois expliqué par l’écart de rendement, l’écart CAPE et l’écart de crédit, 1990-01 à 2025-12, 432 mois). Nous avons résolu à la main le test de Chow à date connue et le test sup-Wald d’Andrews (1993) à date inconnue, mesuré par un Monte-Carlo à distance finie (4 000 trajectoires, variables de contrôle d’espérance connue analytiquement) l’erreur des valeurs critiques asymptotiques due au chevauchement de 12 mois, et backtesté sur 2000–2025 une règle d’alarme qui teste en temps réel chaque janvier et réinitialise la fenêtre d’apprentissage.</p><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"글로벌 베스트 프랙티스 사례 분석 ⑧ 구조변화 모니터링 — Chow·sup-Wald 검정과 유한표본 몬테카를로로 예측모형의 '레짐 변화 경보'를 설계하기","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Global Best Practice Case Analysis ⑧ Structural-break monitoring — designing a 'regime-change alarm' for a forecasting model with Chow and sup-Wald tests and a finite-sample Monte Carlo","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"グローバル・ベストプラクティス事例分析 ⑧ 構造変化モニタリング — Chow・sup-Wald検定と有限標本モンテカルロで予測モデルの「レジーム変化アラーム」を設計する","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Analyse de cas de bonnes pratiques mondiales ⑧ Suivi des ruptures structurelles — concevoir une « alarme de changement de régime » pour un modèle de prévision avec les tests de Chow et sup-Wald et un Monte-Carlo à distance finie","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/practice.html">← 베스트 프랙티스 목록</a>
+    <span>2026.12.31</span>
+    <span>리서치 센터 (GAFRC 모형검증팀)</span>
+    <span class="badge">사례 분석</span>
+    
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC 글로벌 베스트 프랙티스</span><span class="rn__type">글로벌 베스트 프랙티스 사례 분석 (Global Best Practice Case Analysis)</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>작성: 리서치 센터 (GAFRC 모형검증팀)</span><span>문서 번호: GAFRC-BP-2026-12-08</span><span>판 1.0 (2026-12-31)</span></div><p class="rn__call">점근 임계값(앤드루스 5% = 11.79)을 그대로 쓰면, 구조변화가 전혀 없는 자료에서도 70%의 확률로 '구조변화'라는 경보가 울린다. 12개월 겹침을 반영한 유한표본 5% 임계값은 약 50이다. 이 기준으로는 신용스프레드의 2002년 7월 변화만 유의하고(p 0.031), CAPE 갭의 1998년 변화는 유의하지 않다(p 0.14). 경보가 울려도 학습창을 기계적으로 자르면 예측이 나빠질 수 있으므로, 경보는 자동 재설정이 아니라 재검증의 방아쇠로 써야 한다.</p><div class="rn__stats"><div class="tn-h"><b>약 70%</b><span>무변화 자료의 허위 경보 (점근 5%)</span></div><div class="tn-b"><b>≈ 50 (점근 11.79)</b><span>유한표본 5% 임계값</span></div><div class="tn-n"><b>0.031</b><span>신용스프레드 2002-07 변화 p</span></div><div class="tn-g"><b>0.14</b><span>CAPE 갭 1998-09 변화 p</span></div></div><div class="rn__kp">
+      <h2>핵심 요약</h2>
+      <ul><li><strong>과제:</strong> 모형검증팀이 주간 리포트 예측모형의 지속 모니터링 체계로 ‘예측변수와 수익률의 관계가 바뀌었는가’를 정기적으로 검정하는 경보 규칙을 설계하고, 그 규칙이 실제로 예측을 개선하는지 확인한다.</li><li><strong>해법:</strong> 예측회귀 y = α + βx + u에 Chow 검정(2000년 1월)과 sup-Wald 검정(15% 절단, Newey–West 시차 12)을 적용한다. 겹치는 12개월 수익률을 MA(11) 오차로 모사한 유한표본 몬테카를로로 임계값을 다시 구하고, 매년 1월 실시간 검정 → 경보 시 학습창을 변화 시점부터 다시 시작하는 규칙을 2000~2025년에 백테스트한다.</li><li><strong>결과:</strong> sup-Wald는 일드 갭 9.85, CAPE 갭 35.06(1998-09), 신용스프레드 58.57(2002-07). 유한표본 5% 임계값은 49.9~52.9로 점근값의 4배 이상이다. 점근 임계값을 쓴 실시간 규칙은 26년 중 15~26년 경보를 울렸고, 재설정은 신용스프레드 R²_OS를 −31.1%에서 −12.8%로 개선했지만 일드 갭은 −18.0%에서 −56.0%로 악화시켰다.</li><li><strong>시사점:</strong> 겹치는 자료의 구조변화 검정은 점근 이론을 그대로 믿으면 거의 항상 ‘변화’를 말한다. GAFRC 12/25 주간 리포트의 ‘두 변화 모두 1% 유의’라는 판단은 신용스프레드만 5% 유의로 수정한다. 모니터링 정책에는 유한표본 임계값, 경보 후 재검증 절차, 재설정의 승인 요건을 함께 둔다.</li></ul>
+    </div></header><div class="prose">
+  <p><strong>한 줄 요약.</strong> 예측모형은 세상이 바뀌면 조용히 틀리기 시작합니다. 구조변화 검정은 그 ‘바뀜’을 통계적으로 잡아내는 경보 장치지만, 겹치는 수익률처럼 자기상관이 강한 자료에서는 경보가 너무 자주 울립니다. 이 사례는 경보의 기준을 몬테카를로로 다시 맞추고, 경보를 어떻게 써야 하는지까지 백테스트로 보여 줍니다.</p>
+
+<div class="callout"><b>사례 개요</b>대상 모형: 주식위험프리미엄 예측회귀(향후 12개월 S&amp;P 500 초과수익 ~ 일드 갭, CAPE 갭, 신용스프레드) · 규제 기준: 연준·OCC SR 11-7(지속 모니터링), 영국 PRA SS1/23(원칙 4·5: 독립 검증, 모형 성과 저하 시 위험 경감), 바젤 시장리스크 기준의 모형 성과 모니터링 원칙 · 자료: Shiller S&amp;P 500·CAPE, FRED BAA10Y(1990-01~2025-12, 432개월) · 산출물: 파이썬 <code>breaks.py</code>, 셀 수식 엑셀 9개 시트</div>
+
+<h2 id="1-실무-과제">1. 실무 과제</h2>
+
+<p>사례 ⑦은 주간 리포트의 AI 예측모형이 과거평균을 이기지 못하며, 그 원인 중 하나로 예측변수와 수익률 관계의 <strong>구조변화</strong>를 지목했습니다. 모형검증팀의 다음 과제는 지속 모니터링 체계를 만드는 것입니다.</p>
+
+<ol>
+  <li><strong>사후 진단:</strong> 예측변수별로 ‘관계가 바뀌었는가, 언제 바뀌었는가’를 검정한다(알려진 시점: Chow, 모르는 시점: sup-Wald).</li>
+  <li><strong>경보 기준 보정:</strong> 겹치는 12개월 수익률에서 점근 임계값이 맞는지 몬테카를로로 확인하고, 필요하면 유한표본 임계값으로 바꾼다.</li>
+  <li><strong>경보 규칙 백테스트:</strong> 매년 1월 그 시점까지의 자료로 검정하고, 경보가 울리면 학습창을 변화 시점부터 다시 시작하는 규칙이 실제 예측을 개선하는지 확인한다.</li>
+</ol>
+
+<p class="tcap">표 1: 예측변수와 전체 표본 회귀 (y = 향후 12개월 초과수익 %, 1990-01~2025-12)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>예측변수</th>
+      <th>정의</th>
+      <th>기울기 β</th>
+      <th>HAC t</th>
+      <th>R²</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>일드 갭 (GAP)</td>
+      <td>이익수익률 − 10년 국채</td>
+      <td>1.134</td>
+      <td>1.32</td>
+      <td>2.6%</td>
+    </tr>
+    <tr>
+      <td>CAPE 갭 (CGAP)</td>
+      <td>1/CAPE − 10년 국채</td>
+      <td>1.917</td>
+      <td>1.84</td>
+      <td>6.2%</td>
+    </tr>
+    <tr>
+      <td>신용스프레드 (CS)</td>
+      <td>Moody’s Baa − 10년 국채</td>
+      <td>1.128</td>
+      <td>0.40</td>
+      <td>0.3%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">자료: Shiller, FRED(BAA10Y 월평균), GAFRC 계산. HAC = Newey–West 시차 12(주간 리포트와 같은 설정).</p>
+
+<h2 id="2-이론적-배경">2. 이론적 배경</h2>
+
+<h3 id="21-chow-검정-변화-시점을-알-때">2.1 Chow 검정 (변화 시점을 알 때)</h3>
+
+<p>시점 \(k\) 전후로 계수가 다르다는 모형 \(y_t=\alpha+\beta x_t+\delta_\alpha D_t+\delta_\beta D_tx_t+u_t\) (\(D_t=1[t\ge k]\))에서 \(H_0:\delta_\alpha=\delta_\beta=0\)을 검정합니다. 오차가 독립·동분산이면</p>
+
+\[F=\frac{(SSR_R-SSR_1-SSR_2)/q}{(SSR_1+SSR_2)/(n-2q)}\sim F(q,\,n-2q),\qquad q=2\]
+
+<p>이고, 자기상관·이분산이 있으면 HAC 공분산으로 Wald 통계량 \(W=(R\hat b)'(R\hat VR')^{-1}(R\hat b)\sim\chi^2_2\)를 씁니다.</p>
+
+<h3 id="22-sup-wald-변화-시점을-모를-때">2.2 sup-Wald (변화 시점을 모를 때)</h3>
+
+<p>후보 시점을 표본의 15%~85%에서 모두 시험해 가장 큰 Wald를 고릅니다(Andrews, 1993).</p>
+
+\[\sup W=\max_{k\in[0.15n,\,0.85n]}W(k)\]
+
+<p>최댓값을 골랐으므로 \(\chi^2_2\) 임계값(5% 5.99)을 쓸 수 없고, 귀무가설에서 \(\sup_{\pi}\|B(\pi)-\pi B(1)\|^2/[\pi(1-\pi)]\) (\(B\)는 2차원 브라운 운동)의 분포를 따릅니다. 앤드루스 표의 5% 임계값은 11.79입니다.</p>
+
+<h3 id="23-겹치는-자료와-유한표본-문제">2.3 겹치는 자료와 유한표본 문제</h3>
+
+<p>12개월 수익률을 매달 관측하면 오차가 MA(11) 구조를 갖습니다. HAC 분산은 이를 보정하려 하지만, 후보 시점이 표본 끝에 가까우면 한쪽 구간이 짧아져 분산 추정이 크게 흔들립니다. 그 결과 Wald의 분모가 작게 나오는 경우가 많아지고, 그중 최댓값을 고르는 sup-Wald는 점근 분포보다 훨씬 큰 값을 냅니다. 이를 확인하려면 <strong>구조변화가 없는 자료를 실제와 같은 겹침 구조로 생성해</strong> 통계량의 실제 분포를 구해야 합니다.</p>
+
+<h3 id="24-유한표본-몬테카를로와-분산감소">2.4 유한표본 몬테카를로와 분산감소</h3>
+
+<p>귀무가설에서 \(u_t=\varepsilon_t+\varepsilon_{t+1}+\cdots+\varepsilon_{t+11}\) (\(\varepsilon\) 독립 정규)로 오차를 만들고, 실제 예측변수 \(x\)를 고정한 채 sup-Wald를 계산합니다(통계량은 척도와 무관). 분산감소에는 <strong>해석적으로 기댓값을 아는 대조변수</strong>를 씁니다. 표본 양 끝의 후보 시점 6개에서 HAC 행렬 원소 \(\hat V_k\)와 변화 추정치의 곱 \(R\hat b\,(R\hat b)'\)을 대조변수로 쓰며, 그 기댓값은 \(\Omega\)(MA(11) 공분산)로 정확히 계산됩니다.</p>
+
+\[E[R\hat b\hat b'R']=RA\Omega A'R',\qquad E[\hat S]=X'(K\circ M\Omega M)X\]
+
+<p>(\(A=(X'X)^{-1}X'\), \(M=I-XA\), \(K\)는 Bartlett 가중 띠 행렬.) 대조변수 계수는 표본을 둘로 나눠 서로 다른 절반에서 추정(교차 적합)해 편의를 막습니다.</p>
+
+<h2 id="3-자료와-실증-설계">3. 자료와 실증 설계</h2>
+
+<ul>
+  <li><strong>표본:</strong> 1990-01~2025-12, 432개월. y는 주간 리포트와 같은 향후 12개월 S&amp;P 500 초과수익(%)입니다.</li>
+  <li><strong>검정 설정:</strong> 절단 15%(후보 시점 1995-05~2020-07, 303개), Newey–West 시차 12, Chow 기준 시점 2000-01(주간 리포트의 표본외 평가 시작).</li>
+  <li><strong>몬테카를로:</strong> 예측변수마다 경로 4,000개(400개 × 10묶음), 대조변수 36개(6개 시점 × 6원소), 교차 적합.</li>
+  <li><strong>실시간 규칙:</strong> 2000~2025년 매년 1월, 그때까지 실현된 자료(y12가 확정된 t − 12까지)로 sup-Wald를 계산합니다. 임계값을 넘으면 학습창 시작을 추정 변화 시점으로 옮기고(변화 후 최소 60개월 확보), 넘지 않으면 기존 창을 유지합니다. 비교 대상은 확장창 OLS와 과거평균입니다.</li>
+</ul>
+
+<h2 id="4-해석적-풀이">4. 해석적 풀이</h2>
+
+<h3 id="1단계-chow-검정-cape-갭-2000년-1월">1단계: Chow 검정 (CAPE 갭, 2000년 1월)</h3>
+
+<p>세 회귀의 잔차제곱합은 전체 90,729, 앞 구간(1990-01~1999-12, 120개월) 9,137, 뒤 구간(2000-01~2025-12, 312개월) 59,337입니다.</p>
+
+\[F=\frac{(90{,}729-9{,}137-59{,}337)/2}{(9{,}137+59{,}337)/428}=\frac{11{,}128}{160.0}=69.55\]
+
+<p>\(F(2,428)\)의 p값은 \(10^{-26}\) 수준입니다. 기울기는 앞 구간 −3.763(CAPE 갭이 높을수록 수익률이 낮음, 이론과 반대), 뒤 구간 +5.292입니다.</p>
+
+<h3 id="2단계-동분산-f는-왜-과장되는가">2단계: 동분산 F는 왜 과장되는가</h3>
+
+<p>같은 시점의 HAC Wald는 18.47(\(p=0.0001\))로 F × 2 = 139보다 훨씬 작습니다. 겹침 때문에 실제 독립 정보는 432개가 아니라 대략 432/12 = 36개 수준이므로, 동분산 F는 증거를 7배 이상 부풀립니다.</p>
+
+<p class="tcap">표 2: 2000년 1월 Chow 검정</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>예측변수</th>
+      <th>동분산 F (p)</th>
+      <th>HAC Wald (p)</th>
+      <th>기울기 앞 → 뒤</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>일드 갭</td>
+      <td>28.31 (&lt;0.001)</td>
+      <td>9.70 (0.008)</td>
+      <td>4.318 → 2.906</td>
+    </tr>
+    <tr>
+      <td>CAPE 갭</td>
+      <td>69.55 (&lt;0.001)</td>
+      <td>18.47 (0.0001)</td>
+      <td>−3.763 → 5.292</td>
+    </tr>
+    <tr>
+      <td>신용스프레드</td>
+      <td>17.27 (&lt;0.001)</td>
+      <td>13.02 (0.0015)</td>
+      <td>−13.214 → 4.121</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">자료: GAFRC 계산. 엑셀 'Chow' 시트가 SSR = Syy − Sxy²/Sxx 공식으로 같은 값을 계산합니다.</p>
+
+<h3 id="3단계-sup-wald">3단계: sup-Wald</h3>
+
+<p class="tcap">표 3: sup-Wald 검정 (HAC, 15% 절단)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>예측변수</th>
+      <th>sup-Wald</th>
+      <th>추정 변화 시점</th>
+      <th>기울기 앞 → 뒤</th>
+      <th>점근 판정 (11.79)</th>
+      <th>유한표본 5% 임계값</th>
+      <th>유한표본 p</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>일드 갭</td>
+      <td>9.85</td>
+      <td>1999-08</td>
+      <td>3.60 → 2.83</td>
+      <td>유의하지 않음</td>
+      <td>52.88</td>
+      <td>0.796</td>
+    </tr>
+    <tr>
+      <td>CAPE 갭</td>
+      <td>35.06</td>
+      <td>1998-09</td>
+      <td>−7.96 → 4.46</td>
+      <td>1% 유의</td>
+      <td>50.64</td>
+      <td>0.137</td>
+    </tr>
+    <tr>
+      <td>신용스프레드</td>
+      <td><strong>58.57</strong></td>
+      <td><strong>2002-07</strong></td>
+      <td>−24.12 → 5.39</td>
+      <td>1% 유의</td>
+      <td>49.94</td>
+      <td><strong>0.031</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">자료: GAFRC 계산. 유한표본 p는 대조변수 몬테카를로 추정치(표준오차 0.003~0.006).</p>
+
+<figure class="exhibit"><figcaption>도표 1: 후보 시점별 HAC Wald — 점근 기준(11.79)으로는 두 변수가 크게 넘지만, 유한표본 기준(약 50)을 넘는 것은 신용스프레드의 2002년 봉우리뿐이다</figcaption><img src="/assets/img/reports/2026-12-31/ko/bp-break-path.svg" alt="세 예측변수의 후보 변화 시점별 Wald 통계량과 두 임계값" /><p class="exhibit__src">자료: GAFRC 계산.</p></figure>
+
+<h3 id="4단계-유한표본-임계값">4단계: 유한표본 임계값</h3>
+
+<p class="tcap">표 4: 구조변화가 없는 자료에서 sup-Wald의 분포 (몬테카를로, 경로 4,000개)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>예측변수</th>
+      <th>P(sup &gt; 11.79)</th>
+      <th>유한표본 10%</th>
+      <th>5%</th>
+      <th>1%</th>
+      <th>관측값 꼬리확률 (표준오차)</th>
+      <th>분산감소 배수</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>일드 갭</td>
+      <td>0.708</td>
+      <td>41.6</td>
+      <td>52.9</td>
+      <td>89.5</td>
+      <td>0.796 (0.006)</td>
+      <td>1.19</td>
+    </tr>
+    <tr>
+      <td>CAPE 갭</td>
+      <td>0.693</td>
+      <td>39.4</td>
+      <td>50.6</td>
+      <td>86.2</td>
+      <td>0.137 (0.005)</td>
+      <td>1.28</td>
+    </tr>
+    <tr>
+      <td>신용스프레드</td>
+      <td>0.705</td>
+      <td>39.0</td>
+      <td>49.9</td>
+      <td>82.6</td>
+      <td>0.031 (0.003)</td>
+      <td>1.09</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">자료: GAFRC 계산. 앤드루스 점근 임계값은 10% 10.01, 5% 11.79, 1% 15.73.</p>
+
+<p>명목 5% 검정이 실제로는 약 70%의 확률로 기각합니다. 분산감소 배수가 1.1~1.4배로 작은 이유도 여기서 나옵니다. 왜곡의 원천이 변화 추정치(분자)가 아니라 HAC 분산의 잡음(분모)이고, 그 잡음은 기댓값을 아는 선형 대조변수로 잘 설명되지 않습니다. 대신 경로 수를 늘려 p값의 표준오차를 0.006 이하로 맞췄습니다.</p>
+
+<figure class="exhibit"><figcaption>도표 2: 귀무가설에서 sup-Wald의 실제 분포(CAPE 갭) — 대부분이 점근 5% 임계값 오른쪽에 있다</figcaption><img src="/assets/img/reports/2026-12-31/ko/bp-break-null.svg" alt="몬테카를로 귀무분포 히스토그램과 임계값, 관측값" /><p class="exhibit__src">자료: GAFRC 계산(경로 4,000개, 150 이상은 마지막 구간에 합산).</p></figure>
+
+<h2 id="5-실증-결과--실시간-경보-규칙-백테스트">5. 실증 결과 — 실시간 경보 규칙 백테스트</h2>
+
+<p class="tcap">표 5: 실시간 경보 규칙의 성과 (예측 2000-01~2025-12, 기준 = 과거평균)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>예측변수</th>
+      <th>확장창 OLS R²_OS</th>
+      <th>점근 임계값: 경보 연수 / 재설정 R²_OS (CW p)</th>
+      <th>유한표본 임계값: 경보 연수 / 재설정 R²_OS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>일드 갭</td>
+      <td>−18.0%</td>
+      <td>15 / −56.0% (0.99)</td>
+      <td>4 / −18.0%</td>
+    </tr>
+    <tr>
+      <td>CAPE 갭</td>
+      <td>−10.7%</td>
+      <td>26 / −29.7% (0.31)</td>
+      <td>7 / −14.1%</td>
+    </tr>
+    <tr>
+      <td>신용스프레드</td>
+      <td>−31.1%</td>
+      <td>26 / <strong>−12.8% (0.08)</strong></td>
+      <td>23 / −40.8%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">자료: GAFRC 계산. 경보 연수는 26년(2000~2025년 1월) 중 경보가 울린 해의 수. 일드 갭의 유한표본 경보 4번은 모두 변화 후 자료가 60개월 미만이라 재설정되지 않았습니다.</p>
+
+<figure class="exhibit"><figcaption>도표 3: 신용스프레드 예측의 누적 SSE 차 — 2009년 1월 학습창을 2002년 7월로 옮긴 규칙은 위기 직후 2009년 예측의 큰 손실을 피했다</figcaption><img src="/assets/img/reports/2026-12-31/ko/bp-break-realtime.svg" alt="신용스프레드 예측의 확장창과 두 재설정 규칙의 누적 오차제곱 차" /><p class="exhibit__src">자료: GAFRC 계산. 선이 내려가는 구간은 과거평균보다 틀린 구간입니다.</p></figure>
+
+<p>결과는 엇갈립니다. 신용스프레드는 2002년 이후 관계(기울기 +5.4)가 그 전(−24.1)과 정반대라, 2009년 1월 학습창을 변화 시점(2002-07)으로 옮긴 규칙이 2009년 예측에서 큰 손실을 피했습니다(2008~2009년 예측 구간의 누적 SSE 차: 확장창 −20,700, 재설정 +2,400; 전체 R²_OS −31.1% → −12.8%, CW p 0.08). 반면 일드 갭과 CAPE 갭은 경보가 거의 매년 울려 학습창이 짧아지고 계수 추정 잡음이 커져 예측이 나빠졌습니다. 유한표본 임계값을 쓴 신용스프레드 규칙은 2009~2010년에 경보가 울리지 않아(통계량 37.4, 41.2 &lt; 49.9) 창을 2011년에야 2002년으로 옮겼고, 2009년 손실을 피하지 못했습니다. 두 재설정 규칙 모두 2001~2004년에는 창을 1994년으로 옮긴 탓에 확장창보다 나빴습니다.</p>
+
+<h2 id="6-연구모형과-분석결과-해설">6. 연구모형과 분석결과 해설</h2>
+
+<p><strong>① 점근 임계값은 겹치는 자료에서 경보 장치로 쓸 수 없다.</strong> 무변화 자료에서 70% 확률로 울리는 경보는 경보가 아닙니다. 유한표본 임계값(약 50)이나 겹치지 않는 자료(연 1회 관측), 고정-b(fixed-b) 점근 이론처럼 소표본에 강한 방법이 필요합니다.</p>
+
+<p><strong>② GAFRC 주간 리포트의 판단을 수정한다.</strong> 12/25 주간 리포트는 CAPE 갭(1998-09)과 신용스프레드(2002-07)의 구조변화를 점근 임계값으로 ‘1% 유의’라고 보고했습니다. 유한표본 기준으로는 신용스프레드만 5% 유의(p 0.031)이고 CAPE 갭은 10%에서도 유의하지 않습니다(p 0.14). 이처럼 이전 판단을 재검증해 공개적으로 고치는 것이 SR 11-7이 말하는 ‘효과적 반론(effective challenge)’입니다.</p>
+
+<p><strong>③ 경보는 재검증의 방아쇠다.</strong> 같은 경보 규칙이 어떤 변수에는 도움이 되고(신용스프레드) 어떤 변수에는 해가 됐습니다(일드 갭). 학습창 재설정은 그 자체가 모형 변경이므로, 경보 → 사례 ⑦의 성과분석 → 변경 승인의 절차를 거쳐야 합니다.</p>
+
+<p><strong>④ 경제적 해석이 통계를 보완한다.</strong> 신용스프레드의 2002년 변화는 2000년대 초 회계 스캔들·신용 사이클 이후 스프레드가 ‘위험 회피 지표’에서 ‘기대수익 지표’로 바뀐 것으로 해석할 수 있습니다(기울기 −24 → +5). CAPE 갭의 1998년 변화는 닷컴 버블 정점 부근의 극단값 몇 개에 좌우될 수 있어, 통계적으로도 경제적으로도 근거가 약합니다.</p>
+
+<p><strong>⑤ 실무 결론.</strong> (1) 모니터링 정책의 구조변화 임계값을 유한표본 값(5% ≈ 50)으로 바꾼다. (2) 신용스프레드의 2002년 변화는 유의하므로, 주간 리포트의 신용스프레드 특성은 2002년 이후 자료로 학습하는 대안을 사례 ⑦ 기준으로 재검증한다. (3) 경보 기록(연도, 통계량, 추정 시점, 조치)을 모형 목록에 남긴다.</p>
+
+<h2 id="7-엑셀파이썬-구현">7. 엑셀·파이썬 구현</h2>
+
+<p class="tcap">표 6: 엑셀 시트 구성 (노란 칸 = 입력, 파란 글씨 = 파이썬 값, 나머지 = 셀 수식)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>시트</th>
+      <th>내용</th>
+      <th>핵심 수식</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>요약</td>
+      <td>예측변수별 Chow, sup-Wald, 유한표본 임계값, 판정</td>
+      <td>다른 시트 참조</td>
+    </tr>
+    <tr>
+      <td>입력</td>
+      <td>432개월 y12·GAP·CGAP·CS, Chow 시점, 절단 비율</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>Chow</td>
+      <td>전체·구간 회귀, SSR, 동분산 F와 p, HAC Wald(파이썬)</td>
+      <td><code>DEVSQ</code>, <code>SLOPE</code>, <code>OFFSET</code>, <code>F.DIST.RT</code></td>
+    </tr>
+    <tr>
+      <td>supF경로</td>
+      <td>누적합(Σy, Σy², Σx, Σx², Σxy)으로 모든 후보 시점의 Chow F</td>
+      <td>SSR = Syy − Sxy²/Sxx 닫힌 식</td>
+    </tr>
+    <tr>
+      <td>supWald</td>
+      <td>HAC Wald 경로(파이썬), 최댓값·시점·임계값·판정</td>
+      <td><code>MAX</code>, <code>INDEX</code>·<code>MATCH</code></td>
+    </tr>
+    <tr>
+      <td>MC결과</td>
+      <td>유한표본 분포의 꼬리확률·임계값, 분산감소 배수</td>
+      <td>파이썬 값</td>
+    </tr>
+    <tr>
+      <td>실시간규칙</td>
+      <td>312개월 예측(과거평균·확장창·재설정), R²_OS</td>
+      <td><code>SUMXMY2</code></td>
+    </tr>
+    <tr>
+      <td>경보기록</td>
+      <td>연도별 실시간 sup-Wald, 추정 시점, 경보, 학습 시작</td>
+      <td>파이썬 값</td>
+    </tr>
+    <tr>
+      <td>검증</td>
+      <td>엑셀 = 파이썬 30개 항목 대조</td>
+      <td>최대 상대 차이 4.1×10⁻¹⁴</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">def wald_at(x, y, k, L=12):                           # 시점 k의 구조변화 Wald (HAC)
+    d = (np.arange(len(y)) &gt;= k).astype(float)
+    X = np.column_stack([np.ones(len(y)), x, d, d * x]); b, u, XtXi = ols(X, y)
+    V = XtXi @ hac(X, u, L) @ XtXi; rb = b[2:]
+    return rb @ np.linalg.solve(V[2:, 2:], rb)
+sup = max(wald_at(x, y, k) for k in range(int(.15 * n), int(.85 * n)))
+# 유한표본: u_t = ε_t + … + ε_{t+11}로 귀무 자료를 만들어 같은 sup을 4,000번 계산
+</code></pre>
+
+<h2 id="8-베스트-프랙티스-체크리스트-감독기관-기준">8. 베스트 프랙티스 체크리스트 (감독기관 기준)</h2>
+
+<ol>
+  <li><strong>모니터링 대상의 명시</strong>: 성과(사례 ⑦의 R²_OS·CW)와 함께 모형 구조(계수 안정성)를 정기 점검 항목으로 정한다(SR 11-7 지속 모니터링).</li>
+  <li><strong>자료 구조에 맞는 검정</strong>: 겹치는 수익률·자기상관 자료에서는 HAC와 함께 유한표본 임계값(몬테카를로, 부트스트랩, fixed-b)을 쓴다.</li>
+  <li><strong>알려진 사건과 미지의 시점을 함께</strong>: 위기·제도 변화 같은 알려진 시점은 Chow로, 미지의 시점은 sup-Wald로 검정한다.</li>
+  <li><strong>실시간 검정</strong>: 경보 규칙은 그 시점에 확정된 자료만으로 백테스트한다(미래 정보 사용 금지).</li>
+  <li><strong>경보 → 재검증 → 승인</strong>: 경보가 곧 모형 변경이 아니다. 변경안은 성과분석을 통과해야 하고, 승인 기록을 남긴다(PRA SS1/23 원칙 5).</li>
+  <li><strong>몬테카를로 관리</strong>: 분산감소 기법과 그 효과(배수)를 보고하고, 효과가 작으면 원인과 대안(경로 수 확대)을 적는다.</li>
+  <li><strong>이전 판단의 재검증</strong>: 새 증거로 과거 보고를 고쳐야 할 때는 공개적으로 수정한다(효과적 반론).</li>
+</ol>
+
+<h2 id="레퍼런스">레퍼런스</h2>
+
+<ol>
+  <li>Board of Governors of the Federal Reserve System &amp; OCC (2011). <em>Supervisory Guidance on Model Risk Management</em> (SR 11-7 / OCC 2011-12).</li>
+  <li>Prudential Regulation Authority (2023). <em>SS1/23 — Model risk management principles for banks</em> (effective 17 May 2024).</li>
+  <li>Chow, G. C. (1960). Tests of Equality Between Sets of Coefficients in Two Linear Regressions. <em>Econometrica</em>, 28(3), 591–605.</li>
+  <li>Andrews, D. W. K. (1993). Tests for Parameter Instability and Structural Change With Unknown Change Point. <em>Econometrica</em>, 61(4), 821–856.</li>
+  <li>Bai, J., &amp; Perron, P. (1998). Estimating and Testing Linear Models with Multiple Structural Changes. <em>Econometrica</em>, 66(1), 47–78.</li>
+  <li>Hansen, B. E. (2001). The New Econometrics of Structural Change: Dating Breaks in U.S. Labor Productivity. <em>Journal of Economic Perspectives</em>, 15(4), 117–128.</li>
+  <li>Kiefer, N. M., &amp; Vogelsang, T. J. (2005). A New Asymptotic Theory for Heteroskedasticity-Autocorrelation Robust Tests. <em>Econometric Theory</em>, 21(6), 1130–1164.</li>
+  <li>Pesaran, M. H., &amp; Timmermann, A. (2007). Selection of Estimation Window in the Presence of Breaks. <em>Journal of Econometrics</em>, 137(1), 134–161.</li>
+  <li>Paye, B. S., &amp; Timmermann, A. (2006). Instability of Return Prediction Models. <em>Journal of Empirical Finance</em>, 13(3), 274–315.</li>
+  <li>Glasserman, P. (2004). <em>Monte Carlo Methods in Financial Engineering</em>. Springer (대조변수).</li>
+  <li>자료: Robert Shiller, <em>Irrational Exuberance</em> 데이터; Federal Reserve Bank of St. Louis, FRED (BAA10Y).</li>
+</ol>
+
+<div class="callout"><b>같은 시리즈</b><a href="/posts/2026-12-31-bp-04-credit-economic-capital.html">사례 ④ 신용리스크</a> · <a href="/posts/2026-12-31-bp-05-market-risk-frtb.html">사례 ⑤ 시장리스크</a> · <a href="/posts/2026-12-31-bp-06-irrbb.html">사례 ⑥ 금리리스크</a> · <a href="/posts/2026-12-31-bp-07-model-validation.html">사례 ⑦ 모형 검증</a> · 코드와 엑셀: <a href="/downloads/gafrc-best-practice-breaks-2026-12.zip">gafrc-best-practice-breaks-2026-12.zip</a> (비밀번호 보호)</div>
+
+<div class="disclosure">본 자료는 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER(GAFRC)의 연구·교육 목적 사례 분석이며 특정 금융상품의 매매를 권유하지 않습니다. 자료는 Shiller 공개 자료와 FRED 공표 자료이며, 경보 기준은 예시입니다.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>글로벌 AIQUANTUM 금융연구센터</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">리서치 센터장</span> Ph.D. 이홍재 · Ph.D. Lee Hong Jae (Charles)</p><p><span class="muted">상호</span> 글로벌에이아이퀀텀연구소 (GLOBAL AIQUANTUM RESEARCH)</p>
+      <p><span class="muted">소재지</span> 서울특별시 강남구 테헤란로70길 12, 402-C65호 (대치동, H타워)</p>
+      <p><span class="muted">업태·종목</span> 전문, 과학 및 기술서비스업 · 경영 컨설팅업</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">010-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 본 사이트의 연구 자료는 정보 제공 목적이며 투자 권유가 아닙니다.<br>© 2026 Lee Hong Jae. 무단 복제·변형·배포 금지</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

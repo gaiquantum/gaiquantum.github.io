@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[Savoir & recherche] Pourquoi +101 % suivi de −39 % ne donne que +23 % — le frein de volatilité, la moyenne géométrique et le piège du levier | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:title" content="[Savoir & recherche] Pourquoi +101 % suivi de −39 % ne donne que +23 % — le frein de volatilité, la moyenne géométrique et le piège du levier | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/fr/posts/2026-12-31-volatility-drag">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/fr/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Accueil">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choisir la langue"><a href="/posts/2026-12-31-volatility-drag.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-volatility-drag.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-31-volatility-drag.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-31-volatility-drag.html" hreflang="fr" lang="fr" title="Français" aria-current="true">FR</a></nav>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Menu principal">
+  <button class="fmenu__close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/greeting.html">Le Centre</a></h2>
+      
+      <ul><li><a data-i="0" href="/fr/greeting.html">Mot du directeur</a></li><li><a data-i="1" href="/fr/about.html">Histoire & organisation</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/research.html">Nos recherches</a></h2>
+      
+      <ul><li><a data-i="2" href="/fr/research.html">Domaines de recherche</a></li><li><a data-i="3" href="/fr/methodology.html">Méthodologie</a></li><li><a data-i="4" href="/fr/systems.html">Outils & systèmes</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/weekly.html">Nos publications</a></h2>
+      
+      <ul><li><a data-i="6" href="/fr/weekly.html">Rapports hebdo</a></li><li><a data-i="7" href="/fr/practice.html">Bonnes pratiques</a></li><li><a data-i="5" href="/fr/board.html" aria-current="page">Actualités</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/library.html">Fichiers et médias</a></h2>
+      
+      <ul><li><a data-i="8" href="/fr/library.html">Documents</a></li><li><a data-i="9" href="/fr/media.html">Médias</a></li><li><a href="/fr/app.html">Application</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[Savoir &amp; recherche] Pourquoi +101 % suivi de −39 % ne donne que +23 % — le frein de volatilité, la moyenne géométrique et le piège du levier">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[Savoir & recherche] Pourquoi +101 % suivi de −39 % ne donne que +23 % — le frein de volatilité, la moyenne géométrique et le piège du levier</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="Nos publications"><div><a data-i="6" href="/fr/weekly.html">Rapports hebdo</a><a data-i="7" href="/fr/practice.html">Bonnes pratiques</a><a data-i="5" href="/fr/board.html" aria-current="page">Actualités</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[Savoir & recherche] Pourquoi +101 % suivi de −39 % ne donne que +23 % — le frein de volatilité, la moyenne géométrique et le piège du levier","back":"게시판 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[Savoir & recherche] Pourquoi +101 % suivi de −39 % ne donne que +23 % — le frein de volatilité, la moyenne géométrique et le piège du levier","back":"Board list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[Savoir & recherche] Pourquoi +101 % suivi de −39 % ne donne que +23 % — le frein de volatilité, la moyenne géométrique et le piège du levier","back":"掲示板 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[Savoir & recherche] Pourquoi +101 % suivi de −39 % ne donne que +23 % — le frein de volatilité, la moyenne géométrique et le piège du levier","back":"Actualités liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/fr/board.html">← Actualités liste</a>
+    <span>2026.12.31</span>
+    <span>Centre de recherche</span>
+    <span class="badge">Savoir</span>
+    <a class="orig" href="/posts/2026-12-31-volatility-drag.html" lang="ko">original coréen</a>
+  </div><div class="prose">
+  <p>Le KOSPI a gagné 101,1 % au premier semestre 2026 puis perdu 38,9 % au second, terminant l’année en hausse de 22,9 % (Financial News). La moyenne simple des deux rendements semestriels est \((101{,}1-38{,}9)/2=31{,}1\ \%\), alors que la croissance moyenne réelle par semestre n’est que de 10,8 %. Cet écart s’appelle le <strong>frein de volatilité (volatility drag, variance drain)</strong>.</p>
+
+<h2 id="1-moyenne-arithmétique-et-moyenne-géométrique">1. Moyenne arithmétique et moyenne géométrique</h2>
+
+<p>Pour des rendements périodiques \(r_1,\dots,r_n\), les moyennes arithmétique et géométrique sont :</p>
+
+\[A=\frac{1}{n}\sum_{i=1}^{n} r_i,\qquad G=\Bigl(\prod_{i=1}^{n}(1+r_i)\Bigr)^{1/n}-1\]
+
+<p>C’est \(G\) qui détermine la croissance réelle du patrimoine de l’investisseur, et l’on a toujours \(G\le A\) (inégalité arithmético-géométrique). Plus les rendements fluctuent, plus l’écart se creuse.</p>
+
+<h2 id="2-sur-deux-périodes-une-formule-exacte">2. Sur deux périodes, une formule exacte</h2>
+
+<p>Sur deux périodes, posons \(A=(r_1+r_2)/2\) et \(\sigma=(r_1-r_2)/2\). L’identité suivante est vérifiée.</p>
+
+\[(1+r_1)(1+r_2)=(1+A)^2-\sigma^2\]
+
+<p>Pour le KOSPI, \(A=0{,}311\) et \(\sigma=0{,}700\), donc</p>
+
+\[(1{,}311)^2-(0{,}700)^2=1{,}7187-0{,}4900=1{,}2287\]
+
+<p>soit +22,9 % sur l’année. La moyenne était élevée (31,1 %), mais l’écart type de 70 % des rendements semestriels a retranché \(\sigma^2=0{,}49\).</p>
+
+<h2 id="3-lapproximation-générale--gapprox-a-sigma22">3. L’approximation générale : \(G\approx A-\sigma^2/2\)</h2>
+
+<p>Lorsque les rendements sont petits et les périodes nombreuses, un développement du logarithme à l’ordre 2 donne</p>
+
+\[\ln(1+r)\approx r-\frac{r^2}{2}\quad\Longrightarrow\quad G\approx A-\frac{\sigma^2}{2}\]
+
+<p>Un actif au rendement espéré de 8 % par an et à 20 % de volatilité croît à long terme d’environ \(8\ \%-0{,}2^2/2=6\ \%\). Si la volatilité passe à 40 %, on obtient \(8\ \%-8\ \%=0\ \%\) : le patrimoine peut ne pas croître à long terme alors même que le rendement espéré est positif. Quand les fluctuations sont aussi fortes que dans l’exemple du KOSPI, l’approximation devient imprécise et il faut utiliser le calcul exact de la section 2.</p>
+
+<h2 id="4-le-piège-du-levier">4. Le piège du levier</h2>
+
+<p>Multiplier les rendements par \(L\) multiplie la moyenne arithmétique par \(L\), mais la variance par \(L^2\). Avec un taux sans risque \(r_f\), un rendement excédentaire espéré \(\mu-r_f\) sur l’actif risqué et une volatilité \(\sigma\), le taux de croissance de long terme d’un portefeuille au levier \(L\) est</p>
+
+\[g(L)\approx r_f+L(\mu-r_f)-\frac{L^2\sigma^2}{2}\]
+
+<p>et le levier qui le maximise est \(L^{\ast}=(\mu-r_f)/\sigma^2\) (la même forme que le critère de Kelly). Par exemple, avec \(\mu-r_f=5\ \%\) et \(\sigma=20\ \%\) :</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Levier \(L\)</th>
+      <th>1</th>
+      <th>1,25</th>
+      <th>2</th>
+      <th>2,5</th>
+      <th>3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Croissance excédentaire \(g-r_f\)</td>
+      <td>3,00 %</td>
+      <td><strong>3,13 %</strong> (max.)</td>
+      <td>2,00 %</td>
+      <td>0,00 %</td>
+      <td>−3,00 %</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Au-delà de 2,5 fois, la croissance de long terme passe sous le taux sans risque, même si le rendement espéré continue d’augmenter.</p>
+
+<p><strong>Exemple simplifié</strong> : supposons un produit qui délivre exactement deux fois les rendements semestriels du KOSPI (rééquilibré chaque semestre, contrairement aux ETF réels rééquilibrés chaque jour). Il rapporterait \((1+2{,}022)(1-0{,}778)-1=-32{,}9\ \%\). L’indice a gagné 22,9 %, le produit à levier 2 aurait perdu 32,9 %.</p>
+
+<h2 id="5-le-gain-de-la-diversification-et-du-rééquilibrage">5. Le gain de la diversification et du rééquilibrage</h2>
+
+<p>Booth et Fama (1992) ont montré que le rendement composé d’un portefeuille dépasse la moyenne pondérée des rendements composés de ses composantes. Approximativement,</p>
+
+\[G_p\approx\sum_i w_iG_i+\frac{1}{2}\Bigl(\sum_i w_i\sigma_i^2-\sigma_p^2\Bigr)\]
+
+<p>et le « rendement de diversification » entre parenthèses augmente à mesure que la corrélation entre actifs diminue. C’est ainsi que la diversification et le rééquilibrage régulier réduisent le frein de volatilité et relèvent la croissance de long terme.</p>
+
+<h2 id="6-implications-pour-linvestisseur">6. Implications pour l’investisseur</h2>
+
+<ul>
+  <li><strong>Regarder la volatilité, pas seulement le rendement moyen</strong> : à moyenne égale, l’option la moins volatile fait davantage croître le patrimoine à long terme. Les +22,9 % annuels et la chute de −43,2 % depuis le sommet sont plus proches de l’expérience réelle que les +101 % du premier semestre.</li>
+  <li><strong>Les ETF à levier et inverses ne sont pas faits pour être conservés longtemps</strong> : les produits qui répliquent un multiple quotidien font d’autant moins bien que leur indice sous-jacent que la volatilité est forte. Dans une année comme celle-ci, l’écart est considérable.</li>
+  <li><strong>Le bon niveau de risque</strong> : \(L^{\ast}=(\mu-r_f)/\sigma^2\) est facilement gonflé par une surestimation du rendement espéré ; en pratique, on en utilise souvent la moitié (demi-Kelly) ou moins.</li>
+</ul>
+
+<p><strong>Références et sources :</strong> Booth, D. G. et Fama, E. F. (1992), « Diversification Returns and Asset Contributions », <em>Financial Analysts Journal</em> 48(3), 26–32 (<a href="https://rpc.cfainstitute.org/research/financial-analysts-journal/1992/faj-v48-n3-26">CFA Institute</a>) ; <a href="https://www.fnnews.com/news/202612301607582735">Financial News (bilan annuel 2026 du KOSPI, en coréen)</a></p>
+
+<blockquote>
+  <p>Ce document est fourni à des fins de recherche et d’information et ne constitue pas un conseil en investissement.</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Centre de recherche financière GLOBAL AIQUANTUM</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Directeur du centre de recherche</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Raison sociale</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Adresse</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Activité</span> Services professionnels, scientifiques et techniques · conseil en gestion</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Les documents de recherche de ce site sont fournis à titre d’information et ne constituent pas un conseil en investissement.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

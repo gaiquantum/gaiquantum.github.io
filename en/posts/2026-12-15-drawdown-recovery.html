@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[Research] The math of corrections and drawdowns — why a 10.7% fall needs a 12.0% gain to recover | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:title" content="[Research] The math of corrections and drawdowns — why a 10.7% fall needs a 12.0% gain to recover | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/en/posts/2026-12-15-drawdown-recovery">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/en/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Home">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choose language"><a href="/posts/2026-12-15-drawdown-recovery.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-15-drawdown-recovery.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/posts/2026-12-15-drawdown-recovery.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-15-drawdown-recovery.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Main menu">
+  <button class="fmenu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/greeting.html">About the Center</a></h2>
+      
+      <ul><li><a data-i="0" href="/en/greeting.html">Director's Greeting</a></li><li><a data-i="1" href="/en/about.html">History & Organization</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/research.html">What we study</a></h2>
+      
+      <ul><li><a data-i="2" href="/en/research.html">Research Areas</a></li><li><a data-i="3" href="/en/methodology.html">Methodology</a></li><li><a data-i="4" href="/en/systems.html">Packages & Systems</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/weekly.html">What we publish</a></h2>
+      
+      <ul><li><a data-i="6" href="/en/weekly.html">Weekly Reports</a></li><li><a data-i="7" href="/en/practice.html">Best Practice</a></li><li><a data-i="5" href="/en/board.html" aria-current="page">Board</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/library.html">Files and media</a></h2>
+      
+      <ul><li><a data-i="8" href="/en/library.html">Library</a></li><li><a data-i="9" href="/en/media.html">Media</a></li><li><a href="/en/app.html">Get the app</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[Research] The math of corrections and drawdowns — why a 10.7% fall needs a 12.0% gain to recover">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[Research] The math of corrections and drawdowns — why a 10.7% fall needs a 12.0% gain to recover</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="What we publish"><div><a data-i="6" href="/en/weekly.html">Weekly Reports</a><a data-i="7" href="/en/practice.html">Best Practice</a><a data-i="5" href="/en/board.html" aria-current="page">Board</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[Research] The math of corrections and drawdowns — why a 10.7% fall needs a 12.0% gain to recover","back":"게시판 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[Research] The math of corrections and drawdowns — why a 10.7% fall needs a 12.0% gain to recover","back":"Board list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[Research] The math of corrections and drawdowns — why a 10.7% fall needs a 12.0% gain to recover","back":"掲示板 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[Research] The math of corrections and drawdowns — why a 10.7% fall needs a 12.0% gain to recover","back":"Actualités liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/en/board.html">← Board list</a>
+    <span>2026.12.15</span>
+    <span>Research Center</span>
+    <span class="badge">Knowledge</span>
+    <a class="orig" href="/posts/2026-12-15-drawdown-recovery.html" lang="ko">Korean original</a>
+  </div><div class="prose">
+  <p>On December 14 the S&amp;P 500 closed 10.7% below its record close, putting it back in a “correction.” Markets usually call a fall of 10% or more from the high a <strong>correction</strong> and a fall of 20% or more a <strong>bear market</strong>. This note explains the idea of a <strong>drawdown</strong> behind these labels, and why a market has to rise by more than it fell to get back to where it was.</p>
+
+<h2 id="1-drawdown-and-maximum-drawdown">1. Drawdown and maximum drawdown</h2>
+
+<p>Let \(M_t=\max_{s\le t}P_s\) be the running high of the price \(P_t\). The drawdown at time \(t\) is</p>
+
+\[D_t=1-\frac{P_t}{M_t}\]
+
+<p>The largest drawdown over the whole period is the <strong>maximum drawdown (MDD)</strong>.</p>
+
+\[\mathrm{MDD}=\max_{t}D_t\]
+
+<p>Unlike volatility, MDD shows directly “how much you would have lost at worst if you had bought at the top,” which is why it is widely used in practice. The <strong>Calmar ratio</strong>, the average annual return divided by MDD, measures return per unit of drawdown.</p>
+
+\[\text{Calmar}=\frac{\bar r_{\text{annual}}}{|\mathrm{MDD}|}\]
+
+<h2 id="2-the-return-needed-to-recover">2. The return needed to recover</h2>
+
+<p>After a drawdown \(d\), the return \(g\) needed to get back to the previous high is</p>
+
+\[(1-d)(1+g)=1\quad\Rightarrow\quad g=\frac{1}{1-d}-1=\frac{d}{1-d}\]
+
+<p>As \(d\) grows, \(g\) grows faster than \(d\).</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Drawdown \(d\)</th>
+      <th>Gain needed to recover \(g\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>10%</td>
+      <td>11.1%</td>
+    </tr>
+    <tr>
+      <td>20%</td>
+      <td>25.0%</td>
+    </tr>
+    <tr>
+      <td>30%</td>
+      <td>42.9%</td>
+    </tr>
+    <tr>
+      <td>50%</td>
+      <td>100.0%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Based on the December 14 closes:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Index</th>
+      <th>Drawdown from high</th>
+      <th>Gain needed to regain the high</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>S&amp;P 500</td>
+      <td>10.7%</td>
+      <td>12.0%</td>
+    </tr>
+    <tr>
+      <td>Dow Jones</td>
+      <td>10.8%</td>
+      <td>12.1%</td>
+    </tr>
+    <tr>
+      <td>Russell 2000</td>
+      <td>14.6%</td>
+      <td>17.1%</td>
+    </tr>
+    <tr>
+      <td>Nasdaq Composite</td>
+      <td>15.5%</td>
+      <td>18.3%</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="3-in-log-returns-it-becomes-symmetric">3. In log returns, it becomes symmetric</h2>
+
+<p>In log returns, the fall and the recovery are the same size. A drawdown \(d\) has log size \(\ell=-\ln(1-d)\), and recovering takes exactly \(\ell\) in log return. If the expected annual log return is \(\mu\), the rough recovery time, ignoring fluctuations, is</p>
+
+\[T\approx\frac{-\ln(1-d)}{\mu}\]
+
+<p>As an example, assuming \(\mu=7\%\), the S&amp;P 500’s 10.7% drawdown (\(\ell=0.113\)) would take about <strong>1.6 years</strong> and the Nasdaq’s 15.5% drawdown (\(\ell=0.168\)) about <strong>2.4 years</strong>. This is an illustrative assumption; actual recoveries can be much faster or slower depending on volatility and the path of prices.</p>
+
+<h2 id="4-practical-points">4. Practical points</h2>
+
+<ul>
+  <li><strong>Higher volatility means deeper drawdowns.</strong> Even with the same expected return, a more volatile asset suffers deeper drawdowns more often. For expected moves read from the VIX, see <a href="/en/posts/2026-12-11-vix-implied-move.html">the VIX post</a>.</li>
+  <li><strong>MDD depends on the sample.</strong> MDD tends to grow with the length of the observation period, so MDDs of strategies measured over different periods should not be compared directly.</li>
+  <li><strong>Use it alongside tail risk.</strong> It helps to use both: <a href="/en/posts/2026-12-07-var-expected-shortfall.html">VaR and Expected Shortfall (ES)</a> for the distribution of daily losses, and drawdown for the depth of cumulative losses.</li>
+</ul>
+
+<p><strong>Sources and data:</strong> drawdowns from each index’s high follow <a href="https://thecompanychronicle.com/story/stocks-close-sp500-back-in-correction-banks-slide-oracle-december-14-2026">The Company Chronicle</a> (December 14 closes); recovery gains and recovery times were calculated by the Research Center using the formulas above.</p>
+
+<blockquote>
+  <p>This material is provided for research and information purposes only and is not investment advice.</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Global AIQUANTUM Financial Research Center</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Director, Research Center</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Business name</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Address</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Business type</span> Professional, scientific and technical services · management consulting</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Research materials on this site are for information only and do not constitute investment advice.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Analyse de cas de bonnes pratiques mondiales ⑧ Suivi des ruptures structurelles — concevoir une « alarme de changement de régime » pour un modèle de prévision avec les tests de Chow et sup-Wald et un Monte-Carlo à distance finie | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:title" content="Analyse de cas de bonnes pratiques mondiales ⑧ Suivi des ruptures structurelles — concevoir une « alarme de changement de régime » pour un modèle de prévision avec les tests de Chow et sup-Wald et un Monte-Carlo à distance finie | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/fr/posts/2026-12-31-bp-08-structural-breaks">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/fr/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Accueil">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choisir la langue"><a href="/posts/2026-12-31-bp-08-structural-breaks.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-bp-08-structural-breaks.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-31-bp-08-structural-breaks.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-31-bp-08-structural-breaks.html" hreflang="fr" lang="fr" title="Français" aria-current="true">FR</a></nav>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Menu principal">
+  <button class="fmenu__close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/greeting.html">Le Centre</a></h2>
+      
+      <ul><li><a data-i="0" href="/fr/greeting.html">Mot du directeur</a></li><li><a data-i="1" href="/fr/about.html">Histoire & organisation</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/research.html">Nos recherches</a></h2>
+      
+      <ul><li><a data-i="2" href="/fr/research.html">Domaines de recherche</a></li><li><a data-i="3" href="/fr/methodology.html">Méthodologie</a></li><li><a data-i="4" href="/fr/systems.html">Outils & systèmes</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/weekly.html">Nos publications</a></h2>
+      
+      <ul><li><a data-i="6" href="/fr/weekly.html">Rapports hebdo</a></li><li><a data-i="7" href="/fr/practice.html" aria-current="page">Bonnes pratiques</a></li><li><a data-i="5" href="/fr/board.html">Actualités</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/library.html">Fichiers et médias</a></h2>
+      
+      <ul><li><a data-i="8" href="/fr/library.html">Documents</a></li><li><a data-i="9" href="/fr/media.html">Médias</a></li><li><a href="/fr/app.html">Application</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Analyse de cas de bonnes pratiques mondiales ⑧ Suivi des ruptures structurelles — concevoir une « alarme de changement de régime » pour un modèle de prévision avec les tests de Chow et sup-Wald et un Monte-Carlo à distance finie">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Analyse de cas de bonnes pratiques mondiales ⑧ Suivi des ruptures structurelles — concevoir une « alarme de changement de régime » pour un modèle de prévision avec les tests de Chow et sup-Wald et un Monte-Carlo à distance finie</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="Nos publications"><div><a data-i="6" href="/fr/weekly.html">Rapports hebdo</a><a data-i="7" href="/fr/practice.html" aria-current="page">Bonnes pratiques</a><a data-i="5" href="/fr/board.html">Actualités</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Analyse de cas de bonnes pratiques mondiales ⑧ Suivi des ruptures structurelles — concevoir une « alarme de changement de régime » pour un modèle de prévision avec les tests de Chow et sup-Wald et un Monte-Carlo à distance finie","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Analyse de cas de bonnes pratiques mondiales ⑧ Suivi des ruptures structurelles — concevoir une « alarme de changement de régime » pour un modèle de prévision avec les tests de Chow et sup-Wald et un Monte-Carlo à distance finie","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Analyse de cas de bonnes pratiques mondiales ⑧ Suivi des ruptures structurelles — concevoir une « alarme de changement de régime » pour un modèle de prévision avec les tests de Chow et sup-Wald et un Monte-Carlo à distance finie","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Analyse de cas de bonnes pratiques mondiales ⑧ Suivi des ruptures structurelles — concevoir une « alarme de changement de régime » pour un modèle de prévision avec les tests de Chow et sup-Wald et un Monte-Carlo à distance finie","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/fr/practice.html">← Bonnes pratiques liste</a>
+    <span>2026.12.31</span>
+    <span>Centre de recherche (GAFRC Validation des modèles)</span>
+    <span class="badge">Analyse de cas</span>
+    <a class="orig" href="/posts/2026-12-31-bp-08-structural-breaks.html" lang="ko">original coréen</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC Bonnes pratiques mondiales</span><span class="rn__type">Analyse de cas de bonnes pratiques mondiales (Global Best Practice Case Analysis)</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>Auteurs: Centre de recherche (GAFRC Validation des modèles)</span><span>N° de document: GAFRC-BP-2026-12-08</span><span>Version 1.0 (2026-12-31)</span></div><p class="rn__call">Avec la valeur critique asymptotique (Andrews 5 % = 11,79), l’alarme annonce une « rupture structurelle » dans 70 % des cas, même sur des données sans aucune rupture. La valeur critique à 5 % à distance finie, qui tient compte du chevauchement de 12 mois, est d’environ 50. Sur cette base, seule la rupture de juillet 2002 de l’écart de crédit est significative (p 0,031) ; celle de 1998 de l’écart CAPE ne l’est pas (p 0,14). Couper mécaniquement la fenêtre d’apprentissage à chaque alarme peut dégrader les prévisions : l’alarme doit déclencher une revalidation, pas une réinitialisation automatique.</p><div class="rn__stats"><div class="tn-h"><b>≈ 70 %</b><span>Fausses alarmes sans rupture (5 % asymptotique)</span></div><div class="tn-b"><b>≈ 50 (asympt. 11,79)</b><span>Valeur critique à 5 % à distance finie</span></div><div class="tn-n"><b>0,031</b><span>Rupture écart de crédit 2002-07, p</span></div><div class="tn-g"><b>0,14</b><span>Rupture écart CAPE 1998-09, p</span></div></div><div class="rn__kp">
+      <h2>Points clés</h2>
+      <ul><li><strong>Problème :</strong> dans le cadre du suivi continu du modèle de prévision du rapport hebdomadaire, l’équipe de validation conçoit une règle d’alarme qui teste régulièrement « la relation entre prédicteur et rendements a-t-elle changé ? », et vérifie si cette règle améliore réellement les prévisions.</li><li><strong>Solution :</strong> appliquer un test de Chow (janvier 2000) et un test sup-Wald (élagage de 15 %, Newey–West avec un retard de 12) à la régression prédictive y = α + βx + u. Recalculer les valeurs critiques par un Monte-Carlo à distance finie qui reproduit les rendements à 12 mois chevauchants par des erreurs MA(11), puis backtester sur 2000–2025 une règle qui teste en temps réel chaque janvier et, en cas d’alarme, redémarre la fenêtre d’apprentissage à la date de rupture.</li><li><strong>Résultat :</strong> le sup-Wald vaut 9,85 pour l’écart de rendement, 35,06 pour l’écart CAPE (1998-09) et 58,57 pour l’écart de crédit (2002-07). Les valeurs critiques à 5 % à distance finie vont de 49,9 à 52,9, soit plus de quatre fois la valeur asymptotique. Avec les valeurs asymptotiques, la règle en temps réel a sonné 15 à 26 années sur 26 ; la réinitialisation a amélioré le R²_OS de l’écart de crédit de −31,1 % à −12,8 % mais dégradé celui de l’écart de rendement de −18,0 % à −56,0 %.</li><li><strong>Enseignement :</strong> prise au pied de la lettre, la théorie asymptotique fait presque toujours conclure à une « rupture » sur des données chevauchantes. Le verdict du rapport hebdomadaire de GAFRC du 12/25 (« deux ruptures significatives à 1 % ») est corrigé : seule celle de l’écart de crédit est significative, à 5 %. Une politique de suivi doit combiner valeurs critiques à distance finie, procédure de revalidation après alarme et exigences d’approbation de toute réinitialisation.</li></ul>
+    </div></header><div class="prose">
+  <p><strong>En une ligne.</strong> Un modèle de prévision commence à se tromper en silence quand le monde change. Les tests de rupture structurelle sont l’alarme qui détecte statistiquement ce changement, mais sur des données fortement autocorrélées comme des rendements chevauchants, elle sonne beaucoup trop souvent. Ce cas recalibre l’alarme par Monte-Carlo et montre par backtest comment s’en servir.</p>
+
+<div class="callout"><b>Aperçu du cas</b>Modèle : régression prédictive de la prime de risque actions (rendement excédentaire du S&amp;P 500 sur 12 mois expliqué par l’écart de rendement, l’écart CAPE et l’écart de crédit) · Normes prudentielles : SR 11-7 de la Fed et de l’OCC (suivi continu), PRA SS1/23 (principes 4 et 5 : validation indépendante, mesures d’atténuation en cas de dégradation de la performance), principes de suivi de la performance des modèles de la norme bâloise sur le risque de marché · Données : S&amp;P 500 et CAPE de Shiller, FRED BAA10Y (1990-01 à 2025-12, 432 mois) · Livrables : Python <code>breaks.py</code>, Excel à formules de 9 feuilles</div>
+
+<h2 id="1-le-problème-opérationnel">1. Le problème opérationnel</h2>
+
+<p>Le cas ⑦ a montré que le modèle IA du rapport hebdomadaire ne bat pas la moyenne historique et a désigné les <strong>ruptures structurelles</strong> de la relation entre prédicteurs et rendements comme l’une des causes. La tâche suivante de l’équipe de validation est de bâtir un dispositif de suivi continu.</p>
+
+<ol>
+  <li><strong>Diagnostic a posteriori :</strong> tester, prédicteur par prédicteur, si et quand la relation a changé (date connue : Chow ; date inconnue : sup-Wald).</li>
+  <li><strong>Calibrage de l’alarme :</strong> vérifier par Monte-Carlo si les valeurs critiques asymptotiques valent pour des rendements à 12 mois chevauchants, et passer si besoin à des valeurs critiques à distance finie.</li>
+  <li><strong>Backtest de la règle d’alarme :</strong> chaque janvier, tester avec les données disponibles à cette date, et vérifier si une règle qui redémarre la fenêtre d’apprentissage à la date de rupture après une alarme améliore réellement les prévisions.</li>
+</ol>
+
+<p class="tcap">Tableau 1 : prédicteurs et régressions sur l’échantillon complet (y = rendement excédentaire à 12 mois en %, 1990-01 à 2025-12)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Prédicteur</th>
+      <th>Définition</th>
+      <th>Pente β</th>
+      <th>t HAC</th>
+      <th>R²</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Écart de rendement (GAP)</td>
+      <td>Rendement bénéficiaire − Trésor 10 ans</td>
+      <td>1,134</td>
+      <td>1,32</td>
+      <td>2,6 %</td>
+    </tr>
+    <tr>
+      <td>Écart CAPE (CGAP)</td>
+      <td>1/CAPE − Trésor 10 ans</td>
+      <td>1,917</td>
+      <td>1,84</td>
+      <td>6,2 %</td>
+    </tr>
+    <tr>
+      <td>Écart de crédit (CS)</td>
+      <td>Moody’s Baa − Trésor 10 ans</td>
+      <td>1,128</td>
+      <td>0,40</td>
+      <td>0,3 %</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : Shiller, FRED (moyenne mensuelle de BAA10Y), calculs GAFRC. HAC = Newey–West avec un retard de 12 (même réglage que le rapport hebdomadaire).</p>
+
+<h2 id="2-cadre-théorique">2. Cadre théorique</h2>
+
+<h3 id="21-le-test-de-chow-date-de-rupture-connue">2.1 Le test de Chow (date de rupture connue)</h3>
+
+<p>Dans le modèle \(y_t=\alpha+\beta x_t+\delta_\alpha D_t+\delta_\beta D_tx_t+u_t\) (\(D_t=1[t\ge k]\)), dont les coefficients diffèrent avant et après la date \(k\), on teste \(H_0:\delta_\alpha=\delta_\beta=0\). Avec des erreurs indépendantes et homoscédastiques</p>
+
+\[F=\frac{(SSR_R-SSR_1-SSR_2)/q}{(SSR_1+SSR_2)/(n-2q)}\sim F(q,\,n-2q),\qquad q=2\]
+
+<p>et, en présence d’autocorrélation ou d’hétéroscédasticité, on utilise la statistique de Wald avec une covariance HAC, \(W=(R\hat b)'(R\hat VR')^{-1}(R\hat b)\sim\chi^2_2\).</p>
+
+<h3 id="22-sup-wald-date-de-rupture-inconnue">2.2 sup-Wald (date de rupture inconnue)</h3>
+
+<p>On essaie toutes les dates candidates entre 15 % et 85 % de l’échantillon et on retient le plus grand Wald (Andrews, 1993).</p>
+
+\[\sup W=\max_{k\in[0.15n,\,0.85n]}W(k)\]
+
+<p>Comme on prend un maximum, la valeur critique du \(\chi^2_2\) (5,99 à 5 %) ne convient pas ; sous l’hypothèse nulle, la statistique suit la loi de \(\sup_{\pi}\|B(\pi)-\pi B(1)\|^2/[\pi(1-\pi)]\) (\(B\) mouvement brownien bidimensionnel). La table d’Andrews donne une valeur critique de 11,79 à 5 %.</p>
+
+<h3 id="23-données-chevauchantes-et-problème-de-distance-finie">2.3 Données chevauchantes et problème de distance finie</h3>
+
+<p>Quand on observe chaque mois des rendements à 12 mois, les erreurs ont une structure MA(11). La variance HAC cherche à la corriger, mais lorsque la date candidate est proche du bord de l’échantillon, l’un des segments est court et l’estimation de variance varie fortement. Les petits dénominateurs deviennent alors fréquents, et le sup-Wald, qui retient le maximum, produit des valeurs bien plus élevées que la loi asymptotique. Pour le vérifier, il faut <strong>générer des données sans rupture avec la même structure de chevauchement</strong> et obtenir la vraie loi de la statistique.</p>
+
+<h3 id="24-monte-carlo-à-distance-finie-et-réduction-de-variance">2.4 Monte-Carlo à distance finie et réduction de variance</h3>
+
+<p>Sous l’hypothèse nulle, on génère les erreurs \(u_t=\varepsilon_t+\varepsilon_{t+1}+\cdots+\varepsilon_{t+11}\) (\(\varepsilon\) normales indépendantes) et on calcule le sup-Wald en gardant fixe le vrai prédicteur \(x\) (la statistique ne dépend pas de l’échelle). Pour réduire la variance, on utilise des <strong>variables de contrôle dont l’espérance est connue analytiquement</strong> : en six dates candidates aux deux bords de l’échantillon, les éléments de la matrice HAC \(\hat V_k\) et les produits des estimations de rupture \(R\hat b\,(R\hat b)'\), dont les espérances découlent exactement de \(\Omega\) (la covariance MA(11)).</p>
+
+\[E[R\hat b\hat b'R']=RA\Omega A'R',\qquad E[\hat S]=X'(K\circ M\Omega M)X\]
+
+<p>(\(A=(X'X)^{-1}X'\), \(M=I-XA\), \(K\) matrice bande des poids de Bartlett.) Les coefficients des variables de contrôle sont estimés sur une moitié de l’échantillon et appliqués à l’autre (ajustement croisé) pour éviter tout biais.</p>
+
+<h2 id="3-données-et-protocole-empirique">3. Données et protocole empirique</h2>
+
+<ul>
+  <li><strong>Échantillon :</strong> 1990-01 à 2025-12, 432 mois. y est le même rendement excédentaire du S&amp;P 500 sur 12 mois (%) que dans le rapport hebdomadaire.</li>
+  <li><strong>Réglages des tests :</strong> élagage de 15 % (dates candidates de 1995-05 à 2020-07, 303 dates), Newey–West avec un retard de 12, date de Chow 2000-01 (début de l’évaluation hors échantillon du rapport hebdomadaire).</li>
+  <li><strong>Monte-Carlo :</strong> 4 000 trajectoires par prédicteur (400 × 10 lots), 36 variables de contrôle (6 dates × 6 éléments), ajustement croisé.</li>
+  <li><strong>Règle en temps réel :</strong> chaque janvier de 2000 à 2025, calculer le sup-Wald sur les données réalisées à cette date (y12 connu jusqu’à t − 12). S’il dépasse la valeur critique, déplacer le début de la fenêtre d’apprentissage à la date de rupture estimée (avec au moins 60 mois après la rupture) ; sinon, conserver la fenêtre. Comparaisons : MCO en fenêtre croissante et moyenne historique.</li>
+</ul>
+
+<h2 id="4-résolution-analytique">4. Résolution analytique</h2>
+
+<h3 id="étape-1--test-de-chow-écart-cape-janvier-2000">Étape 1 : test de Chow (écart CAPE, janvier 2000)</h3>
+
+<p>Les sommes des carrés des résidus des trois régressions valent 90 729 (ensemble), 9 137 (premier segment, 1990-01 à 1999-12, 120 mois) et 59 337 (second segment, 2000-01 à 2025-12, 312 mois).</p>
+
+\[F=\frac{(90{,}729-9{,}137-59{,}337)/2}{(9{,}137+59{,}337)/428}=\frac{11{,}128}{160.0}=69.55\]
+
+<p>La p-valeur de \(F(2,428)\) est de l’ordre de \(10^{-26}\). La pente vaut −3,763 dans le premier segment (un écart CAPE plus élevé allait avec des rendements plus faibles, à l’inverse de la théorie) et +5,292 dans le second.</p>
+
+<h3 id="étape-2--pourquoi-le-f-homoscédastique-exagère">Étape 2 : pourquoi le F homoscédastique exagère</h3>
+
+<p>Le Wald HAC à la même date vaut 18,47 (\(p=0.0001\)), bien en dessous de F × 2 = 139. Du fait du chevauchement, l’information indépendante représente environ 432/12 = 36 observations et non 432 : le F homoscédastique gonfle la preuve de plus de sept fois.</p>
+
+<p class="tcap">Tableau 2 : test de Chow en janvier 2000</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Prédicteur</th>
+      <th>F homoscédastique (p)</th>
+      <th>Wald HAC (p)</th>
+      <th>Pente avant → après</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Écart de rendement</td>
+      <td>28,31 (&lt;0,001)</td>
+      <td>9,70 (0,008)</td>
+      <td>4,318 → 2,906</td>
+    </tr>
+    <tr>
+      <td>Écart CAPE</td>
+      <td>69,55 (&lt;0,001)</td>
+      <td>18,47 (0,0001)</td>
+      <td>−3,763 → 5,292</td>
+    </tr>
+    <tr>
+      <td>Écart de crédit</td>
+      <td>17,27 (&lt;0,001)</td>
+      <td>13,02 (0,0015)</td>
+      <td>−13,214 → 4,121</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. La feuille Excel « Chow » calcule les mêmes valeurs avec SSR = Syy − Sxy²/Sxx.</p>
+
+<h3 id="étape-3--sup-wald">Étape 3 : sup-Wald</h3>
+
+<p class="tcap">Tableau 3 : tests sup-Wald (HAC, élagage de 15 %)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Prédicteur</th>
+      <th>sup-Wald</th>
+      <th>Rupture estimée</th>
+      <th>Pente avant → après</th>
+      <th>Verdict asymptotique (11,79)</th>
+      <th>Valeur critique à 5 % à distance finie</th>
+      <th>p à distance finie</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Écart de rendement</td>
+      <td>9,85</td>
+      <td>1999-08</td>
+      <td>3,60 → 2,83</td>
+      <td>Non significatif</td>
+      <td>52,88</td>
+      <td>0,796</td>
+    </tr>
+    <tr>
+      <td>Écart CAPE</td>
+      <td>35,06</td>
+      <td>1998-09</td>
+      <td>−7,96 → 4,46</td>
+      <td>Significatif à 1 %</td>
+      <td>50,64</td>
+      <td>0,137</td>
+    </tr>
+    <tr>
+      <td>Écart de crédit</td>
+      <td><strong>58,57</strong></td>
+      <td><strong>2002-07</strong></td>
+      <td>−24,12 → 5,39</td>
+      <td>Significatif à 1 %</td>
+      <td>49,94</td>
+      <td><strong>0,031</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. La p-valeur à distance finie est l’estimation Monte-Carlo avec variables de contrôle (écart-type 0,003 à 0,006).</p>
+
+<figure class="exhibit"><figcaption>Graphique 1 : Wald HAC par date candidate — deux prédicteurs franchissent largement le seuil asymptotique (11,79), mais seul le pic de 2002 de l’écart de crédit franchit le seuil à distance finie (environ 50)</figcaption><img src="/assets/img/reports/2026-12-31/fr/bp-break-path.svg" alt="Statistiques de Wald par date de rupture candidate pour trois prédicteurs, avec deux valeurs critiques" /><p class="exhibit__src">Source : calculs GAFRC.</p></figure>
+
+<h3 id="étape-4--valeurs-critiques-à-distance-finie">Étape 4 : valeurs critiques à distance finie</h3>
+
+<p class="tcap">Tableau 4 : loi du sup-Wald sur des données sans rupture (Monte-Carlo, 4 000 trajectoires)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Prédicteur</th>
+      <th>P(sup &gt; 11,79)</th>
+      <th>Distance finie 10 %</th>
+      <th>5 %</th>
+      <th>1 %</th>
+      <th>Probabilité de queue de la valeur observée (é.-t.)</th>
+      <th>Réduction de variance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Écart de rendement</td>
+      <td>0,708</td>
+      <td>41,6</td>
+      <td>52,9</td>
+      <td>89,5</td>
+      <td>0,796 (0,006)</td>
+      <td>1,19</td>
+    </tr>
+    <tr>
+      <td>Écart CAPE</td>
+      <td>0,693</td>
+      <td>39,4</td>
+      <td>50,6</td>
+      <td>86,2</td>
+      <td>0,137 (0,005)</td>
+      <td>1,28</td>
+    </tr>
+    <tr>
+      <td>Écart de crédit</td>
+      <td>0,705</td>
+      <td>39,0</td>
+      <td>49,9</td>
+      <td>82,6</td>
+      <td>0,031 (0,003)</td>
+      <td>1,09</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. Valeurs critiques asymptotiques d’Andrews : 10,01 (10 %), 11,79 (5 %) et 15,73 (1 %).</p>
+
+<p>Un test nominal à 5 % rejette en réalité dans environ 70 % des cas. Cela explique aussi la faible réduction de variance (1,1 à 1,4×) : la distorsion vient du bruit de la variance HAC (le dénominateur) et non des estimations de rupture (le numérateur), et ce bruit est mal expliqué par des variables de contrôle linéaires d’espérance connue. Nous avons donc augmenté le nombre de trajectoires pour ramener l’écart-type des p-valeurs à 0,006 au plus.</p>
+
+<figure class="exhibit"><figcaption>Graphique 2 : vraie loi du sup-Wald sous l’hypothèse nulle (écart CAPE) — l’essentiel de la masse se trouve à droite de la valeur critique asymptotique à 5 %</figcaption><img src="/assets/img/reports/2026-12-31/fr/bp-break-null.svg" alt="Histogramme de la loi nulle par Monte-Carlo avec valeurs critiques et statistiques observées" /><p class="exhibit__src">Source : calculs GAFRC (4 000 trajectoires ; les valeurs supérieures à 150 sont regroupées dans la dernière classe).</p></figure>
+
+<h2 id="5-résultats-empiriques--backtest-de-la-règle-dalarme-en-temps-réel">5. Résultats empiriques — backtest de la règle d’alarme en temps réel</h2>
+
+<p class="tcap">Tableau 5 : performance de la règle d’alarme en temps réel (prévisions 2000-01 à 2025-12, référence = moyenne historique)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Prédicteur</th>
+      <th>R²_OS MCO fenêtre croissante</th>
+      <th>Seuil asymptotique : années d’alarme / R²_OS réinit. (p CW)</th>
+      <th>Seuil à distance finie : années d’alarme / R²_OS réinit.</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Écart de rendement</td>
+      <td>−18,0 %</td>
+      <td>15 / −56,0 % (0,99)</td>
+      <td>4 / −18,0 %</td>
+    </tr>
+    <tr>
+      <td>Écart CAPE</td>
+      <td>−10,7 %</td>
+      <td>26 / −29,7 % (0,31)</td>
+      <td>7 / −14,1 %</td>
+    </tr>
+    <tr>
+      <td>Écart de crédit</td>
+      <td>−31,1 %</td>
+      <td>26 / <strong>−12,8 % (0,08)</strong></td>
+      <td>23 / −40,8 %</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. Années d’alarme = nombre de mois de janvier (2000–2025, 26 au total) avec alarme. Aucune des quatre alarmes à distance finie de l’écart de rendement n’a entraîné de réinitialisation, faute de 60 mois écoulés depuis la rupture.</p>
+
+<figure class="exhibit"><figcaption>Graphique 3 : différence cumulée de SCE de la prévision par l’écart de crédit — la règle qui a déplacé la fenêtre à juillet 2002 en janvier 2009 a évité de fortes pertes sur les prévisions de 2009, juste après la crise</figcaption><img src="/assets/img/reports/2026-12-31/fr/bp-break-realtime.svg" alt="Différence cumulée d’erreurs quadratiques de la prévision par l’écart de crédit pour la fenêtre croissante et deux règles de réinitialisation" /><p class="exhibit__src">Source : calculs GAFRC. Les segments descendants sont des périodes de précision inférieure à la moyenne historique.</p></figure>
+
+<p>Les résultats sont contrastés. Pour l’écart de crédit, la relation après 2002 (pente +5,4) est l’inverse de celle d’avant (−24,1), et la règle qui a déplacé la fenêtre à la date de rupture (2002-07) en janvier 2009 a évité de fortes pertes sur les prévisions de 2009 (différence cumulée de SCE sur les prévisions 2008–2009 : fenêtre croissante −20 700, réinitialisation +2 400 ; R²_OS global −31,1 % → −12,8 %, p CW 0,08). Pour l’écart de rendement et l’écart CAPE, au contraire, l’alarme a sonné presque chaque année, la fenêtre s’est raccourcie, le bruit d’estimation des coefficients a augmenté et les prévisions se sont dégradées. La règle de l’écart de crédit au seuil à distance finie n’a pas sonné en 2009–2010 (statistiques 37,4 et 41,2 &lt; 49,9), n’a déplacé la fenêtre à 2002 qu’en 2011 et n’a pas évité les pertes de 2009. Les deux règles de réinitialisation ont fait moins bien que la fenêtre croissante en 2001–2004, car elles avaient déplacé la fenêtre à 1994.</p>
+
+<h2 id="6-modèle-de-recherche-et-discussion">6. Modèle de recherche et discussion</h2>
+
+<p><strong>① Les valeurs critiques asymptotiques ne peuvent pas servir d’alarme sur des données chevauchantes.</strong> Une alarme qui sonne dans 70 % des cas sans rupture n’est pas une alarme. Il faut des méthodes robustes en petit échantillon : valeurs critiques à distance finie (environ 50), données non chevauchantes (une observation par an) ou asymptotique à b fixé (fixed-b).</p>
+
+<p><strong>② Le verdict du rapport hebdomadaire de GAFRC est corrigé.</strong> Le rapport du 12/25 qualifiait de « significatives à 1 % » les ruptures de l’écart CAPE (1998-09) et de l’écart de crédit (2002-07) sur la base des valeurs asymptotiques. À distance finie, seule celle de l’écart de crédit est significative, à 5 % (p 0,031), et celle de l’écart CAPE ne l’est pas même à 10 % (p 0,14). Revalider et corriger publiquement un verdict antérieur, c’est ce que SR 11-7 appelle la « contestation effective » (effective challenge).</p>
+
+<p><strong>③ Une alarme déclenche une revalidation.</strong> La même règle a aidé un prédicteur (écart de crédit) et nui à un autre (écart de rendement). Réinitialiser la fenêtre est en soi un changement de modèle : il doit suivre le circuit alarme → analyse des résultats du cas ⑦ → approbation du changement.</p>
+
+<p><strong>④ L’interprétation économique complète la statistique.</strong> La rupture de 2002 de l’écart de crédit peut se lire comme le passage d’un « indicateur d’aversion au risque » à un « indicateur de rendement attendu » après les scandales comptables et le cycle de crédit du début des années 2000 (pente −24 → +5). La rupture de 1998 de l’écart CAPE peut dépendre de quelques valeurs extrêmes proches du sommet de la bulle Internet ; ses appuis statistiques et économiques sont faibles.</p>
+
+<p><strong>⑤ Conclusion pratique.</strong> (1) Remplacer, dans la politique de suivi, le seuil de rupture par la valeur à distance finie (5 % ≈ 50). (2) La rupture de 2002 de l’écart de crédit étant significative, revalider selon le standard du cas ⑦ une variante qui entraîne la variable d’écart de crédit du rapport hebdomadaire sur les données postérieures à 2002. (3) Consigner les alarmes (année, statistique, date estimée, action) dans l’inventaire des modèles.</p>
+
+<h2 id="7-mise-en-œuvre-excel-et-python">7. Mise en œuvre Excel et Python</h2>
+
+<p class="tcap">Tableau 6 : feuilles Excel (jaune = entrées, texte bleu = valeurs Python, le reste = formules)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Feuille</th>
+      <th>Contenu</th>
+      <th>Formules clés</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>요약 (synthèse)</td>
+      <td>Chow, sup-Wald, valeur critique à distance finie et verdict par prédicteur</td>
+      <td>Références aux autres feuilles</td>
+    </tr>
+    <tr>
+      <td>입력 (entrées)</td>
+      <td>432 mois de y12, GAP, CGAP et CS ; date de Chow ; élagage</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>Chow</td>
+      <td>Régressions complète et par segment, SSR, F homoscédastique et p, Wald HAC (Python)</td>
+      <td><code>DEVSQ</code>, <code>SLOPE</code>, <code>OFFSET</code>, <code>F.DIST.RT</code></td>
+    </tr>
+    <tr>
+      <td>supF경로 (trajectoire sup-F)</td>
+      <td>F de Chow à chaque date candidate à partir de sommes cumulées (Σy, Σy², Σx, Σx², Σxy)</td>
+      <td>Forme fermée SSR = Syy − Sxy²/Sxx</td>
+    </tr>
+    <tr>
+      <td>supWald</td>
+      <td>Trajectoire du Wald HAC (Python), maximum, date, valeurs critiques, verdict</td>
+      <td><code>MAX</code>, <code>INDEX</code>/<code>MATCH</code></td>
+    </tr>
+    <tr>
+      <td>MC결과 (résultats MC)</td>
+      <td>Probabilités de queue et valeurs critiques de la loi à distance finie, réduction de variance</td>
+      <td>Valeurs Python</td>
+    </tr>
+    <tr>
+      <td>실시간규칙 (règle en temps réel)</td>
+      <td>312 mois de prévisions (moyenne historique, croissante, réinitialisée), R²_OS</td>
+      <td><code>SUMXMY2</code></td>
+    </tr>
+    <tr>
+      <td>경보기록 (journal des alarmes)</td>
+      <td>sup-Wald en temps réel par année, date estimée, alarme, début d’apprentissage</td>
+      <td>Valeurs Python</td>
+    </tr>
+    <tr>
+      <td>검증 (contrôle)</td>
+      <td>Excel = Python sur 30 éléments</td>
+      <td>Écart relatif max. 4,1×10⁻¹⁴</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">def wald_at(x, y, k, L=12):                           # Wald HAC pour une rupture à la date k
+    d = (np.arange(len(y)) &gt;= k).astype(float)
+    X = np.column_stack([np.ones(len(y)), x, d, d * x]); b, u, XtXi = ols(X, y)
+    V = XtXi @ hac(X, u, L) @ XtXi; rb = b[2:]
+    return rb @ np.linalg.solve(V[2:, 2:], rb)
+sup = max(wald_at(x, y, k) for k in range(int(.15 * n), int(.85 * n)))
+# distance finie : données nulles avec u_t = ε_t + … + ε_{t+11}, même sup calculé 4 000 fois
+</code></pre>
+
+<h2 id="8-liste-de-contrôle-des-bonnes-pratiques-normes-prudentielles">8. Liste de contrôle des bonnes pratiques (normes prudentielles)</h2>
+
+<ol>
+  <li><strong>Préciser l’objet du suivi</strong> : en plus de la performance (R²_OS et CW du cas ⑦), faire de la structure du modèle (stabilité des coefficients) un contrôle régulier (suivi continu SR 11-7).</li>
+  <li><strong>Des tests adaptés aux données</strong> : sur des rendements chevauchants et des données autocorrélées, utiliser des valeurs critiques à distance finie (Monte-Carlo, bootstrap, fixed-b) en plus du HAC.</li>
+  <li><strong>Événements connus et dates inconnues ensemble</strong> : tester les dates connues (crises, changements de régime) par Chow et les dates inconnues par sup-Wald.</li>
+  <li><strong>Tests en temps réel</strong> : ne backtester les règles d’alarme qu’avec les données connues à chaque date (pas d’information future).</li>
+  <li><strong>Alarme → revalidation → approbation</strong> : une alarme n’est pas un changement de modèle. Toute modification doit passer l’analyse des résultats, et l’approbation est consignée (PRA SS1/23, principe 5).</li>
+  <li><strong>Gouvernance du Monte-Carlo</strong> : publier la technique de réduction de variance et son effet (facteur) ; si l’effet est faible, en indiquer la cause et l’alternative (plus de trajectoires).</li>
+  <li><strong>Revalider les verdicts antérieurs</strong> : lorsque de nouveaux éléments imposent de corriger un rapport antérieur, le corriger ouvertement (contestation effective).</li>
+</ol>
+
+<h2 id="références">Références</h2>
+
+<ol>
+  <li>Board of Governors of the Federal Reserve System &amp; OCC (2011). <em>Supervisory Guidance on Model Risk Management</em> (SR 11-7 / OCC 2011-12).</li>
+  <li>Prudential Regulation Authority (2023). <em>SS1/23 — Model risk management principles for banks</em> (effective 17 May 2024).</li>
+  <li>Chow, G. C. (1960). Tests of Equality Between Sets of Coefficients in Two Linear Regressions. <em>Econometrica</em>, 28(3), 591–605.</li>
+  <li>Andrews, D. W. K. (1993). Tests for Parameter Instability and Structural Change With Unknown Change Point. <em>Econometrica</em>, 61(4), 821–856.</li>
+  <li>Bai, J., &amp; Perron, P. (1998). Estimating and Testing Linear Models with Multiple Structural Changes. <em>Econometrica</em>, 66(1), 47–78.</li>
+  <li>Hansen, B. E. (2001). The New Econometrics of Structural Change: Dating Breaks in U.S. Labor Productivity. <em>Journal of Economic Perspectives</em>, 15(4), 117–128.</li>
+  <li>Kiefer, N. M., &amp; Vogelsang, T. J. (2005). A New Asymptotic Theory for Heteroskedasticity-Autocorrelation Robust Tests. <em>Econometric Theory</em>, 21(6), 1130–1164.</li>
+  <li>Pesaran, M. H., &amp; Timmermann, A. (2007). Selection of Estimation Window in the Presence of Breaks. <em>Journal of Econometrics</em>, 137(1), 134–161.</li>
+  <li>Paye, B. S., &amp; Timmermann, A. (2006). Instability of Return Prediction Models. <em>Journal of Empirical Finance</em>, 13(3), 274–315.</li>
+  <li>Glasserman, P. (2004). <em>Monte Carlo Methods in Financial Engineering</em>. Springer (variables de contrôle).</li>
+  <li>Données : Robert Shiller, données d’<em>Irrational Exuberance</em> ; Federal Reserve Bank of St. Louis, FRED (BAA10Y).</li>
+</ol>
+
+<div class="callout"><b>Dans cette série</b><a href="/fr/posts/2026-12-31-bp-04-credit-economic-capital.html">Cas ④ Risque de crédit</a> · <a href="/fr/posts/2026-12-31-bp-05-market-risk-frtb.html">Cas ⑤ Risque de marché</a> · <a href="/fr/posts/2026-12-31-bp-06-irrbb.html">Cas ⑥ Risque de taux</a> · <a href="/fr/posts/2026-12-31-bp-07-model-validation.html">Cas ⑦ Validation de modèle</a> · Code et Excel : <a href="/downloads/gafrc-best-practice-breaks-2026-12.zip">gafrc-best-practice-breaks-2026-12.zip</a> (protégé par mot de passe)</div>
+
+<div class="disclosure">Ce document est une analyse de cas à visée de recherche et d’enseignement du GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER (GAFRC) et ne recommande l’achat ou la vente d’aucun produit financier. Les données sont les données publiques de Shiller et les données publiées par FRED ; les seuils d’alarme sont illustratifs.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Centre de recherche financière GLOBAL AIQUANTUM</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Directeur du centre de recherche</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Raison sociale</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Adresse</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Activité</span> Services professionnels, scientifiques et techniques · conseil en gestion</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Les documents de recherche de ce site sont fournis à titre d’information et ne constituent pas un conseil en investissement.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

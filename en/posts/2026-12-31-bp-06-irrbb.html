@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Global Best Practice Case Analysis ⑥ Interest rate risk — measuring banking-book EVE and NII sensitivity with Basel IRRBB (2026 recalibrated shocks) and designing a swap hedge that passes the outlier test | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:title" content="Global Best Practice Case Analysis ⑥ Interest rate risk — measuring banking-book EVE and NII sensitivity with Basel IRRBB (2026 recalibrated shocks) and designing a swap hedge that passes the outlier test | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/en/posts/2026-12-31-bp-06-irrbb">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/en/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Home">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choose language"><a href="/posts/2026-12-31-bp-06-irrbb.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-bp-06-irrbb.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/posts/2026-12-31-bp-06-irrbb.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-31-bp-06-irrbb.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Main menu">
+  <button class="fmenu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/greeting.html">About the Center</a></h2>
+      
+      <ul><li><a data-i="0" href="/en/greeting.html">Director's Greeting</a></li><li><a data-i="1" href="/en/about.html">History & Organization</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/research.html">What we study</a></h2>
+      
+      <ul><li><a data-i="2" href="/en/research.html">Research Areas</a></li><li><a data-i="3" href="/en/methodology.html">Methodology</a></li><li><a data-i="4" href="/en/systems.html">Packages & Systems</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/weekly.html">What we publish</a></h2>
+      
+      <ul><li><a data-i="6" href="/en/weekly.html">Weekly Reports</a></li><li><a data-i="7" href="/en/practice.html" aria-current="page">Best Practice</a></li><li><a data-i="5" href="/en/board.html">Board</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/library.html">Files and media</a></h2>
+      
+      <ul><li><a data-i="8" href="/en/library.html">Library</a></li><li><a data-i="9" href="/en/media.html">Media</a></li><li><a href="/en/app.html">Get the app</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Global Best Practice Case Analysis ⑥ Interest rate risk — measuring banking-book EVE and NII sensitivity with Basel IRRBB (2026 recalibrated shocks) and designing a swap hedge that passes the outlier test">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Global Best Practice Case Analysis ⑥ Interest rate risk — measuring banking-book EVE and NII sensitivity with Basel IRRBB (2026 recalibrated shocks) and designing a swap hedge that passes the outlier test</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="What we publish"><div><a data-i="6" href="/en/weekly.html">Weekly Reports</a><a data-i="7" href="/en/practice.html" aria-current="page">Best Practice</a><a data-i="5" href="/en/board.html">Board</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Global Best Practice Case Analysis ⑥ Interest rate risk — measuring banking-book EVE and NII sensitivity with Basel IRRBB (2026 recalibrated shocks) and designing a swap hedge that passes the outlier test","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Global Best Practice Case Analysis ⑥ Interest rate risk — measuring banking-book EVE and NII sensitivity with Basel IRRBB (2026 recalibrated shocks) and designing a swap hedge that passes the outlier test","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Global Best Practice Case Analysis ⑥ Interest rate risk — measuring banking-book EVE and NII sensitivity with Basel IRRBB (2026 recalibrated shocks) and designing a swap hedge that passes the outlier test","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Global Best Practice Case Analysis ⑥ Interest rate risk — measuring banking-book EVE and NII sensitivity with Basel IRRBB (2026 recalibrated shocks) and designing a swap hedge that passes the outlier test","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/en/practice.html">← Best Practice list</a>
+    <span>2026.12.31</span>
+    <span>Research Center (GAFRC ALM)</span>
+    <span class="badge">Case Analysis</span>
+    <a class="orig" href="/posts/2026-12-31-bp-06-irrbb.html" lang="ko">Korean original</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC Global Best Practice</span><span class="rn__type">Global Best Practice Case Analysis</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>Authors: Research Center (GAFRC ALM)</span><span>Document no.: GAFRC-BP-2026-12-06</span><span>Version 1.0 (2026-12-31)</span></div><p class="rn__call">Under the parallel-up shock (+200bp) the bank's economic value falls by $20.0m (21.1% of Tier 1), above the supervisory outlier threshold (15%). Yet 12-month net interest income barely moves (+$0.002m): a textbook 'EVE–NII divergence' in which the two measures say opposite things. A $97.5m five-year payer swap lowers the worst loss to 13.2% of Tier 1 and actually raises NII by $1.76m if rates rise.</p><div class="rn__stats"><div class="tn-h"><b>−21.1%</b><span>Worst ΔEVE (parallel up) / Tier 1</span></div><div class="tn-n"><b>≈ 0</b><span>12-month ΔNII (±200bp)</span></div><div class="tn-b"><b>$97.5m</b><span>Hedge: 5-year payer swap</span></div><div class="tn-g"><b>50×</b><span>EaR 99% MC variance reduction</span></div></div><div class="rn__kp">
+      <h2>Key points</h2>
+      <ul><li><strong>Problem:</strong> A bank’s ALM team must measure the sensitivity of banking-book economic value (EVE) and net interest income (NII) to the six standard shocks of the supervisory standard (SRP31), and present a hedge to the board depending on the outlier test (worst ΔEVE &gt; 15% of Tier 1).</li><li><strong>Solution:</strong> Bootstrap a zero curve from Treasury yields and slot every cash flow (non-maturity deposits split into core and non-core, mortgages with prepayment) into 19 buckets. Apply the USD shocks (parallel 200, short 300, long 225bp; 2024 recalibration), compute ΔEVE = Σ CF·(DF shocked − DF base), and solve the hedge notional in closed form from the ΔEVE per dollar of swap.</li><li><strong>Result:</strong> ΔEVE parallel up −$20.0m (−21.1%), steepener −$17.1m (−18.0%), parallel down +$25.8m. The loss comes from mortgages (−$20.0m) and Treasuries and fixed loans, partly offset by the core part of demand and savings deposits (+$21.9m). After the hedge the worst loss is −$12.6m (steepener, −13.2%). One-year EVE-at-Risk 99% is $19.1m.</li><li><strong>Takeaway:</strong> A bank that looks ‘rate neutral’ on NII can be an outlier on EVE, which is why supervisors require both. A payer swap cuts the EVE loss and raises NII when rates rise, but lowers NII when they fall, so its size must balance the two measures.</li></ul>
+    </div></header><div class="prose">
+  <p><strong>In one line.</strong> Interest rate risk in the banking book (IRRBB) is seen through two lenses: ‘how much does the value of today’s assets and liabilities change under a rate shock (EVE)’ and ‘how much does interest income over the next year change (NII)’. This case applies the Basel standard shocks to a real Treasury curve and a hypothetical bank book, shows why the two lenses give different answers, and solves by hand for a hedge that meets the supervisory outlier threshold.</p>
+
+<div class="callout"><b>Case overview</b>Models: standard-shock EVE and NII sensitivity, cash-flow bucketing (repricing gap), principal-component EVE-at-Risk · Supervisory standards: Basel Framework SRP31 (IRRBB; shocks recalibrated July 2024, effective January 2026), outlier test (ΔEVE &gt; 15% of Tier 1), model risk management SR 11-7 · Data: FRED Treasury yields (1 month to 30 years, 2026-12-29), month-end Treasury yields (2000–2026) · Outputs: Python <code>irrbb.py</code>, 9-sheet live-formula Excel</div>
+
+<h2 id="1-the-business-problem">1. The business problem</h2>
+
+<p>Consider a hypothetical US regional bank with $1.1bn of assets, $100m of equity and $95m of Tier 1 capital. Its rate-sensitive book is below (excluding $90m of non-interest-bearing assets).</p>
+
+<p class="tcap">Table 1: Rate-sensitive book ($m)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Assets</th>
+      <th>Amount</th>
+      <th>Liabilities</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Cash and reserves (overnight)</td>
+      <td>60</td>
+      <td>Transactional demand deposits (70% core)</td>
+      <td>350</td>
+    </tr>
+    <tr>
+      <td>Floating-rate corporate loans (3-month reset)</td>
+      <td>400</td>
+      <td>Savings deposits (60% core)</td>
+      <td>250</td>
+    </tr>
+    <tr>
+      <td>Fixed-rate corporate loans 3y 5.6%</td>
+      <td>150</td>
+      <td>Term deposits 1y 4.6% (maturing evenly each month)</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>Residential mortgages 30y 5.75% (CPR 8%)</td>
+      <td>170</td>
+      <td>Term deposits 2y 4.7%</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td>US Treasuries 2y, 5y, 10y (4.9, 4.9, 5.0%)</td>
+      <td>100, 90, 40</td>
+      <td>Wholesale funding 3-month floating</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td><strong>Total</strong></td>
+      <td><strong>1,010</strong></td>
+      <td><strong>Total</strong></td>
+      <td><strong>1,000</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC assumptions. Core demand deposits are spread evenly over 10 buckets from 0.375 to 8.5 years (average 4.2 years, within the SRP31 5-year cap for retail transactional deposits); core savings over 8 buckets (average 3.2 years, within the 4.5-year cap).</p>
+
+<p>The ALM team has three tasks.</p>
+
+<ol>
+  <li><strong>Standard shocks:</strong> compute ΔEVE under the six SRP31 shocks (parallel up and down, steepener, flattener, short up and down) and 12-month ΔNII under parallel ±200bp.</li>
+  <li><strong>Outlier test and hedge:</strong> if the worst ΔEVE loss exceeds 15% of Tier 1 the bank is a supervisory outlier, so size a hedge that removes this.</li>
+  <li><strong>Internal measure:</strong> besides the regulatory shocks, compute one-year EVE-at-Risk 99% from historical rate changes and compare it with risk appetite.</li>
+</ol>
+
+<h2 id="2-theoretical-background">2. Theoretical background</h2>
+
+<h3 id="21-eve-and-nii">2.1 EVE and NII</h3>
+
+<p>Economic value (EVE) is the present value of rate-sensitive assets less that of liabilities. Cash flows \(CF_k\) are slotted at the midpoint \(t_k\) of time bucket \(k\) and discounted at the risk-free zero rate \(R(t)\).</p>
+
+\[EVE=\sum_{k=1}^{19}CF_k\,e^{-R(t_k)\,t_k},\qquad \Delta EVE_i=\sum_{k}CF_k\left(e^{-(R(t_k)+\Delta R_i(t_k))\,t_k}-e^{-R(t_k)\,t_k}\right)\]
+
+<p>NII captures amounts that mature or reprice within one year at new rates. Under a constant balance sheet</p>
+
+\[\Delta NII=\sum_{j}\pm\,N_j\,\beta_j\,\Delta r\,(1-t_j)\]
+
+<p>where \(t_j\) is the repricing time and \(\beta_j\) the pass-through (deposit beta).</p>
+
+<h3 id="22-srp31-standard-shocks-recalibrated-effective-2026">2.2 SRP31 standard shocks (recalibrated, effective 2026)</h3>
+
+<p>In July 2024 the Basel Committee recalibrated the currency shocks (data window extended to December 2015–December 2023, local shocks per currency, 99.9th percentile, 25bp rounding). For USD the parallel shock is 200bp, the short 300bp and the long 225bp (up from 150bp). At maturity \(t\)</p>
+
+\[\Delta R_{short}(t)=\pm R_{short}\,e^{-t/4},\qquad \Delta R_{long}(t)=\pm R_{long}\left(1-e^{-t/4}\right)\]
+
+\[\Delta R_{steep}(t)=-0.65\,|\Delta R_{short}(t)|+0.9\,|\Delta R_{long}(t)|,\qquad \Delta R_{flat}(t)=0.8\,|\Delta R_{short}(t)|-0.6\,|\Delta R_{long}(t)|\]
+
+<p>The post-shock floor is at supervisory discretion (zero or below). This case uses 0%, which does not bind at current rate levels.</p>
+
+<h3 id="23-outlier-test-and-non-maturity-deposits">2.3 Outlier test and non-maturity deposits</h3>
+
+<p>Supervisors regard a bank whose worst ΔEVE loss across the six shocks exceeds <strong>15% of Tier 1</strong> as an outlier and may take further action (SRP31). Non-maturity deposits (NMDs) are split into stable core and non-core parts before slotting, with caps on the core share and average maturity (retail transactional 90% and 5 years, retail non-transactional 70% and 4.5 years, wholesale 50% and 4 years).</p>
+
+<h3 id="24-closed-form-swap-hedge">2.4 Closed-form swap hedge</h3>
+
+<p>If \(\delta_i\) is the ΔEVE of one dollar of payer swap under shock i, the hedged result for notional \(N\) is linear:</p>
+
+\[\Delta EVE_i(N)=\Delta EVE_i+N\,\delta_i\quad\Rightarrow\quad N^{*}=\frac{\text{target}-\Delta EVE_{up}}{\delta_{up}}\]
+
+<h2 id="3-data-and-empirical-design">3. Data and empirical design</h2>
+
+<ul>
+  <li><strong>Curve:</strong> FRED Treasury yields (1, 3, 6 months; 1, 2, 3, 5, 7, 10, 20, 30 years; 2026-12-29). From one year, treated as semiannual par yields, interpolated on a 0.5-year grid and bootstrapped; 1- and 3-month bill yields converted to continuous rates.</li>
+  <li><strong>Cash flows:</strong> contractual cash flows (principal plus interest, including commercial margins) discounted at the risk-free zero rate. Mortgages pay monthly with 8% CPR prepayment; the one-year term deposits mature 1/12 each month.</li>
+  <li><strong>NII:</strong> parallel ±200bp, 12 months, constant balance sheet. Betas: cash, floating loans, wholesale funding and maturing term deposits 1; transactional deposits 0.3; savings 0.5. Repricing: 3-month resets on average at 0.125 years; one-year term deposits at 0.5 years.</li>
+  <li><strong>EVE-at-Risk:</strong> the covariance of 312 twelve-month changes in month-end Treasury yields (2000–2026), with three principal components (level, slope, curvature) generating multivariate normal scenarios and full revaluation.</li>
+</ul>
+
+<h2 id="4-analytical-solution">4. Analytical solution</h2>
+
+<h3 id="step-1-shock-curves-t--25-year-bucket">Step 1: shock curves (t = 2.5-year bucket)</h3>
+
+\[\Delta R_{short}=3.00\,e^{-0.625}=1.606\%,\qquad \Delta R_{long}=2.25\,(1-e^{-0.625})=1.046\%\]
+
+\[\Delta R_{steep}=-0.65\times1.606+0.9\times1.046=-0.103\%,\qquad \Delta R_{flat}=0.8\times1.606-0.6\times1.046=+0.657\%\]
+
+<figure class="exhibit"><figcaption>Exhibit 1: The six SRP31 USD shocks — the steepener changes sign around 2.6 years</figcaption><img src="/assets/img/reports/2026-12-31/en/bp-irrbb-shocks.svg" alt="Six standard rate shock curves by maturity" /><p class="exhibit__src">Source: BCBS SRP31 (effective January 2026), GAFRC calculations.</p></figure>
+
+<h3 id="step-2-δeve-of-one-bucket-1015-year-bucket-parallel-up">Step 2: ΔEVE of one bucket (10–15-year bucket, parallel up)</h3>
+
+<p>The net cash flow in this bucket is +$82.03m (mostly the 10-year Treasury and the later part of the mortgages), and the zero rate at the 12.5-year midpoint is 5.168%.</p>
+
+\[82.03\times\left(e^{-0.07168\times12.5}-e^{-0.05168\times12.5}\right)=82.03\times(0.4082-0.5242)=-9.51\]
+
+<p>One bucket produces close to half of the parallel-up loss. By contrast the +$369.45m in the 1–3-month bucket (floating loans) gives \(369.45\times(0.9894-0.9927)=-1.22\), a small effect. <strong>The longer the maturity, the larger the value effect of the same shock</strong>: the intuition of duration.</p>
+
+<figure class="exhibit"><figcaption>Exhibit 2: Net cash flow by bucket — assets exceed liabilities at 1–3 months (floating loans), 3 and 5 years and beyond 10 years; liabilities exceed assets overnight and at 3–12 months</figcaption><img src="/assets/img/reports/2026-12-31/en/bp-irrbb-gap.svg" alt="Bar chart of net cash flow across 19 time buckets" /><p class="exhibit__src">Source: GAFRC calculations. Overnight bucket −$145m = $60m cash − $205m non-core deposits.</p></figure>
+
+<h3 id="step-3-six-shocks-and-the-outlier-test">Step 3: six shocks and the outlier test</h3>
+
+<p class="tcap">Table 2: ΔEVE by shock ($m) and as a share of Tier 1</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Shock</th>
+      <th>ΔEVE</th>
+      <th>/ Tier 1</th>
+      <th>ΔEVE after hedge</th>
+      <th>After hedge / Tier 1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Parallel up</td>
+      <td><strong>−20.01</strong></td>
+      <td><strong>−21.1%</strong></td>
+      <td>−11.40</td>
+      <td>−12.0%</td>
+    </tr>
+    <tr>
+      <td>Parallel down</td>
+      <td>+25.84</td>
+      <td>+27.2%</td>
+      <td>+16.24</td>
+      <td>+17.1%</td>
+    </tr>
+    <tr>
+      <td>Steepener</td>
+      <td>−17.13</td>
+      <td>−18.0%</td>
+      <td><strong>−12.57</strong></td>
+      <td><strong>−13.2%</strong></td>
+    </tr>
+    <tr>
+      <td>Flattener</td>
+      <td>+12.95</td>
+      <td>+13.6%</td>
+      <td>+11.06</td>
+      <td>+11.6%</td>
+    </tr>
+    <tr>
+      <td>Short up</td>
+      <td>−2.65</td>
+      <td>−2.8%</td>
+      <td>+0.69</td>
+      <td>+0.7%</td>
+    </tr>
+    <tr>
+      <td>Short down</td>
+      <td>+2.81</td>
+      <td>+3.0%</td>
+      <td>−0.68</td>
+      <td>−0.7%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. Base EVE $69.17m. Worst loss −21.1% &gt; 15% → outlier. Hedge = $97.49m five-year payer swap (fixed 4.89%).</p>
+
+<figure class="exhibit"><figcaption>Exhibit 3: Before the hedge, parallel up and the steepener breach the outlier threshold; after it, every shock is within the limit</figcaption><img src="/assets/img/reports/2026-12-31/en/bp-irrbb-eve.svg" alt="ΔEVE before and after the hedge for six shocks with the outlier threshold line" /><p class="exhibit__src">Source: GAFRC calculations.</p></figure>
+
+<h3 id="step-4-sources-of-the-loss-parallel-up">Step 4: sources of the loss (parallel up)</h3>
+
+<p class="tcap">Table 3: Contributions to parallel-up ΔEVE ($m)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Contribution</th>
+      <th>Item</th>
+      <th>Contribution</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Mortgages 30y</td>
+      <td>−19.96</td>
+      <td>Transactional demand deposits</td>
+      <td>+14.52</td>
+    </tr>
+    <tr>
+      <td>Fixed corporate loans 3y</td>
+      <td>−9.45</td>
+      <td>Savings deposits</td>
+      <td>+7.39</td>
+    </tr>
+    <tr>
+      <td>Treasury 5y</td>
+      <td>−8.25</td>
+      <td>Term deposits 2y</td>
+      <td>+4.64</td>
+    </tr>
+    <tr>
+      <td>Treasury 10y</td>
+      <td>−6.11</td>
+      <td>Term deposits 1y</td>
+      <td>+2.41</td>
+    </tr>
+    <tr>
+      <td>Treasury 2y</td>
+      <td>−4.60</td>
+      <td>Wholesale funding</td>
+      <td>+0.73</td>
+    </tr>
+    <tr>
+      <td>Floating loans and cash</td>
+      <td>−1.32</td>
+      <td><strong>Total</strong></td>
+      <td><strong>−20.01</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. Assets −49.69, liabilities +29.68.</p>
+
+<h3 id="step-5-nii">Step 5: NII</h3>
+
+<p class="tcap">Table 4: 12-month ΔNII, parallel +200bp ($m)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>ΔNII</th>
+      <th>Calculation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Cash and reserves</td>
+      <td>+1.20</td>
+      <td>60 × 1.0 × 2% × (1 − 0)</td>
+    </tr>
+    <tr>
+      <td>Floating loans</td>
+      <td>+7.00</td>
+      <td>400 × 1.0 × 2% × (1 − 0.125)</td>
+    </tr>
+    <tr>
+      <td>Mortgage principal reinvested</td>
+      <td>+0.15</td>
+      <td>15.19 × 2% × 0.5</td>
+    </tr>
+    <tr>
+      <td>Transactional deposits</td>
+      <td>−2.10</td>
+      <td>350 × 0.3 × 2%</td>
+    </tr>
+    <tr>
+      <td>Savings deposits</td>
+      <td>−2.50</td>
+      <td>250 × 0.5 × 2%</td>
+    </tr>
+    <tr>
+      <td>Term deposits 1y</td>
+      <td>−2.00</td>
+      <td>200 × 2% × (1 − 0.5)</td>
+    </tr>
+    <tr>
+      <td>Wholesale funding</td>
+      <td>−1.75</td>
+      <td>100 × 2% × (1 − 0.125)</td>
+    </tr>
+    <tr>
+      <td><strong>Total</strong></td>
+      <td><strong>+0.002</strong></td>
+      <td>0.0% of base NII of $29.54m</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Repricing on the asset side (+$8.35m) and on the liability side (−$8.35m) cancel almost exactly. <strong>Rate neutral on NII, but an outlier on EVE.</strong></p>
+
+<h3 id="step-6-hedge-size">Step 6: hedge size</h3>
+
+<p>One dollar of five-year payer swap (pay 4.89% fixed, receive 3-month floating) has parallel-up ΔEVE \(\delta_{up}=+0.0883\). With a target of −12% of Tier 1 (−$11.40m),</p>
+
+\[N^{*}=\frac{-11.40-(-20.01)}{0.0883}=\$97.5\text{m}\]
+
+<p>After the hedge the worst loss is −$12.57m under the steepener (−13.2%), within the 15% threshold. Because the swap receives floating, NII rises by $1.76m (97.5 × 2% × 0.9) if rates rise and falls by the same amount if they fall.</p>
+
+<h2 id="5-empirical-results--one-year-eve-at-risk-monte-carlo">5. Empirical results — one-year EVE-at-Risk Monte Carlo</h2>
+
+<p>The principal components of 12-month Treasury yield changes explain 86.4% (level), 11.0% (slope) and 2.3% (curvature). We draw the three factors as normals and fully revalue the book.</p>
+
+<p class="tcap">Table 5: One-year EVE-at-Risk 99% ($m, before hedge)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>EaR 99%</th>
+      <th>SD over 20 runs</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Linear approximation (key-rate sensitivities, analytic)</td>
+      <td>21.24</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>Plain MC (200,000 paths, full revaluation)</td>
+      <td>19.08</td>
+      <td>0.0495</td>
+    </tr>
+    <tr>
+      <td>Importance sampling + antithetic</td>
+      <td><strong>19.09</strong></td>
+      <td><strong>0.0070</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: FRED month-end Treasury yields (2000-01 to 2026-12), GAFRC calculations. Variance reduction factor 50. Importance sampling shifts the factor mean by 2.33 standard deviations along the linear loss direction with likelihood-ratio weights, combined with antithetic pairs.</p>
+
+<p>The one-year 99% loss from historical volatility ($19.09m, 20.1% of Tier 1) is close to the regulatory parallel-up shock ($20.01m). The linear approximation overstates the loss by 11% because of the convexity of the assets.</p>
+
+<h2 id="6-research-model-and-discussion-of-results">6. Research model and discussion of results</h2>
+
+<p><strong>① EVE and NII look at different horizons.</strong> NII counts only amounts that reprice within a year, so $400m of floating loans balanced against short liabilities shows up as neutral. EVE sees the value loss on assets that stay fixed beyond a year, such as 30-year mortgages and 5- and 10-year Treasuries. The two measures pointing in opposite directions is not an error but the classic picture of a bank funding long fixed assets with short and non-maturity liabilities (the lesson of the 2023 US regional bank turmoil).</p>
+
+<p><strong>② Deposit assumptions drive the result.</strong> Because core deposits are slotted with an average of 4.2 years, deposits produce a $21.9m value gain that offsets the loss. Lowering the core share or average maturity (assuming outflows) would enlarge the ΔEVE loss. This is why supervisors cap core shares and maturities and ask for supporting evidence.</p>
+
+<p><strong>③ The 2024 recalibration changed the result.</strong> With the USD long shock raised from 150bp to 225bp, steepener losses grow for banks with many long assets. In this book too, the worst post-hedge scenario is the steepener, not parallel up. Hedge design must be checked against all six shocks, not just ‘parallel up’.</p>
+
+<p><strong>④ A hedge balances the two measures.</strong> A payer swap reduces the EVE loss and raises NII when rates rise, but lowers NII by $1.76m (6% of base NII) when they fall. Supervisors (for example the EBA NII outlier test) and board risk appetite set limits on both.</p>
+
+<p><strong>⑤ Practical conclusion.</strong> (1) Remove the outlier status with a five-year payer swap of about $100m. (2) Validate the deposit behaviour model (core share, maturity, beta) regularly and disclose sensitivities. (3) Run internal EaR ($19.09m) as a risk appetite metric alongside the regulatory shocks.</p>
+
+<h2 id="7-excel-and-python-implementation">7. Excel and Python implementation</h2>
+
+<p class="tcap">Table 6: Excel sheets (yellow cells = inputs, all others = cell formulas)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Sheet</th>
+      <th>Contents</th>
+      <th>Key formulas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>검증 (validation)</td>
+      <td>21 checks of Excel = Python</td>
+      <td>max difference 1.6×10⁻¹²</td>
+    </tr>
+    <tr>
+      <td>입력 (inputs)</td>
+      <td>Treasury yields, shock sizes, Tier 1, book items, deposit assumptions</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>금리곡선 (curve)</td>
+      <td>par yield interpolation, bootstrapped discount factors, zero rates</td>
+      <td><code>INDEX</code>/<code>MATCH</code> interpolation, DF recursion</td>
+    </tr>
+    <tr>
+      <td>현금흐름 (cash flows)</td>
+      <td>cash flow list by item with bucket number</td>
+      <td><code>MATCH</code></td>
+    </tr>
+    <tr>
+      <td>주택담보대출 (mortgage)</td>
+      <td>360 months of payments and prepayments</td>
+      <td>SMM = 1 − (1 − CPR)^(1/12)</td>
+    </tr>
+    <tr>
+      <td>버킷 (buckets)</td>
+      <td>item × 19-bucket cash flow matrix, parallel-up contributions</td>
+      <td><code>SUMIFS</code>, <code>SUMPRODUCT</code></td>
+    </tr>
+    <tr>
+      <td>EVE</td>
+      <td>zero rates, six shocks, shocked discount factors, ΔEVE, outlier flag, hedge notional</td>
+      <td><code>EXP</code>, <code>MIN</code>, <code>IF</code></td>
+    </tr>
+    <tr>
+      <td>NII</td>
+      <td>base NII, ±200bp ΔNII, hedge effect</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>MC결과 (MC results)</td>
+      <td>principal-component loadings, EaR Monte Carlo results</td>
+      <td>Python values</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">R0 = np.interp(MID, t_zero, z_zero)                       # zero rates at the 19 bucket midpoints
+CF = np.array([side * slot(cf) for _, side, cf, _ in BOOK])  # items × buckets
+net = CF.sum(0); EVE0 = net @ np.exp(-R0 * MID)
+for name, dR in shocks().items():                        # SRP31: parallel, short (e^{-t/4}), long (1−e^{-t/4}) combinations
+    dEVE[name] = net @ np.exp(-np.maximum(R0 + dR / 100, 0) * MID) - EVE0
+N_hedge = (-0.12 * TIER1 - dEVE['parallel up']) / swap_dEVE_per_unit['parallel up']
+</code></pre>
+
+<h2 id="8-best-practice-checklist-supervisory-standard">8. Best practice checklist (supervisory standard)</h2>
+
+<ol>
+  <li><strong>Use the current shocks</strong>: apply the 2024 recalibrated currency shocks (effective January 2026) and document the difference from the previous ones.</li>
+  <li><strong>Consistent risk-free curve and cash flows</strong>: decide consistently whether commercial margins stay in the cash flows and which discount curve applies, and disclose it.</li>
+  <li><strong>Evidence for non-maturity deposit behaviour</strong>: estimate core shares, average maturities and betas from history, and report them with the supervisory caps and sensitivities.</li>
+  <li><strong>Prepayment and optionality</strong>: reflect behavioural options such as mortgage prepayment (CPR) and early withdrawal of term deposits by scenario.</li>
+  <li><strong>Manage EVE and NII together</strong>: set limits on both in risk appetite and show a hedge’s effect on both.</li>
+  <li><strong>Check hedges against all six shocks</strong>: confirm post-hedge results under the steepener and flattener, not only parallel shocks.</li>
+  <li><strong>Internal measurement and model validation</strong>: compute EaR from historical curve moves with variance-reduced Monte Carlo and validate the gap between linear approximation and full revaluation (SR 11-7).</li>
+</ol>
+
+<h2 id="references">References</h2>
+
+<ol>
+  <li>Basel Committee on Banking Supervision. <em>The Basel Framework</em>, SRP31 Interest rate risk in the banking book (version effective 1 January 2026).</li>
+  <li>Basel Committee on Banking Supervision (2024). <em>Recalibration of shocks for interest rate risk in the banking book</em>, July 2024.</li>
+  <li>Basel Committee on Banking Supervision (2016). <em>Standards — Interest rate risk in the banking book</em>, April 2016.</li>
+  <li>European Banking Authority (2022). <em>Guidelines on IRRBB and CSRBB</em> (EBA/GL/2022/14); Commission Delegated Regulation (EU) 2024/856 on supervisory outlier tests.</li>
+  <li>Board of Governors of the Federal Reserve System &amp; OCC (2011). <em>Supervisory Guidance on Model Risk Management</em> (SR 11-7).</li>
+  <li>Litterman, R., &amp; Scheinkman, J. (1991). Common Factors Affecting Bond Returns. <em>Journal of Fixed Income</em>, 1(1), 54–61.</li>
+  <li>Hull, J. C. (2023). <em>Risk Management and Financial Institutions</em>, 6th ed. Wiley (chapters on ALM, duration and EVE).</li>
+  <li>Fabozzi, F. J. (2016). <em>Bond Markets, Analysis, and Strategies</em>, 9th ed. Pearson (bootstrapping and prepayment).</li>
+  <li>Glasserman, P., Heidelberger, P., &amp; Shahabuddin, P. (2000). Variance Reduction Techniques for Estimating Value-at-Risk. <em>Management Science</em>, 46(10), 1349–1364.</li>
+  <li>Data: Federal Reserve Bank of St. Louis, FRED (DGS1MO–DGS30).</li>
+</ol>
+
+<div class="callout"><b>In this series</b><a href="/en/posts/2026-12-31-bp-04-credit-economic-capital.html">Case ④ Credit risk</a> · <a href="/en/posts/2026-12-31-bp-05-market-risk-frtb.html">Case ⑤ Market risk</a> · <a href="/en/posts/2026-12-31-bp-07-model-validation.html">Case ⑦ Model validation</a> · <a href="/en/posts/2026-12-31-bp-08-structural-breaks.html">Case ⑧ Structural breaks</a> · Code and Excel: <a href="/downloads/gafrc-best-practice-irrbb-2026-12.zip">gafrc-best-practice-irrbb-2026-12.zip</a> (password protected)</div>
+
+<div class="disclosure">This is a research and teaching case analysis by the GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER (GAFRC) and does not recommend buying or selling any financial product. The bank book and behavioural assumptions are hypothetical; rate data are published FRED data.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Global AIQUANTUM Financial Research Center</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Director, Research Center</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Business name</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Address</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Business type</span> Professional, scientific and technical services · management consulting</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Research materials on this site are for information only and do not constitute investment advice.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>グローバル・ベストプラクティス事例分析 ⑥ 金利リスク — バーゼルIRRBB（2026年再較正ショック）で銀行勘定のEVE・NII感応度を測定し、アウトライヤー基準を満たすスワップ・ヘッジを設計する | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="グローバル・ベストプラクティス事例分析 ⑥ 金利リスク — バーゼルIRRBB（2026年再較正ショック）で銀行勘定のEVE・NII感応度を測定し、アウトライヤー基準を満たすスワップ・ヘッジを設計する | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2026-12-31-bp-06-irrbb">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2026-12-31-bp-06-irrbb.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-bp-06-irrbb.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-31-bp-06-irrbb.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2026-12-31-bp-06-irrbb.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html" aria-current="page">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="グローバル・ベストプラクティス事例分析 ⑥ 金利リスク — バーゼルIRRBB（2026年再較正ショック）で銀行勘定のEVE・NII感応度を測定し、アウトライヤー基準を満たすスワップ・ヘッジを設計する">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">グローバル・ベストプラクティス事例分析 ⑥ 金利リスク — バーゼルIRRBB（2026年再較正ショック）で銀行勘定のEVE・NII感応度を測定し、アウトライヤー基準を満たすスワップ・ヘッジを設計する</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html">週間レポート</a><a data-i="7" href="/ja/practice.html" aria-current="page">ベストプラクティス</a><a data-i="5" href="/ja/board.html">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"グローバル・ベストプラクティス事例分析 ⑥ 金利リスク — バーゼルIRRBB（2026年再較正ショック）で銀行勘定のEVE・NII感応度を測定し、アウトライヤー基準を満たすスワップ・ヘッジを設計する","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"グローバル・ベストプラクティス事例分析 ⑥ 金利リスク — バーゼルIRRBB（2026年再較正ショック）で銀行勘定のEVE・NII感応度を測定し、アウトライヤー基準を満たすスワップ・ヘッジを設計する","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"グローバル・ベストプラクティス事例分析 ⑥ 金利リスク — バーゼルIRRBB（2026年再較正ショック）で銀行勘定のEVE・NII感応度を測定し、アウトライヤー基準を満たすスワップ・ヘッジを設計する","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"グローバル・ベストプラクティス事例分析 ⑥ 金利リスク — バーゼルIRRBB（2026年再較正ショック）で銀行勘定のEVE・NII感応度を測定し、アウトライヤー基準を満たすスワップ・ヘッジを設計する","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/practice.html">← ベストプラクティス 一覧</a>
+    <span>2026.12.31</span>
+    <span>リサーチセンター（GAFRC ALMチーム）</span>
+    <span class="badge">事例分析</span>
+    <a class="orig" href="/posts/2026-12-31-bp-06-irrbb.html" lang="ko">韓国語原文</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC グローバル・ベストプラクティス</span><span class="rn__type">グローバル・ベストプラクティス事例分析 (Global Best Practice Case Analysis)</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>執筆: リサーチセンター（GAFRC ALMチーム）</span><span>文書番号: GAFRC-BP-2026-12-06</span><span>版 1.0 (2026-12-31)</span></div><p class="rn__call">パラレル上昇ショック（+200bp）でこの銀行の経済価値は2,001万ドル（Tier 1の21.1%）減少し、監督上のアウトライヤー基準（15%）を超える。ところが12か月の純金利収益はほとんど変わらない（+0.002百万）。2つの指標が正反対を示す典型的な「EVEとNIIの乖離」である。5年払い固定スワップ9,750万ドルで最大損失をTier 1の13.2%に下げつつ、金利上昇時のNIIはむしろ176万ドル増える。</p><div class="rn__stats"><div class="tn-h"><b>−21.1%</b><span>最大ΔEVE（パラレル上昇）/ Tier 1</span></div><div class="tn-n"><b>≈ 0</b><span>ΔNII 12か月（±200bp）</span></div><div class="tn-b"><b>$97.5m</b><span>ヘッジ：5年払い固定スワップ</span></div><div class="tn-g"><b>50倍</b><span>EaR 99% MC分散減少</span></div></div><div class="rn__kp">
+      <h2>要点</h2>
+      <ul><li><strong>課題：</strong> 銀行のALM部門が監督基準（SRP31）の6つの標準金利ショックで銀行勘定の経済価値（EVE）と純金利収益（NII）の感応度を測り、アウトライヤー基準（最大ΔEVE &gt; Tier 1の15%）の結果に応じてヘッジ案を取締役会に示す。</li><li><strong>解法：</strong> 国債利回りをブートストラップしてゼロカーブを作り、すべてのキャッシュフロー（要求払預金はコア・非コアに分割、住宅ローンは期限前返済を反映）を19バケットに割り当てる。USDショック（パラレル200、短期300、長期225bp；2024年再較正）を適用してΔEVE = Σ CF·(DFショック − DF基準)を計算し、スワップ1ドル当たりΔEVEからヘッジ想定元本を閉じた式で解く。</li><li><strong>結果：</strong> ΔEVE パラレル上昇 −2,001万（−21.1%）、スティープナー −1,713万（−18.0%）、パラレル低下 +2,584万。損失の主因は住宅ローン（−1,996万）と国債・固定貸出で、要求払・貯蓄預金のコア部分（+2,190万）が一部相殺する。ヘッジ後の最大損失は −1,257万（スティープナー、−13.2%）。1年EVE-at-Risk 99%は1,909万ドル。</li><li><strong>示唆：</strong> NIIでは「金利中立」に見える銀行もEVEではアウトライヤーになり得る。監督当局が両指標を併せて求める理由である。払い固定スワップはEVE損失を減らし金利上昇時のNIIを増やすが、金利低下時のNIIを減らすため、両指標のバランスで規模を決める必要がある。</li></ul>
+    </div></header><div class="prose">
+  <p><strong>一行要約。</strong> 銀行勘定の金利リスク（IRRBB）は「今ある資産・負債の価値が金利ショックでどれだけ変わるか（EVE）」と「今後1年の金利収益がどれだけ変わるか（NII）」の2つのレンズで見ます。本事例はバーゼルの標準ショックを実際の国債カーブと仮想の銀行帳簿に適用し、2つのレンズがなぜ異なる答えを出すかを示し、監督上のアウトライヤー基準を満たすヘッジを手計算で解きます。</p>
+
+<div class="callout"><b>事例概要</b>対象モデル：標準ショックに基づくEVE・NII感応度、キャッシュフローのバケット割当（リプライシング・ギャップ）、主成分に基づくEVE-at-Risk ・ 規制基準：バーゼル枠組みSRP31（銀行勘定の金利リスク、2024年7月ショック再較正・2026年1月施行）、アウトライヤー基準（ΔEVE &gt; Tier 1の15%）、モデルリスク管理SR 11-7 ・ データ：FRED国債利回り（1か月〜30年、2026-12-29）、月末国債利回り（2000〜2026年） ・ 成果物：Python <code>irrbb.py</code>、セル数式入りExcel 9シート</div>
+
+<h2 id="1-実務課題">1. 実務課題</h2>
+
+<p>仮想の米国地方銀行を想定します。資産11億ドル、自己資本1億ドル、Tier 1資本9,500万ドルです。金利感応帳簿は以下のとおりです（非金利資産9,000万ドルを除く）。</p>
+
+<p class="tcap">表1：金利感応帳簿（百万ドル）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>資産</th>
+      <th>金額</th>
+      <th>負債</th>
+      <th>金額</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>現金・準備預金（翌日）</td>
+      <td>60</td>
+      <td>決済性要求払預金（コア70%）</td>
+      <td>350</td>
+    </tr>
+    <tr>
+      <td>変動金利企業貸出（3か月リセット）</td>
+      <td>400</td>
+      <td>貯蓄預金（コア60%）</td>
+      <td>250</td>
+    </tr>
+    <tr>
+      <td>固定金利企業貸出 3年 5.6%</td>
+      <td>150</td>
+      <td>定期預金 1年 4.6%（毎月均等満期）</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>住宅ローン 30年 5.75%（CPR 8%）</td>
+      <td>170</td>
+      <td>定期預金 2年 4.7%</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td>米国債 2年・5年・10年（4.9・4.9・5.0%）</td>
+      <td>100・90・40</td>
+      <td>ホールセール調達 3か月変動</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td><strong>合計</strong></td>
+      <td><strong>1,010</strong></td>
+      <td><strong>合計</strong></td>
+      <td><strong>1,000</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRCの仮定。要求払預金のコア部分は0.375〜8.5年の10バケットに均等配分（平均4.2年、SRP31の決済性リテール預金の平均満期上限5年以内）、貯蓄預金のコア部分は8バケット（平均3.2年、上限4.5年以内）。</p>
+
+<p>ALM部門の課題は三つです。</p>
+
+<ol>
+  <li><strong>標準ショックの測定：</strong> SRP31の6ショック（パラレル上昇・低下、スティープナー、フラットナー、短期上昇・低下）でΔEVEを、パラレル±200bpで12か月ΔNIIを計算する。</li>
+  <li><strong>アウトライヤー基準とヘッジ：</strong> 最大ΔEVE損失がTier 1の15%を超えると監督上のアウトライヤー銀行となるため、これを解消するヘッジ規模を決める。</li>
+  <li><strong>内部計測：</strong> 規制ショックとは別に、過去の金利変動から1年EVE-at-Risk 99%を求め、リスクアペタイトと比較する。</li>
+</ol>
+
+<h2 id="2-理論的背景">2. 理論的背景</h2>
+
+<h3 id="21-eveとnii">2.1 EVEとNII</h3>
+
+<p>経済価値（EVE）は金利感応資産の現在価値から負債の現在価値を引いた値です。キャッシュフロー \(CF_k\) を時間バケット \(k\) の中央値 \(t_k\) に割り当て、無リスクのゼロ金利 \(R(t)\) で割り引きます。</p>
+
+\[EVE=\sum_{k=1}^{19}CF_k\,e^{-R(t_k)\,t_k},\qquad \Delta EVE_i=\sum_{k}CF_k\left(e^{-(R(t_k)+\Delta R_i(t_k))\,t_k}-e^{-R(t_k)\,t_k}\right)\]
+
+<p>NIIは1年以内に満期・金利更改となる金額が新しい金利に替わる効果です。残高一定（constant balance sheet）の仮定で</p>
+
+\[\Delta NII=\sum_{j}\pm\,N_j\,\beta_j\,\Delta r\,(1-t_j)\]
+
+<p>であり、\(t_j\) は金利更改時点、\(\beta_j\) は金利転嫁率（預金ベータ）です。</p>
+
+<h3 id="22-srp31標準ショック2026年施行の再較正">2.2 SRP31標準ショック（2026年施行の再較正）</h3>
+
+<p>バーゼル委員会は2024年7月に通貨別ショックを再較正しました（データ期間を2015年12月〜2023年12月に拡大、通貨ごとのローカル・ショック、99.9%分位、25bp単位）。USDはパラレル200bp、短期300bp、長期225bp（従来の150bpから引き上げ）です。満期 \(t\) で</p>
+
+\[\Delta R_{short}(t)=\pm R_{short}\,e^{-t/4},\qquad \Delta R_{long}(t)=\pm R_{long}\left(1-e^{-t/4}\right)\]
+
+\[\Delta R_{steep}(t)=-0.65\,|\Delta R_{short}(t)|+0.9\,|\Delta R_{long}(t)|,\qquad \Delta R_{flat}(t)=0.8\,|\Delta R_{short}(t)|-0.6\,|\Delta R_{long}(t)|\]
+
+<p>ショック後の金利下限は監督当局の裁量（0以下）で、本事例は0%を使いますが、現在の金利水準では拘束しません。</p>
+
+<h3 id="23-アウトライヤー基準と満期のない預金">2.3 アウトライヤー基準と満期のない預金</h3>
+
+<p>監督当局は、6ショック中の最大ΔEVE損失が<strong>Tier 1の15%</strong>を超える銀行をアウトライヤーとみなし、追加の監督措置をとり得ます（SRP31）。満期のない預金（NMD）は安定的なコア部分と非コア部分に分けてバケットに割り当てますが、コア比率と平均満期に上限があります（決済性リテール90%・5年、非決済性リテール70%・4.5年、ホールセール50%・4年）。</p>
+
+<h3 id="24-スワップヘッジの解析解">2.4 スワップ・ヘッジの解析解</h3>
+
+<p>払い固定スワップ1ドルのショック別ΔEVEを \(\delta_i\) とすると、想定元本 \(N\) のヘッジ後損益は線形です。</p>
+
+\[\Delta EVE_i(N)=\Delta EVE_i+N\,\delta_i\quad\Rightarrow\quad N^{*}=\frac{\text{目標}-\Delta EVE_{up}}{\delta_{up}}\]
+
+<h2 id="3-データと実証設計">3. データと実証設計</h2>
+
+<ul>
+  <li><strong>カーブ：</strong> FRED国債利回り（1・3・6か月、1・2・3・5・7・10・20・30年、2026-12-29）。1年以上は半年複利のパー利回りとみなして0.5年刻みで補間・ブートストラップ、1・3か月は割引利回りを連続金利に変換。</li>
+  <li><strong>キャッシュフロー：</strong> 契約キャッシュフロー（元本＋利息、商業マージン込み）を無リスクのゼロ金利で割引。住宅ローンは月次元利金＋CPR 8%の期限前返済、1年定期預金は毎月1/12ずつ満期。</li>
+  <li><strong>NII：</strong> パラレル±200bp、12か月、残高一定。ベータ：現金・変動貸出・ホールセール調達・満期到来定期預金1、決済性預金0.3、貯蓄預金0.5。金利更改時点：3か月リセットは平均0.125年、1年定期預金は平均0.5年。</li>
+  <li><strong>EVE-at-Risk：</strong> 2000〜2026年の月末国債利回りの12か月変化312個で共分散を推定し、主成分3つ（水準・傾き・曲率）で多変量正規シナリオを作り全体再評価。</li>
+</ul>
+
+<h2 id="4-解析的解法">4. 解析的解法</h2>
+
+<h3 id="ステップ1ショックカーブt--25年バケット">ステップ1：ショックカーブ（t = 2.5年バケット）</h3>
+
+\[\Delta R_{short}=3.00\,e^{-0.625}=1.606\%,\qquad \Delta R_{long}=2.25\,(1-e^{-0.625})=1.046\%\]
+
+\[\Delta R_{steep}=-0.65\times1.606+0.9\times1.046=-0.103\%,\qquad \Delta R_{flat}=0.8\times1.606-0.6\times1.046=+0.657\%\]
+
+<figure class="exhibit"><figcaption>図表1：SRP31 USDの6ショック — スティープナーは2.6年付近で符号が変わる</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-irrbb-shocks.svg" alt="満期別の6つの標準金利ショック曲線" /><p class="exhibit__src">出所：BCBS SRP31（2026年1月施行）、GAFRC計算。</p></figure>
+
+<h3 id="ステップ21バケットのδeve1015年バケットパラレル上昇">ステップ2：1バケットのΔEVE（10〜15年バケット、パラレル上昇）</h3>
+
+<p>このバケットのネット・キャッシュフローは+8,203万ドル（主に10年国債と住宅ローン後半部分）で、中央値12.5年のゼロ金利は5.168%です。</p>
+
+\[82.03\times\left(e^{-0.07168\times12.5}-e^{-0.05168\times12.5}\right)=82.03\times(0.4082-0.5242)=-9.51\]
+
+<p>1つのバケットがパラレル上昇損失の半分近くを生みます。逆に1〜3か月バケットの+3億6,945万ドル（変動貸出）は \(369.45\times(0.9894-0.9927)=-1.22\) で影響は小さい。<strong>満期が長いほど同じショックの価値効果が大きくなる</strong>というデュレーションの直観です。</p>
+
+<figure class="exhibit"><figcaption>図表2：バケット別ネット・キャッシュフロー — 1〜3か月（変動貸出）と3・5年、10年超は資産超過、翌日と3〜12か月は負債超過</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-irrbb-gap.svg" alt="19の時間バケット別ネット・キャッシュフローの棒グラフ" /><p class="exhibit__src">出所：GAFRC計算。翌日バケット −1億4,500万 = 現金6,000万 − 非コア預金2億500万。</p></figure>
+
+<h3 id="ステップ36ショックとアウトライヤー基準">ステップ3：6ショックとアウトライヤー基準</h3>
+
+<p class="tcap">表2：ショック別ΔEVE（百万ドル）とTier 1比</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>ショック</th>
+      <th>ΔEVE</th>
+      <th>/ Tier 1</th>
+      <th>ヘッジ後ΔEVE</th>
+      <th>ヘッジ後 / Tier 1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>パラレル上昇</td>
+      <td><strong>−20.01</strong></td>
+      <td><strong>−21.1%</strong></td>
+      <td>−11.40</td>
+      <td>−12.0%</td>
+    </tr>
+    <tr>
+      <td>パラレル低下</td>
+      <td>+25.84</td>
+      <td>+27.2%</td>
+      <td>+16.24</td>
+      <td>+17.1%</td>
+    </tr>
+    <tr>
+      <td>スティープナー</td>
+      <td>−17.13</td>
+      <td>−18.0%</td>
+      <td><strong>−12.57</strong></td>
+      <td><strong>−13.2%</strong></td>
+    </tr>
+    <tr>
+      <td>フラットナー</td>
+      <td>+12.95</td>
+      <td>+13.6%</td>
+      <td>+11.06</td>
+      <td>+11.6%</td>
+    </tr>
+    <tr>
+      <td>短期上昇</td>
+      <td>−2.65</td>
+      <td>−2.8%</td>
+      <td>+0.69</td>
+      <td>+0.7%</td>
+    </tr>
+    <tr>
+      <td>短期低下</td>
+      <td>+2.81</td>
+      <td>+3.0%</td>
+      <td>−0.68</td>
+      <td>−0.7%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。基準EVE 6,917万ドル。最大損失 −21.1% &gt; 15% → アウトライヤー。ヘッジ = 5年払い固定スワップ9,749万ドル（固定4.89%）。</p>
+
+<figure class="exhibit"><figcaption>図表3：ヘッジ前はパラレル上昇とスティープナーがアウトライヤー基準を超え、ヘッジ後はすべてのショックが基準内に収まる</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-irrbb-eve.svg" alt="6ショックのヘッジ前後のΔEVEの棒とアウトライヤー基準線" /><p class="exhibit__src">出所：GAFRC計算。</p></figure>
+
+<h3 id="ステップ4損失の源泉パラレル上昇">ステップ4：損失の源泉（パラレル上昇）</h3>
+
+<p class="tcap">表3：パラレル上昇ΔEVEへの寄与（百万ドル）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>項目</th>
+      <th>寄与</th>
+      <th>項目</th>
+      <th>寄与</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>住宅ローン30年</td>
+      <td>−19.96</td>
+      <td>決済性要求払預金</td>
+      <td>+14.52</td>
+    </tr>
+    <tr>
+      <td>固定金利企業貸出3年</td>
+      <td>−9.45</td>
+      <td>貯蓄預金</td>
+      <td>+7.39</td>
+    </tr>
+    <tr>
+      <td>国債5年</td>
+      <td>−8.25</td>
+      <td>定期預金2年</td>
+      <td>+4.64</td>
+    </tr>
+    <tr>
+      <td>国債10年</td>
+      <td>−6.11</td>
+      <td>定期預金1年</td>
+      <td>+2.41</td>
+    </tr>
+    <tr>
+      <td>国債2年</td>
+      <td>−4.60</td>
+      <td>ホールセール調達</td>
+      <td>+0.73</td>
+    </tr>
+    <tr>
+      <td>変動貸出・現金</td>
+      <td>−1.32</td>
+      <td><strong>合計</strong></td>
+      <td><strong>−20.01</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。資産 −49.69、負債 +29.68。</p>
+
+<h3 id="ステップ5nii">ステップ5：NII</h3>
+
+<p class="tcap">表4：12か月ΔNII、パラレル+200bp（百万ドル）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>項目</th>
+      <th>ΔNII</th>
+      <th>計算</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>現金・準備預金</td>
+      <td>+1.20</td>
+      <td>60 × 1.0 × 2% × (1 − 0)</td>
+    </tr>
+    <tr>
+      <td>変動貸出</td>
+      <td>+7.00</td>
+      <td>400 × 1.0 × 2% × (1 − 0.125)</td>
+    </tr>
+    <tr>
+      <td>住宅ローン返済元本の再投資</td>
+      <td>+0.15</td>
+      <td>15.19 × 2% × 0.5</td>
+    </tr>
+    <tr>
+      <td>決済性預金</td>
+      <td>−2.10</td>
+      <td>350 × 0.3 × 2%</td>
+    </tr>
+    <tr>
+      <td>貯蓄預金</td>
+      <td>−2.50</td>
+      <td>250 × 0.5 × 2%</td>
+    </tr>
+    <tr>
+      <td>定期預金1年</td>
+      <td>−2.00</td>
+      <td>200 × 2% × (1 − 0.5)</td>
+    </tr>
+    <tr>
+      <td>ホールセール調達</td>
+      <td>−1.75</td>
+      <td>100 × 2% × (1 − 0.125)</td>
+    </tr>
+    <tr>
+      <td><strong>合計</strong></td>
+      <td><strong>+0.002</strong></td>
+      <td>基準NII 2,954万比0.0%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>資産側の金利更改（+835万）と負債側の金利更改（−835万）がほぼ正確に相殺します。<strong>NIIでは金利中立だが、EVEではアウトライヤー</strong>です。</p>
+
+<h3 id="ステップ6ヘッジ規模">ステップ6：ヘッジ規模</h3>
+
+<p>5年払い固定スワップ（固定4.89%支払い、3か月変動受け取り）1ドルのパラレル上昇ΔEVEは \(\delta_{up}=+0.0883\) です。目標をTier 1の−12%（−1,140万）とすると</p>
+
+\[N^{*}=\frac{-11.40-(-20.01)}{0.0883}=\$97.5\text{百万}\]
+
+<p>ヘッジ後の最大損失はスティープナーの −1,257万（−13.2%）で、15%基準内です。スワップは変動金利を受け取るため、金利上昇時のNIIは+176万ドル（97.5 × 2% × 0.9）増え、低下時には同額減ります。</p>
+
+<h2 id="5-実証結果--1年eve-at-riskモンテカルロ">5. 実証結果 — 1年EVE-at-Riskモンテカルロ</h2>
+
+<p>12か月国債利回り変化の主成分は、水準86.4%、傾き11.0%、曲率2.3%を説明します。3つの要因を正規で抽出し、帳簿を全体再評価します。</p>
+
+<p class="tcap">表5：1年EVE-at-Risk 99%（百万ドル、ヘッジ前）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>方法</th>
+      <th>EaR 99%</th>
+      <th>20回反復の標準偏差</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>線形近似（キーレート感応度、解析解）</td>
+      <td>21.24</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>単純MC（20万パス、全体再評価）</td>
+      <td>19.08</td>
+      <td>0.0495</td>
+    </tr>
+    <tr>
+      <td>重点サンプリング＋対称変量</td>
+      <td><strong>19.09</strong></td>
+      <td><strong>0.0070</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：FRED月末国債利回り（2000-01〜2026-12）、GAFRC計算。分散減少倍率50。重点サンプリングは線形損失方向に要因平均を2.33標準偏差シフトし尤度比で加重、その上に対称ペア。</p>
+
+<p>過去のボラティリティに基づく1年99%損失（1,909万ドル、Tier 1の20.1%）は規制のパラレル上昇ショック（2,001万ドル）に近い水準です。線形近似が損失を11%過大評価するのは資産の凸性（コンベクシティ）のためです。</p>
+
+<h2 id="6-研究モデルと分析結果の解説">6. 研究モデルと分析結果の解説</h2>
+
+<p><strong>① EVEとNIIは異なる時間を見る。</strong> NIIは1年以内に金利更改となる金額だけを見るため、変動貸出4億ドルと短期負債が均衡すると中立と出ます。EVEは30年住宅ローンや5・10年国債のように1年後も固定されている資産の価値損失を見ます。2つの指標が逆方向を指すのは誤りではなく、「長期固定資産を短期・満期のない負債で調達」した銀行の典型的な姿です（2023年米国地方銀行問題の教訓）。</p>
+
+<p><strong>② 要求払預金の仮定が結果を左右する。</strong> コア預金を平均4.2年で割り当てたため、預金が2,190万ドルの価値利益を生み損失を相殺しました。コア比率や平均満期を下げると（預金流出の仮定）ΔEVE損失はさらに大きくなります。監督当局がコア比率・満期に上限を設け根拠資料を求める理由です。</p>
+
+<p><strong>③ 2024年の再較正が結果を変えた。</strong> USDの長期ショックが150bpから225bpに上がり、長期資産の多い銀行のスティープナー損失が大きくなりました。この帳簿でもヘッジ後の最大損失シナリオはパラレル上昇ではなくスティープナーです。ヘッジ設計は「パラレル上昇1つ」ではなく6ショック全体で点検すべきです。</p>
+
+<p><strong>④ ヘッジは2つの指標のバランスである。</strong> 払い固定スワップはEVE損失を減らし金利上昇時のNIIを増やしますが、金利低下時にはNIIを176万ドル（基準NIIの6%）減らします。監督当局（例：EBAのNIIアウトライヤー基準）と取締役会のリスクアペタイトは両指標に限度を設けます。</p>
+
+<p><strong>⑤ 実務上の結論。</strong> (1) 約1億ドルの5年払い固定スワップでアウトライヤー状態を解消する。(2) 要求払預金の行動モデル（コア比率・満期・ベータ）を定期的に検証し感応度を開示する。(3) 規制ショックとともに内部EaR（1,909万ドル）をリスクアペタイト指標として運用する。</p>
+
+<h2 id="7-excelpython実装">7. Excel・Python実装</h2>
+
+<p class="tcap">表6：Excelシート構成（黄色のセル = 入力、その他 = セル数式）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>シート</th>
+      <th>内容</th>
+      <th>主要数式</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>검증（検証）</td>
+      <td>Excel = Python 21項目の照合</td>
+      <td>最大差 1.6×10⁻¹²</td>
+    </tr>
+    <tr>
+      <td>입력（入力）</td>
+      <td>国債利回り、ショック幅、Tier 1、帳簿項目、預金の仮定</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>금리곡선（金利カーブ）</td>
+      <td>パー利回り補間、ブートストラップ割引係数、ゼロ金利</td>
+      <td><code>INDEX</code>・<code>MATCH</code>補間、DF再帰</td>
+    </tr>
+    <tr>
+      <td>현금흐름（キャッシュフロー）</td>
+      <td>項目別キャッシュフロー一覧とバケット番号</td>
+      <td><code>MATCH</code></td>
+    </tr>
+    <tr>
+      <td>주택담보대출（住宅ローン）</td>
+      <td>360か月の元利金・期限前返済</td>
+      <td>SMM = 1 − (1 − CPR)^(1/12)</td>
+    </tr>
+    <tr>
+      <td>버킷（バケット）</td>
+      <td>項目 × 19バケットのキャッシュフロー行列、パラレル上昇寄与</td>
+      <td><code>SUMIFS</code>, <code>SUMPRODUCT</code></td>
+    </tr>
+    <tr>
+      <td>EVE</td>
+      <td>ゼロ金利、6ショック、ショック後割引係数、ΔEVE、アウトライヤー判定、ヘッジ想定元本</td>
+      <td><code>EXP</code>, <code>MIN</code>, <code>IF</code></td>
+    </tr>
+    <tr>
+      <td>NII</td>
+      <td>基準NII、±200bp ΔNII、ヘッジ効果</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>MC결과（MC結果）</td>
+      <td>主成分負荷量、EaRモンテカルロ結果</td>
+      <td>Python値</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">R0 = np.interp(MID, t_zero, z_zero)                       # 19バケット中央値のゼロ金利
+CF = np.array([side * slot(cf) for _, side, cf, _ in BOOK])  # 項目 × バケット
+net = CF.sum(0); EVE0 = net @ np.exp(-R0 * MID)
+for name, dR in shocks().items():                        # SRP31：パラレル・短期(e^{-t/4})・長期(1−e^{-t/4})の組合せ
+    dEVE[name] = net @ np.exp(-np.maximum(R0 + dR / 100, 0) * MID) - EVE0
+N_hedge = (-0.12 * TIER1 - dEVE['パラレル上昇']) / swap_dEVE_per_unit['パラレル上昇']
+</code></pre>
+
+<h2 id="8-ベストプラクティスチェックリスト監督基準">8. ベストプラクティス・チェックリスト（監督基準）</h2>
+
+<ol>
+  <li><strong>最新ショックの使用</strong>：2024年再較正の通貨別ショック（2026年1月施行）を適用し、従来ショックとの差を文書化する。</li>
+  <li><strong>無リスクカーブとキャッシュフローの一貫性</strong>：商業マージンをキャッシュフローに含めるか否かと割引カーブを一貫して定め、開示する。</li>
+  <li><strong>満期のない預金の行動仮定の根拠</strong>：コア比率・平均満期・ベータを過去データで推定し、監督上限と感応度を併せて報告する。</li>
+  <li><strong>期限前返済・オプション性の反映</strong>：住宅ローンの期限前返済（CPR）、定期預金の中途解約などの行動オプションをシナリオ別に反映する。</li>
+  <li><strong>EVEとNIIの同時管理</strong>：両指標の限度をリスクアペタイトに併せて置き、ヘッジが両指標に与える効果を併せて示す。</li>
+  <li><strong>6ショック全体でヘッジを点検</strong>：パラレルショックだけでなくスティープナー・フラットナーでヘッジ後の結果を確認する。</li>
+  <li><strong>内部計測とモデル検証</strong>：過去のカーブ変動に基づくEaRを分散減少モンテカルロで算出し、線形近似と全体再評価の差を検証する（SR 11-7）。</li>
+</ol>
+
+<h2 id="レファレンス">レファレンス</h2>
+
+<ol>
+  <li>Basel Committee on Banking Supervision. <em>The Basel Framework</em>, SRP31 Interest rate risk in the banking book (version effective 1 January 2026).</li>
+  <li>Basel Committee on Banking Supervision (2024). <em>Recalibration of shocks for interest rate risk in the banking book</em>, July 2024.</li>
+  <li>Basel Committee on Banking Supervision (2016). <em>Standards — Interest rate risk in the banking book</em>, April 2016.</li>
+  <li>European Banking Authority (2022). <em>Guidelines on IRRBB and CSRBB</em> (EBA/GL/2022/14); Commission Delegated Regulation (EU) 2024/856 on supervisory outlier tests.</li>
+  <li>Board of Governors of the Federal Reserve System &amp; OCC (2011). <em>Supervisory Guidance on Model Risk Management</em> (SR 11-7).</li>
+  <li>Litterman, R., &amp; Scheinkman, J. (1991). Common Factors Affecting Bond Returns. <em>Journal of Fixed Income</em>, 1(1), 54–61.</li>
+  <li>Hull, J. C. (2023). <em>Risk Management and Financial Institutions</em>, 6th ed. Wiley（ALM・デュレーション・EVEの章）.</li>
+  <li>Fabozzi, F. J. (2016). <em>Bond Markets, Analysis, and Strategies</em>, 9th ed. Pearson（ブートストラップ・期限前返済）.</li>
+  <li>Glasserman, P., Heidelberger, P., &amp; Shahabuddin, P. (2000). Variance Reduction Techniques for Estimating Value-at-Risk. <em>Management Science</em>, 46(10), 1349–1364.</li>
+  <li>データ：Federal Reserve Bank of St. Louis, FRED (DGS1MO–DGS30).</li>
+</ol>
+
+<div class="callout"><b>同じシリーズ</b><a href="/ja/posts/2026-12-31-bp-04-credit-economic-capital.html">事例④ 信用リスク</a> ・ <a href="/ja/posts/2026-12-31-bp-05-market-risk-frtb.html">事例⑤ 市場リスク</a> ・ <a href="/ja/posts/2026-12-31-bp-07-model-validation.html">事例⑦ モデル検証</a> ・ <a href="/ja/posts/2026-12-31-bp-08-structural-breaks.html">事例⑧ 構造変化モニタリング</a> ・ コードとExcel：<a href="/downloads/gafrc-best-practice-irrbb-2026-12.zip">gafrc-best-practice-irrbb-2026-12.zip</a>（パスワード保護）</div>
+
+<div class="disclosure">本資料はGLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER（GAFRC）の研究・教育目的の事例分析であり、特定の金融商品の売買を勧誘するものではありません。銀行の帳簿と行動仮定は仮想であり、金利データはFREDの公表データです。</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

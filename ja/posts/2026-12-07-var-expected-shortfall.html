@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[学術] 1日5%の急落はどれほど珍しいか — VaRと期待ショートフォール（ES）、そして厚い裾 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="[学術] 1日5%の急落はどれほど珍しいか — VaRと期待ショートフォール（ES）、そして厚い裾 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2026-12-07-var-expected-shortfall">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2026-12-07-var-expected-shortfall.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-07-var-expected-shortfall.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-07-var-expected-shortfall.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2026-12-07-var-expected-shortfall.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html" aria-current="page">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[学術] 1日5%の急落はどれほど珍しいか — VaRと期待ショートフォール（ES）、そして厚い裾">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[学術] 1日5%の急落はどれほど珍しいか — VaRと期待ショートフォール（ES）、そして厚い裾</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html">週間レポート</a><a data-i="7" href="/ja/practice.html">ベストプラクティス</a><a data-i="5" href="/ja/board.html" aria-current="page">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[学術] 1日5%の急落はどれほど珍しいか — VaRと期待ショートフォール（ES）、そして厚い裾","back":"게시판 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[学術] 1日5%の急落はどれほど珍しいか — VaRと期待ショートフォール（ES）、そして厚い裾","back":"Board list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[学術] 1日5%の急落はどれほど珍しいか — VaRと期待ショートフォール（ES）、そして厚い裾","back":"掲示板 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[学術] 1日5%の急落はどれほど珍しいか — VaRと期待ショートフォール（ES）、そして厚い裾","back":"Actualités liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/board.html">← 掲示板 一覧</a>
+    <span>2026.12.07</span>
+    <span>リサーチセンター</span>
+    <span class="badge">知識・学術</span>
+    <a class="orig" href="/posts/2026-12-07-var-expected-shortfall.html" lang="ko">韓国語原文</a>
+  </div><div class="prose">
+  <p>12月4日、KOSPIは1日で5.01%下落しました。このような下落はどれほど珍しいのか、そしてリスクをどう数値で管理するのかを、<strong>VaR（バリュー・アット・リスク）</strong>と<strong>期待ショートフォール（ES）</strong>で整理します。</p>
+
+<h2 id="1-定義">1. 定義</h2>
+
+<p>信頼水準 \(\alpha\)（例：99%）における1日の損失 \(L\) について</p>
+
+\[\mathrm{VaR}_\alpha=\inf\{\ell: P(L\le \ell)\ge\alpha\},\qquad \mathrm{ES}_\alpha=\mathbb E\big[L\,\big|\,L\ge \mathrm{VaR}_\alpha\big]\]
+
+<p>VaRは「100日のうち99日はこれより損失が小さい」という境界、ESは「その境界を超える悪い日に平均してどれだけ失うか」です。バーゼルIIIの市場リスク基準（FRTB）は97.5%のESを使います。</p>
+
+<h2 id="2-正規分布を仮定した場合">2. 正規分布を仮定した場合</h2>
+
+<p>日次リターンが平均0、ボラティリティ \(\sigma\) の正規分布なら</p>
+
+\[\mathrm{VaR}_\alpha=\sigma z_\alpha,\qquad \mathrm{ES}_\alpha=\sigma\,\frac{\varphi(z_\alpha)}{1-\alpha}\]
+
+<p>日次ボラティリティ \(\sigma=1.5\%\)（年率約24%）で計算すると次のとおりです。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>信頼水準</th>
+      <th>VaR</th>
+      <th>ES</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>95%</td>
+      <td>2.47%</td>
+      <td>3.09%</td>
+    </tr>
+    <tr>
+      <td>99%</td>
+      <td>3.49%</td>
+      <td>4.00%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>5%の下落は \(5/1.5=3.33\sigma\) です。正規分布ではその確率は \(N(-3.33)\approx0.043\%\) で、<strong>約2,330営業日（9年）に1回</strong>です。</p>
+
+<h2 id="3-厚い裾--t分布">3. 厚い裾 — t分布</h2>
+
+<p>実際のリターンは正規分布より裾が厚くなっています。同じボラティリティ（1.5%）を持つ自由度4のt分布に置き換えると</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>信頼水準</th>
+      <th>VaR</th>
+      <th>ES</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>95%</td>
+      <td>2.26%</td>
+      <td>3.40%</td>
+    </tr>
+    <tr>
+      <td>99%</td>
+      <td>3.97%</td>
+      <td>5.54%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>5%以上下落する確率は約0.46%となり、<strong>約217営業日（10か月）に1回</strong>です。正規分布の10倍以上の頻度です。95%のVaRはむしろ少し小さくなり、裾のリスクは99%のESのように裾の内側を見る指標に表れます。これが規制がVaRからESへ移った理由です。</p>
+
+<h2 id="4-実務上のポイント">4. 実務上のポイント</h2>
+
+<ul>
+  <li><strong>ESは劣加法性（subadditivity）を満たし</strong>、ポートフォリオを合わせてもリスクが増えないという性質（分散効果）を保証します。VaRはそうならない場合があります。</li>
+  <li>裾の事象は標本が少ないため、モンテカルロで推定すると誤差が大きくなります。損失領域をより多く抽出する<strong>重点サンプリング</strong>のような分散減少法が有効です。例は<a href="/ja/models/structured-els.html">ELS研究モデルのステップ12</a>にあります。</li>
+  <li>下落相場ではボラティリティが大きくなるため（GARCH、確率ボラティリティ）、固定の \(\sigma\) で計算したVaRは危機の直前にリスクを過小評価しがちです。</li>
+</ul>
+
+<blockquote>
+  <p>本資料は研究目的の情報提供資料であり、投資勧誘ではありません。</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

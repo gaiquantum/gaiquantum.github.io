@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Global Asset Allocation — Averaging forecasts cuts the error, but there is still no 'view': forecast combination, shrinkage and structural breaks in the AI ERP forecast | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:title" content="Global Asset Allocation — Averaging forecasts cuts the error, but there is still no 'view': forecast combination, shrinkage and structural breaks in the AI ERP forecast | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/en/posts/2026-12-25-weekly-erp-bl-forecast-combination">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/en/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Home">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choose language"><a href="/posts/2026-12-25-weekly-erp-bl-forecast-combination.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-25-weekly-erp-bl-forecast-combination.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/posts/2026-12-25-weekly-erp-bl-forecast-combination.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-25-weekly-erp-bl-forecast-combination.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Main menu">
+  <button class="fmenu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/greeting.html">About the Center</a></h2>
+      
+      <ul><li><a data-i="0" href="/en/greeting.html">Director's Greeting</a></li><li><a data-i="1" href="/en/about.html">History & Organization</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/research.html">What we study</a></h2>
+      
+      <ul><li><a data-i="2" href="/en/research.html">Research Areas</a></li><li><a data-i="3" href="/en/methodology.html">Methodology</a></li><li><a data-i="4" href="/en/systems.html">Packages & Systems</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/weekly.html">What we publish</a></h2>
+      
+      <ul><li><a data-i="6" href="/en/weekly.html" aria-current="page">Weekly Reports</a></li><li><a data-i="7" href="/en/practice.html">Best Practice</a></li><li><a data-i="5" href="/en/board.html">Board</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/library.html">Files and media</a></h2>
+      
+      <ul><li><a data-i="8" href="/en/library.html">Library</a></li><li><a data-i="9" href="/en/media.html">Media</a></li><li><a href="/en/app.html">Get the app</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Global Asset Allocation — Averaging forecasts cuts the error, but there is still no &#39;view&#39;: forecast combination, shrinkage and structural breaks in the AI ERP forecast">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Global Asset Allocation — Averaging forecasts cuts the error, but there is still no 'view': forecast combination, shrinkage and structural breaks in the AI ERP forecast</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="What we publish"><div><a data-i="6" href="/en/weekly.html" aria-current="page">Weekly Reports</a><a data-i="7" href="/en/practice.html">Best Practice</a><a data-i="5" href="/en/board.html">Board</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Global Asset Allocation — Averaging forecasts cuts the error, but there is still no 'view': forecast combination, shrinkage and structural breaks in the AI ERP forecast","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Global Asset Allocation — Averaging forecasts cuts the error, but there is still no 'view': forecast combination, shrinkage and structural breaks in the AI ERP forecast","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Global Asset Allocation — Averaging forecasts cuts the error, but there is still no 'view': forecast combination, shrinkage and structural breaks in the AI ERP forecast","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Global Asset Allocation — Averaging forecasts cuts the error, but there is still no 'view': forecast combination, shrinkage and structural breaks in the AI ERP forecast","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--note">
+  <div class="post__meta">
+    <a class="post__back" href="/en/weekly.html">← Weekly Reports list</a>
+    <span>2026.12.25</span>
+    <span>Research Center (GAFRC Quant Asset Allocation)</span>
+    <span class="badge">Weekly Report</span>
+    <a class="orig" href="/posts/2026-12-25-weekly-erp-bl-forecast-combination.html" lang="ko">Korean original</a>
+  </div><header class="rn rn--note">
+    <div class="rn__bar"><span class="rn__series">GAFRC Global Macro & Asset Allocation Research</span><span class="rn__type">Weekly Research Note</span></div>
+    <div class="rn__meta">
+      <span>2026-12-25</span>
+      <span>Authors: Research Center (GAFRC Quant Asset Allocation)</span></div><p class="rn__call">Averaging forecasts and shrinking them toward the historical mean cut the error sharply, but no model beats the historical mean yet. The allocation stays at market weights 60/15/25.</p><div class="rn__stats"><div class="tn-g"><b>−1.5%</b><span>Best R²_OS (shrunk V4)</span></div><div class="tn-n"><b>−6.4%</b><span>Equal-weight combination</span></div><div class="tn-b"><b>−40.4%</b><span>Baseline AI model V0</span></div><div class="tn-h"><b>60/15/25</b><span>Allocation (US eq · KR eq · UST)</span></div></div><div class="rn__kp">
+      <h2>Key points</h2>
+      <ul><li><strong>Combination is half the answer.</strong> Averaging five single-predictor regression forecasts lifted the out-of-sample R² from −40.4% for the baseline AI model to <strong>−6.4%</strong>, better even than the best single predictor (−8.2%).</li><li><strong>Shrinkage is the other half.</strong> Pulling the AI combination model (V4) halfway toward the historical mean gives <strong>−1.5%</strong>, the best of every forecast tested so far, and positive in all three sub-periods since 2008. But the Clark–West p-value is 0.38: not yet significant.</li><li><strong>The relations changed.</strong> sup-Wald tests show the predictive relations of the CAPE gap (September 1998) and the credit spread (July 2002) changed <strong>significantly at the 1% level</strong>. That is why the expanding-window models struggled.</li><li><strong>Allocation: stay at market weights 60/15/25.</strong> Every model’s rolling 60-month R² is negative, so no Black-Litterman view goes in. The combined forecast of +7.3% is below the historical mean of +8.6%.</li></ul>
+    </div><a class="rn__comp" href="/en/posts/2026-12-25-techdoc-erp-bl.html">📘 Methodology and code behind this note: Technology Document →</a></header><div class="prose">
+  <p><strong>How much more will US equities earn than Treasuries over the next year?</strong> Each week the Center tests whether an AI forecast of this quantity, the equity risk premium (ERP), is good enough to serve as a Black-Litterman ‘view’. So far the answer has been “not yet”. This week we applied, unchanged, the three remedies fixed in advance <a href="/en/posts/2026-12-18-weekly-erp-bl-model-improvements.html">last week</a>: <strong>forecast combination, shrinkage toward the historical mean and structural-break tests</strong>. The error fell sharply; the conclusion did not change.</p>
+
+<h2 id="1-averaging-forecasts-cuts-the-error">1. Averaging forecasts cuts the error</h2>
+
+<p><strong>Don’t lean on one predictor; average the forecasts of many.</strong> That is the prescription of Rapach, Strauss &amp; Zhou (2010). We built a simple regression forecast from each of five predictors (yield gap, CAPE gap, term spread, VIX and credit spread; re-estimated every year) and took their average. The noise of the individual forecasts cancels, and the combination naturally gathers near the historical mean.</p>
+
+<figure class="exhibit"><figcaption>Exhibit 1: Combination and shrinkage lift the out-of-sample R² sharply, but no forecast gets above zero</figcaption><img src="/assets/img/reports/2026-12-25/en/erp-ex1-r2.svg" alt="Bar chart of out-of-sample R² by model" /><p class="exhibit__src">Source: Shiller, CBOE, FRED, GAFRC calculations. 12-month excess return, 2000.01–2025.12 (312 months). Dark blue = equal-weight combination and shrunk V4.</p></figure>
+
+<ul>
+  <li>The equal-weight combination (−6.4%) beats even VIX (−8.2%), the best of the five single forecasts. <strong>Without knowing in advance which predictor will work, averaging gets you to the level of the best one</strong>: that is the point of combination.</li>
+  <li>The DMSPE combination, weighted by past errors (−6.7%), came out almost the same as equal weights (current weights 0.18–0.21). The five predictors have similar track records.</li>
+  <li>The average of the five AI models reached only −12.2%. Models that use the same predictors <strong>are wrong together</strong>, so averaging them helps little.</li>
+</ul>
+
+<figure class="exhibit"><figcaption>Exhibit 2: The baseline AI model broke down in 2008–2013, while the combined and shrunk forecasts stayed close to the historical mean</figcaption><img src="/assets/img/reports/2026-12-25/en/erp-ex2-cumsse.svg" alt="Line chart of cumulative squared-error differences" /><p class="exhibit__src">Source: GAFRC calculations. A rising line means the model was more accurate than the historical mean over that period (Goyal &amp; Welch 2008).</p></figure>
+
+<p><strong>Shrinkage filled the other half.</strong> Trusting the AI forecasts only halfway and pulling them toward the historical mean (κ=0.5, fixed in advance) improved every model. Much of the error was a problem of <strong>size</strong>, not of direction.</p>
+
+<p class="tcap">Exhibit 3: Shrunk V4 beat the historical mean in every sub-period since 2008, but is still negative over the full period and the last five years</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Forecast</th>
+      <th>R²_OS</th>
+      <th>CW p</th>
+      <th>2000–07</th>
+      <th>2008–12</th>
+      <th>2013–19</th>
+      <th>2020–26</th>
+      <th>Rolling 60m</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>V0 baseline AI</td>
+      <td>−40.4%</td>
+      <td>0.84</td>
+      <td>−17.3%</td>
+      <td>−75.5%</td>
+      <td>−104.8%</td>
+      <td>−18.6%</td>
+      <td>−69.5%</td>
+    </tr>
+    <tr>
+      <td>Equal-weight combination</td>
+      <td>−6.4%</td>
+      <td>0.86</td>
+      <td>−7.1%</td>
+      <td>−13.4%</td>
+      <td>+9.4%</td>
+      <td>+1.6%</td>
+      <td>−9.0%</td>
+    </tr>
+    <tr>
+      <td>Shrunk V0</td>
+      <td>−13.7%</td>
+      <td>0.84</td>
+      <td>−3.8%</td>
+      <td>−28.1%</td>
+      <td>−42.1%</td>
+      <td>−5.1%</td>
+      <td>−29.2%</td>
+    </tr>
+    <tr>
+      <td><strong>Shrunk V4</strong></td>
+      <td><strong>−1.5%</strong></td>
+      <td><strong>0.38</strong></td>
+      <td>−9.8%</td>
+      <td><strong>+6.5%</strong></td>
+      <td><strong>+6.8%</strong></td>
+      <td><strong>+5.5%</strong></td>
+      <td>−28.5%</td>
+    </tr>
+    <tr>
+      <td>Shrunk AI average</td>
+      <td>−3.8%</td>
+      <td>0.65</td>
+      <td>−4.3%</td>
+      <td>−6.2%</td>
+      <td>−8.8%</td>
+      <td>+4.1%</td>
+      <td>−24.0%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. CW p = Clark–West one-sided p-value (Newey–West, 11 lags).</p>
+
+<h2 id="2-the-relations-changed-structural-break-tests">2. The relations changed: structural-break tests</h2>
+
+<p><strong>The answer to last week’s question: the credit spread’s sign flip was no accident.</strong> We tested the hypothesis that a predictive relation changed at some date with the sup-Wald test (Andrews 1993).</p>
+
+<figure class="exhibit"><figcaption>Exhibit 4: The CAPE gap relation changed in 1998 and the credit spread relation in 2002</figcaption><img src="/assets/img/reports/2026-12-25/en/erp-ex3-supwald.svg" alt="Wald statistic by candidate break date" /><p class="exhibit__src">Source: GAFRC calculations. Wald statistic for each candidate break date (change in intercept and slope, 15% trimming at both ends, Newey–West 12 lags). Above the dotted line = significant at 5%.</p></figure>
+
+<p class="tcap">Exhibit 5: Two of the five predictors changed their relation significantly at the 1% level</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Predictor</th>
+      <th>sup-Wald</th>
+      <th>Break date</th>
+      <th>Slope (before → after)</th>
+      <th>Verdict</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Yield gap</td>
+      <td>9.85</td>
+      <td>1999.08</td>
+      <td>+3.60 → +2.83</td>
+      <td>Not significant</td>
+    </tr>
+    <tr>
+      <td><strong>CAPE gap</strong></td>
+      <td><strong>35.06</strong></td>
+      <td><strong>1998.09</strong></td>
+      <td>−7.96 → <strong>+4.46</strong></td>
+      <td><strong>Significant at 1%</strong></td>
+    </tr>
+    <tr>
+      <td>Term spread</td>
+      <td>9.57</td>
+      <td>1999.01</td>
+      <td>−6.29 → +1.63</td>
+      <td>Not significant</td>
+    </tr>
+    <tr>
+      <td>VIX</td>
+      <td>7.54</td>
+      <td>2008.12</td>
+      <td>−0.17 → +0.59</td>
+      <td>Not significant</td>
+    </tr>
+    <tr>
+      <td><strong>Credit spread</strong></td>
+      <td><strong>58.57</strong></td>
+      <td><strong>2002.07</strong></td>
+      <td><strong>−24.12 → +5.39</strong></td>
+      <td><strong>Significant at 1%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. Critical values (2 restrictions): 10% 10.01, 5% 11.79, 1% 15.73. Sample 1990.01–2025.12.</p>
+
+<ul>
+  <li>Both breaks fall <strong>just before the out-of-sample evaluation starts (2000.01)</strong>. The relation that theory predicts (higher expected returns when spreads are wide and stocks are cheap) appears <strong>after</strong> the break, but through the 2000s the expanding-window models had the pre-break relation as most of their training data.</li>
+  <li>Caution: the break dates were found after the fact on the full sample, so they were not knowable in real time. Re-cutting the training window with them and then scoring past performance would use future information.</li>
+</ul>
+
+<h2 id="3-this-weeks-numbers-forecast-and-allocation">3. This week’s numbers: forecast and allocation</h2>
+
+<figure class="exhibit"><figcaption>Exhibit 6: The combined forecast (+7.3%) is below the historical mean (+8.6%): valuations weigh on expected returns</figcaption><img src="/assets/img/reports/2026-12-25/en/erp-ex4-forecast.svg" alt="Next-12-month excess return forecast by model" /><p class="exhibit__src">Source: GAFRC calculations. December 2026 inputs (month-to-date averages to 12/23): yield gap −1.08pp, VIX 20.8, credit spread 1.58pp, 2-year 4.79%, 3-month 4.38%.</p></figure>
+
+<ul>
+  <li><strong>The baseline forecast jumped from +8.36% to +9.49% in one week.</strong> About the only input that changed was the VIX monthly average (22.2 → 20.8), yet the GBM stepped from +7.12% to +9.93%. That is why a single model’s forecast is hard to use directly as a view.</li>
+  <li>The combined forecast reflects the <strong>rich valuations</strong> signalled by the yield gap (−1.08pp) and the CAPE gap. A tight credit spread and a lower VIX also mean low compensation for risk under the positive post-break slopes.</li>
+</ul>
+
+<p class="tcap">Exhibit 7: Whichever forecast goes in, US equities rise to the 75% cap, but no model has passed validation</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Asset</th>
+      <th>Equilibrium return Π</th>
+      <th>Posterior μ (V0 view)</th>
+      <th>Posterior μ (combined view)</th>
+      <th>Weight with view</th>
+      <th><strong>Weight under the rule</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>US equities</td>
+      <td>4.71%</td>
+      <td>7.27%</td>
+      <td>6.39%</td>
+      <td>75%</td>
+      <td><strong>60%</strong></td>
+    </tr>
+    <tr>
+      <td>Korean equities</td>
+      <td>4.98%</td>
+      <td>7.10%</td>
+      <td>–</td>
+      <td>15%</td>
+      <td><strong>15%</strong></td>
+    </tr>
+    <tr>
+      <td>US 10-year Treasuries</td>
+      <td>0.59%</td>
+      <td>0.72%</td>
+      <td>–</td>
+      <td>10%</td>
+      <td><strong>25%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. δ=2.5, τ=0.05, ±15pp band around market weights. Gate: a view goes in only when the rolling 60-month R²_OS &gt; 0.</p>
+
+<h2 id="4-investment-implications">4. Investment implications</h2>
+
+<ol>
+  <li><strong>The allocation stays at market weights 60/15/25.</strong> Combination and shrinkage visibly improved forecast quality, but no model yet beats the historical mean on a rolling basis.</li>
+  <li><strong>The forecasts point ‘below average’.</strong> Both the combined forecast (+7.3%) and shrunk V4 (+8.1%) are below the historical mean (+8.6%). That is not a signal to cut equities, but there is no case for adding either.</li>
+  <li><strong>We add a second observation model.</strong> Alongside V1 (CAPE gap), shrunk V4 will be reported every week. Either one must pass real-time validation before it can become the official model (choosing the best of several variants after the fact is overfitting).</li>
+</ol>
+
+<h2 id="5-risk-had-we-used-the-view">5. Risk: had we used the view</h2>
+
+<p class="tcap">Exhibit 8: A view adds 3.2pp of expected return but doubles the probability of a loss of 20% or more</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Portfolio</th>
+      <th>Mean 12m return</th>
+      <th>P(loss)</th>
+      <th>P(≤ −10%)</th>
+      <th>P(≤ −20%)</th>
+      <th>VaR 95%</th>
+      <th>ES 95%</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Rule 60/15/25</td>
+      <td>8.44%</td>
+      <td>27.74%</td>
+      <td>6.97%</td>
+      <td>0.63%</td>
+      <td>11.6%</td>
+      <td>15.7%</td>
+    </tr>
+    <tr>
+      <td>With view 75/15/10</td>
+      <td>11.59%</td>
+      <td>24.56%</td>
+      <td>7.53%</td>
+      <td>1.15%</td>
+      <td>12.5%</td>
+      <td>17.3%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. Multivariate lognormal, 40,000 paths, antithetic + control-variate variance reduction (24–36× for the 0% loss probability, the precision of about 0.96–1.45 million plain MC paths).</p>
+
+<p><strong>Risks to our view:</strong> ① December data are month-to-date averages to 12/23 and Shiller’s preliminary figures. ② If structural change is not a one-off around 2000 but still under way, the combined forecast may be averaging stale relations. ③ The shrinkage factor κ=0.5 was fixed in advance; it is not an optimum.</p>
+
+<h2 id="6-what-to-watch-next-week">6. What to watch next week</h2>
+
+<ul>
+  <li><strong>Final December data</strong> (first January report): Shiller December index and earnings, full-month VIX and rates</li>
+  <li><strong>A real-time break rule:</strong> each year, run sup-Wald on the data available then and cut the training window when a break is detected; a rolling window (120 months) for the combination</li>
+  <li>Real-time estimation of the shrinkage factor κ (updated each year from past errors only)</li>
+</ul>
+
+<div class="callout"><b>Methodology and data</b>The data specification, model formulas, Python module structure, Excel sheet formulas and validation results are in <a href="/en/posts/2026-12-25-techdoc-erp-bl.html">Technology Document GAFRC-TD-2026-12-ERP (v1.4)</a>. The Python code and the live-formula Excel (AES-256 zip) can be downloaded from that document.</div>
+
+<p><strong>References:</strong> Rapach, Strauss &amp; Zhou (2010), <em>Out-of-Sample Equity Premium Prediction: Combination Forecasts and Links to the Real Economy</em>; Andrews (1993), <em>Tests for Parameter Instability and Structural Change with Unknown Change Point</em>; Goyal &amp; Welch (2008), <em>A Comprehensive Look at the Empirical Performance of Equity Premium Prediction</em>; Clark &amp; West (2007); Campbell &amp; Thompson (2008); Pesaran &amp; Timmermann (2002); Black &amp; Litterman (1992).</p>
+
+<div class="disclosure">This report is research information from the GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER (GAFRC) and does not recommend buying or selling any financial product. Backtests and simulations computed on past data do not guarantee future performance. Figures use data up to 23 December 2026.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Global AIQUANTUM Financial Research Center</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Director, Research Center</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Business name</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Address</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Business type</span> Professional, scientific and technical services · management consulting</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Research materials on this site are for information only and do not constitute investment advice.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

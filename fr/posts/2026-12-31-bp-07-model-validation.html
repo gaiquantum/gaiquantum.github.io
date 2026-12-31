@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Analyse de cas de bonnes pratiques mondiales ⑦ Validation de modèle — valider de façon indépendante une prévision IA de la prime de risque actions avec l’analyse des résultats de SR 11-7 et de la PRA SS1/23, et décider de son usage | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:title" content="Analyse de cas de bonnes pratiques mondiales ⑦ Validation de modèle — valider de façon indépendante une prévision IA de la prime de risque actions avec l’analyse des résultats de SR 11-7 et de la PRA SS1/23, et décider de son usage | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/fr/posts/2026-12-31-bp-07-model-validation">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/fr/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Accueil">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choisir la langue"><a href="/posts/2026-12-31-bp-07-model-validation.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-bp-07-model-validation.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-31-bp-07-model-validation.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-31-bp-07-model-validation.html" hreflang="fr" lang="fr" title="Français" aria-current="true">FR</a></nav>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Menu principal">
+  <button class="fmenu__close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/greeting.html">Le Centre</a></h2>
+      
+      <ul><li><a data-i="0" href="/fr/greeting.html">Mot du directeur</a></li><li><a data-i="1" href="/fr/about.html">Histoire & organisation</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/research.html">Nos recherches</a></h2>
+      
+      <ul><li><a data-i="2" href="/fr/research.html">Domaines de recherche</a></li><li><a data-i="3" href="/fr/methodology.html">Méthodologie</a></li><li><a data-i="4" href="/fr/systems.html">Outils & systèmes</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/weekly.html">Nos publications</a></h2>
+      
+      <ul><li><a data-i="6" href="/fr/weekly.html">Rapports hebdo</a></li><li><a data-i="7" href="/fr/practice.html" aria-current="page">Bonnes pratiques</a></li><li><a data-i="5" href="/fr/board.html">Actualités</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/library.html">Fichiers et médias</a></h2>
+      
+      <ul><li><a data-i="8" href="/fr/library.html">Documents</a></li><li><a data-i="9" href="/fr/media.html">Médias</a></li><li><a href="/fr/app.html">Application</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Analyse de cas de bonnes pratiques mondiales ⑦ Validation de modèle — valider de façon indépendante une prévision IA de la prime de risque actions avec l’analyse des résultats de SR 11-7 et de la PRA SS1/23, et décider de son usage">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Analyse de cas de bonnes pratiques mondiales ⑦ Validation de modèle — valider de façon indépendante une prévision IA de la prime de risque actions avec l’analyse des résultats de SR 11-7 et de la PRA SS1/23, et décider de son usage</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="Nos publications"><div><a data-i="6" href="/fr/weekly.html">Rapports hebdo</a><a data-i="7" href="/fr/practice.html" aria-current="page">Bonnes pratiques</a><a data-i="5" href="/fr/board.html">Actualités</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Analyse de cas de bonnes pratiques mondiales ⑦ Validation de modèle — valider de façon indépendante une prévision IA de la prime de risque actions avec l’analyse des résultats de SR 11-7 et de la PRA SS1/23, et décider de son usage","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Analyse de cas de bonnes pratiques mondiales ⑦ Validation de modèle — valider de façon indépendante une prévision IA de la prime de risque actions avec l’analyse des résultats de SR 11-7 et de la PRA SS1/23, et décider de son usage","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Analyse de cas de bonnes pratiques mondiales ⑦ Validation de modèle — valider de façon indépendante une prévision IA de la prime de risque actions avec l’analyse des résultats de SR 11-7 et de la PRA SS1/23, et décider de son usage","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Analyse de cas de bonnes pratiques mondiales ⑦ Validation de modèle — valider de façon indépendante une prévision IA de la prime de risque actions avec l’analyse des résultats de SR 11-7 et de la PRA SS1/23, et décider de son usage","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/fr/practice.html">← Bonnes pratiques liste</a>
+    <span>2026.12.31</span>
+    <span>Centre de recherche (GAFRC Validation des modèles)</span>
+    <span class="badge">Analyse de cas</span>
+    <a class="orig" href="/posts/2026-12-31-bp-07-model-validation.html" lang="ko">original coréen</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC Bonnes pratiques mondiales</span><span class="rn__type">Analyse de cas de bonnes pratiques mondiales (Global Best Practice Case Analysis)</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>Auteurs: Centre de recherche (GAFRC Validation des modèles)</span><span>N° de document: GAFRC-BP-2026-12-07</span><span>Version 1.0 (2026-12-31)</span></div><p class="rn__call">Sur 26 ans, le modèle officiel V0 a eu des erreurs quadratiques de prévision supérieures de 40 % à celles d’une simple moyenne historique (R²_OS −40,4 %), et cet écart est statistiquement significatif (p DM à distance finie 0,047). Même le meilleur challenger, le modèle réduit S4, n’a pas battu la moyenne historique (R²_OS −1,5 %, p CW 0,38). La conclusion de la validation est « usage interdit comme vue d’allocation d’actifs ; maintien comme simple modèle d’observation », ce qui correspond à la pratique actuelle du rapport hebdomadaire, qui n’introduit aucune vue dans Black–Litterman.</p><div class="rn__stats"><div class="tn-h"><b>−40,4 %</b><span>R²_OS du modèle officiel V0</span></div><div class="tn-n"><b>−1,5 %</b><span>R²_OS du modèle réduit S4</span></div><div class="tn-b"><b>0,024 → 0,047</b><span>p DM de V0 (asymptotique → distance finie)</span></div><div class="tn-g"><b>14–19×</b><span>Réduction de variance MC</span></div></div><div class="rn__kp">
+      <h2>Points clés</h2>
+      <ul><li><strong>Problème :</strong> une équipe indépendante de validation doit valider la prévision IA de la prime de risque actions du rapport hebdomadaire (V0 officiel ; challengers V1, V4 et S4) en se concentrant sur l’analyse des résultats parmi les trois éléments de SR 11-7 (solidité conceptuelle, suivi continu, analyse des résultats), et décider si elle peut servir de vue Black–Litterman.</li><li><strong>Solution :</strong> calculer le R²_OS par rapport à la moyenne historique sur 312 prévisions hors échantillon en temps réel (2000-01 à 2025-12), puis les statistiques t de Diebold–Mariano et de Clark–West avec une variance de long terme de Newey–West (retard 11), car les rendements à 12 mois se chevauchent. Vérifier la distorsion en petit échantillon par la correction HLN et un Monte-Carlo à variance réduite, et diagnostiquer « comment le modèle se trompe » par le poids d’englobement λ et Mincer–Zarnowitz.</li><li><strong>Résultat :</strong> V0 R²_OS −40,4 %, t DM −2,26 (p bilatéral à distance finie 0,047), p CW 0,84, pente MZ −0,40 (p Wald &lt; 0,001). V4 −9,8 % (p CW 0,38), S4 −1,5 %. Le poids optimal de combinaison sur V4 issu du test d’englobement est 0,14, bien en dessous du coefficient de réduction κ = 0,5 du rapport hebdomadaire. Les quatre modèles sont au rouge sur le signal global.</li><li><strong>Enseignement :</strong> avec des rendements qui se chevauchent, un t naïf est gonflé d’un facteur trois, et même le t HAC a des queues épaisses à distance finie : il faut lire les p-valeurs comme environ doublées. Le caractère « utilisable » d’un modèle se juge par un feu tricolore qui couvre le biais, la pente et la stabilité autant que la précision, et la décision (restriction d’usage) est documentée : c’est ce qu’attendent les superviseurs.</li></ul>
+    </div></header><div class="prose">
+  <p><strong>En une ligne.</strong> Valider un modèle, c’est se demander de façon indépendante « ce modèle fait-il vraiment mieux qu’une alternative simple, et sinon, jusqu’où peut-on l’utiliser ? ». Ce cas valide la prévision IA de la prime de risque actions que GAFRC publie chaque semaine selon la procédure d’analyse des résultats des lignes directrices prudentielles, et mène le calcul à la main jusqu’à la conclusion (une restriction d’usage).</p>
+
+<div class="callout"><b>Aperçu du cas</b>Modèles : prévision par ensemble Ridge + GBM du rendement excédentaire à 12 mois du S&amp;P 500 dans le rapport hebdomadaire de GAFRC (V0 officiel, V1 écart CAPE, V4 combiné, S4 réduit) · Normes prudentielles : lignes directrices SR 11-7 (2011) de la Fed et de l’OCC sur la gestion du risque de modèle, principes de gestion du risque de modèle de la PRA SS1/23 (en vigueur depuis le 17 mai 2024), manuel de l’OCC « Model Risk Management » (2021) · Données : prévisions hors échantillon en temps réel du rapport hebdomadaire de GAFRC du 2026-12-25 (2000-01 à 2025-12, 312 mois ; S&amp;P 500 de Shiller, taux et écart de crédit FRED, VIX du CBOE) · Livrables : Python <code>validation.py</code>, Excel à formules de 8 feuilles</div>
+
+<h2 id="1-le-problème-opérationnel">1. Le problème opérationnel</h2>
+
+<p>Chaque semaine, le rapport hebdomadaire de GAFRC publie « prévision IA → allocation Black–Litterman ». Lorsque la prévision entre dans Black–Litterman comme vue, les pondérations du portefeuille changent : ce modèle de prévision est donc <strong>un modèle utilisé pour décider</strong> au sens prudentiel. La mission de l’équipe de validation indépendante est la suivante.</p>
+
+<p class="tcap">Tableau 1 : modèles soumis à validation</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Modèle</th>
+      <th>Variables</th>
+      <th>Fenêtre d’apprentissage</th>
+      <th>Remarque</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Référence : moyenne historique</td>
+      <td>–</td>
+      <td>Croissante</td>
+      <td>Moyenne des rendements excédentaires à 12 mois réalisés jusqu’à la date de prévision</td>
+    </tr>
+    <tr>
+      <td>V0 modèle officiel</td>
+      <td>Écart de rendement, 10 ans − 2 ans, VIX, écart de crédit</td>
+      <td>Croissante</td>
+      <td>Prévision officielle du rapport hebdomadaire</td>
+    </tr>
+    <tr>
+      <td>V1 écart CAPE</td>
+      <td>1/CAPE − 10 ans au lieu de l’écart de rendement</td>
+      <td>Croissante</td>
+      <td>Modèle d’observation</td>
+    </tr>
+    <tr>
+      <td>V4 combiné</td>
+      <td>Écart CAPE + fenêtre glissante de 120 mois + contraintes de signe et de monotonie</td>
+      <td>Glissante</td>
+      <td>Modèle d’observation</td>
+    </tr>
+    <tr>
+      <td>S4 réduit</td>
+      <td>Moyenne historique + κ(V4 − moyenne historique), κ = 0,5</td>
+      <td>–</td>
+      <td>Second modèle d’observation du rapport du 12/25</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : rapport hebdomadaire de GAFRC, 2026-12-25. Toutes les prévisions sont des prévisions hors échantillon en temps réel, réentraînées chaque janvier et n’utilisant que les données disponibles à la date de prévision.</p>
+
+<ol>
+  <li><strong>Analyse des résultats :</strong> comparer 312 mois de prévisions aux réalisations, et dire si le modèle est plus précis que la référence (moyenne historique) et si l’écart est statistiquement significatif.</li>
+  <li><strong>Diagnostic :</strong> s’il se trompe, déterminer comment (biais, pente, stabilité dans le temps) et si le mélanger à la référence l’améliore.</li>
+  <li><strong>Décision :</strong> fixer l’usage autorisé (plein / conditionnel / restreint) par un feu tricolore d’indicateurs, et définir les critères de suivi continu.</li>
+</ol>
+
+<h2 id="2-cadre-théorique">2. Cadre théorique</h2>
+
+<h3 id="21-la-validation-de-modèle-au-sens-prudentiel">2.1 La validation de modèle au sens prudentiel</h3>
+
+<p>SR 11-7 divise la validation en trois éléments : ① <strong>solidité conceptuelle</strong> (la théorie, la conception et les données sont-elles adaptées à l’objectif ?), ② <strong>suivi continu</strong> (la performance se maintient-elle à l’usage, y compris par comparaison à des références ?), ③ <strong>analyse des résultats</strong> (comparer les prévisions aux réalisations, y compris par backtesting). La PRA SS1/23 l’étend en cinq principes (identification et classification des modèles, gouvernance, développement, mise en œuvre et usage, validation indépendante, mesures d’atténuation) et exige des <strong>restrictions d’usage ou des ajustements post-modèle</strong> pour les modèles insuffisants. Ce cas met en œuvre ③ et ② de façon quantitative.</p>
+
+<h3 id="22-r-hors-échantillon-et-différentiel-de-perte">2.2 R² hors échantillon et différentiel de perte</h3>
+
+<p>Soit \(y_t\) le rendement excédentaire réalisé sur 12 mois à partir de la date de prévision \(t\), \(\hat y_{0,t}\) la prévision de référence (moyenne historique) et \(\hat y_{1,t}\) la prévision du modèle. Les erreurs sont \(e_{0,t}=y_t-\hat y_{0,t}\) et \(e_{1,t}=y_t-\hat y_{1,t}\).</p>
+
+\[R^2_{OS}=1-\frac{\sum_t e_{1,t}^2}{\sum_t e_{0,t}^2},\qquad d_t=e_{0,t}^2-e_{1,t}^2\]
+
+<p>\(R^2_{OS}&gt;0\) signifie que le modèle est plus précis que la référence, ce qui équivaut à une moyenne positive du différentiel de perte \(d_t\) (Campbell–Thompson, 2008).</p>
+
+<h3 id="23-prévisions-chevauchantes-et-variance-de-long-terme-de-neweywest">2.3 Prévisions chevauchantes et variance de long terme de Newey–West</h3>
+
+<p>Quand on prévoit chaque mois des rendements à 12 mois, deux réalisations voisines partagent 11 mois. \(d_t\) est autocorrélé jusqu’au retard 11 : la variance de sa moyenne se calcule donc par la variance de long terme, et non par la variance simple \(\gamma_0/n\).</p>
+
+\[\hat\sigma^2_{LR}=\hat\gamma_0+2\sum_{l=1}^{11}\left(1-\frac{l}{12}\right)\hat\gamma_l,\qquad \hat\gamma_l=\frac1n\sum_{t=l+1}^{n}(d_t-\bar d)(d_{t-l}-\bar d)\]
+
+<h3 id="24-dieboldmariano-et-la-correction-hln">2.4 Diebold–Mariano et la correction HLN</h3>
+
+\[DM=\frac{\bar d}{\sqrt{\hat\sigma^2_{LR}/n}},\qquad HLN=DM\sqrt{\frac{n+1-2h+h(h-1)/n}{n}},\ \ HLN\sim t(n-1)\]
+
+<p>DM teste « les deux prévisions sont également précises ». La correction de Harvey–Leybourne–Newbold (1997) réduit le sur-rejet en petit échantillon lorsque les prévisions se chevauchent (\(h=12\)).</p>
+
+<h3 id="25-clarkwest--une-comparaison-équitable-de-modèles-emboîtés">2.5 Clark–West : une comparaison équitable de modèles emboîtés</h3>
+
+<p>La moyenne historique est le modèle « dont les coefficients des prédicteurs sont nuls » : elle est emboîtée dans le modèle IA. Même si l’hypothèse nulle est vraie, le grand modèle estime des coefficients inutiles et ses erreurs augmentent, si bien que DM le pénalise. Clark–West (2007) réintègre ce bruit.</p>
+
+\[f_t=e_{0,t}^2-\left[e_{1,t}^2-(\hat y_{0,t}-\hat y_{1,t})^2\right],\qquad CW=\frac{\bar f}{\sqrt{\hat\sigma^2_{LR,f}/n}}\ \ (\text{unilatéral, }N(0,1))\]
+
+<h3 id="26-englobement-des-prévisions-et-mincerzarnowitz">2.6 Englobement des prévisions et Mincer–Zarnowitz</h3>
+
+<p>Le poids qui minimise l’erreur de la prévision combinée \(\hat y_0+\lambda(\hat y_1-\hat y_0)\) est le coefficient de la régression \(e_{0,t}=\lambda(e_{0,t}-e_{1,t})+u_t\) (Harvey–Leybourne–Newbold, 1998).</p>
+
+\[\hat\lambda=\frac{\sum_t e_{0,t}x_t}{\sum_t x_t^2},\quad x_t=e_{0,t}-e_{1,t}\]
+
+<p>Si \(\lambda=0\), la référence englobe le modèle (le modèle n’apporte aucune information). Dans la régression de Mincer–Zarnowitz \(y_t=a+b\,\hat y_{1,t}+u_t\), une bonne prévision a \(a=0,\ b=1\), ce que l’on teste par un test de Wald (\(\chi^2_2\)) avec la covariance HAC \(V=Q^{-1}SQ^{-1}/n\).</p>
+
+<h3 id="27-monte-carlo-à-distance-finie">2.7 Monte-Carlo à distance finie</h3>
+
+<p>Avec \(n=312\) et un retard de 11, la variance HAC tend à être sous-estimée, ce qui épaissit les queues de la statistique t. Sous l’hypothèse nulle (\(E[d_t]=0\)), on génère \(d\) comme un processus gaussien ayant les autocovariances observées et on obtient la vraie loi du t HAC. Deux techniques de réduction de variance servent à estimer les probabilités de queue.</p>
+
+<ul>
+  <li><strong>Échantillonnage préférentiel :</strong> décaler la moyenne de chaque \(d_t\) de \(\delta=c\,\sigma_{\bar d}\) pour tirer massivement près de la queue observée, et corriger par le rapport de vraisemblance \(w=\exp\!\left(-\delta\,\mathbf 1'\Gamma^{-1}d+\tfrac12\delta^2\,\mathbf 1'\Gamma^{-1}\mathbf 1\right)\).</li>
+  <li><strong>Variable de contrôle :</strong> la moyenne standardisée par son vrai écart-type, \(\bar d/\sigma_{\bar d}\), suit exactement une \(N(0,1)\) ; l’espérance de son indicatrice de queue, \(\Phi(c)\), est donc connue. Très corrélée à l’indicatrice du t HAC, elle réduit fortement la variance.</li>
+</ul>
+
+<h2 id="3-données-et-protocole-empirique">3. Données et protocole empirique</h2>
+
+<ul>
+  <li><strong>Échantillon :</strong> dates de prévision 2000-01 à 2025-12 (312 mois). Les prévisions de 2026 sont exclues, car leurs réalisations à 12 mois ne sont pas encore connues.</li>
+  <li><strong>Cible :</strong> rendement excédentaire du S&amp;P 500 sur les 12 mois suivants (%, calculé à partir des données de Shiller). Prévisions et référence sont la sortie walk-forward du rapport hebdomadaire du 2026-12-25 (l’équipe de validation a réexécuté le code de développement et retrouvé les chiffres : V0 −40,4 %, V4 −9,8 %, S4 −1,5 %).</li>
+  <li><strong>Tests :</strong> R²_OS, DM et HLN (bilatéraux), CW (unilatéral), λ d’englobement (unilatéral), Wald MZ, R²_OS par période, R²_OS glissant sur 60 mois, différence cumulée de SCE.</li>
+  <li><strong>Monte-Carlo :</strong> statistiques DM et CW de V0 et S4, 20 000 trajectoires × 20 répétitions, échantillonnage préférentiel + variable de contrôle.</li>
+</ul>
+
+<h2 id="4-résolution-analytique">4. Résolution analytique</h2>
+
+<h3 id="étape-1--le-différentiel-de-perte-du-premier-mois-janvier-2000-v0">Étape 1 : le différentiel de perte du premier mois (janvier 2000, V0)</h3>
+
+<p>En janvier 2000, la prévision par la moyenne historique était de 13,50 % et celle de V0 de 12,29 % ; le rendement excédentaire effectif à 12 mois a été de −10,93 % (krach des valeurs Internet).</p>
+
+\[e_0=-10.93-13.50=-24.43,\qquad e_1=-10.93-12.29=-23.21\]
+
+\[d=24.43^2-23.21^2=596.58-538.83=57.76\]
+
+\[f=57.76+(13.50-12.29)^2=57.76+1.47=59.23\]
+
+<p>Ce mois-là, V0 a été un peu plus précis (\(d&gt;0\)). La moyenne sur 312 mois est \(\bar d=-121.10\) : en moyenne, l’erreur quadratique de V0 est plus grande de 121.</p>
+
+<h3 id="étape-2--variance-de-long-terme-de-neweywest">Étape 2 : variance de long terme de Newey–West</h3>
+
+<p>Les autocovariances empiriques de \(d\) (retards 0 à 11) valent 178 050, 144 136, 118 391, 95 479, 65 666, 34 550, 17 867, 1 548, −13 454, −26 037, −28 882 et −30 237.</p>
+
+\[\hat\sigma^2_{LR}=178{,}050+2\left(\tfrac{11}{12}144{,}136+\tfrac{10}{12}118{,}391+\cdots+\tfrac{1}{12}(-30{,}237)\right)=178{,}050+2\times357{,}575=893{,}200\]
+
+<p>La variance de long terme vaut 5,0 fois la variance simple. Ignorer le chevauchement rendrait l’écart-type \(\sqrt{5.0}=2.24\) fois trop petit.</p>
+
+<h3 id="étape-3--dm-et-hln">Étape 3 : DM et HLN</h3>
+
+\[DM=\frac{-121.10}{\sqrt{893{,}200/312}}=\frac{-121.10}{53.51}=-2.263,\qquad p=2\Phi(-2.263)=0.024\]
+
+\[HLN=-2.263\times\sqrt{\frac{313-24+132/312}{312}}=-2.263\times0.9631=-2.180,\qquad p_{t(311)}=0.030\]
+
+<p>(Un t naïf qui ignore le chevauchement, \(-121.10/\sqrt{178{,}050/312}=-5.07\), exagère l’écart de plus du double.)</p>
+
+<h3 id="étape-4--clarkwest">Étape 4 : Clark–West</h3>
+
+\[\bar f=-42.69,\quad \hat\sigma^2_{LR,f}=581{,}966,\quad CW=\frac{-42.69}{\sqrt{581{,}966/312}}=-0.989,\quad p=1-\Phi(-0.989)=0.839\]
+
+<p>Même après correction du bruit, V0 ne contient pas plus d’information que la référence.</p>
+
+<h3 id="étape-5--la-réduction-ne-change-pas-cw">Étape 5 : la réduction ne change pas CW</h3>
+
+<p>Avec S4 = moyenne historique + κ(V4 − moyenne historique) et \(\Delta_t=\hat y_{V4,t}-\hat y_{0,t}\), on a \(e_{1,t}=e_{0,t}-\kappa\Delta_t\), d’où</p>
+
+\[f_t=e_0^2-\left[(e_0-\kappa\Delta)^2-\kappa^2\Delta^2\right]=2\kappa\,e_{0,t}\Delta_t\]
+
+<p>\(\kappa\) se simplifie entre numérateur et dénominateur : le t CW est <strong>indépendant du coefficient de réduction</strong> (0,303 pour V4 comme pour S4). La réduction améliore l’EQM (R²_OS) mais ne change pas la réponse à la question « le modèle contient-il de l’information ? ».</p>
+
+<h3 id="étape-6--poids-optimal-de-combinaison">Étape 6 : poids optimal de combinaison</h3>
+
+\[\hat\lambda_{V4}=\frac{\sum e_0x}{\sum x^2}=0.140\ (\text{é.-t. HAC }0.449,\ p=0.38),\qquad \hat\lambda_{V0}=-0.272\ (0.250)\]
+
+<p>Le poids optimal de V4 selon les données est de 14 %, bien en dessous du κ = 0,5 du rapport hebdomadaire et non distinguable de zéro. Le poids de V0 est négatif : « mieux vaudrait l’utiliser à l’envers ».</p>
+
+<h3 id="étape-7--mincerzarnowitz">Étape 7 : Mincer–Zarnowitz</h3>
+
+<p>V0 : \(\hat a=9.22\ (2.69)\), \(\hat b=-0.40\ (0.21)\), Wald\((a=0,b=1)=47.3\), \(p&lt;0.001\). Le problème central est la <strong>pente négative</strong> : plus la prévision est élevée, plus la réalisation est faible (corrélation prévision–réalisation −0,22).</p>
+
+<p class="tcap">Tableau 2 : analyse des résultats (2000-01 à 2025-12, n = 312)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Mesure</th>
+      <th>V0 officiel</th>
+      <th>V1 écart CAPE</th>
+      <th>V4 combiné</th>
+      <th>S4 réduit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>RMSE (référence 17,31)</td>
+      <td>20,51</td>
+      <td>18,78</td>
+      <td>18,13</td>
+      <td>17,44</td>
+    </tr>
+    <tr>
+      <td>R²_OS</td>
+      <td><strong>−40,4 %</strong></td>
+      <td>−17,8 %</td>
+      <td>−9,8 %</td>
+      <td><strong>−1,5 %</strong></td>
+    </tr>
+    <tr>
+      <td>t DM (p HLN, bilatéral)</td>
+      <td>−2,26 (0,030)</td>
+      <td>−1,32 (0,205)</td>
+      <td>−0,84 (0,417)</td>
+      <td>−0,25 (0,809)</td>
+    </tr>
+    <tr>
+      <td>t CW (p, unilatéral)</td>
+      <td>−0,99 (0,839)</td>
+      <td>0,10 (0,461)</td>
+      <td>0,30 (0,381)</td>
+      <td>0,30 (0,381)</td>
+    </tr>
+    <tr>
+      <td>λ d’englobement (é.-t.)</td>
+      <td>−0,27 (0,25)</td>
+      <td>0,04 (0,36)</td>
+      <td>0,14 (0,45)</td>
+      <td>0,28 (0,90)</td>
+    </tr>
+    <tr>
+      <td>Pente MZ b (p Wald)</td>
+      <td>−0,40 (&lt;0,001)</td>
+      <td>−0,17 (0,003)</td>
+      <td>−0,26 (0,010)</td>
+      <td>−1,16 (0,029)</td>
+    </tr>
+    <tr>
+      <td>R²_OS des 60 derniers mois</td>
+      <td>−69,5 %</td>
+      <td>−73,9 %</td>
+      <td>−68,3 %</td>
+      <td>−28,5 %</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. Toutes les statistiques HAC utilisent Newey–West avec un retard de 11. La feuille Excel « tests » reproduit les mêmes valeurs par des formules (écart 1,2×10⁻¹³).</p>
+
+<h2 id="5-résultats-empiriques">5. Résultats empiriques</h2>
+
+<h3 id="51-stabilité-dans-le-temps">5.1 Stabilité dans le temps</h3>
+
+<p class="tcap">Tableau 3 : R²_OS par période</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Période</th>
+      <th>V0</th>
+      <th>V1</th>
+      <th>V4</th>
+      <th>S4</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2000–2007</td>
+      <td>−17,3 %</td>
+      <td>−22,7 %</td>
+      <td>−22,4 %</td>
+      <td>−9,8 %</td>
+    </tr>
+    <tr>
+      <td>2008–2012</td>
+      <td>−75,5 %</td>
+      <td>−21,8 %</td>
+      <td>+4,6 %</td>
+      <td>+6,5 %</td>
+    </tr>
+    <tr>
+      <td>2013–2019</td>
+      <td>−104,8 %</td>
+      <td>−8,8 %</td>
+      <td>−2,5 %</td>
+      <td>+6,8 %</td>
+    </tr>
+    <tr>
+      <td>2020–2025</td>
+      <td>−18,6 %</td>
+      <td>+0,5 %</td>
+      <td>−0,8 %</td>
+      <td>+5,5 %</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC.</p>
+
+<figure class="exhibit"><figcaption>Graphique 1 : différence cumulée de SCE — V0 s’est effondré en 2009 et en 2012–2013, et seul S4 reste proche de zéro</figcaption><img src="/assets/img/reports/2026-12-31/fr/bp-valid-cumsse.svg" alt="Série chronologique de la différence cumulée d’erreurs quadratiques pour quatre modèles" /><p class="exhibit__src">Source : calculs GAFRC, selon Goyal–Welch (2008). Les segments descendants sont les périodes où le modèle a été moins précis que la moyenne historique.</p></figure>
+
+<figure class="exhibit"><figcaption>Graphique 2 : R²_OS glissant sur 60 mois — en 2025, les quatre modèles sont passés sous le seuil de suivi (−10 %)</figcaption><img src="/assets/img/reports/2026-12-31/fr/bp-valid-rolling.svg" alt="R carré hors échantillon glissant sur 60 mois de quatre modèles avec un seuil de −10 %" /><p class="exhibit__src">Source : calculs GAFRC. Pointillé = seuil de suivi continu de −10 %.</p></figure>
+
+<h3 id="52-p-valeurs-à-distance-finie-monte-carlo-à-variance-réduite">5.2 P-valeurs à distance finie (Monte-Carlo à variance réduite)</h3>
+
+<p class="tcap">Tableau 4 : p-valeurs asymptotiques et à distance finie</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Modèle et test</th>
+      <th>p asymptotique</th>
+      <th>p MC simple (é.-t.)</th>
+      <th>p ÉP + variable de contrôle (é.-t.)</th>
+      <th>Réduction de variance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>V0 DM (bilatéral)</td>
+      <td>0,024</td>
+      <td>0,0471 (0,0020)</td>
+      <td><strong>0,0473 (0,0005)</strong></td>
+      <td>19,4</td>
+    </tr>
+    <tr>
+      <td>V0 CW (unilatéral)</td>
+      <td>0,839</td>
+      <td>0,8171 (0,0035)</td>
+      <td>0,8175 (0,0009)</td>
+      <td>14,0</td>
+    </tr>
+    <tr>
+      <td>S4 DM (bilatéral)</td>
+      <td>0,802</td>
+      <td>0,8279 (0,0069)</td>
+      <td>0,8264 (0,0016)</td>
+      <td>18,1</td>
+    </tr>
+    <tr>
+      <td>S4 CW (unilatéral)</td>
+      <td>0,381</td>
+      <td>0,3942 (0,0034)</td>
+      <td><strong>0,3950 (0,0008)</strong></td>
+      <td>17,7</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. 20 000 trajectoires × 20 répétitions. Le p bilatéral et son écart-type valent deux fois la queue unilatérale. Réduction de variance = (é.-t. MC simple ÷ é.-t. MC à variance réduite)².</p>
+
+<figure class="exhibit"><figcaption>Graphique 3 : sous l’hypothèse nulle, la vraie loi du t HAC est plus large que la normale centrée réduite (écart-type 1,14) — le p DM de V0 vaut 0,047, et non 0,024 asymptotique</figcaption><img src="/assets/img/reports/2026-12-31/fr/bp-valid-null.svg" alt="Histogramme de la loi nulle par Monte-Carlo, densité normale et statistique observée de V0" /><p class="exhibit__src">Source : calculs GAFRC (40 000 trajectoires).</p></figure>
+
+<h3 id="53-feu-tricolore-et-conclusion-de-la-validation">5.3 Feu tricolore et conclusion de la validation</h3>
+
+<p class="tcap">Tableau 5 : feu tricolore d’indicateurs (politique illustrative de risque de modèle de GAFRC)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Indicateur</th>
+      <th>Vert</th>
+      <th>Orange</th>
+      <th>V0</th>
+      <th>V1</th>
+      <th>V4</th>
+      <th>S4</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>R²_OS</td>
+      <td>&gt; 0</td>
+      <td>&gt; −5 %</td>
+      <td>Rouge</td>
+      <td>Rouge</td>
+      <td>Rouge</td>
+      <td>Orange</td>
+    </tr>
+    <tr>
+      <td>p CW</td>
+      <td>&lt; 10 %</td>
+      <td>&lt; 50 %</td>
+      <td>Rouge</td>
+      <td>Orange</td>
+      <td>Orange</td>
+      <td>Orange</td>
+    </tr>
+    <tr>
+      <td>R²_OS des 60 derniers mois</td>
+      <td>&gt; 0</td>
+      <td>&gt; −10 %</td>
+      <td>Rouge</td>
+      <td>Rouge</td>
+      <td>Rouge</td>
+      <td>Rouge</td>
+    </tr>
+    <tr>
+      <td>p Wald MZ</td>
+      <td>&gt; 10 %</td>
+      <td>&gt; 1 %</td>
+      <td>Rouge</td>
+      <td>Rouge</td>
+      <td>Rouge</td>
+      <td>Orange</td>
+    </tr>
+    <tr>
+      <td><strong>Global</strong></td>
+      <td> </td>
+      <td> </td>
+      <td><strong>Rouge</strong></td>
+      <td><strong>Rouge</strong></td>
+      <td><strong>Rouge</strong></td>
+      <td><strong>Rouge</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. Global = pire signal. Les seuils sont illustratifs ; chaque établissement les fixe selon son appétence au risque de modèle.</p>
+
+<p><strong>Conclusion de la validation :</strong> les quatre modèles sont « interdits comme vues d’allocation d’actifs (usage restreint) ». V0 est significativement moins bon que la référence : son statut de prévision officielle doit être revu. S4 reste un modèle d’observation, mais aucune vue n’est introduite tant que son R²_OS des 60 derniers mois n’est pas remonté au-dessus de −10 %. Le choix du rapport hebdomadaire de n’introduire aucune vue dans Black–Litterman et de conserver les pondérations d’équilibre (60/15/25) est conforté par cette validation.</p>
+
+<h2 id="6-modèle-de-recherche-et-discussion">6. Modèle de recherche et discussion</h2>
+
+<p><strong>① L’écart de précision n’est pas de la malchance.</strong> Le t DM de V0, −2,26, est significatif au seuil bilatéral de 4,7 % même sous la loi à distance finie. Un historique en temps réel de 26 ans inférieur à la moyenne historique signale un problème de conception (rupture structurelle de l’écart de rendement, apprentissage en fenêtre croissante), et non une « malchance passagère ». Le cas ⑧ traite de cette rupture.</p>
+
+<p><strong>② Avec des rendements chevauchants, les statistiques t se gonflent facilement.</strong> Le t naïf (−5,07) dépasse le double du t HAC (−2,26), et même le t HAC a des queues épaisses à distance finie : la p-valeur double, de 0,024 à 0,047. L’affirmation de « significativité » d’une équipe de développement peut être gonflée de la même façon ; l’équipe de validation doit donc exiger à la fois la correction HLN et des p-valeurs simulées.</p>
+
+<p><strong>③ La réduction diminue les pertes mais ne crée pas d’information.</strong> Le R²_OS de S4 (−1,5 %) est proche de la référence, mais son t CW est identique à celui de V4. La réduction est un outil de gestion du risque pour « faire moins confiance au modèle », non une source de pouvoir prédictif. Le poids optimal issu des données (14 %) n’est pas non plus distinguable de zéro.</p>
+
+<p><strong>④ La façon dont le modèle se trompe détermine le remède.</strong> Une pente MZ négative signifie que « le sens est inversé », ce qu’une simple correction de biais (ajustement de la constante) ne peut réparer. Les fortes pertes de 2013–2019 (V0 −104,8 %) sont survenues alors que l’écart de rendement signalait sans cesse que « les actions sont bon marché » en régime de taux bas, tandis que les rendements excédentaires évoluaient à l’inverse de la prévision.</p>
+
+<p><strong>⑤ Conclusion pratique.</strong> (1) Interdire à V0, V1, V4 et S4 d’alimenter les vues Black–Litterman et inscrire la restriction d’usage dans l’inventaire des modèles. (2) Calculer chaque mois les indicateurs de suivi continu (R²_OS sur 60 mois &gt; −10 %, p CW &lt; 50 %) et revalider en cas de rétablissement. (3) Confier à l’équipe de développement la détection des ruptures structurelles et la réinitialisation de la fenêtre d’apprentissage (cas ⑧) comme mesures correctrices.</p>
+
+<h2 id="7-mise-en-œuvre-excel-et-python">7. Mise en œuvre Excel et Python</h2>
+
+<p class="tcap">Tableau 6 : feuilles Excel (jaune = entrées, texte bleu = valeurs Python, le reste = formules)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Feuille</th>
+      <th>Contenu</th>
+      <th>Formules clés</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>요약 (synthèse)</td>
+      <td>Mesures clés et signal global par modèle</td>
+      <td>Références à la feuille des tests</td>
+    </tr>
+    <tr>
+      <td>입력 (entrées)</td>
+      <td>312 mois de réalisations, moyenne historique, prévisions, κ, h</td>
+      <td>S4 = moyenne + κ(V4 − moyenne)</td>
+    </tr>
+    <tr>
+      <td>오차 (erreurs)</td>
+      <td>e0, e1, d, f CW, x, g d’englobement, résidu MZ u, prévision·u</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>자기공분산 (autocovariances)</td>
+      <td>Autocovariances aux retards 0–11 (4 modèles × 6 séries), poids de Bartlett</td>
+      <td><code>SUMPRODUCT(OFFSET(…))</code></td>
+    </tr>
+    <tr>
+      <td>검정 (tests)</td>
+      <td>R²_OS, DM, HLN, CW, λ d’englobement, Wald MZ HAC, R² par période, feu tricolore</td>
+      <td><code>NORM.S.DIST</code>, <code>T.DIST</code>, <code>CHISQ.DIST</code>, inverse 2×2</td>
+    </tr>
+    <tr>
+      <td>모니터링 (suivi)</td>
+      <td>R²_OS glissant sur 60 mois, différence cumulée de SCE</td>
+      <td><code>SUMXMY2</code></td>
+    </tr>
+    <tr>
+      <td>MC결과 (résultats MC)</td>
+      <td>P-valeurs à distance finie, facteurs de réduction de variance</td>
+      <td>Valeurs Python</td>
+    </tr>
+    <tr>
+      <td>검증 (contrôle)</td>
+      <td>Excel = Python sur 56 éléments</td>
+      <td>Écart max. 1,2×10⁻¹³</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">def nw_lrv(u, L=11):                                  # variance de long terme de Newey–West (Bartlett)
+    s = u @ u / len(u)
+    for l in range(1, L + 1): s += 2 * (1 - l / (L + 1)) * (u[l:] @ u[:-l]) / len(u)
+    return s
+d = e0**2 - e1**2; dm = d.mean() / np.sqrt(nw_lrv(d - d.mean()) / n)
+hln = dm * np.sqrt((n + 1 - 2*h + h*(h - 1)/n) / n)   # t(n−1)
+f = e0**2 - (e1**2 - (p0 - p1)**2); cw = f.mean() / np.sqrt(nw_lrv(f - f.mean()) / n)
+lam = (e0 @ (e0 - e1)) / ((e0 - e1) @ (e0 - e1))     # englobement : poids optimal de combinaison
+</code></pre>
+
+<h2 id="8-liste-de-contrôle-des-bonnes-pratiques-normes-prudentielles">8. Liste de contrôle des bonnes pratiques (normes prudentielles)</h2>
+
+<ol>
+  <li><strong>Indépendance</strong> : la validation est conduite par une fonction séparée du développement et commence par reproduire de façon indépendante les chiffres des développeurs (SR 11-7 ; SS1/23, principe 4).</li>
+  <li><strong>Évaluation hors échantillon en temps réel</strong> : évaluer des prévisions qui n’utilisent que les données et le calendrier de réentraînement disponibles à la date de prévision. L’ajustement en échantillon n’est pas une analyse des résultats.</li>
+  <li><strong>Une référence adaptée</strong> : comparer à une référence simple mais difficile à battre (moyenne historique) ; utiliser CW pour les modèles emboîtés et DM/HLN pour comparer des précisions.</li>
+  <li><strong>Corrections du chevauchement et du petit échantillon</strong> : utiliser un HAC (retard h − 1) pour les prévisions pluripériodiques et vérifier les p-valeurs à distance finie par simulation. Appliquer une réduction de variance au Monte-Carlo et en publier le facteur.</li>
+  <li><strong>Un diagnostic au-delà de la précision</strong> : examiner ensemble biais et pente (MZ), poids de combinaison (englobement) et stabilité dans le temps.</li>
+  <li><strong>Indicateurs et feu tricolore fixés à l’avance</strong> : définir les seuils par politique avant la validation et consigner l’usage autorisé selon le résultat (inventaire des modèles, restrictions d’usage, ajustements).</li>
+  <li><strong>Suivi continu et déclencheurs de revalidation</strong> : calculer chaque mois des mesures de performance glissantes et lancer automatiquement la revalidation en cas de franchissement ou de rétablissement.</li>
+</ol>
+
+<h2 id="références">Références</h2>
+
+<ol>
+  <li>Board of Governors of the Federal Reserve System &amp; OCC (2011). <em>Supervisory Guidance on Model Risk Management</em> (SR 11-7 / OCC 2011-12).</li>
+  <li>Prudential Regulation Authority (2023). <em>SS1/23 — Model risk management principles for banks</em> (effective 17 May 2024).</li>
+  <li>Office of the Comptroller of the Currency (2021). <em>Comptroller’s Handbook: Model Risk Management</em>.</li>
+  <li>Diebold, F. X., &amp; Mariano, R. S. (1995). Comparing Predictive Accuracy. <em>Journal of Business &amp; Economic Statistics</em>, 13(3), 253–263.</li>
+  <li>Harvey, D., Leybourne, S., &amp; Newbold, P. (1997). Testing the Equality of Prediction Mean Squared Errors. <em>International Journal of Forecasting</em>, 13(2), 281–291.</li>
+  <li>Harvey, D., Leybourne, S., &amp; Newbold, P. (1998). Tests for Forecast Encompassing. <em>Journal of Business &amp; Economic Statistics</em>, 16(2), 254–259.</li>
+  <li>Clark, T. E., &amp; West, K. D. (2007). Approximately Normal Tests for Equal Predictive Accuracy in Nested Models. <em>Journal of Econometrics</em>, 138(1), 291–311.</li>
+  <li>Campbell, J. Y., &amp; Thompson, S. B. (2008). Predicting Excess Stock Returns Out of Sample. <em>Review of Financial Studies</em>, 21(4), 1509–1531.</li>
+  <li>Goyal, A., &amp; Welch, I. (2008). A Comprehensive Look at the Empirical Performance of Equity Premium Prediction. <em>Review of Financial Studies</em>, 21(4), 1455–1508.</li>
+  <li>Mincer, J., &amp; Zarnowitz, V. (1969). The Evaluation of Economic Forecasts. In <em>Economic Forecasts and Expectations</em>, NBER.</li>
+  <li>Newey, W. K., &amp; West, K. D. (1987). A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix. <em>Econometrica</em>, 55(3), 703–708.</li>
+  <li>Données : rapport hebdomadaire de GAFRC du 2026-12-25 (S&amp;P 500 de Shiller, FRED DGS2, DGS3MO et BAA10Y, VIX du CBOE).</li>
+</ol>
+
+<div class="callout"><b>Dans cette série</b><a href="/fr/posts/2026-12-31-bp-04-credit-economic-capital.html">Cas ④ Risque de crédit</a> · <a href="/fr/posts/2026-12-31-bp-05-market-risk-frtb.html">Cas ⑤ Risque de marché</a> · <a href="/fr/posts/2026-12-31-bp-06-irrbb.html">Cas ⑥ Risque de taux</a> · <a href="/fr/posts/2026-12-31-bp-08-structural-breaks.html">Cas ⑧ Ruptures structurelles</a> · Code et Excel : <a href="/downloads/gafrc-best-practice-validation-2026-12.zip">gafrc-best-practice-validation-2026-12.zip</a> (protégé par mot de passe)</div>
+
+<div class="disclosure">Ce document est une analyse de cas à visée de recherche et d’enseignement du GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER (GAFRC) et ne recommande l’achat ou la vente d’aucun produit financier. Les seuils des indicateurs sont illustratifs ; les données de prévision sont des résultats publiés du rapport hebdomadaire de GAFRC.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Centre de recherche financière GLOBAL AIQUANTUM</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Directeur du centre de recherche</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Raison sociale</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Adresse</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Activité</span> Services professionnels, scientifiques et techniques · conseil en gestion</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Les documents de recherche de ce site sont fournis à titre d’information et ne constituent pas un conseil en investissement.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

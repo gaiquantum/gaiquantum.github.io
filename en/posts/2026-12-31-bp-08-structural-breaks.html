@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Global Best Practice Case Analysis ⑧ Structural-break monitoring — designing a 'regime-change alarm' for a forecasting model with Chow and sup-Wald tests and a finite-sample Monte Carlo | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:title" content="Global Best Practice Case Analysis ⑧ Structural-break monitoring — designing a 'regime-change alarm' for a forecasting model with Chow and sup-Wald tests and a finite-sample Monte Carlo | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/en/posts/2026-12-31-bp-08-structural-breaks">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/en/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Home">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choose language"><a href="/posts/2026-12-31-bp-08-structural-breaks.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-bp-08-structural-breaks.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/posts/2026-12-31-bp-08-structural-breaks.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-31-bp-08-structural-breaks.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Main menu">
+  <button class="fmenu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/greeting.html">About the Center</a></h2>
+      
+      <ul><li><a data-i="0" href="/en/greeting.html">Director's Greeting</a></li><li><a data-i="1" href="/en/about.html">History & Organization</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/research.html">What we study</a></h2>
+      
+      <ul><li><a data-i="2" href="/en/research.html">Research Areas</a></li><li><a data-i="3" href="/en/methodology.html">Methodology</a></li><li><a data-i="4" href="/en/systems.html">Packages & Systems</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/weekly.html">What we publish</a></h2>
+      
+      <ul><li><a data-i="6" href="/en/weekly.html">Weekly Reports</a></li><li><a data-i="7" href="/en/practice.html" aria-current="page">Best Practice</a></li><li><a data-i="5" href="/en/board.html">Board</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/library.html">Files and media</a></h2>
+      
+      <ul><li><a data-i="8" href="/en/library.html">Library</a></li><li><a data-i="9" href="/en/media.html">Media</a></li><li><a href="/en/app.html">Get the app</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Global Best Practice Case Analysis ⑧ Structural-break monitoring — designing a &#39;regime-change alarm&#39; for a forecasting model with Chow and sup-Wald tests and a finite-sample Monte Carlo">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Global Best Practice Case Analysis ⑧ Structural-break monitoring — designing a 'regime-change alarm' for a forecasting model with Chow and sup-Wald tests and a finite-sample Monte Carlo</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="What we publish"><div><a data-i="6" href="/en/weekly.html">Weekly Reports</a><a data-i="7" href="/en/practice.html" aria-current="page">Best Practice</a><a data-i="5" href="/en/board.html">Board</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Global Best Practice Case Analysis ⑧ Structural-break monitoring — designing a 'regime-change alarm' for a forecasting model with Chow and sup-Wald tests and a finite-sample Monte Carlo","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Global Best Practice Case Analysis ⑧ Structural-break monitoring — designing a 'regime-change alarm' for a forecasting model with Chow and sup-Wald tests and a finite-sample Monte Carlo","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Global Best Practice Case Analysis ⑧ Structural-break monitoring — designing a 'regime-change alarm' for a forecasting model with Chow and sup-Wald tests and a finite-sample Monte Carlo","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Global Best Practice Case Analysis ⑧ Structural-break monitoring — designing a 'regime-change alarm' for a forecasting model with Chow and sup-Wald tests and a finite-sample Monte Carlo","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/en/practice.html">← Best Practice list</a>
+    <span>2026.12.31</span>
+    <span>Research Center (GAFRC Model Validation)</span>
+    <span class="badge">Case Analysis</span>
+    <a class="orig" href="/posts/2026-12-31-bp-08-structural-breaks.html" lang="ko">Korean original</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC Global Best Practice</span><span class="rn__type">Global Best Practice Case Analysis</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>Authors: Research Center (GAFRC Model Validation)</span><span>Document no.: GAFRC-BP-2026-12-08</span><span>Version 1.0 (2026-12-31)</span></div><p class="rn__call">With the asymptotic critical value (Andrews 5% = 11.79), the alarm says 'structural break' 70% of the time even in data with no break at all. The finite-sample 5% critical value that reflects the 12-month overlap is about 50. On that basis only the credit spread's July 2002 break is significant (p 0.031); the CAPE gap's 1998 break is not (p 0.14). Cutting the training window mechanically when the alarm sounds can make forecasts worse, so the alarm should trigger revalidation, not an automatic reset.</p><div class="rn__stats"><div class="tn-h"><b>≈ 70%</b><span>False alarms with no break (asymptotic 5%)</span></div><div class="tn-b"><b>≈ 50 (asymptotic 11.79)</b><span>Finite-sample 5% critical value</span></div><div class="tn-n"><b>0.031</b><span>Credit spread break 2002-07, p</span></div><div class="tn-g"><b>0.14</b><span>CAPE gap break 1998-09, p</span></div></div><div class="rn__kp">
+      <h2>Key points</h2>
+      <ul><li><strong>Problem:</strong> As part of ongoing monitoring of the weekly report’s forecasting model, the validation team designs an alarm rule that regularly tests ‘has the relationship between predictor and returns changed?’, and checks whether the rule actually improves forecasts.</li><li><strong>Solution:</strong> Apply a Chow test (January 2000) and a sup-Wald test (15% trimming, Newey–West lag 12) to the predictive regression y = α + βx + u. Recompute the critical values with a finite-sample Monte Carlo that mimics the overlapping 12-month returns with MA(11) errors, and back-test over 2000–2025 a rule that tests in real time every January and, on an alarm, restarts the training window at the break date.</li><li><strong>Result:</strong> sup-Wald is 9.85 for the yield gap, 35.06 for the CAPE gap (1998-09) and 58.57 for the credit spread (2002-07). Finite-sample 5% critical values are 49.9–52.9, more than four times the asymptotic value. With asymptotic critical values the real-time rule sounded in 15–26 of 26 years; resetting improved the credit spread’s R²_OS from −31.1% to −12.8% but worsened the yield gap’s from −18.0% to −56.0%.</li><li><strong>Takeaway:</strong> Taken at face value, asymptotic theory makes break tests on overlapping data almost always say ‘break’. The GAFRC weekly report of 12/25 (‘both breaks significant at 1%’) is corrected to: only the credit spread is significant, at 5%. A monitoring policy should combine finite-sample critical values, a revalidation procedure after an alarm, and approval requirements for any reset.</li></ul>
+    </div></header><div class="prose">
+  <p><strong>In one line.</strong> A forecasting model quietly starts to fail when the world changes. Structural-break tests are the alarm that catches that change statistically, but on strongly autocorrelated data such as overlapping returns the alarm rings far too often. This case recalibrates the alarm with a Monte Carlo and back-tests how the alarm should be used.</p>
+
+<div class="callout"><b>Case overview</b>Model: equity-premium predictive regression (next-12-month S&amp;P 500 excess return on the yield gap, CAPE gap and credit spread) · Supervisory standards: Fed/OCC SR 11-7 (ongoing monitoring), UK PRA SS1/23 (principles 4 and 5: independent validation, risk mitigants when model performance deteriorates), model-performance monitoring principles of the Basel market risk standard · Data: Shiller S&amp;P 500 and CAPE, FRED BAA10Y (1990-01 to 2025-12, 432 months) · Outputs: Python <code>breaks.py</code>, 9-sheet live-formula Excel</div>
+
+<h2 id="1-the-business-problem">1. The business problem</h2>
+
+<p>Case ⑦ found that the weekly report’s AI forecasting model does not beat the historical mean, and pointed to <strong>structural change</strong> in the relationship between predictors and returns as one cause. The validation team’s next task is to build an ongoing-monitoring framework.</p>
+
+<ol>
+  <li><strong>Ex-post diagnosis:</strong> test, predictor by predictor, whether and when the relationship changed (known date: Chow; unknown date: sup-Wald).</li>
+  <li><strong>Calibrating the alarm:</strong> check with a Monte Carlo whether asymptotic critical values hold for overlapping 12-month returns, and switch to finite-sample critical values if needed.</li>
+  <li><strong>Back-testing the alarm rule:</strong> every January, test with the data available at that time, and check whether a rule that restarts the training window at the break date after an alarm actually improves forecasts.</li>
+</ol>
+
+<p class="tcap">Table 1: Predictors and full-sample regressions (y = next-12-month excess return %, 1990-01 to 2025-12)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Predictor</th>
+      <th>Definition</th>
+      <th>Slope β</th>
+      <th>HAC t</th>
+      <th>R²</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Yield gap (GAP)</td>
+      <td>Earnings yield − 10y Treasury</td>
+      <td>1.134</td>
+      <td>1.32</td>
+      <td>2.6%</td>
+    </tr>
+    <tr>
+      <td>CAPE gap (CGAP)</td>
+      <td>1/CAPE − 10y Treasury</td>
+      <td>1.917</td>
+      <td>1.84</td>
+      <td>6.2%</td>
+    </tr>
+    <tr>
+      <td>Credit spread (CS)</td>
+      <td>Moody’s Baa − 10y Treasury</td>
+      <td>1.128</td>
+      <td>0.40</td>
+      <td>0.3%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: Shiller, FRED (BAA10Y monthly average), GAFRC calculations. HAC = Newey–West lag 12 (same setting as the weekly report).</p>
+
+<h2 id="2-theoretical-background">2. Theoretical background</h2>
+
+<h3 id="21-the-chow-test-known-break-date">2.1 The Chow test (known break date)</h3>
+
+<p>In the model \(y_t=\alpha+\beta x_t+\delta_\alpha D_t+\delta_\beta D_tx_t+u_t\) (\(D_t=1[t\ge k]\)), whose coefficients differ before and after date \(k\), we test \(H_0:\delta_\alpha=\delta_\beta=0\). With independent, homoskedastic errors</p>
+
+\[F=\frac{(SSR_R-SSR_1-SSR_2)/q}{(SSR_1+SSR_2)/(n-2q)}\sim F(q,\,n-2q),\qquad q=2\]
+
+<p>and with autocorrelation or heteroskedasticity we use the Wald statistic with a HAC covariance, \(W=(R\hat b)'(R\hat VR')^{-1}(R\hat b)\sim\chi^2_2\).</p>
+
+<h3 id="22-sup-wald-unknown-break-date">2.2 sup-Wald (unknown break date)</h3>
+
+<p>Try every candidate date from 15% to 85% of the sample and take the largest Wald (Andrews, 1993).</p>
+
+\[\sup W=\max_{k\in[0.15n,\,0.85n]}W(k)\]
+
+<p>Because a maximum is taken, the \(\chi^2_2\) critical value (5.99 at 5%) cannot be used; under the null the statistic follows the law of \(\sup_{\pi}\|B(\pi)-\pi B(1)\|^2/[\pi(1-\pi)]\) (\(B\) a two-dimensional Brownian motion). Andrews’ table gives a 5% critical value of 11.79.</p>
+
+<h3 id="23-overlapping-data-and-the-finite-sample-problem">2.3 Overlapping data and the finite-sample problem</h3>
+
+<p>When 12-month returns are observed monthly the errors have an MA(11) structure. The HAC variance tries to correct for this, but when the candidate date is near the edge of the sample one segment is short and the variance estimate swings widely. Small denominators then become common, and the sup-Wald, which picks the maximum, produces values far larger than the asymptotic law. To check this we must <strong>generate data with no break and the same overlap structure</strong> and obtain the true distribution of the statistic.</p>
+
+<h3 id="24-finite-sample-monte-carlo-and-variance-reduction">2.4 Finite-sample Monte Carlo and variance reduction</h3>
+
+<p>Under the null we generate errors \(u_t=\varepsilon_t+\varepsilon_{t+1}+\cdots+\varepsilon_{t+11}\) (independent normal \(\varepsilon\)) and compute the sup-Wald with the actual predictor \(x\) held fixed (the statistic is scale-free). For variance reduction we use <strong>control variates whose expectations are known analytically</strong>: at six candidate dates at the two edges of the sample, the HAC matrix entries \(\hat V_k\) and the products of the break estimates \(R\hat b\,(R\hat b)'\), whose expectations follow exactly from \(\Omega\) (the MA(11) covariance).</p>
+
+\[E[R\hat b\hat b'R']=RA\Omega A'R',\qquad E[\hat S]=X'(K\circ M\Omega M)X\]
+
+<p>(\(A=(X'X)^{-1}X'\), \(M=I-XA\), \(K\) the banded Bartlett weight matrix.) The control-variate coefficients are estimated on one half of the sample and applied to the other (cross-fitting) to avoid bias.</p>
+
+<h2 id="3-data-and-empirical-design">3. Data and empirical design</h2>
+
+<ul>
+  <li><strong>Sample:</strong> 1990-01 to 2025-12, 432 months. y is the same next-12-month S&amp;P 500 excess return (%) as in the weekly report.</li>
+  <li><strong>Test settings:</strong> 15% trimming (candidate dates 1995-05 to 2020-07, 303 dates), Newey–West lag 12, Chow date 2000-01 (start of the weekly report’s out-of-sample evaluation).</li>
+  <li><strong>Monte Carlo:</strong> 4,000 paths per predictor (400 × 10 batches), 36 control variates (6 dates × 6 entries), cross-fitting.</li>
+  <li><strong>Real-time rule:</strong> each January from 2000 to 2025, compute the sup-Wald on data realised by then (y12 known up to t − 12). If it exceeds the critical value, move the start of the training window to the estimated break date (with at least 60 months after the break); otherwise keep the window. Comparisons: expanding-window OLS and the historical mean.</li>
+</ul>
+
+<h2 id="4-analytical-solution">4. Analytical solution</h2>
+
+<h3 id="step-1-chow-test-cape-gap-january-2000">Step 1: Chow test (CAPE gap, January 2000)</h3>
+
+<p>The residual sums of squares of the three regressions are 90,729 (full), 9,137 (first segment, 1990-01 to 1999-12, 120 months) and 59,337 (second segment, 2000-01 to 2025-12, 312 months).</p>
+
+\[F=\frac{(90{,}729-9{,}137-59{,}337)/2}{(9{,}137+59{,}337)/428}=\frac{11{,}128}{160.0}=69.55\]
+
+<p>The \(F(2,428)\) p-value is of order \(10^{-26}\). The slope is −3.763 in the first segment (a higher CAPE gap meant lower returns, the opposite of theory) and +5.292 in the second.</p>
+
+<h3 id="step-2-why-the-homoskedastic-f-overstates">Step 2: why the homoskedastic F overstates</h3>
+
+<p>The HAC Wald at the same date is 18.47 (\(p=0.0001\)), far below F × 2 = 139. Because of the overlap the amount of independent information is roughly 432/12 = 36 observations rather than 432, so the homoskedastic F inflates the evidence more than sevenfold.</p>
+
+<p class="tcap">Table 2: Chow test at January 2000</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Predictor</th>
+      <th>Homoskedastic F (p)</th>
+      <th>HAC Wald (p)</th>
+      <th>Slope before → after</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Yield gap</td>
+      <td>28.31 (&lt;0.001)</td>
+      <td>9.70 (0.008)</td>
+      <td>4.318 → 2.906</td>
+    </tr>
+    <tr>
+      <td>CAPE gap</td>
+      <td>69.55 (&lt;0.001)</td>
+      <td>18.47 (0.0001)</td>
+      <td>−3.763 → 5.292</td>
+    </tr>
+    <tr>
+      <td>Credit spread</td>
+      <td>17.27 (&lt;0.001)</td>
+      <td>13.02 (0.0015)</td>
+      <td>−13.214 → 4.121</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. The Excel 'Chow' sheet computes the same values with SSR = Syy − Sxy²/Sxx.</p>
+
+<h3 id="step-3-sup-wald">Step 3: sup-Wald</h3>
+
+<p class="tcap">Table 3: sup-Wald tests (HAC, 15% trimming)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Predictor</th>
+      <th>sup-Wald</th>
+      <th>Estimated break</th>
+      <th>Slope before → after</th>
+      <th>Asymptotic verdict (11.79)</th>
+      <th>Finite-sample 5% critical value</th>
+      <th>Finite-sample p</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Yield gap</td>
+      <td>9.85</td>
+      <td>1999-08</td>
+      <td>3.60 → 2.83</td>
+      <td>Not significant</td>
+      <td>52.88</td>
+      <td>0.796</td>
+    </tr>
+    <tr>
+      <td>CAPE gap</td>
+      <td>35.06</td>
+      <td>1998-09</td>
+      <td>−7.96 → 4.46</td>
+      <td>Significant at 1%</td>
+      <td>50.64</td>
+      <td>0.137</td>
+    </tr>
+    <tr>
+      <td>Credit spread</td>
+      <td><strong>58.57</strong></td>
+      <td><strong>2002-07</strong></td>
+      <td>−24.12 → 5.39</td>
+      <td>Significant at 1%</td>
+      <td>49.94</td>
+      <td><strong>0.031</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. Finite-sample p is the control-variate Monte Carlo estimate (standard error 0.003–0.006).</p>
+
+<figure class="exhibit"><figcaption>Exhibit 1: HAC Wald by candidate date — two predictors clear the asymptotic threshold (11.79) easily, but only the credit spread's 2002 peak clears the finite-sample threshold (about 50)</figcaption><img src="/assets/img/reports/2026-12-31/en/bp-break-path.svg" alt="Wald statistics by candidate break date for three predictors with two critical values" /><p class="exhibit__src">Source: GAFRC calculations.</p></figure>
+
+<h3 id="step-4-finite-sample-critical-values">Step 4: finite-sample critical values</h3>
+
+<p class="tcap">Table 4: Distribution of sup-Wald in data with no break (Monte Carlo, 4,000 paths)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Predictor</th>
+      <th>P(sup &gt; 11.79)</th>
+      <th>Finite-sample 10%</th>
+      <th>5%</th>
+      <th>1%</th>
+      <th>Tail probability of observed value (s.e.)</th>
+      <th>Variance reduction</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Yield gap</td>
+      <td>0.708</td>
+      <td>41.6</td>
+      <td>52.9</td>
+      <td>89.5</td>
+      <td>0.796 (0.006)</td>
+      <td>1.19</td>
+    </tr>
+    <tr>
+      <td>CAPE gap</td>
+      <td>0.693</td>
+      <td>39.4</td>
+      <td>50.6</td>
+      <td>86.2</td>
+      <td>0.137 (0.005)</td>
+      <td>1.28</td>
+    </tr>
+    <tr>
+      <td>Credit spread</td>
+      <td>0.705</td>
+      <td>39.0</td>
+      <td>49.9</td>
+      <td>82.6</td>
+      <td>0.031 (0.003)</td>
+      <td>1.09</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. Andrews' asymptotic critical values are 10.01 (10%), 11.79 (5%) and 15.73 (1%).</p>
+
+<p>A nominal 5% test actually rejects about 70% of the time. This also explains why the variance reduction is small (1.1–1.4×): the distortion comes from noise in the HAC variance (the denominator), not from the break estimates (the numerator), and that noise is poorly explained by linear control variates with known means. Instead we increased the number of paths to bring the standard error of the p-values to 0.006 or less.</p>
+
+<figure class="exhibit"><figcaption>Exhibit 2: The true distribution of sup-Wald under the null (CAPE gap) — most of it lies to the right of the asymptotic 5% critical value</figcaption><img src="/assets/img/reports/2026-12-31/en/bp-break-null.svg" alt="Monte Carlo null histogram with critical values and observed statistics" /><p class="exhibit__src">Source: GAFRC calculations (4,000 paths; values above 150 are added to the last bin).</p></figure>
+
+<h2 id="5-empirical-results--back-testing-the-real-time-alarm-rule">5. Empirical results — back-testing the real-time alarm rule</h2>
+
+<p class="tcap">Table 5: Performance of the real-time alarm rule (forecasts 2000-01 to 2025-12, benchmark = historical mean)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Predictor</th>
+      <th>Expanding OLS R²_OS</th>
+      <th>Asymptotic threshold: alarm years / reset R²_OS (CW p)</th>
+      <th>Finite-sample threshold: alarm years / reset R²_OS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Yield gap</td>
+      <td>−18.0%</td>
+      <td>15 / −56.0% (0.99)</td>
+      <td>4 / −18.0%</td>
+    </tr>
+    <tr>
+      <td>CAPE gap</td>
+      <td>−10.7%</td>
+      <td>26 / −29.7% (0.31)</td>
+      <td>7 / −14.1%</td>
+    </tr>
+    <tr>
+      <td>Credit spread</td>
+      <td>−31.1%</td>
+      <td>26 / <strong>−12.8% (0.08)</strong></td>
+      <td>23 / −40.8%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. Alarm years = number of the 26 Januaries (2000–2025) with an alarm. None of the yield gap's four finite-sample alarms led to a reset, because fewer than 60 months had passed since the break.</p>
+
+<figure class="exhibit"><figcaption>Exhibit 3: Cumulative SSE difference of the credit-spread forecast — the rule that moved the training window to July 2002 in January 2009 avoided large losses on forecasts made in 2009, just after the crisis</figcaption><img src="/assets/img/reports/2026-12-31/en/bp-break-realtime.svg" alt="Cumulative squared-error difference of the credit-spread forecast for the expanding window and two reset rules" /><p class="exhibit__src">Source: GAFRC calculations. Falling stretches are periods of lower accuracy than the historical mean.</p></figure>
+
+<p>The results are mixed. For the credit spread the relationship after 2002 (slope +5.4) is the opposite of the one before (−24.1), and the rule that moved the training window to the break date (2002-07) in January 2009 avoided large losses on 2009 forecasts (cumulative SSE difference over 2008–2009 forecasts: expanding −20,700, reset +2,400; overall R²_OS −31.1% → −12.8%, CW p 0.08). For the yield gap and the CAPE gap, by contrast, the alarm sounded almost every year, the training window shrank, coefficient noise grew and forecasts got worse. The credit-spread rule with the finite-sample threshold had no alarm in 2009–2010 (statistics 37.4 and 41.2 &lt; 49.9), moved the window to 2002 only in 2011 and did not avoid the 2009 losses. Both reset rules did worse than the expanding window in 2001–2004 because they moved the window to 1994.</p>
+
+<h2 id="6-research-model-and-discussion">6. Research model and discussion</h2>
+
+<p><strong>① Asymptotic critical values cannot serve as an alarm on overlapping data.</strong> An alarm that rings 70% of the time in data with no break is not an alarm. Methods that are robust in small samples are needed: finite-sample critical values (about 50), non-overlapping data (one observation a year) or fixed-b asymptotics.</p>
+
+<p><strong>② The GAFRC weekly report’s verdict is corrected.</strong> The 12/25 weekly report called the CAPE gap (1998-09) and credit spread (2002-07) breaks ‘significant at 1%’ using asymptotic critical values. On a finite-sample basis only the credit spread is significant, at 5% (p 0.031), and the CAPE gap is not significant even at 10% (p 0.14). Revalidating and publicly correcting an earlier verdict in this way is what SR 11-7 calls ‘effective challenge’.</p>
+
+<p><strong>③ An alarm is a trigger for revalidation.</strong> The same alarm rule helped one predictor (credit spread) and hurt another (yield gap). Resetting the training window is itself a model change, so it should go through alarm → case ⑦ outcomes analysis → approval of the change.</p>
+
+<p><strong>④ Economic interpretation complements statistics.</strong> The credit spread’s 2002 break can be read as the spread turning from a ‘risk-aversion indicator’ into an ‘expected-return indicator’ after the accounting scandals and credit cycle of the early 2000s (slope −24 → +5). The CAPE gap’s 1998 break may hinge on a few extreme values near the dot-com peak, and its statistical and economic support is weak.</p>
+
+<p><strong>⑤ Practical conclusion.</strong> (1) Replace the break threshold in the monitoring policy with the finite-sample value (5% ≈ 50). (2) The credit spread’s 2002 break is significant, so revalidate, by the case ⑦ standard, an alternative that trains the weekly report’s credit-spread feature on post-2002 data. (3) Record alarms (year, statistic, estimated date, action) in the model inventory.</p>
+
+<h2 id="7-excel-and-python-implementation">7. Excel and Python implementation</h2>
+
+<p class="tcap">Table 6: Excel sheets (yellow = inputs, blue text = Python values, the rest = cell formulas)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Sheet</th>
+      <th>Contents</th>
+      <th>Key formulas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>요약 (summary)</td>
+      <td>Chow, sup-Wald, finite-sample critical value and verdict by predictor</td>
+      <td>References to other sheets</td>
+    </tr>
+    <tr>
+      <td>입력 (inputs)</td>
+      <td>432 months of y12, GAP, CGAP and CS; Chow date; trimming</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>Chow</td>
+      <td>Full and segment regressions, SSR, homoskedastic F and p, HAC Wald (Python)</td>
+      <td><code>DEVSQ</code>, <code>SLOPE</code>, <code>OFFSET</code>, <code>F.DIST.RT</code></td>
+    </tr>
+    <tr>
+      <td>supF경로 (sup-F path)</td>
+      <td>Chow F at every candidate date from cumulative sums (Σy, Σy², Σx, Σx², Σxy)</td>
+      <td>Closed form SSR = Syy − Sxy²/Sxx</td>
+    </tr>
+    <tr>
+      <td>supWald</td>
+      <td>HAC Wald path (Python), maximum, date, critical values, verdict</td>
+      <td><code>MAX</code>, <code>INDEX</code>/<code>MATCH</code></td>
+    </tr>
+    <tr>
+      <td>MC결과 (MC results)</td>
+      <td>Tail probabilities and critical values of the finite-sample law, variance reduction</td>
+      <td>Python values</td>
+    </tr>
+    <tr>
+      <td>실시간규칙 (real-time rule)</td>
+      <td>312 months of forecasts (historical mean, expanding, reset), R²_OS</td>
+      <td><code>SUMXMY2</code></td>
+    </tr>
+    <tr>
+      <td>경보기록 (alarm log)</td>
+      <td>Real-time sup-Wald by year, estimated date, alarm, training start</td>
+      <td>Python values</td>
+    </tr>
+    <tr>
+      <td>검증 (check)</td>
+      <td>Excel = Python on 30 items</td>
+      <td>Max relative difference 4.1×10⁻¹⁴</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">def wald_at(x, y, k, L=12):                           # HAC Wald for a break at date k
+    d = (np.arange(len(y)) &gt;= k).astype(float)
+    X = np.column_stack([np.ones(len(y)), x, d, d * x]); b, u, XtXi = ols(X, y)
+    V = XtXi @ hac(X, u, L) @ XtXi; rb = b[2:]
+    return rb @ np.linalg.solve(V[2:, 2:], rb)
+sup = max(wald_at(x, y, k) for k in range(int(.15 * n), int(.85 * n)))
+# finite sample: build null data with u_t = ε_t + … + ε_{t+11} and compute the same sup 4,000 times
+</code></pre>
+
+<h2 id="8-best-practice-checklist-supervisory-standards">8. Best-practice checklist (supervisory standards)</h2>
+
+<ol>
+  <li><strong>State what is monitored</strong>: alongside performance (case ⑦’s R²_OS and CW), make model structure (coefficient stability) a regular check (SR 11-7 ongoing monitoring).</li>
+  <li><strong>Tests that fit the data</strong>: on overlapping returns and autocorrelated data, use finite-sample critical values (Monte Carlo, bootstrap, fixed-b) together with HAC.</li>
+  <li><strong>Known events and unknown dates together</strong>: test known dates such as crises or regime changes with Chow and unknown dates with sup-Wald.</li>
+  <li><strong>Real-time testing</strong>: back-test alarm rules only with data known at each date (no look-ahead).</li>
+  <li><strong>Alarm → revalidation → approval</strong>: an alarm is not a model change. A proposed change must pass outcomes analysis, and the approval is recorded (PRA SS1/23 principle 5).</li>
+  <li><strong>Monte Carlo governance</strong>: report the variance-reduction technique and its effect (factor); if the effect is small, record why and the alternative (more paths).</li>
+  <li><strong>Revalidate earlier verdicts</strong>: when new evidence requires correcting an earlier report, correct it openly (effective challenge).</li>
+</ol>
+
+<h2 id="references">References</h2>
+
+<ol>
+  <li>Board of Governors of the Federal Reserve System &amp; OCC (2011). <em>Supervisory Guidance on Model Risk Management</em> (SR 11-7 / OCC 2011-12).</li>
+  <li>Prudential Regulation Authority (2023). <em>SS1/23 — Model risk management principles for banks</em> (effective 17 May 2024).</li>
+  <li>Chow, G. C. (1960). Tests of Equality Between Sets of Coefficients in Two Linear Regressions. <em>Econometrica</em>, 28(3), 591–605.</li>
+  <li>Andrews, D. W. K. (1993). Tests for Parameter Instability and Structural Change With Unknown Change Point. <em>Econometrica</em>, 61(4), 821–856.</li>
+  <li>Bai, J., &amp; Perron, P. (1998). Estimating and Testing Linear Models with Multiple Structural Changes. <em>Econometrica</em>, 66(1), 47–78.</li>
+  <li>Hansen, B. E. (2001). The New Econometrics of Structural Change: Dating Breaks in U.S. Labor Productivity. <em>Journal of Economic Perspectives</em>, 15(4), 117–128.</li>
+  <li>Kiefer, N. M., &amp; Vogelsang, T. J. (2005). A New Asymptotic Theory for Heteroskedasticity-Autocorrelation Robust Tests. <em>Econometric Theory</em>, 21(6), 1130–1164.</li>
+  <li>Pesaran, M. H., &amp; Timmermann, A. (2007). Selection of Estimation Window in the Presence of Breaks. <em>Journal of Econometrics</em>, 137(1), 134–161.</li>
+  <li>Paye, B. S., &amp; Timmermann, A. (2006). Instability of Return Prediction Models. <em>Journal of Empirical Finance</em>, 13(3), 274–315.</li>
+  <li>Glasserman, P. (2004). <em>Monte Carlo Methods in Financial Engineering</em>. Springer (control variates).</li>
+  <li>Data: Robert Shiller, <em>Irrational Exuberance</em> data; Federal Reserve Bank of St. Louis, FRED (BAA10Y).</li>
+</ol>
+
+<div class="callout"><b>In this series</b><a href="/en/posts/2026-12-31-bp-04-credit-economic-capital.html">Case ④ Credit risk</a> · <a href="/en/posts/2026-12-31-bp-05-market-risk-frtb.html">Case ⑤ Market risk</a> · <a href="/en/posts/2026-12-31-bp-06-irrbb.html">Case ⑥ Interest rate risk</a> · <a href="/en/posts/2026-12-31-bp-07-model-validation.html">Case ⑦ Model validation</a> · Code and Excel: <a href="/downloads/gafrc-best-practice-breaks-2026-12.zip">gafrc-best-practice-breaks-2026-12.zip</a> (password protected)</div>
+
+<div class="disclosure">This is a research and teaching case analysis by the GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER (GAFRC) and does not recommend buying or selling any financial product. The data are Shiller's public data and published FRED data; the alarm thresholds are illustrative.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Global AIQUANTUM Financial Research Center</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Director, Research Center</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Business name</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Address</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Business type</span> Professional, scientific and technical services · management consulting</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Research materials on this site are for information only and do not constitute investment advice.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

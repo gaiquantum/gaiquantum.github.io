@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[주간 리포트] AI로 주식 위험 프리미엄(ERP)을 예측하고 블랙-리터만 전망으로 쓰는 법 — 예제 데이터로 따라 하기 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:title" content="[주간 리포트] AI로 주식 위험 프리미엄(ERP)을 예측하고 블랙-리터만 전망으로 쓰는 법 — 예제 데이터로 따라 하기 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/posts/2026-12-04-weekly-ai-erp-black-litterman.html">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER 홈">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="언어 선택"><a href="/posts/2026-12-04-weekly-ai-erp-black-litterman.html" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/en/posts/2026-12-04-weekly-ai-erp-black-litterman.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-04-weekly-ai-erp-black-litterman.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-04-weekly-ai-erp-black-litterman.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="주 메뉴">
+  <button class="fmenu__close" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/greeting.html">연구센터</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/greeting.html">센터장 인사말</a></li><li><a data-i="1" href="/about.html">연혁 및 조직</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/research.html">연구</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/research.html">주요 연구분야</a></li><li><a data-i="3" href="/methodology.html">분석방법론</a></li><li><a data-i="4" href="/systems.html">패키지 & 시스템</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/weekly.html">인사이트</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/weekly.html" aria-current="page">주간 리포팅</a></li><li><a data-i="7" href="/practice.html">베스트 프랙티스</a></li><li><a data-i="5" href="/board.html">게시판</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/library.html">자료·미디어</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/library.html">자료실</a></li><li><a data-i="9" href="/media.html">음악·영상</a></li><li><a href="/app.html">앱 설치</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[주간 리포트] AI로 주식 위험 프리미엄(ERP)을 예측하고 블랙-리터만 전망으로 쓰는 법 — 예제 데이터로 따라 하기">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[주간 리포트] AI로 주식 위험 프리미엄(ERP)을 예측하고 블랙-리터만 전망으로 쓰는 법 — 예제 데이터로 따라 하기</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="인사이트"><div><a data-i="6" href="/weekly.html" aria-current="page">주간 리포팅</a><a data-i="7" href="/practice.html">베스트 프랙티스</a><a data-i="5" href="/board.html">게시판</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__sum">We build an AI model that forecasts 12-month equity excess returns from the yield gap, curve slope, credit spread and VIX on example data, then feed its forecast and error into Black-Litterman as the view (Q) and its uncertainty (Ω) to derive portfolio weights.</p><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__sum">イールドギャップ・金利の傾き・信用スプレッド・VIXから今後12か月の株式超過リターンを予測するAIモデルを例題データで構築し、その予測値と予測誤差をブラック・リターマンの見通し（Q）と不確実性（Ω）として資産配分まで計算します。</p><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__sum">Nous construisons sur des données d’exemple un modèle d’IA qui prévoit le rendement excédentaire des actions à 12 mois à partir de l’écart de rendement, de la pente des taux, du spread de crédit et du VIX, puis nous injectons sa prévision et son erreur dans Black-Litterman comme vue (Q) et incertitude (Ω) jusqu’aux pondérations.</p><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[주간 리포트] AI로 주식 위험 프리미엄(ERP)을 예측하고 블랙-리터만 전망으로 쓰는 법 — 예제 데이터로 따라 하기","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[Weekly Report] Forecasting the equity risk premium with AI and using it as a Black-Litterman view — a worked example","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[週間レポート] AIで株式リスクプレミアム（ERP）を予測し、ブラック・リターマンの見通しとして使う方法 — 例題データで実践","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[Rapport hebdo] Prévoir la prime de risque actions par l’IA et l’utiliser comme vue Black-Litterman — exemple chiffré","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/weekly.html">← 주간 리포팅 목록</a>
+    <span>2026.12.04</span>
+    <span>리서치 센터</span>
+    <span class="badge">주간 리포트</span>
+    
+  </div><div class="prose">
+  <p>지난 <a href="/posts/2026-12-03-equity-risk-premium.html">12월 3일 학술 글</a>에서 “AI로 ERP를 예측해 블랙-리터만의 AI 전망으로 쓴다”고 소개했습니다. 이번 주간 리포트는 그 과정을 <strong>예제 데이터로 처음부터 끝까지</strong> 계산해 봅니다.</p>
+
+<blockquote>
+  <p>⚠️ 이 글의 데이터는 방법을 설명하기 위해 만든 <strong>가상(시뮬레이션) 데이터</strong>입니다. 실제 시장 예측이나 투자 의견이 아닙니다. 엑셀(셀 산출식 포함)과 파이썬 코드는 글 끝의 <a href="#download">부속자료</a>에서 받을 수 있습니다.</p>
+</blockquote>
+
+<h2 id="한눈에-보는-결과">한눈에 보는 결과</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>단계</th>
+      <th>산출물</th>
+      <th>예제 값</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>① AI 예측</td>
+      <td>미국 주식 향후 12개월 초과수익률 \(Q_{\text{AI}}\)</td>
+      <td><strong>−1.15%</strong></td>
+    </tr>
+    <tr>
+      <td>② 모형 검증</td>
+      <td>표본 외 결정계수 \(R^2_{OS}\) / 예측오차 \(\hat\sigma_e\)</td>
+      <td><strong>22.5% / 11.48%</strong></td>
+    </tr>
+    <tr>
+      <td>③ 불확실성</td>
+      <td>전망 분산 \(\Omega=\tau\hat\sigma_e^2\)</td>
+      <td><strong>0.00066</strong></td>
+    </tr>
+    <tr>
+      <td>④ 블랙-리터만</td>
+      <td>미국 주식 기대초과수익률 (균형 → 사후)</td>
+      <td><strong>4.71% → 0.81%</strong></td>
+    </tr>
+    <tr>
+      <td>⑤ 자산배분</td>
+      <td>미국 주식 비중 (시장 → ±15%p 제한 BL)</td>
+      <td><strong>60% → 45%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>금리가 높아 일드 갭이 음수(−1.08%p)인 상황에서 AI 모형은 미국 주식의 초과수익을 낮게 봅니다. 블랙-리터만은 이 전망을 모형의 정확도만큼만 반영해, 주식 비중을 줄이고 채권 비중을 늘리는 쪽으로 기울입니다.</p>
+
+<hr />
+
+<h2 id="1단계-무엇을-예측하나--타깃-정의">1단계. 무엇을 예측하나 — 타깃 정의</h2>
+
+<p>예측 대상은 \(t\)월 말 기준 <strong>향후 12개월 누적 주식 초과수익률</strong>(주식수익률 − 무위험금리)입니다.</p>
+
+\[y_t=R^{e}_{t\rightarrow t+12}=\sum_{k=1}^{12} r^{e}_{t+k}\]
+
+<p>이 값의 기댓값이 곧 <strong>사전적(ex-ante) ERP</strong>입니다. 고든 모형·일드 갭은 ERP를 한 가지 공식으로 추정하지만, AI 모형은 여러 지표와 비선형 관계를 함께 학습해 ERP를 추정합니다.</p>
+
+<h2 id="2단계-특성입력-변수-설계">2단계. 특성(입력 변수) 설계</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>특성</th>
+      <th>의미</th>
+      <th>현재 입력값(예제)</th>
+      <th>기대 효과</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>일드 갭 \(E/P-y^{(10)}\)</td>
+      <td>주식 이익수익률 − 10년물 금리</td>
+      <td>4.00% − 5.08% = <strong>−1.08%p</strong></td>
+      <td>높을수록 주식 유리</td>
+    </tr>
+    <tr>
+      <td>금리 기울기 \(S^{10-2}\)</td>
+      <td>10년물 − 2년물</td>
+      <td><strong>+0.22%p</strong></td>
+      <td>가파를수록 경기 확장</td>
+    </tr>
+    <tr>
+      <td>신용스프레드 \(\mathrm{CS}\)</td>
+      <td>회사채 − 국채 금리차</td>
+      <td><strong>0.90%p</strong></td>
+      <td>넓을수록 위험보상 큼</td>
+    </tr>
+    <tr>
+      <td>변동성지수 \(\mathrm{VIX}\)</td>
+      <td>시장 공포 수준</td>
+      <td><strong>17.0</strong></td>
+      <td>극단적으로 높을 때 반등</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>예제 데이터는 각 특성이 AR(1) 과정을 따르도록 60년(720개월) 분량을 만들었고, 실제 수익률은 다음 “참 모형”에 잡음을 더해 생성했습니다. 공포 국면(VIX가 26을 넘을 때)의 반등 효과는 선형모형이 잡기 어려운 <strong>비선형</strong> 항입니다.</p>
+
+\[\mu_t=2.5+3.5\,\mathrm{GAP}_t+3.0\,S^{10-2}_t+6.0\,(\mathrm{CS}_t-1)+1.2\,\max(\mathrm{VIX}_t-26,\,0)\]
+
+\[r^{e}_{t+1}=\frac{\mu_t}{12}+\varepsilon_{t+1},\qquad \varepsilon_{t+1}\sim\mathcal N(0,\;2.6\%^2)\]
+
+<p>실제 연구에서는 \(\mu_t\)를 모르기 때문에, 이것을 데이터로부터 배우는 것이 AI 모형의 역할입니다.</p>
+
+<h2 id="3단계-모형-학습--선형--트리-앙상블">3단계. 모형 학습 — 선형 + 트리 앙상블</h2>
+
+<p>두 모형을 학습해 평균을 냅니다.</p>
+
+<ul>
+  <li><strong>Ridge 회귀</strong>: 해석이 쉬운 선형 기준 모형
+\(\hat\beta=\arg\min_\beta\sum_t\big(y_t-x_t^{\top}\beta\big)^2+\lambda\lVert\beta\rVert^2\)</li>
+  <li><strong>그래디언트 부스팅(GBM)</strong>: 얕은 트리(깊이 2)를 차례로 더해 비선형·상호작용을 포착
+\(F_m(x)=F_{m-1}(x)+\nu\,h_m(x),\qquad h_m=\arg\min_h\sum_t\big(y_t-F_{m-1}(x_t)-h(x_t)\big)^2\)</li>
+  <li><strong>앙상블</strong>: \(\hat y_t=\tfrac12\hat y^{\text{Ridge}}_t+\tfrac12\hat y^{\text{GBM}}_t\)</li>
+</ul>
+
+<h2 id="4단계-검증--미래를-보지-않는-워크포워드">4단계. 검증 — 미래를 보지 않는 워크포워드</h2>
+
+<p>12개월 수익률은 매달 겹치기 때문에, 그냥 섞어서 검증하면 미래 정보가 새어 들어갑니다(look-ahead bias). 그래서 다음 규칙을 지켰습니다.</p>
+
+<ol>
+  <li><strong>확장창 워크포워드</strong>: 처음 20년으로 학습하고, 이후 매달 한 걸음씩 예측합니다. 모형은 1년마다 다시 학습합니다.</li>
+  <li><strong>12개월 퍼지(purge)</strong>: \(t\)월 예측에는 \(t\)월까지 <strong>이미 실현된</strong> 타깃(\(t-12\)월 이전 시작분)만 씁니다.</li>
+  <li><strong>기준 모형과 비교</strong>: “과거 평균을 그대로 쓰는” 단순 예측보다 나은지 Campbell–Thompson의 표본 외 \(R^2\)로 봅니다.</li>
+</ol>
+
+\[R^2_{OS}=1-\frac{\sum_t\big(y_t-\hat y_t\big)^2}{\sum_t\big(y_t-\bar y_t^{\text{hist}}\big)^2}\]
+
+<p><strong>표본 외 성과 (468개월)</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>모형</th>
+      <th>RMSE</th>
+      <th>\(R^2_{OS}\)</th>
+      <th>예측–실현 상관</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>과거 평균(기준)</td>
+      <td>13.04%</td>
+      <td>0.0%</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>Ridge</td>
+      <td>11.39%</td>
+      <td>23.7%</td>
+      <td>0.49</td>
+    </tr>
+    <tr>
+      <td>GBM</td>
+      <td>11.80%</td>
+      <td>18.2%</td>
+      <td>0.40</td>
+    </tr>
+    <tr>
+      <td><strong>앙상블</strong></td>
+      <td><strong>11.48%</strong></td>
+      <td><strong>22.5%</strong></td>
+      <td><strong>0.47</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>앙상블의 방향 적중률(오를지 내릴지)은 72.6%였고, <strong>예측오차 표준편차는 \(\hat\sigma_e=11.48\%\)</strong>입니다. 이 숫자가 6단계에서 블랙-리터만의 불확실성 \(\Omega\)가 됩니다.</p>
+
+<blockquote>
+  <p>견고성 점검: 같은 설정으로 난수 시드만 바꿔 6번 데이터를 만들면 앙상블의 \(R^2<em>{OS}\)는 <strong>−7.5%~+22.5%</strong>로 크게 흩어집니다 (시드 1·2·3·4·5·2026: 22.5%, 9.4%, −7.3%, −3.2%, −7.5%, 13.5%; 이 글은 시드 1 결과). 수익률 예측은 신호보다 잡음이 훨씬 커서, 좋은 모형도 표본에 따라 성과가 달라집니다. 그래서 AI 예측을 그대로 믿지 않고 <strong>예측오차만큼 할인해서</strong> 쓰는 블랙-리터만이 필요합니다. (실제 시장의 12개월 ERP 예측 \(R^2</em>{OS}\)는 보통 이보다 훨씬 낮은 한 자릿수입니다.)</p>
+</blockquote>
+
+<h2 id="5단계-현재-시점-예측과-근거">5단계. 현재 시점 예측과 근거</h2>
+
+<p>최종 모형(전체 기간으로 재학습)에 현재 입력값을 넣으면 다음과 같습니다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>모형</th>
+      <th>향후 12개월 초과수익률 예측</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ridge</td>
+      <td>−0.62%</td>
+    </tr>
+    <tr>
+      <td>GBM</td>
+      <td>−1.68%</td>
+    </tr>
+    <tr>
+      <td><strong>앙상블 \(Q_{\text{AI}}\)</strong></td>
+      <td><strong>−1.15%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>가상 데이터이므로 참값을 알 수 있는데, 참 모형의 값은 −1.22%로 예측과 가깝습니다.</p>
+
+<p><strong>왜 낮게 보나 — Ridge 기여도 분해</strong> (계수 × (현재값 − 평균))</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>특성</th>
+      <th>현재 − 평균</th>
+      <th>기여도</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>일드 갭</td>
+      <td>−1.08 − (−0.04)</td>
+      <td><strong>−2.26%p</strong></td>
+    </tr>
+    <tr>
+      <td>금리 기울기</td>
+      <td>0.22 − 1.18</td>
+      <td><strong>−2.33%p</strong></td>
+    </tr>
+    <tr>
+      <td>신용스프레드</td>
+      <td>0.90 − 1.00</td>
+      <td>−0.58%p</td>
+    </tr>
+    <tr>
+      <td>VIX</td>
+      <td>17.0 − 20.35</td>
+      <td>−1.89%p</td>
+    </tr>
+    <tr>
+      <td>기준값(평균 상태의 예측)</td>
+      <td> </td>
+      <td>+6.45%</td>
+    </tr>
+    <tr>
+      <td><strong>합계 (Ridge 예측)</strong></td>
+      <td> </td>
+      <td><strong>−0.62%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>평균 상태라면 6.45%를 기대하지만, <strong>채권금리가 이익수익률보다 높고(일드 갭 음수) 금리곡선이 평평하며 위험보상(스프레드·VIX)이 작아서</strong> 기대수익이 크게 깎였습니다. GBM 모형은 같은 분해를 섀플리 값(SHAP)으로 합니다(<a href="/methodology.html#stock">분석방법론 01</a> 참고).</p>
+
+<hr />
+
+<h2 id="6단계-블랙-리터만에-ai-전망-넣기">6단계. 블랙-리터만에 AI 전망 넣기</h2>
+
+<h3 id="6-1-출발점-시장-균형수익률">6-1. 출발점: 시장 균형수익률</h3>
+
+<p>세 자산(미국 주식, 한국 주식, 미 국채 10년)으로 예를 듭니다. 아래 입력값도 예제입니다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>자산</th>
+      <th>연 변동성</th>
+      <th>시장비중 \(w_{\text{mkt}}\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>미국 주식</td>
+      <td>16%</td>
+      <td>60%</td>
+    </tr>
+    <tr>
+      <td>한국 주식</td>
+      <td>22%</td>
+      <td>15%</td>
+    </tr>
+    <tr>
+      <td>미 국채 10년</td>
+      <td>8%</td>
+      <td>25%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>상관계수: 미국–한국 주식 0.6, 미국 주식–국채 0.1, 한국 주식–국채 0.0. 위험회피계수 \(\delta=2.5\), 불확실성 척도 \(\tau=0.05\).</p>
+
+<p>시장 참가자 전체가 들고 있는 비중이 최적이라고 보고 거꾸로 풀면 균형 초과수익률이 나옵니다.</p>
+
+\[\Pi=\delta\,\Sigma\,w_{\text{mkt}}=\begin{bmatrix}4.71\%\\4.98\%\\0.59\%\end{bmatrix}\]
+
+<h3 id="6-2-ai-전망을-행렬로-표현-p-q-ω">6-2. AI 전망을 행렬로 표현: P, Q, Ω</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>전망</th>
+      <th>내용</th>
+      <th>\(P\) 행</th>
+      <th>\(Q\)</th>
+      <th>예측오차 \(\hat\sigma_e\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>① 절대 전망 (AI ERP 모형)</td>
+      <td>미국 주식 초과수익률 = −1.15%</td>
+      <td>[1, 0, 0]</td>
+      <td>−1.15%</td>
+      <td>11.48% (4단계 검증값)</td>
+    </tr>
+    <tr>
+      <td>② 상대 전망 (AI 국가 모형, 가정)</td>
+      <td>한국 주식이 미국 주식보다 2.0%p 높음</td>
+      <td>[−1, 1, 0]</td>
+      <td>+2.00%</td>
+      <td>10.00% (가정)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>핵심은 \(\Omega\)</strong>입니다. 전망의 불확실성을 “감”이 아니라 <strong>워크포워드 검증에서 측정한 예측오차</strong>로 정합니다. 사전 불확실성을 \(\tau\Sigma\)로 둔 것과 같은 척도를 쓰기 위해 \(\tau\)를 곱합니다.</p>
+
+\[\Omega_{\text{AI}}=\tau\cdot\operatorname{diag}\big(\hat\sigma_{e,1}^2,\;\hat\sigma_{e,2}^2\big)=\operatorname{diag}(0.00066,\;0.00050)\]
+
+<p>예측이 정확한 모형일수록 \(\hat\sigma_e\)가 작아지고, 그 전망이 더 큰 비중으로 반영됩니다.</p>
+
+<h3 id="6-3-사후-기대수익률">6-3. 사후 기대수익률</h3>
+
+\[\mu_{\text{BL}}=\Big[(\tau\Sigma)^{-1}+P^{\top}\Omega_{\text{AI}}^{-1}P\Big]^{-1}\Big[(\tau\Sigma)^{-1}\Pi+P^{\top}\Omega_{\text{AI}}^{-1}Q_{\text{AI}}\Big]\]
+
+<table>
+  <thead>
+    <tr>
+      <th>자산</th>
+      <th>균형 \(\Pi\)</th>
+      <th>AI 전망</th>
+      <th>사후 \(\mu_{\text{BL}}\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>미국 주식</td>
+      <td>4.71%</td>
+      <td>−1.15%</td>
+      <td><strong>0.81%</strong></td>
+    </tr>
+    <tr>
+      <td>한국 주식</td>
+      <td>4.98%</td>
+      <td>(미국 대비 +2.0%p)</td>
+      <td><strong>2.55%</strong></td>
+    </tr>
+    <tr>
+      <td>미 국채 10년</td>
+      <td>0.59%</td>
+      <td>–</td>
+      <td><strong>0.37%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>미국 주식의 기대수익률은 균형값 4.71%에서 AI 전망 −1.15% 쪽으로 <strong>약 67%</strong> 이동한 0.81%가 됐습니다. 한국 주식도 미국 주식과의 상관(0.6) 때문에 함께 낮아졌지만, 상대 전망 덕분에 미국보다 1.74%p 높게 유지됩니다.</p>
+
+<h3 id="6-4-자산배분">6-4. 자산배분</h3>
+
+\[w^\ast=\arg\max_w\;w^{\top}\mu_{\text{BL}}-\frac{\delta}{2}\,w^{\top}\Sigma w\quad\text{s.t.}\quad \mathbf 1^{\top}w=1,\;\;w\ge0,\;\;|w-w_{\text{mkt}}|\le 15\%\text{p}\]
+
+<table>
+  <thead>
+    <tr>
+      <th>자산</th>
+      <th>시장비중</th>
+      <th>BL (롱온리, 제한 없음)</th>
+      <th><strong>BL (시장비중 ±15%p 제한)</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>미국 주식</td>
+      <td>60%</td>
+      <td>0%</td>
+      <td><strong>45%</strong></td>
+    </tr>
+    <tr>
+      <td>한국 주식</td>
+      <td>15%</td>
+      <td>27.6%</td>
+      <td><strong>15%</strong></td>
+    </tr>
+    <tr>
+      <td>미 국채 10년</td>
+      <td>25%</td>
+      <td>72.4%</td>
+      <td><strong>40%</strong></td>
+    </tr>
+    <tr>
+      <td>기대초과수익 / 변동성</td>
+      <td>0.96% / 12.20%</td>
+      <td>0.97% / 8.39%</td>
+      <td>0.89% / 10.30%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>제한이 없으면 평균-분산 최적화가 미국 주식을 0%까지 줄이는 극단적 해를 냅니다. 실무에서는 <strong>시장비중 대비 틸트 한도(예: ±15%p)나 추적오차 한도</strong>를 두어, AI 전망이 틀렸을 때의 손실을 제한합니다.</p>
+
+<h3 id="6-5-모형-정확도에-따른-민감도">6-5. 모형 정확도에 따른 민감도</h3>
+
+<p>같은 전망이라도 모형이 얼마나 정확한가(\(\hat\sigma_e\))에 따라 반영 정도가 달라집니다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>예측오차 \(\hat\sigma_e\)</th>
+      <th>사후 미국 주식 \(\mu_{\text{BL}}\)</th>
+      <th>무제약 비중 (미국/한국/국채)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>5% (매우 정확)</td>
+      <td>−0.63%</td>
+      <td>−29.9% / 22.7% / 25%</td>
+    </tr>
+    <tr>
+      <td><strong>11.48% (이번 모형)</strong></td>
+      <td><strong>0.81%</strong></td>
+      <td>−9.5% / 25.2% / 25%</td>
+    </tr>
+    <tr>
+      <td>25% (부정확)</td>
+      <td>2.90%</td>
+      <td>20.3% / 28.8% / 25%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>모형이 부정확할수록 사후 기대수익률은 균형값(4.71%)으로 돌아갑니다. 검증에서 \(R^2_{OS}\le0\)이 나온 모형은 전망 자체를 넣지 않는 것이 원칙입니다.</p>
+
+<hr />
+
+<h2 id="실무-체크리스트">실무 체크리스트</h2>
+
+<ol>
+  <li><strong>타깃과 특성의 시점을 맞춘다</strong> — 발표 지연이 있는 지표(이익, 거시지표)는 실제 공개일 기준으로 넣습니다.</li>
+  <li><strong>겹치는 수익률은 퍼지·엠바고로 검증한다</strong> — 표본 외 \(R^2\)가 과거 평균보다 나을 때만 전망으로 씁니다.</li>
+  <li><strong>\(\Omega\)는 검증 오차로 정한다</strong> — 최근 36~60개월 롤링 예측오차를 쓰면 모형 성과가 나빠질 때 자동으로 전망 비중이 줄어듭니다.</li>
+  <li><strong>훈련 범위 밖 입력을 경계한다</strong> — 트리 모형(GBM)은 과거에 없던 수준(예: 매우 낮은 일드 갭)을 잘 외삽하지 못합니다. 선형 모형과의 앙상블이 이를 보완합니다.</li>
+  <li><strong>틸트 한도를 둔다</strong> — 블랙-리터만도 결국 평균-분산 최적화이므로 비중 한도나 추적오차 제약이 필요합니다.</li>
+</ol>
+
+<h2 id="download">부속자료 다운로드</h2>
+
+<p><a href="/downloads/erp-bl-example-2026-12-04.zip">📦 ERP_BL_example 자료 내려받기 (zip, 약 100KB)</a></p>
+
+<ul>
+  <li><strong>ERP_BlackLitterman_Example.xlsx</strong> — 요약·Data·OOS검증·Ridge·BL·민감도 6개 시트. 모든 계산이 셀 수식(MMULT·MINVERSE 배열수식 포함)으로 들어 있어 입력값을 바꾸면 다시 계산됩니다.</li>
+  <li><strong>erp_bl_example.py</strong> — 데이터 생성부터 워크포워드 검증, 블랙-리터만, 제약 최적화까지 전체 파이썬 코드</li>
+  <li><strong>build_excel.py</strong> — 분석을 실행해 위 엑셀을 다시 만드는 코드</li>
+  <li><strong>README.txt</strong>, <strong>requirements.txt</strong></li>
+</ul>
+
+<p>🔒 AES-256 암호가 걸린 압축 파일입니다. 비밀번호는 연구센터에 문의해 주세요. 윈도우 기본 압축 해제는 AES 암호를 지원하지 않으므로 <strong>7-Zip</strong>, <strong>반디집</strong>, <strong>알집</strong>(맥은 <strong>Keka</strong>)으로 여세요.</p>
+
+<h2 id="다음-주-예고">다음 주 예고</h2>
+
+<p>실제 미국 데이터(실러 CAPE 이익수익률, 미 국채, 회사채 스프레드, VIX)로 같은 절차를 적용한 결과와, 롤링 \(\Omega\)를 쓴 동적 블랙-리터만 백테스트를 소개할 예정입니다.</p>
+
+<p><strong>참고:</strong> Black &amp; Litterman (1992), <em>Global Portfolio Optimization</em>; He &amp; Litterman (1999), <em>The Intuition Behind Black-Litterman Model Portfolios</em>; Campbell &amp; Thompson (2008), <em>Predicting Excess Stock Returns Out of Sample</em>; Gu, Kelly &amp; Xiu (2020), <em>Empirical Asset Pricing via Machine Learning</em>.</p>
+
+<blockquote>
+  <p>본 리포트는 연구 목적의 정보 제공 자료이며 특정 금융상품의 매매를 권유하지 않습니다. 예제의 모든 수치는 가상 데이터로 계산한 것입니다.</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>글로벌 AIQUANTUM 금융연구센터</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">리서치 센터장</span> Ph.D. 이홍재 · Ph.D. Lee Hong Jae (Charles)</p><p><span class="muted">상호</span> 글로벌에이아이퀀텀연구소 (GLOBAL AIQUANTUM RESEARCH)</p>
+      <p><span class="muted">소재지</span> 서울특별시 강남구 테헤란로70길 12, 402-C65호 (대치동, H타워)</p>
+      <p><span class="muted">업태·종목</span> 전문, 과학 및 기술서비스업 · 경영 컨설팅업</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">010-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 본 사이트의 연구 자료는 정보 제공 목적이며 투자 권유가 아닙니다.<br>© 2026 Lee Hong Jae. 무단 복제·변형·배포 금지</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

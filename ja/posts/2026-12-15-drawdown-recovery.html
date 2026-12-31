@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[学術] 「調整」とドローダウンの数学 — 10.7%下落すると回復に12.0%の上昇が必要な理由 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="[学術] 「調整」とドローダウンの数学 — 10.7%下落すると回復に12.0%の上昇が必要な理由 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2026-12-15-drawdown-recovery">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2026-12-15-drawdown-recovery.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-15-drawdown-recovery.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-15-drawdown-recovery.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2026-12-15-drawdown-recovery.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html" aria-current="page">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[学術] 「調整」とドローダウンの数学 — 10.7%下落すると回復に12.0%の上昇が必要な理由">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[学術] 「調整」とドローダウンの数学 — 10.7%下落すると回復に12.0%の上昇が必要な理由</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html">週間レポート</a><a data-i="7" href="/ja/practice.html">ベストプラクティス</a><a data-i="5" href="/ja/board.html" aria-current="page">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[学術] 「調整」とドローダウンの数学 — 10.7%下落すると回復に12.0%の上昇が必要な理由","back":"게시판 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[学術] 「調整」とドローダウンの数学 — 10.7%下落すると回復に12.0%の上昇が必要な理由","back":"Board list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[学術] 「調整」とドローダウンの数学 — 10.7%下落すると回復に12.0%の上昇が必要な理由","back":"掲示板 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[学術] 「調整」とドローダウンの数学 — 10.7%下落すると回復に12.0%の上昇が必要な理由","back":"Actualités liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/board.html">← 掲示板 一覧</a>
+    <span>2026.12.15</span>
+    <span>リサーチセンター</span>
+    <span class="badge">知識・学術</span>
+    <a class="orig" href="/posts/2026-12-15-drawdown-recovery.html" lang="ko">韓国語原文</a>
+  </div><div class="prose">
+  <p>12月14日、S&amp;P500は過去最高終値を10.7%下回り、再び「調整」局面に入りました。市場では一般に、高値から10%以上の下落を<strong>調整（コレクション）</strong>、20%以上の下落を<strong>弱気相場（ベアマーケット）</strong>と呼びます。この区分の土台にある<strong>ドローダウン</strong>の概念と、下がった分より多く上がらないと元の水準に戻らない理由を整理します。</p>
+
+<h2 id="1-ドローダウンと最大ドローダウンの定義">1. ドローダウンと最大ドローダウンの定義</h2>
+
+<p>価格 \(P_t\) のその時点までの最高値を \(M_t=\max_{s\le t}P_s\) とすると、時点 \(t\) のドローダウンは</p>
+
+\[D_t=1-\frac{P_t}{M_t}\]
+
+<p>です。期間全体で最も大きいドローダウンが<strong>最大ドローダウン（MDD）</strong>です。</p>
+
+\[\mathrm{MDD}=\max_{t}D_t\]
+
+<p>MDDはボラティリティと異なり、「高値で買っていたら最悪いくら失ったか」を直接示すため、実務で広く使われます。年平均リターンをMDDで割った<strong>カルマー・レシオ</strong>は、ドローダウン当たりのリターンを測る指標です。</p>
+
+\[\text{Calmar}=\frac{\bar r_{\text{年}}}{|\mathrm{MDD}|}\]
+
+<h2 id="2-回復に必要なリターン">2. 回復に必要なリターン</h2>
+
+<p>ドローダウンが \(d\) のとき、以前の高値に戻るために必要なリターン \(g\) は</p>
+
+\[(1-d)(1+g)=1\quad\Rightarrow\quad g=\frac{1}{1-d}-1=\frac{d}{1-d}\]
+
+<p>です。\(d\) が大きくなるほど、\(g\) は \(d\) より速く大きくなります。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>ドローダウン \(d\)</th>
+      <th>回復に必要な上昇率 \(g\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>10%</td>
+      <td>11.1%</td>
+    </tr>
+    <tr>
+      <td>20%</td>
+      <td>25.0%</td>
+    </tr>
+    <tr>
+      <td>30%</td>
+      <td>42.9%</td>
+    </tr>
+    <tr>
+      <td>50%</td>
+      <td>100.0%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>12月14日の終値で計算すると次のとおりです。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>指数</th>
+      <th>高値からの下落率</th>
+      <th>高値回復に必要な上昇率</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>S&amp;P500</td>
+      <td>10.7%</td>
+      <td>12.0%</td>
+    </tr>
+    <tr>
+      <td>ダウ平均</td>
+      <td>10.8%</td>
+      <td>12.1%</td>
+    </tr>
+    <tr>
+      <td>ラッセル2000</td>
+      <td>14.6%</td>
+      <td>17.1%</td>
+    </tr>
+    <tr>
+      <td>ナスダック総合</td>
+      <td>15.5%</td>
+      <td>18.3%</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="3-対数リターンで見ると対称になる">3. 対数リターンで見ると対称になる</h2>
+
+<p>対数リターンに直すと、下落と回復は同じ大きさになります。ドローダウン \(d\) の対数での大きさは \(\ell=-\ln(1-d)\) で、回復にもちょうど \(\ell\) の対数リターンが必要です。年間の期待対数リターンを \(\mu\) とすると、変動がないと仮定したおおよその回復期間は</p>
+
+\[T\approx\frac{-\ln(1-d)}{\mu}\]
+
+<p>です。例として \(\mu=7\%\) を仮定すると、S&amp;P500の10.7%のドローダウン（\(\ell=0.113\)）は約<strong>1.6年</strong>、ナスダックの15.5%のドローダウン（\(\ell=0.168\)）は約<strong>2.4年</strong>かかる計算になります。これは説明のための仮定であり、実際の回復はボラティリティや価格の経路によってはるかに速くも遅くもなり得ます。</p>
+
+<h2 id="4-実務上のポイント">4. 実務上のポイント</h2>
+
+<ul>
+  <li><strong>ボラティリティが大きいとドローダウンも深くなります。</strong> 同じ期待リターンでも、ボラティリティの高い資産はより深いドローダウンを頻繁に経験します。VIXから読む想定変動幅は<a href="/ja/posts/2026-12-11-vix-implied-move.html">VIXの記事</a>をご覧ください。</li>
+  <li><strong>MDDは標本に左右されます。</strong> 観測期間が長いほどMDDは大きくなる傾向があるため、期間の異なる戦略のMDDをそのまま比較してはいけません。</li>
+  <li><strong>テールリスクと併せて見るべきです。</strong> 1日の損失の分布は<a href="/ja/posts/2026-12-07-var-expected-shortfall.html">VaRと期待ショートフォール（ES）</a>で、累積損失の深さはドローダウンで見るというように、両方の指標を併用するのが望ましいです。</li>
+</ul>
+
+<p><strong>出典・資料：</strong> 各指数の高値からの下落率は<a href="https://thecompanychronicle.com/story/stocks-close-sp500-back-in-correction-banks-slide-oracle-december-14-2026">The Company Chronicle</a>（12月14日終値）に従い、回復に必要な上昇率と回復期間はリサーチセンターが上記の公式で計算しました。</p>
+
+<blockquote>
+  <p>本資料は研究目的の情報提供資料であり、投資勧誘ではありません。</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

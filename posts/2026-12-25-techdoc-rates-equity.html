@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>기술 문서 GAFRC-TD-2026-12-RTE — 주가-금리 상관·실질금리 분해·60/40 분산감소 몬테카를로: 데이터·수식·파이썬·엑셀 명세 (v1.0) | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:title" content="기술 문서 GAFRC-TD-2026-12-RTE — 주가-금리 상관·실질금리 분해·60/40 분산감소 몬테카를로: 데이터·수식·파이썬·엑셀 명세 (v1.0) | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/posts/2026-12-25-techdoc-rates-equity.html">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER 홈">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="언어 선택"><a href="/posts/2026-12-25-techdoc-rates-equity.html" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/en/posts/2026-12-25-techdoc-rates-equity.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-25-techdoc-rates-equity.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-25-techdoc-rates-equity.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="주 메뉴">
+  <button class="fmenu__close" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/greeting.html">연구센터</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/greeting.html">센터장 인사말</a></li><li><a data-i="1" href="/about.html">연혁 및 조직</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/research.html">연구</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/research.html">주요 연구분야</a></li><li><a data-i="3" href="/methodology.html">분석방법론</a></li><li><a data-i="4" href="/systems.html">패키지 & 시스템</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/weekly.html">인사이트</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/weekly.html" aria-current="page">주간 리포팅</a></li><li><a data-i="7" href="/practice.html">베스트 프랙티스</a></li><li><a data-i="5" href="/board.html">게시판</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/library.html">자료·미디어</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/library.html">자료실</a></li><li><a data-i="9" href="/media.html">음악·영상</a></li><li><a href="/app.html">앱 설치</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="기술 문서 GAFRC-TD-2026-12-RTE — 주가-금리 상관·실질금리 분해·60/40 분산감소 몬테카를로: 데이터·수식·파이썬·엑셀 명세 (v1.0)">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">기술 문서 GAFRC-TD-2026-12-RTE — 주가-금리 상관·실질금리 분해·60/40 분산감소 몬테카를로: 데이터·수식·파이썬·엑셀 명세 (v1.0)</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="인사이트"><div><a data-i="6" href="/weekly.html" aria-current="page">주간 리포팅</a><a data-i="7" href="/practice.html">베스트 프랙티스</a><a data-i="5" href="/board.html">게시판</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__sum">The technology document behind the weekly issue research note on rates and stocks: FRED daily data specification, rolling and EWMA correlation, real-yield vs breakeven regression, the antithetic and control-variate Monte Carlo for a 60/40 portfolio's 12-month loss probability, the Python module and 7-sheet Excel structure, and validation results.</p><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__sum">週間イシューのリサーチノート「金利と株式」を裏付ける技術文書です。FRED日次データの仕様、ローリング・EWMA相関、実質金利・期待インフレ分解回帰、60/40ポートフォリオ12か月損失確率の対称変量・制御変量モンテカルロの数式、Pythonモジュールと Excel 7シートの構成、検証結果をまとめました。</p><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__sum">Le document technique de la note de recherche « taux et actions » : spécification des données quotidiennes FRED, corrélation glissante et EWMA, régression taux réel / inflation anticipée, Monte-Carlo antithétique avec variable de contrôle pour la probabilité de perte à 12 mois d’un 60/40, structure du module Python et du classeur Excel de 7 feuilles, et résultats de validation.</p><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"기술 문서 GAFRC-TD-2026-12-RTE — 주가-금리 상관·실질금리 분해·60/40 분산감소 몬테카를로: 데이터·수식·파이썬·엑셀 명세 (v1.0)","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Technology Document GAFRC-TD-2026-12-RTE — Stock–rate correlation, real-yield decomposition and variance-reduced 60/40 Monte Carlo: data, formulas, Python and Excel specification (v1.0)","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"技術文書 GAFRC-TD-2026-12-RTE — 株価・金利相関、実質金利分解、60/40分散減少モンテカルロ：データ・数式・Python・Excel仕様（v1.0）","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Document technique GAFRC-TD-2026-12-RTE — Corrélation actions–taux, décomposition du taux réel et Monte-Carlo 60/40 à variance réduite : spécification des données, formules, Python et Excel (v1.0)","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--techdoc">
+  <div class="post__meta">
+    <a class="post__back" href="/weekly.html">← 주간 리포팅 목록</a>
+    <span>2026.12.25</span>
+    <span>리서치 센터 (GAFRC 크로스에셋 전략팀)</span>
+    <span class="badge">기술 문서</span>
+    
+  </div><header class="rn rn--techdoc">
+    <div class="rn__bar"><span class="rn__series">GAFRC 글로벌 매크로·자산배분 리서치</span><span class="rn__type">기술 문서 (Technology Document)</span></div>
+    <div class="rn__meta">
+      <span>2026-12-25</span>
+      <span>작성: 리서치 센터 (GAFRC 크로스에셋 전략팀)</span><span>문서 번호: GAFRC-TD-2026-12-RTE</span><span>판 1.0 (2026-12-25)</span></div><p class="rn__call">FRED 일별 4개 계열 2,488거래일로 상관·회귀·손실확률을 계산하며, 대조변수의 정확확률은 엑셀 NORM.S.DIST로 다시 계산된다.</p><div class="rn__stats"><div class="tn-h"><b>5.7×10⁻¹⁴</b><span>상관 최대 차이</span></div><div class="tn-g"><b>4–67×</b><span>분산감소 배수</span></div><div class="tn-n"><b>2,488</b><span>거래일</span></div><div class="tn-g"><b>0</b><span>오류 셀</span></div></div><div class="rn__kp">
+      <h2>핵심 요약</h2>
+      <ul><li><strong>범위:</strong> S&amp;P 500 일간 수익과 10년물 명목·실질·기대인플레이션 금리 변화의 관계(상관·회귀)와, 주식-채권 상관 국면별 60/40 포트폴리오 12개월 손실확률.</li><li><strong>자료:</strong> FRED API 일별 4개 계열(SP500·DGS10·DFII10·T10YIE), 2017-01-03 ~ 2026-12-22, 수익률 2,488개.</li><li><strong>분산감소:</strong> 대칭변수 + 선형근사 대조변수(정확히 정규). 같은 경로 수의 독립 단순 MC 대비 분산감소 4~67배.</li><li><strong>검증:</strong> LibreOffice 재계산 — 상관 최대 차이 5.7×10⁻¹⁴, 대조변수 정확확률 차이 2.6×10⁻¹⁵, 오류 셀 0.</li></ul>
+    </div><a class="rn__comp" href="/posts/2026-12-25-weekly-issue-rates-5pct-stocks.html">📘 이 문서가 뒷받침하는 리서치 노트 →</a></header><div class="prose">
+  <p class="tcap">표 0: 문서 정보</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>항목</th>
+      <th>내용</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>문서 번호 / 판</td>
+      <td>GAFRC-TD-2026-12-RTE / v1.0 (2026-12-25)</td>
+    </tr>
+    <tr>
+      <td>대상 리서치 노트</td>
+      <td><a href="/posts/2026-12-25-weekly-issue-rates-5pct-stocks.html">금리와 주식 — 10년물 5%에도 다우 50,000</a></td>
+    </tr>
+    <tr>
+      <td>패키지</td>
+      <td><code>weekly-issue-rates-equity-2026-12-25.zip</code> (AES-256, 8개 파일, 0.5MB)</td>
+    </tr>
+    <tr>
+      <td>실행 환경</td>
+      <td>Python 3.10+, numpy · pandas · scipy · openpyxl, 엑셀 2016+ 또는 LibreOffice 7+</td>
+    </tr>
+    <tr>
+      <td>자료 기준일</td>
+      <td>2026-12-22 (FRED 최신 공통 일자)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="목적과-범위">목적과 범위</h2>
+
+<p>리서치 노트의 상관·회귀·손실확률이 어떤 자료와 식에서 나왔는지 기록하고, 엑셀에서 같은 값을 셀 수식으로 다시 계산할 수 있게 합니다.</p>
+
+<h2 id="시스템-구성">시스템 구성</h2>
+
+<figure class="exhibit"><figcaption>그림 1: 처리 흐름</figcaption><img src="/assets/img/reports/2026-12-25/ko/td-rte-flow.svg" alt="FRED API → CSV → 파이썬 분석 → 결과 → 엑셀 → 검증 → 리포트" /><p class="exhibit__src">남색 상자 = 계산 단계.</p></figure>
+
+<h2 id="데이터-명세">데이터 명세</h2>
+
+<p class="tcap">표 1: 입력 자료 (FRED API, 일별)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>계열</th>
+      <th>내용</th>
+      <th>단위</th>
+      <th>변환</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SP500</td>
+      <td>S&amp;P 500 지수 종가</td>
+      <td>포인트</td>
+      <td>\(r_t=100\ln(P_t/P_{t-1})\) (%)</td>
+    </tr>
+    <tr>
+      <td>DGS10</td>
+      <td>10년물 국채 고정만기 수익률</td>
+      <td>%</td>
+      <td>\(\Delta y_t=100(y_t-y_{t-1})\) (bp)</td>
+    </tr>
+    <tr>
+      <td>DFII10</td>
+      <td>10년 물가연동국채(TIPS) 실질수익률</td>
+      <td>%</td>
+      <td>Δ실질 (bp)</td>
+    </tr>
+    <tr>
+      <td>T10YIE</td>
+      <td>10년 기대인플레이션(BEI = DGS10 − DFII10)</td>
+      <td>%</td>
+      <td>ΔBEI (bp)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>네 계열이 모두 있는 날만 씁니다(휴장일·결측 제외). 파일: <code>data/fred_daily.csv</code> (NASDAQ100·DGS2도 함께 저장, 분석에는 미사용). 키는 환경변수 <code>FRED_API_KEY</code>로만 읽습니다.</p>
+
+<h2 id="방법론">방법론</h2>
+
+<h3 id="상관">상관</h3>
+
+<ul>
+  <li><strong>롤링:</strong> 최근 63거래일 <code>corr(r, Δy)</code>.</li>
+  <li><strong>EWMA (λ=0.94, 0-평균):</strong> \(\sigma^2<em>{r,t}=\lambda\sigma^2</em>{r,t-1}+(1-\lambda)r_{t-1}^2\), \(\sigma^2<em>{y,t}\)·\(\sigma</em>{ry,t}\)도 같은 식, \(\rho_t=\sigma_{ry,t}/(\sigma_{r,t}\sigma_{y,t})\). 첫 20일 제곱·곱의 평균으로 시작.</li>
+  <li>주식-채권 상관 ≈ \(-\mathrm{corr}(r,\Delta y)\) (채권 가격수익 ≈ \(-D\Delta y\)).</li>
+</ul>
+
+<h3 id="회귀">회귀</h3>
+
+<p>구간별 OLS: \(r_t=a+b\,\Delta y_t+e_t\) 와 \(r_t=a+b_1\Delta\text{real}_t+b_2\Delta\text{BEI}_t+e_t\). 보고값은 \(b\times50\) (금리 +50bp일 때 주가 반응 %). 구간: 2017–19, 2020–21, 2022, 2023–25, 2026, 최근 63일.</p>
+
+<h3 id="6040-12개월-손실확률">60/40 12개월 손실확률</h3>
+
+<ul>
+  <li>주식: \(\ell_e=(\mu_e-\tfrac12\sigma_e^2)+\sigma_eZ_1\), \(R_e=e^{\ell_e}-1\). \(\sigma_e\)=15.8%(최근 252일), \(\mu_e=y_0+3\%p\)(가정).</li>
+  <li>채권(10년 액면, 반기 이자, 1년 보유): \(R_b=y_0-D\Delta y+\tfrac12C\Delta y^2\), \(\Delta y=\sigma_y(-\rho Z_1+\sqrt{1-\rho^2}Z_2)\). \(y_0\)=5.02%, \(\sigma_y\)=75bp, \(D\)=7.787, \(C\)=73.53 (현금흐름표로 계산).</li>
+  <li>\(\rho\) = 국면별 주식-채권 상관(회귀 구간과 같음). 포트폴리오 \(R_p=0.6R_e+0.4R_b\).</li>
+  <li><strong>대조변수:</strong> \(L=0.6\ell_e+0.4(y_0-D\Delta y)+0.4\cdot\tfrac12C\sigma_y^2\)는 정확히 정규 \(N(m_L,s_L^2)\), \(s_L^2=(0.6\sigma_e)^2+(0.4D\sigma_y)^2+2(0.6)(0.4)\sigma_eD\sigma_y\rho\). \(X=\mathbf 1{L&lt;\ln(1+c)}\), \(E[X]=\Phi((\ln(1+c)-m_L)/s_L)\).</li>
+  <li><strong>추정:</strong> 대칭 쌍 20,000개(경로 40,000)의 쌍 평균 \(\bar Y_k,\bar X_k\)로 \(\hat p=\overline{\bar Y}-\hat\beta(\overline{\bar X}-E[X])\). 비교용 단순 MC는 독립 경로 40,000개. 손실 기준 c = 0, −5%, −10%.</li>
+</ul>
+
+<h2 id="파이썬-구현">파이썬 구현</h2>
+
+<p class="tcap">표 2: 모듈</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>파일</th>
+      <th>함수·객체</th>
+      <th>역할</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>fetch_fred.py</td>
+      <td><code>fred(sid, start)</code></td>
+      <td>FRED API 일별 계열 → data/fred_daily.csv</td>
+    </tr>
+    <tr>
+      <td>rates_equity.py</td>
+      <td><code>d</code>, <code>roll</code>, <code>ew</code></td>
+      <td>수익률·금리 변화, 롤링·EWMA 상관</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>ols(Y, X)</code></td>
+      <td>계수·표준오차·R²</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>eras</code>, <code>weekly</code></td>
+      <td>구간별 상관·회귀, 최근 주간 변화</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>mc(rho, seed)</code></td>
+      <td>60/40 손실확률(단순·대칭·대조변수), VaR·ES</td>
+    </tr>
+    <tr>
+      <td>build_excel.py</td>
+      <td>–</td>
+      <td>엑셀 7개 시트 생성</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="tcap">표 3: 매개변수</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>이름</th>
+      <th>값</th>
+      <th>의미</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>LAM</code>, <code>WIN</code></td>
+      <td>0.94, 63</td>
+      <td>EWMA 감쇠계수, 롤링 창(거래일)</td>
+    </tr>
+    <tr>
+      <td><code>NP</code>, <code>H</code></td>
+      <td>40,000, 1.0</td>
+      <td>MC 경로 수, 기간(년)</td>
+    </tr>
+    <tr>
+      <td><code>W</code>, <code>CUTS</code></td>
+      <td>(0.6, 0.4), (0, −5%, −10%)</td>
+      <td>비중, 손실 기준</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code>export FRED_API_KEY=...      # 자료 갱신 시에만
+python fetch_fred.py
+python rates_equity.py       # 약 1초 → results.json, daily_calc.csv
+python build_excel.py        # → Rates_Equity_Weekly_Issue_2026-12-25.xlsx
+</code></pre>
+
+<h2 id="엑셀-통합문서-명세">엑셀 통합문서 명세</h2>
+
+<p class="tcap">표 4: 시트 구성 (7개)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>시트</th>
+      <th>내용</th>
+      <th>대표 수식</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>요약</td>
+      <td>핵심 수치</td>
+      <td>다른 시트 참조, <code>TEXT</code></td>
+    </tr>
+    <tr>
+      <td>데이터</td>
+      <td>FRED 원자료 2,489행, 수익률·금리 변화</td>
+      <td><code>LN</code>, 차분</td>
+    </tr>
+    <tr>
+      <td>상관</td>
+      <td>롤링 63일, EWMA 재귀식, 파이썬 대조</td>
+      <td><code>CORREL</code>, <code>SUMSQ</code>, <code>SUMPRODUCT</code>, <code>COUNTIF</code></td>
+    </tr>
+    <tr>
+      <td>구간회귀</td>
+      <td>구간별 상관·계수·t·R², +50bp 반응</td>
+      <td><code>SLOPE</code>, <code>LINEST</code>(INDEX로 계수·표준오차·R²), <code>STDEV.S</code></td>
+    </tr>
+    <tr>
+      <td>주간</td>
+      <td>최근 7주 변화</td>
+      <td><code>INDEX</code></td>
+    </tr>
+    <tr>
+      <td>밸류에이션</td>
+      <td>E/P vs 명목·실질 금리</td>
+      <td>차감</td>
+    </tr>
+    <tr>
+      <td>몬테카를로</td>
+      <td>σ·D·C, m_L·s_L, 대조변수 정확확률, MC 결과</td>
+      <td><code>STDEV.S</code>, <code>SUMPRODUCT</code>(현금흐름), <code>NORM.S.DIST</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>λ(상관!B2)나 롤링 창을 바꾸면 상관이 다시 계산됩니다. 국면 상관 ρ는 구간회귀 시트를 참조하므로, 정확확률(F열)도 함께 바뀝니다(파이썬 MC 결과는 입력값).</p>
+
+<h2 id="검증-결과">검증 결과</h2>
+
+<p class="tcap">표 5: 대조 검증 (2026-12-25)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>항목</th>
+      <th>방법</th>
+      <th>결과</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>롤링·EWMA 상관 (2,488일)</td>
+      <td>셀 수식 vs 파이썬</td>
+      <td>최대 차이 5.7×10⁻¹⁴</td>
+    </tr>
+    <tr>
+      <td>구간 회귀 계수</td>
+      <td>LINEST vs numpy</td>
+      <td>차이 &lt; 10⁻¹²</td>
+    </tr>
+    <tr>
+      <td>듀레이션·σ_e</td>
+      <td>셀 수식 vs 파이썬</td>
+      <td>차이 9.7×10⁻¹⁶</td>
+    </tr>
+    <tr>
+      <td>대조변수 정확확률 (18개)</td>
+      <td>NORM.S.DIST vs scipy</td>
+      <td>최대 차이 2.6×10⁻¹⁵</td>
+    </tr>
+    <tr>
+      <td>MC 추정</td>
+      <td>대조변수 추정 vs 200만 경로 단순 MC</td>
+      <td>일치 (예: 2022 국면 0% 기준 27.09% vs 27.09%)</td>
+    </tr>
+    <tr>
+      <td>오류 셀</td>
+      <td>7개 시트 스캔</td>
+      <td>0개</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>MC 확인 과정에서, 첫 판의 비교용 단순 MC가 경로 절반(20,000개)으로 추정값을 내면서 표준오차는 40,000개 기준으로 표시해 둘이 맞지 않는 문제를 찾았습니다. 게시 전에 독립 경로 40,000개로 바꿨습니다(대조변수 추정값과 분산감소 배수의 정의는 그대로).</p>
+
+<h2 id="한계">한계</h2>
+
+<ul>
+  <li>정규 금리 변화·고정 변동성 가정 → 꼬리위험 과소 가능. 국면별로 상관만 바꾼 결과는 하한으로 해석합니다.</li>
+  <li>63일 상관의 표준오차 ≈ 0.13.</li>
+  <li>FRED는 약 1영업일 늦게 갱신됩니다.</li>
+</ul>
+
+<h2 id="내려받기">내려받기</h2>
+
+<p><a href="/downloads/weekly-issue-rates-equity-2026-12-25.zip">📦 weekly-issue-rates-equity-2026-12-25.zip (0.5MB)</a> — 엑셀, 파이썬 3개 파일, FRED 일별 CSV, 결과 파일, README. 🔒 AES-256 암호 파일이며 비밀번호는 연구센터에 문의해 주세요.</p>
+
+<p><strong>데이터 출처:</strong> FRED <a href="https://fred.stlouisfed.org/series/SP500">SP500</a> · <a href="https://fred.stlouisfed.org/series/DGS10">DGS10</a> · <a href="https://fred.stlouisfed.org/series/DFII10">DFII10</a> · <a href="https://fred.stlouisfed.org/series/T10YIE">T10YIE</a>.</p>
+
+<div class="disclosure">본 문서는 GAFRC 리서치의 방법론 기록이며 투자 권유가 아닙니다.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>글로벌 AIQUANTUM 금융연구센터</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">리서치 센터장</span> Ph.D. 이홍재 · Ph.D. Lee Hong Jae (Charles)</p><p><span class="muted">상호</span> 글로벌에이아이퀀텀연구소 (GLOBAL AIQUANTUM RESEARCH)</p>
+      <p><span class="muted">소재지</span> 서울특별시 강남구 테헤란로70길 12, 402-C65호 (대치동, H타워)</p>
+      <p><span class="muted">업태·종목</span> 전문, 과학 및 기술서비스업 · 경영 컨설팅업</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">010-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 본 사이트의 연구 자료는 정보 제공 목적이며 투자 권유가 아닙니다.<br>© 2026 Lee Hong Jae. 무단 복제·변형·배포 금지</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

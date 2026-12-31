@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Analyse de cas de bonnes pratiques mondiales ② Gradient boosting (GBM) — résoudre à la main des régimes de valorisation non linéaires avec trois arbres, et maîtriser le surapprentissage | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:title" content="Analyse de cas de bonnes pratiques mondiales ② Gradient boosting (GBM) — résoudre à la main des régimes de valorisation non linéaires avec trois arbres, et maîtriser le surapprentissage | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/fr/posts/2026-12-31-bp-02-gradient-boosting">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/fr/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Accueil">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choisir la langue"><a href="/posts/2026-12-31-bp-02-gradient-boosting.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-bp-02-gradient-boosting.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-31-bp-02-gradient-boosting.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-31-bp-02-gradient-boosting.html" hreflang="fr" lang="fr" title="Français" aria-current="true">FR</a></nav>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Menu principal">
+  <button class="fmenu__close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/greeting.html">Le Centre</a></h2>
+      
+      <ul><li><a data-i="0" href="/fr/greeting.html">Mot du directeur</a></li><li><a data-i="1" href="/fr/about.html">Histoire & organisation</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/research.html">Nos recherches</a></h2>
+      
+      <ul><li><a data-i="2" href="/fr/research.html">Domaines de recherche</a></li><li><a data-i="3" href="/fr/methodology.html">Méthodologie</a></li><li><a data-i="4" href="/fr/systems.html">Outils & systèmes</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/weekly.html">Nos publications</a></h2>
+      
+      <ul><li><a data-i="6" href="/fr/weekly.html">Rapports hebdo</a></li><li><a data-i="7" href="/fr/practice.html" aria-current="page">Bonnes pratiques</a></li><li><a data-i="5" href="/fr/board.html">Actualités</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/library.html">Fichiers et médias</a></h2>
+      
+      <ul><li><a data-i="8" href="/fr/library.html">Documents</a></li><li><a data-i="9" href="/fr/media.html">Médias</a></li><li><a href="/fr/app.html">Application</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Analyse de cas de bonnes pratiques mondiales ② Gradient boosting (GBM) — résoudre à la main des régimes de valorisation non linéaires avec trois arbres, et maîtriser le surapprentissage">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Analyse de cas de bonnes pratiques mondiales ② Gradient boosting (GBM) — résoudre à la main des régimes de valorisation non linéaires avec trois arbres, et maîtriser le surapprentissage</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="Nos publications"><div><a data-i="6" href="/fr/weekly.html">Rapports hebdo</a><a data-i="7" href="/fr/practice.html" aria-current="page">Bonnes pratiques</a><a data-i="5" href="/fr/board.html">Actualités</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Analyse de cas de bonnes pratiques mondiales ② Gradient boosting (GBM) — résoudre à la main des régimes de valorisation non linéaires avec trois arbres, et maîtriser le surapprentissage","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Analyse de cas de bonnes pratiques mondiales ② Gradient boosting (GBM) — résoudre à la main des régimes de valorisation non linéaires avec trois arbres, et maîtriser le surapprentissage","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Analyse de cas de bonnes pratiques mondiales ② Gradient boosting (GBM) — résoudre à la main des régimes de valorisation non linéaires avec trois arbres, et maîtriser le surapprentissage","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Analyse de cas de bonnes pratiques mondiales ② Gradient boosting (GBM) — résoudre à la main des régimes de valorisation non linéaires avec trois arbres, et maîtriser le surapprentissage","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/fr/practice.html">← Bonnes pratiques liste</a>
+    <span>2026.12.31</span>
+    <span>Centre de recherche (GAFRC Allocation quantitative)</span>
+    <span class="badge">Analyse de cas</span>
+    <a class="orig" href="/posts/2026-12-31-bp-02-gradient-boosting.html" lang="ko">original coréen</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC Bonnes pratiques mondiales</span><span class="rn__type">Analyse de cas de bonnes pratiques mondiales (Global Best Practice Case Analysis)</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>Auteurs: Centre de recherche (GAFRC Allocation quantitative)</span><span>N° de document: GAFRC-BP-2026-12-02</span><span>Version 1.0 (2026-12-31)</span></div><p class="rn__call">Le GBM à trois arbres résolu à la main trouve trois seuils dans l’écart de rendement CAPE (−1,78, −0,22, +1,82 pts), et la valeur actuelle (−2,50 pts) se situe dans la tranche la plus basse. Mais sur 25 observations, le GBM pratique ne bat pas la moyenne historique hors échantillon (R² −3,8 %). Un modèle non linéaire est un ingrédient de combinaison, pas une prévision autonome.</p><div class="rn__stats"><div class="tn-b"><b>−3,8 %</b><span>R² hors échantillon du GBM pratique</span></div><div class="tn-n"><b>1 583</b><span>Gain maximal à l’étape 1</span></div><div class="tn-h"><b>−9,8 %</b><span>Prévision fin 2026 à la main</span></div><div class="tn-g"><b>0</b><span>Écart max. Excel−Python</span></div></div><div class="rn__kp">
+      <h2>Points clés</h2>
+      <ul><li><strong>Problème :</strong> Tester par un modèle l’intuition des gérants selon laquelle le lien entre valorisation et rendement espéré change par « régime » plutôt que de façon linéaire (le marché ne chute fortement que lorsqu’il est très cher).</li><li><strong>Solution :</strong> En erreur quadratique, la valeur de feuille est la moyenne des résidus et le gain de découpage a la forme fermée G = S_L²/n_L + S_R²/n_R − S²/n. Calculer les 48 découpages candidats (2 variables × 24 seuils), retenir le plus grand gain et mettre à jour F ← F + ν·feuille.</li><li><strong>Résultat :</strong> L’étape 1 coupe l’écart CAPE à −0,22 pt (gain 1 583), l’étape 2 à −1,78 pt (les deux années de la bulle internet), l’étape 3 à +1,82 pt (quatre années bon marché d’après-crise). SCR 7 494 → 4 995. Prévision fin 2026 à la main −9,8 %.</li><li><strong>Enseignement :</strong> Le réglage pratique réduit la SCR dans l’échantillon de 52 %, mais son erreur LOO de 337,6 dépasse celle de la moyenne historique (325,3). Fixer profondeur, taux d’apprentissage, taille de feuille et arrêt précoce par validation croisée, et imposer des contraintes de monotonie.</li></ul>
+    </div></header><div class="prose">
+  <p><strong>En une ligne.</strong> Le gradient boosting est un apprentissage par étapes où « chaque nouvel arbre apprend ce que le modèle précédent a manqué ». Ce cas montre qu’ajuster un arbre ne demande que des moyennes et des sommes de carrés, et montre chiffres à l’appui combien cette simplicité rend le surapprentissage facile sur un petit échantillon.</p>
+
+<div class="callout"><b>Aperçu du cas</b>Modèle : régression par gradient boosting (Friedman 2001) · Usage : détection de régimes non linéaires et prévision de l’ERP · Données : les mêmes 25 fins d’année 2000–2024 que le cas ① (écart de rendement CAPE, spread de crédit) · Livrables : Python <code>gbm_fit</code>, feuille Excel <code>2_GBM</code> (les 144 découpages candidats calculés en formules)</div>
+
+<h2 id="1-le-problème-métier">1. Le problème métier</h2>
+
+<p>Les gérants disent : « Les actions ne baissent pas parce qu’elles sont chères ; elles chutent quand elles sont <strong>très</strong> chères. » Une régression linéaire ne peut pas exprimer un tel effet de seuil. L’équipe de recherche a deux tâches : (1) vérifier si les données indiquent vraiment des seuils et, le cas échéant, où ; (2) tester l’utilité hors échantillon d’un modèle à seuils. Pour l’auditabilité, chaque calcul de découpage doit être reproductible dans Excel.</p>
+
+<h2 id="2-cadre-théorique">2. Cadre théorique</h2>
+
+<h3 id="21-descente-de-gradient-dans-lespace-des-fonctions">2.1 Descente de gradient dans l’espace des fonctions</h3>
+
+<p>Le boosting construit la fonction de prévision \(F(x)\) comme somme d’apprenants faibles \(h_m\).</p>
+
+\[F_M(x)=F_0+\nu\sum_{m=1}^{M}h_m(x),\qquad F_0=\arg\min_c\sum_i L(y_i,c)\]
+
+<p>À l’étape m, on calcule le gradient négatif de la perte (pseudo-résidu) et on y ajuste l’arbre \(h_m\) (Friedman 2001).</p>
+
+\[r_{im}=-\left[\frac{\partial L(y_i,F(x_i))}{\partial F(x_i)}\right]_{F=F_{m-1}}\]
+
+<p>En erreur quadratique \(L=\tfrac12(y-F)^2\), \(r_{im}=y_i-F_{m-1}(x_i)\), c’est-à-dire <strong>le résidu ordinaire</strong>, et \(F_0=\bar y\).</p>
+
+<h3 id="22-solution-en-forme-fermée-dun-arbre-de-profondeur-1-souche">2.2 Solution en forme fermée d’un arbre de profondeur 1 (souche)</h3>
+
+<p>Une souche coupe l’échantillon en deux selon la variable j et le seuil t, et place une constante (valeur de feuille) de chaque côté. Avec la gauche \(L=\{i:x_{ij}\le t\}\) et la droite R, les valeurs de feuille qui minimisent l’erreur quadratique sont les moyennes des résidus de chaque côté.</p>
+
+\[\gamma_L=\frac{S_L}{n_L},\quad \gamma_R=\frac{S_R}{n_R},\qquad S_L=\sum_{i\in L}r_i,\;S_R=\sum_{i\in R}r_i\]
+
+<p>La baisse de la somme des carrés des résidus (gain de découpage) est aussi en forme fermée. En appliquant \(\sum(r-\gamma)^2=\sum r^2-S^2/n\) de chaque côté :</p>
+
+\[G(j,t)=\frac{S_L^2}{n_L}+\frac{S_R^2}{n_R}-\frac{S^2}{n}\]
+
+<p>Le meilleur découpage est celui de plus grand G sur toutes les variables et tous les seuils médians. <strong>Ajuster un arbre ne demande que des sommes et des effectifs.</strong> D’où la reproduction exacte par les fonctions <code>SUMIF</code> et <code>COUNTIF</code> d’Excel.</p>
+
+<h3 id="23-rétrécissement-taux-dapprentissage-et-régularisation">2.3 Rétrécissement (taux d’apprentissage) et régularisation</h3>
+
+<p>Dans la mise à jour \(F_m=F_{m-1}+\nu\,h_m\), le taux \(0&lt;\nu\le1\) ne retire qu’une partie du résidu à la fois et ralentit le surapprentissage. Friedman (2001) a montré qu’un petit ν avec beaucoup d’arbres généralise mieux. Les outils de régularisation pratiques sont :</p>
+
+<ul>
+  <li>la profondeur des arbres (ordre d’interaction) et l’effectif minimal par feuille</li>
+  <li>l’arrêt précoce du nombre d’arbres M (quand l’erreur de validation croisée remonte)</li>
+  <li>le sous-échantillonnage (boosting stochastique, Friedman 2002)</li>
+  <li>les contraintes de monotonie : forcer les valeurs de feuille à croître avec le seuil pour les variables dont la théorie fixe le sens</li>
+</ul>
+
+<h3 id="24-lecture-biaisvariance">2.4 Lecture biais–variance</h3>
+
+<p>Le GBM est un modèle à faible biais et forte variance. Sur 25 observations, un seuil consomme trois paramètres libres (le seuil et deux valeurs de feuille). Avec 50 arbres, les degrés de liberté dépassent facilement la taille de l’échantillon : l’évaluation hors échantillon est indispensable.</p>
+
+<h2 id="3-données-et-protocole-empirique">3. Données et protocole empirique</h2>
+
+<ul>
+  <li>Les données sont celles du <a href="/fr/posts/2026-12-31-bp-01-ridge-regression.html">cas ①</a> : 25 fins d’année 2000–2024, cible y = rendement excédentaire à 12 mois (%), variables x₁ = écart de rendement CAPE (pts), x₂ = spread de crédit (pts). Les arbres étant invariants aux transformations monotones, pas de standardisation.</li>
+  <li><strong>Réglage manuel :</strong> souches (profondeur 1), ν = 0,5, M = 3, au moins 2 par feuille. Seuils candidats : points médians des observations triées (24 par variable).</li>
+  <li><strong>Réglage pratique :</strong> souches, ν = 0,1, M = 50, au moins 2 par feuille. Performance hors échantillon mesurée par LOO (retirer une observation et réentraîner les 50 arbres depuis zéro).</li>
+</ul>
+
+<h2 id="4-solution-analytique--trois-étapes-de-boosting">4. Solution analytique — trois étapes de boosting</h2>
+
+<p><strong>Étape 0.</strong> \(F_0=\bar y=7.480\%\) ; somme initiale des carrés des résidus \(SCR_0=\sum(y_i-\bar y)^2=7\,494.0\).</p>
+
+<h3 id="étape-1--trouver-le-meilleur-découpage">Étape 1 : Trouver le meilleur découpage</h3>
+
+<p>Les résidus somment à S = 0, donc le gain se simplifie en \(G=S_L^2/n_L+S_L^2/n_R\). Les meilleurs découpages parmi les 48 candidats sont :</p>
+
+<p class="tcap">Tableau 1 : Gains des découpages candidats à l’étape 1 (5 meilleurs et meilleur sur le spread)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Rang</th>
+      <th>Variable</th>
+      <th>Seuil t</th>
+      <th>n_L / n_R</th>
+      <th>Feuille gauche γ_L</th>
+      <th>Gain G</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1</strong></td>
+      <td><strong>Écart CAPE</strong></td>
+      <td><strong>−0,223</strong></td>
+      <td><strong>9 / 16</strong></td>
+      <td><strong>−10,61</strong></td>
+      <td><strong>1 582,9</strong></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Écart CAPE</td>
+      <td>−1,780</td>
+      <td>2 / 23</td>
+      <td>−26,82</td>
+      <td>1 563,9</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Écart CAPE</td>
+      <td>1,070</td>
+      <td>14 / 11</td>
+      <td>−6,89</td>
+      <td>1 509,2</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Écart CAPE</td>
+      <td>1,092</td>
+      <td>15 / 10</td>
+      <td>−5,93</td>
+      <td>1 317,3</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Écart CAPE</td>
+      <td>0,076</td>
+      <td>10 / 15</td>
+      <td>–</td>
+      <td>1 286,9</td>
+    </tr>
+    <tr>
+      <td>–</td>
+      <td>Meilleur découpage sur le spread</td>
+      <td>3,242</td>
+      <td>22 / 3</td>
+      <td>−1,88</td>
+      <td>645,4</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. Les colonnes R–X de la feuille Excel <code>2_GBM</code> calculent les 48 candidats en formules et retiennent le meilleur par MAX et MATCH.</p>
+
+<p>Le meilleur découpage : les neuf années de gauche ont une somme de résidus \(S_L=-95.484\), la droite \(S_R=+95.484\).</p>
+
+\[G=\frac{(-95.484)^2}{9}+\frac{(95.484)^2}{16}=1013.0+569.8=1582.9\]
+
+\[\gamma_L=-95.484/9=-10.609,\qquad \gamma_R=95.484/16=+5.968\]
+
+<p>Mise à jour : les années à écart CAPE ≤ −0,223 reçoivent \(F_1=7.480+0.5\times(-10.609)=2.175\), les autres \(7.480+0.5\times5.968=10.464\). \(SCR_1=6\,306.9\).</p>
+
+<h3 id="étape-2">Étape 2</h3>
+
+<p>Avec les nouveaux résidus \(r_2=y-F_1\), on réévalue les 48 candidats. Le meilleur est <strong>écart CAPE ≤ −1,780</strong> (deux à gauche : 2000 et 2001, sommet et éclatement de la bulle internet), gain 1 006,4. Valeurs de feuille \(\gamma_L=-21.517\), \(\gamma_R=+1.871\). \(SCR_2=5\,552.0\).</p>
+
+<h3 id="étape-3">Étape 3</h3>
+
+<p>Le meilleur est <strong>écart CAPE ≤ 1,824</strong> (quatre à droite : 2008, 2011, 2012 et 2020, décote d’après-crise), gain 743,1. \(\gamma_L=-2.379\), \(\gamma_R=+12.492\). \(SCR_3=4\,994.7\) (−33 % depuis le départ).</p>
+
+<h3 id="prévision">Prévision</h3>
+
+<p>L’écart CAPE de fin 2026, −2,503 pts, est à gauche des trois seuils.</p>
+
+\[F_3(x_{2026})=7.480+0.5\,(-10.609-21.517-2.379)=7.480-17.253=-9.77\%\]
+
+<h2 id="5-résultats-empiriques">5. Résultats empiriques</h2>
+
+<figure class="exhibit"><figcaption>Graphique 1 : La fonction en escalier construite par trois arbres — l’écart de rendement CAPE actuel est dans la tranche la plus basse</figcaption><img src="/assets/img/reports/2026-12-31/fr/bp-gbm.svg" alt="Fonction en escalier du GBM calculé à la main sur le nuage écart de rendement CAPE / rendement excédentaire à 12 mois" /><p class="exhibit__src">Source : calculs GAFRC. Pointillés : les trois seuils (−1,78, −0,22, +1,82 pts) ; tirets rouges : la valeur de fin 2026 (−2,50 pts). Les trois arbres ont tous choisi l’écart CAPE ; le spread n’est pas utilisé.</p></figure>
+
+<p class="tcap">Tableau 2 : Réglage manuel et réglage pratique</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Élément</th>
+      <th>Manuel (M = 3, ν = 0,5)</th>
+      <th>Pratique (M = 50, ν = 0,1)</th>
+      <th>Comparaison : ridge (λ = 5)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SCR dans l’échantillon (initiale 7 494)</td>
+      <td>4 995 (−33 %)</td>
+      <td>3 602 (−52 %)</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>EQM LOO</td>
+      <td>–</td>
+      <td>337,6</td>
+      <td>270,4</td>
+    </tr>
+    <tr>
+      <td>R² hors échantillon (vs moyenne historique)</td>
+      <td>–</td>
+      <td><strong>−3,8 %</strong></td>
+      <td>+16,9 %</td>
+    </tr>
+    <tr>
+      <td>Prévision fin 2025 → réalisé</td>
+      <td>–</td>
+      <td>+3,56 % → +5,54 %</td>
+      <td>−2,27 % → +5,54 %</td>
+    </tr>
+    <tr>
+      <td>Prévision fin 2026</td>
+      <td>−9,77 %</td>
+      <td><strong>−1,77 %</strong></td>
+      <td>−6,20 %</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. La LOO du réglage pratique réentraîne 50 arbres depuis zéro pour chaque observation (Python). Pour les trois étapes manuelles, formules Excel et Python diffèrent de 0.</p>
+
+<h2 id="6-le-modèle-et-les-résultats-commentés">6. Le modèle et les résultats commentés</h2>
+
+<p><strong>① Les données indiquent bien des seuils.</strong> Les trois seuils ont une lecture économique. À −1,78 pt ou moins, c’est le régime de bulle 2000–2001 (rendement excédentaire moyen −19 %) ; à +1,82 pt ou plus, le régime de décote d’après-crise de 2008, 2011, 2012 et 2020 (moyenne +24 %). L’intuition du gérant, « le marché ne chute fortement que lorsqu’il est très cher », se lit dans les données.</p>
+
+<p><strong>② Mais ces seuils reposent sur deux ou trois années.</strong> La feuille gauche de l’étape 2 compte 2 observations, la feuille droite de l’étape 3 en compte 4. De telles feuilles disparaissent quand l’échantillon change. En LOO, retirer ces années déplace les seuils et la prévision de l’année manque largement sa cible. Le GBM pratique s’ajuste mieux que la ridge dans l’échantillon, mais fait pire que la moyenne historique hors échantillon (R² −3,8 %) : un cas d’école de surapprentissage.</p>
+
+<p><strong>③ La prévision actuelle dépend fortement du réglage.</strong> La version manuelle (ν = 0,5, 3 arbres) donne −9,8 % ; la pratique (ν = 0,1, 50 arbres), −1,8 %. La valeur actuelle est proche du minimum de l’échantillon (2000, −2,61 pts) : les arbres ne peuvent pas extrapoler et reprennent simplement la moyenne de la feuille la plus à gauche. En pratique, retenez que <strong>les modèles d’arbres sont plats hors de l’étendue de l’échantillon</strong>.</p>
+
+<p><strong>④ Conclusion pratique.</strong> Utilisez le GBM comme outil de diagnostic des régimes non linéaires, et sa prévision <strong>en combinaison</strong> avec un modèle linéaire. La théorie et les poids de la combinaison sont dans le <a href="/fr/posts/2026-12-31-bp-03-ensemble.html">cas ③</a>.</p>
+
+<h2 id="7-mise-en-œuvre-excel-et-python">7. Mise en œuvre Excel et Python</h2>
+
+<p class="tcap">Tableau 3 : Organisation de la feuille Excel <code>2_GBM</code></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Zone</th>
+      <th>Contenu</th>
+      <th>Formules clés</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Colonnes A–J</td>
+      <td>année, x₁, x₂, y, résidus r₁·r₂·r₃, ajustements F₁·F₂·F₃</td>
+      <td>F₁ = F₀ + ν·IF(CHOOSE(variable, x₁, x₂) ≤ t, γ_L, γ_R)</td>
+    </tr>
+    <tr>
+      <td>Colonnes M–P</td>
+      <td>découpage retenu par étape (variable, seuil, feuilles, gain, n_L)</td>
+      <td><code>MAX</code>, <code>INDEX</code>/<code>MATCH</code></td>
+    </tr>
+    <tr>
+      <td>À partir de la colonne R</td>
+      <td>48 candidats par étape : t = (SMALL(x,k)+SMALL(x,k+1))/2</td>
+      <td><code>COUNTIF</code>, <code>SUMIF</code>, gain G en forme fermée</td>
+    </tr>
+    <tr>
+      <td>Lignes 38–43</td>
+      <td>prévisions 2025 et 2026, valeurs du réglage pratique</td>
+      <td>somme des trois arbres</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">def best_stump(X, r):
+    best = None
+    for j in range(X.shape[1]):
+        xs = np.unique(X[:, j])
+        for t in (xs[:-1] + xs[1:]) / 2:                  # seuils médians
+            L = X[:, j] &lt;= t; R = ~L
+            if L.sum() &lt; 2 or R.sum() &lt; 2: continue
+            gain = r[L].sum()**2/L.sum() + r[R].sum()**2/R.sum() - r.sum()**2/len(r)
+            if best is None or gain &gt; best[2]: best = (j, t, gain, r[L].mean(), r[R].mean())
+    return best
+
+F = np.full(len(y), y.mean())
+for m in range(M):
+    j, t, g, gl, gr = best_stump(X, y - F)               # souche ajustée aux résidus
+    F += nu * np.where(X[:, j] &lt;= t, gl, gr)
+</code></pre>
+
+<h2 id="8-liste-de-contrôle-des-bonnes-pratiques">8. Liste de contrôle des bonnes pratiques</h2>
+
+<ol>
+  <li><strong>Hyperparamètres par validation croisée</strong> : choisir profondeur, ν, M et taille minimale de feuille sur l’erreur hors échantillon. L’ajustement dans l’échantillon n’est pas une mesure de performance.</li>
+  <li><strong>Sur petit échantillon, peu profond et lent</strong> : souches + petit ν + arrêt précoce. Taille minimale de feuille d’au moins 10 % de l’échantillon.</li>
+  <li><strong>Contraintes de monotonie</strong> : pour les variables dont la théorie fixe le sens (valorisation, spread de crédit), imposer la monotonie pour bloquer les « marches à contresens ».</li>
+  <li><strong>Contrôler l’extrapolation</strong> : quand l’entrée actuelle est au bord de la plage d’apprentissage, la prévision des arbres devient plate. La présenter à côté d’un modèle linéaire.</li>
+  <li><strong>Stabilité des découpages</strong> : mesurer le déplacement des seuils par bootstrap ou LOO. Ne pas se fier aux feuilles de 2 à 4 observations.</li>
+  <li><strong>Explicabilité</strong> : conserver un tableau des seuils et valeurs de feuille de chaque arbre (ou des valeurs SHAP) pour le comité et les auditeurs.</li>
+  <li><strong>Un ingrédient</strong> : sa valeur est plus grande combiné à un modèle linéaire que seul (cas ③).</li>
+</ol>
+
+<h2 id="références">Références</h2>
+
+<ol>
+  <li>Friedman, J. H. (2001). Greedy Function Approximation: A Gradient Boosting Machine. <em>Annals of Statistics</em>, 29(5), 1189–1232.</li>
+  <li>Friedman, J. H. (2002). Stochastic Gradient Boosting. <em>Computational Statistics &amp; Data Analysis</em>, 38(4), 367–378.</li>
+  <li>Breiman, L., Friedman, J. H., Olshen, R. A., &amp; Stone, C. J. (1984). <em>Classification and Regression Trees</em>. Wadsworth.</li>
+  <li>Hastie, T., Tibshirani, R., &amp; Friedman, J. (2009). <em>The Elements of Statistical Learning</em> (2nd ed.), Ch. 10 Boosting and Additive Trees. Springer.</li>
+  <li>Chen, T., &amp; Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. <em>Proceedings of the 22nd ACM SIGKDD</em>, 785–794.</li>
+  <li>Gu, S., Kelly, B., &amp; Xiu, D. (2020). Empirical Asset Pricing via Machine Learning. <em>Review of Financial Studies</em>, 33(5), 2223–2273.</li>
+  <li>Lundberg, S. M., &amp; Lee, S.-I. (2017). A Unified Approach to Interpreting Model Predictions. <em>Advances in Neural Information Processing Systems</em>, 30.</li>
+  <li>Campbell, J. Y., &amp; Thompson, S. B. (2008). Predicting Excess Stock Returns Out of Sample. <em>Review of Financial Studies</em>, 21(4), 1509–1531.</li>
+</ol>
+
+<div class="callout"><b>Dans cette série</b><a href="/fr/posts/2026-12-31-bp-01-ridge-regression.html">Cas ① Régression ridge</a> · <a href="/fr/posts/2026-12-31-bp-03-ensemble.html">Cas ③ Ensemble et lien avec Black-Litterman</a> · Code et Excel : <a href="/downloads/gafrc-best-practice-2026-12.zip">gafrc-best-practice-2026-12.zip</a> (protégé par mot de passe)</div>
+
+<div class="disclosure">Ce document est une analyse de cas à visée de recherche et d’enseignement du GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER (GAFRC) et ne constitue pas une recommandation d’achat ou de vente d’un produit financier. Les résultats calculés sur des données passées ne préjugent pas des performances futures.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Centre de recherche financière GLOBAL AIQUANTUM</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Directeur du centre de recherche</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Raison sociale</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Adresse</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Activité</span> Services professionnels, scientifiques et techniques · conseil en gestion</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Les documents de recherche de ce site sont fournis à titre d’information et ne constituent pas un conseil en investissement.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

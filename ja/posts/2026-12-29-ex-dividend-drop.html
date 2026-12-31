@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[知識・学術] 配当落ち日に株価はどれだけ下がるか — 配当落ちの理論、税の顧客効果、配当裁定取引 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="[知識・学術] 配当落ち日に株価はどれだけ下がるか — 配当落ちの理論、税の顧客効果、配当裁定取引 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2026-12-29-ex-dividend-drop">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2026-12-29-ex-dividend-drop.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-29-ex-dividend-drop.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-29-ex-dividend-drop.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2026-12-29-ex-dividend-drop.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html" aria-current="page">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[知識・学術] 配当落ち日に株価はどれだけ下がるか — 配当落ちの理論、税の顧客効果、配当裁定取引">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[知識・学術] 配当落ち日に株価はどれだけ下がるか — 配当落ちの理論、税の顧客効果、配当裁定取引</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html">週間レポート</a><a data-i="7" href="/ja/practice.html">ベストプラクティス</a><a data-i="5" href="/ja/board.html" aria-current="page">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[知識・学術] 配当落ち日に株価はどれだけ下がるか — 配当落ちの理論、税の顧客効果、配当裁定取引","back":"게시판 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[知識・学術] 配当落ち日に株価はどれだけ下がるか — 配当落ちの理論、税の顧客効果、配当裁定取引","back":"Board list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[知識・学術] 配当落ち日に株価はどれだけ下がるか — 配当落ちの理論、税の顧客効果、配当裁定取引","back":"掲示板 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[知識・学術] 配当落ち日に株価はどれだけ下がるか — 配当落ちの理論、税の顧客効果、配当裁定取引","back":"Actualités liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/board.html">← 掲示板 一覧</a>
+    <span>2026.12.29</span>
+    <span>リサーチセンター</span>
+    <span class="badge">知識・学術</span>
+    <a class="orig" href="/posts/2026-12-29-ex-dividend-drop.html" lang="ko">韓国語原文</a>
+  </div><div class="prose">
+  <p>本日（12月29日）は韓国株式市場の配当落ち日です。昨日までに株を買った投資家は12月31日基準の配当を受け取り、本日買った投資家は受け取れません。では、本日の株価は理論上どれだけ下がるべきでしょうか。</p>
+
+<h2 id="1-基本原理配当分だけ下がる">1. 基本原理：配当分だけ下がる</h2>
+
+<p>税金や取引コストがなく市場が効率的であれば、配当落ち直前の株価\(P_{\mathrm{cum}}\)と直後の株価\(P_{\mathrm{ex}}\)の差は、1株当たり配当金\(D\)に等しくなるはずです。</p>
+
+\[P_{\mathrm{cum}}-P_{\mathrm{ex}}=D\]
+
+<p>これは、配当を受け取る人と受け取らない人の富が等しくなる無裁定条件です。差が\(D\)より小さければ、昨日買って配当を受け取り本日売る取引で利益が出せ、大きければ逆の取引で利益が出せます。</p>
+
+<p>したがって配当落ち日の下落は、<strong>企業価値が減ったのではなく、現金が株主に移っただけ</strong>です。配当を含めたトータルリターンでみれば、配当落ちは中立です。</p>
+
+<h2 id="2-税金がある場合エルトングルーバーの顧客効果">2. 税金がある場合：エルトン＝グルーバーの顧客効果</h2>
+
+<p>現実には配当所得税率\(t_d\)と譲渡所得税率\(t_g\)は異なります。限界的な投資家が「配当前に売る」ことと「配当を受け取ってから売る」ことを無差別とみなすには、次の式が成り立つ必要があります（Elton and Gruber, 1970）。</p>
+
+\[P_{\mathrm{cum}}-t_g\,(P_{\mathrm{cum}}-P_0)=P_{\mathrm{ex}}-t_g\,(P_{\mathrm{ex}}-P_0)+D\,(1-t_d)\]
+
+<p>ここで\(P_0\)は取得価格です。整理すると、<strong>配当落ちの下落比率</strong>は次のとおりです。</p>
+
+\[\frac{P_{\mathrm{cum}}-P_{\mathrm{ex}}}{D}=\frac{1-t_d}{1-t_g}\]
+
+<ul>
+  <li>配当所得税が譲渡所得税より重ければ（\(t_d&gt;t_g\)）、比率は1より小さく、株価は配当より<strong>少なく</strong>下がります。</li>
+  <li>エルトンとグルーバーは米国のデータでこの比率が平均約0.78と1を下回ること、配当利回りの高い銘柄ほど比率が高いことを示しました。ここから、税率の低い投資家が高配当株を好む<strong>税の顧客効果（tax clientele）</strong>を主張しました。</li>
+</ul>
+
+<p><strong>例（仮定）</strong>：株価50,000ウォン、1株当たり配当1,500ウォン（配当利回り3%）の銘柄を考えます。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>仮定</th>
+      <th>\((1-t_d)/(1-t_g)\)</th>
+      <th>理論上の下落幅</th>
+      <th>配当落ち理論価格</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>税金なし</td>
+      <td>1.00</td>
+      <td>1,500ウォン</td>
+      <td>48,500ウォン</td>
+    </tr>
+    <tr>
+      <td>\(t_d=15\%,\ t_g=0\)</td>
+      <td>0.85</td>
+      <td>1,275ウォン</td>
+      <td>48,725ウォン</td>
+    </tr>
+    <tr>
+      <td>\(t_d=t_g=15\%\)</td>
+      <td>1.00</td>
+      <td>1,500ウォン</td>
+      <td>48,500ウォン</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>税率は原理を示すための仮定であり、実際の税率は投資家の種類や制度によって異なります。</p>
+
+<h2 id="3-比率が1と異なるその他の理由">3. 比率が1と異なるその他の理由</h2>
+
+<p>税金以外にも、配当落ちの下落比率が1から外れる理由があります。</p>
+
+<ul>
+  <li><strong>呼値の単位と取引コスト</strong>：配当が小さいと、呼値の単位や手数料のために裁定取引が利益にならず、価格が理論値から外れても修正されません。</li>
+  <li><strong>短期の裁定取引者</strong>：配当前後に売買する機関や非課税の投資家が多いほど、比率は1に近づきます。</li>
+  <li><strong>情報効果</strong>：配当の決定そのものが業績見通しのシグナルになると、配当落ち日の価格には配当以外の情報が混ざります。</li>
+</ul>
+
+<h2 id="4-配当裁定取引と先物">4. 配当裁定取引と先物</h2>
+
+<p>機関は配当基準日前に現物株を買って株価指数先物を売り、配当を受け取った後、配当落ち後に両方のポジションを同時に解消することがよくあります。先物の理論価格はキャリーコスト・モデルで計算します。</p>
+
+\[F_0=S_0\,e^{(r-q)T}\]
+
+<p>\(r\)は無リスク金利、\(q\)は満期までの配当利回り、\(T\)は満期までの期間です。配当は先物の理論価格を下げるため、市場が予想配当を低く織り込めば「現物買い＋先物売り」が有利になります。このポジションは配当落ち後に解消され、年末にはその売りが指数に一時的な下押し圧力を与えることがあります（今週、大信証券のイ・ギョンミン研究員も同じ点を指摘しました）。</p>
+
+<h2 id="5-指数レベルの配当落ち">5. 指数レベルの配当落ち</h2>
+
+<p>指数の理論上の配当落ち下落率は、構成銘柄の配当利回りの加重平均です。</p>
+
+\[\frac{\Delta I}{I}\approx-\sum_{i} w_i\,\frac{D_i}{P_i}\]
+
+<p>\(w_i\)は時価総額のウエートです。したがって配当落ち日の指数下落は、「市場が弱くなった」というシグナルと区別して見る必要があります。配当落ち前後のリターンを比べるときは、配当を再投資した<strong>トータルリターン指数</strong>を使うのが正確です。</p>
+
+<h2 id="6-韓国の制度変更と投資への示唆">6. 韓国の制度変更と投資への示唆</h2>
+
+<ul>
+  <li>最近、一部の大手上場企業は配当基準日を年末ではなく翌年3〜4月（配当額確定後）に変更しました。こうした企業には12月の配当落ちがないため、年末の配当落ちの影響は銘柄ごとに異なります（イートゥデイ）。</li>
+  <li><strong>実践ポイント</strong>：① 配当落ち日の下落はトレンドのシグナルではありません。② 配当だけを狙った短期の買いは、税金・取引コスト・配当落ちの下落を考えると期待ほどの利益にならないことがあります。③ 長期投資家は配当利回りより、配当の持続性と成長（配当成長率）を見る方がよいでしょう。ゴードン成長モデル\(P=D_1/(k-g)\)が示すように、価値は配当の水準だけでなく成長率\(g\)にも大きく左右されます。</li>
+</ul>
+
+<p><strong>参考文献・出典：</strong> Elton, E. J. and Gruber, M. J. (1970), “Marginal Stockholder Tax Rates and the Clientele Effect,” <em>Review of Economics and Statistics</em> 52(1), 68–74（<a href="https://www.jstor.org/stable/1926359">JSTOR</a>）；<a href="https://www.etoday.co.kr/news/view/2665956">イートゥデイ（配当落ち・配当裁定の解消、韓国語）</a>、<a href="https://www.etoday.co.kr/news/view/2665252">イートゥデイ週間株式見通し（韓国語）</a></p>
+
+<blockquote>
+  <p>本資料は研究目的の情報提供資料であり、投資勧誘ではありません。</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

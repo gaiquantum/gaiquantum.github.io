@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>グローバル・ベストプラクティス事例分析 ⑧ 構造変化モニタリング — Chow・sup-Wald検定と有限標本モンテカルロで予測モデルの「レジーム変化アラーム」を設計する | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="グローバル・ベストプラクティス事例分析 ⑧ 構造変化モニタリング — Chow・sup-Wald検定と有限標本モンテカルロで予測モデルの「レジーム変化アラーム」を設計する | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2026-12-31-bp-08-structural-breaks">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2026-12-31-bp-08-structural-breaks.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-bp-08-structural-breaks.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-31-bp-08-structural-breaks.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2026-12-31-bp-08-structural-breaks.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html" aria-current="page">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="グローバル・ベストプラクティス事例分析 ⑧ 構造変化モニタリング — Chow・sup-Wald検定と有限標本モンテカルロで予測モデルの「レジーム変化アラーム」を設計する">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">グローバル・ベストプラクティス事例分析 ⑧ 構造変化モニタリング — Chow・sup-Wald検定と有限標本モンテカルロで予測モデルの「レジーム変化アラーム」を設計する</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html">週間レポート</a><a data-i="7" href="/ja/practice.html" aria-current="page">ベストプラクティス</a><a data-i="5" href="/ja/board.html">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"グローバル・ベストプラクティス事例分析 ⑧ 構造変化モニタリング — Chow・sup-Wald検定と有限標本モンテカルロで予測モデルの「レジーム変化アラーム」を設計する","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"グローバル・ベストプラクティス事例分析 ⑧ 構造変化モニタリング — Chow・sup-Wald検定と有限標本モンテカルロで予測モデルの「レジーム変化アラーム」を設計する","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"グローバル・ベストプラクティス事例分析 ⑧ 構造変化モニタリング — Chow・sup-Wald検定と有限標本モンテカルロで予測モデルの「レジーム変化アラーム」を設計する","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"グローバル・ベストプラクティス事例分析 ⑧ 構造変化モニタリング — Chow・sup-Wald検定と有限標本モンテカルロで予測モデルの「レジーム変化アラーム」を設計する","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/practice.html">← ベストプラクティス 一覧</a>
+    <span>2026.12.31</span>
+    <span>リサーチセンター（GAFRC モデル検証チーム）</span>
+    <span class="badge">事例分析</span>
+    <a class="orig" href="/posts/2026-12-31-bp-08-structural-breaks.html" lang="ko">韓国語原文</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC グローバル・ベストプラクティス</span><span class="rn__type">グローバル・ベストプラクティス事例分析 (Global Best Practice Case Analysis)</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>執筆: リサーチセンター（GAFRC モデル検証チーム）</span><span>文書番号: GAFRC-BP-2026-12-08</span><span>版 1.0 (2026-12-31)</span></div><p class="rn__call">漸近臨界値（Andrews 5% = 11.79）をそのまま使うと、構造変化がまったくないデータでも70%の確率で「構造変化」のアラームが鳴る。12か月の重なりを反映した有限標本5%臨界値は約50である。この基準では信用スプレッドの2002年7月の変化だけが有意で（p 0.031）、CAPEギャップの1998年の変化は有意でない（p 0.14）。アラームが鳴っても学習窓を機械的に切ると予測が悪化しうるため、アラームは自動リセットではなく再検証の引き金として使うべきである。</p><div class="rn__stats"><div class="tn-h"><b>約70%</b><span>変化なしデータの誤アラーム（漸近5%）</span></div><div class="tn-b"><b>≈ 50（漸近11.79）</b><span>有限標本5%臨界値</span></div><div class="tn-n"><b>0.031</b><span>信用スプレッド2002-07の変化 p</span></div><div class="tn-g"><b>0.14</b><span>CAPEギャップ1998-09の変化 p</span></div></div><div class="rn__kp">
+      <h2>要点</h2>
+      <ul><li><strong>課題：</strong> モデル検証チームが週報の予測モデルの継続的モニタリングとして「予測変数とリターンの関係が変わったか」を定期的に検定するアラーム規則を設計し、その規則が実際に予測を改善するかを確認する。</li><li><strong>解法：</strong> 予測回帰 y = α + βx + u にChow検定（2000年1月）とsup-Wald検定（15%トリミング、Newey–Westラグ12）を適用する。重なる12か月リターンをMA(11)誤差で模した有限標本モンテカルロで臨界値を求め直し、毎年1月のリアルタイム検定 → アラーム時に学習窓を変化時点から再開する規則を2000〜2025年でバックテストする。</li><li><strong>結果：</strong> sup-Waldはイールドギャップ9.85、CAPEギャップ35.06（1998-09）、信用スプレッド58.57（2002-07）。有限標本5%臨界値は49.9〜52.9で漸近値の4倍超。漸近臨界値を使ったリアルタイム規則は26年中15〜26年でアラームが鳴り、リセットは信用スプレッドのR²_OSを−31.1%から−12.8%に改善したが、イールドギャップは−18.0%から−56.0%に悪化させた。</li><li><strong>示唆：</strong> 重なるデータの構造変化検定は、漸近理論をそのまま信じるとほぼ常に「変化あり」と言う。GAFRC 12/25週報の「両方の変化とも1%有意」という判断は、信用スプレッドのみ5%有意に修正する。モニタリング方針には有限標本臨界値、アラーム後の再検証手続き、リセットの承認要件を併せて定める。</li></ul>
+    </div></header><div class="prose">
+  <p><strong>一行要約。</strong> 予測モデルは世界が変わると静かに外れ始めます。構造変化検定はその「変化」を統計的に捉えるアラームですが、重なるリターンのように自己相関の強いデータではアラームが鳴りすぎます。本事例はアラームの基準をモンテカルロで合わせ直し、アラームをどう使うべきかまでバックテストで示します。</p>
+
+<div class="callout"><b>事例概要</b>対象モデル：株式リスクプレミアム予測回帰（今後12か月のS&amp;P 500超過リターン ~ イールドギャップ、CAPEギャップ、信用スプレッド） ・ 規制基準：米連銀・OCC SR 11-7（継続的モニタリング）、英PRA SS1/23（原則4・5：独立検証、モデル性能低下時のリスク軽減策）、バーゼル市場リスク基準のモデル性能モニタリング原則 ・ データ：Shiller S&amp;P 500・CAPE、FRED BAA10Y（1990-01〜2025-12、432か月） ・ 成果物：Python <code>breaks.py</code>、セル数式入りExcel 9シート</div>
+
+<h2 id="1-実務課題">1. 実務課題</h2>
+
+<p>事例⑦は、週報のAI予測モデルが過去平均に勝てず、その原因の一つとして予測変数とリターンの関係の<strong>構造変化</strong>を指摘しました。モデル検証チームの次の課題は継続的モニタリングの仕組みを作ることです。</p>
+
+<ol>
+  <li><strong>事後診断：</strong> 予測変数ごとに「関係が変わったか、いつ変わったか」を検定する（既知時点：Chow、未知時点：sup-Wald）。</li>
+  <li><strong>アラーム基準の補正：</strong> 重なる12か月リターンで漸近臨界値が正しいかをモンテカルロで確認し、必要なら有限標本臨界値に置き換える。</li>
+  <li><strong>アラーム規則のバックテスト：</strong> 毎年1月にその時点までのデータで検定し、アラームが鳴ったら学習窓を変化時点から再開する規則が実際に予測を改善するかを確認する。</li>
+</ol>
+
+<p class="tcap">表1：予測変数と全標本回帰（y = 今後12か月超過リターン %、1990-01〜2025-12）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>予測変数</th>
+      <th>定義</th>
+      <th>傾きβ</th>
+      <th>HAC t</th>
+      <th>R²</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>イールドギャップ（GAP）</td>
+      <td>益利回り − 10年国債</td>
+      <td>1.134</td>
+      <td>1.32</td>
+      <td>2.6%</td>
+    </tr>
+    <tr>
+      <td>CAPEギャップ（CGAP）</td>
+      <td>1/CAPE − 10年国債</td>
+      <td>1.917</td>
+      <td>1.84</td>
+      <td>6.2%</td>
+    </tr>
+    <tr>
+      <td>信用スプレッド（CS）</td>
+      <td>Moody’s Baa − 10年国債</td>
+      <td>1.128</td>
+      <td>0.40</td>
+      <td>0.3%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：Shiller、FRED（BAA10Y月平均）、GAFRC計算。HAC = Newey–Westラグ12（週報と同じ設定）。</p>
+
+<h2 id="2-理論的背景">2. 理論的背景</h2>
+
+<h3 id="21-chow検定変化時点が既知の場合">2.1 Chow検定（変化時点が既知の場合）</h3>
+
+<p>時点 \(k\) の前後で係数が異なるモデル \(y_t=\alpha+\beta x_t+\delta_\alpha D_t+\delta_\beta D_tx_t+u_t\)（\(D_t=1[t\ge k]\)）で \(H_0:\delta_\alpha=\delta_\beta=0\) を検定します。誤差が独立・等分散なら</p>
+
+\[F=\frac{(SSR_R-SSR_1-SSR_2)/q}{(SSR_1+SSR_2)/(n-2q)}\sim F(q,\,n-2q),\qquad q=2\]
+
+<p>であり、自己相関・不均一分散がある場合はHAC共分散によるWald統計量 \(W=(R\hat b)'(R\hat VR')^{-1}(R\hat b)\sim\chi^2_2\) を使います。</p>
+
+<h3 id="22-sup-wald変化時点が未知の場合">2.2 sup-Wald（変化時点が未知の場合）</h3>
+
+<p>標本の15%〜85%の候補時点をすべて試し、最大のWaldを選びます（Andrews, 1993）。</p>
+
+\[\sup W=\max_{k\in[0.15n,\,0.85n]}W(k)\]
+
+<p>最大値を選んでいるため \(\chi^2_2\) の臨界値（5%で5.99）は使えず、帰無仮説の下では \(\sup_{\pi}\|B(\pi)-\pi B(1)\|^2/[\pi(1-\pi)]\)（\(B\) は2次元ブラウン運動）の分布に従います。Andrewsの表の5%臨界値は11.79です。</p>
+
+<h3 id="23-重なるデータと有限標本の問題">2.3 重なるデータと有限標本の問題</h3>
+
+<p>12か月リターンを毎月観測すると誤差はMA(11)構造を持ちます。HAC分散はこれを補正しようとしますが、候補時点が標本の端に近いと片側の区間が短くなり、分散推定が大きく揺れます。その結果Waldの分母が小さくなるケースが増え、その最大値を選ぶsup-Waldは漸近分布よりはるかに大きな値を出します。これを確かめるには、<strong>構造変化のないデータを実際と同じ重なり構造で生成し</strong>、統計量の実際の分布を求める必要があります。</p>
+
+<h3 id="24-有限標本モンテカルロと分散削減">2.4 有限標本モンテカルロと分散削減</h3>
+
+<p>帰無仮説の下で誤差を \(u_t=\varepsilon_t+\varepsilon_{t+1}+\cdots+\varepsilon_{t+11}\)（\(\varepsilon\) は独立な正規）で生成し、実際の予測変数 \(x\) を固定したままsup-Waldを計算します（統計量はスケールに依存しません）。分散削減には<strong>期待値が解析的に分かる制御変量</strong>を使います。標本両端の候補時点6つでのHAC行列の要素 \(\hat V_k\) と変化推定値の積 \(R\hat b\,(R\hat b)'\) を制御変量とし、その期待値は \(\Omega\)（MA(11)共分散）から厳密に計算できます。</p>
+
+\[E[R\hat b\hat b'R']=RA\Omega A'R',\qquad E[\hat S]=X'(K\circ M\Omega M)X\]
+
+<p>（\(A=(X'X)^{-1}X'\)、\(M=I-XA\)、\(K\) はBartlettウェイトの帯行列。）制御変量の係数は標本を2つに分け、互いに別の半分で推定（クロスフィッティング）してバイアスを防ぎます。</p>
+
+<h2 id="3-データと実証設計">3. データと実証設計</h2>
+
+<ul>
+  <li><strong>標本：</strong> 1990-01〜2025-12、432か月。yは週報と同じ今後12か月のS&amp;P 500超過リターン（%）です。</li>
+  <li><strong>検定設定：</strong> トリミング15%（候補時点1995-05〜2020-07、303個）、Newey–Westラグ12、Chowの基準時点2000-01（週報の標本外評価の開始）。</li>
+  <li><strong>モンテカルロ：</strong> 予測変数ごとにパス4,000本（400本×10バッチ）、制御変量36個（6時点×6要素）、クロスフィッティング。</li>
+  <li><strong>リアルタイム規則：</strong> 2000〜2025年の毎年1月、その時点までに実現したデータ（y12が確定したt − 12まで）でsup-Waldを計算します。臨界値を超えれば学習窓の開始を推定変化時点に移し（変化後に最低60か月を確保）、超えなければ既存の窓を維持します。比較対象は拡張窓OLSと過去平均です。</li>
+</ul>
+
+<h2 id="4-解析的解法">4. 解析的解法</h2>
+
+<h3 id="ステップ1chow検定capeギャップ2000年1月">ステップ1：Chow検定（CAPEギャップ、2000年1月）</h3>
+
+<p>3つの回帰の残差平方和は、全体90,729、前の区間（1990-01〜1999-12、120か月）9,137、後の区間（2000-01〜2025-12、312か月）59,337です。</p>
+
+\[F=\frac{(90{,}729-9{,}137-59{,}337)/2}{(9{,}137+59{,}337)/428}=\frac{11{,}128}{160.0}=69.55\]
+
+<p>\(F(2,428)\) のp値は \(10^{-26}\) 程度です。傾きは前の区間で−3.763（CAPEギャップが高いほどリターンが低い、理論と逆）、後の区間で+5.292です。</p>
+
+<h3 id="ステップ2等分散fはなぜ誇張されるか">ステップ2：等分散Fはなぜ誇張されるか</h3>
+
+<p>同じ時点のHAC Waldは18.47（\(p=0.0001\)）で、F × 2 = 139よりはるかに小さくなります。重なりのため実際の独立な情報は432個ではなくおよそ432/12 = 36個程度であり、等分散Fは証拠を7倍以上に膨らませます。</p>
+
+<p class="tcap">表2：2000年1月のChow検定</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>予測変数</th>
+      <th>等分散F（p）</th>
+      <th>HAC Wald（p）</th>
+      <th>傾き 前 → 後</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>イールドギャップ</td>
+      <td>28.31 (&lt;0.001)</td>
+      <td>9.70 (0.008)</td>
+      <td>4.318 → 2.906</td>
+    </tr>
+    <tr>
+      <td>CAPEギャップ</td>
+      <td>69.55 (&lt;0.001)</td>
+      <td>18.47 (0.0001)</td>
+      <td>−3.763 → 5.292</td>
+    </tr>
+    <tr>
+      <td>信用スプレッド</td>
+      <td>17.27 (&lt;0.001)</td>
+      <td>13.02 (0.0015)</td>
+      <td>−13.214 → 4.121</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。Excelの「Chow」シートがSSR = Syy − Sxy²/Sxxの公式で同じ値を計算します。</p>
+
+<h3 id="ステップ3sup-wald">ステップ3：sup-Wald</h3>
+
+<p class="tcap">表3：sup-Wald検定（HAC、15%トリミング）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>予測変数</th>
+      <th>sup-Wald</th>
+      <th>推定変化時点</th>
+      <th>傾き 前 → 後</th>
+      <th>漸近判定（11.79）</th>
+      <th>有限標本5%臨界値</th>
+      <th>有限標本p</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>イールドギャップ</td>
+      <td>9.85</td>
+      <td>1999-08</td>
+      <td>3.60 → 2.83</td>
+      <td>有意でない</td>
+      <td>52.88</td>
+      <td>0.796</td>
+    </tr>
+    <tr>
+      <td>CAPEギャップ</td>
+      <td>35.06</td>
+      <td>1998-09</td>
+      <td>−7.96 → 4.46</td>
+      <td>1%有意</td>
+      <td>50.64</td>
+      <td>0.137</td>
+    </tr>
+    <tr>
+      <td>信用スプレッド</td>
+      <td><strong>58.57</strong></td>
+      <td><strong>2002-07</strong></td>
+      <td>−24.12 → 5.39</td>
+      <td>1%有意</td>
+      <td>49.94</td>
+      <td><strong>0.031</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。有限標本pは制御変量モンテカルロの推定値（標準誤差0.003〜0.006）。</p>
+
+<figure class="exhibit"><figcaption>図表1：候補時点別のHAC Wald — 漸近基準（11.79）では2変数が大きく超えるが、有限標本基準（約50）を超えるのは信用スプレッドの2002年のピークだけ</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-break-path.svg" alt="3つの予測変数の候補変化時点別Wald統計量と2つの臨界値" /><p class="exhibit__src">出所：GAFRC計算。</p></figure>
+
+<h3 id="ステップ4有限標本臨界値">ステップ4：有限標本臨界値</h3>
+
+<p class="tcap">表4：構造変化のないデータでのsup-Waldの分布（モンテカルロ、パス4,000本）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>予測変数</th>
+      <th>P(sup &gt; 11.79)</th>
+      <th>有限標本10%</th>
+      <th>5%</th>
+      <th>1%</th>
+      <th>観測値の裾確率（標準誤差）</th>
+      <th>分散削減倍率</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>イールドギャップ</td>
+      <td>0.708</td>
+      <td>41.6</td>
+      <td>52.9</td>
+      <td>89.5</td>
+      <td>0.796 (0.006)</td>
+      <td>1.19</td>
+    </tr>
+    <tr>
+      <td>CAPEギャップ</td>
+      <td>0.693</td>
+      <td>39.4</td>
+      <td>50.6</td>
+      <td>86.2</td>
+      <td>0.137 (0.005)</td>
+      <td>1.28</td>
+    </tr>
+    <tr>
+      <td>信用スプレッド</td>
+      <td>0.705</td>
+      <td>39.0</td>
+      <td>49.9</td>
+      <td>82.6</td>
+      <td>0.031 (0.003)</td>
+      <td>1.09</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。Andrewsの漸近臨界値は10% 10.01、5% 11.79、1% 15.73。</p>
+
+<p>名目5%の検定が実際には約70%の確率で棄却します。分散削減倍率が1.1〜1.4倍と小さい理由もここにあります。歪みの源泉は変化推定値（分子）ではなくHAC分散のノイズ（分母）であり、そのノイズは期待値が既知の線形制御変量ではうまく説明できません。代わりにパス数を増やし、p値の標準誤差を0.006以下にしました。</p>
+
+<figure class="exhibit"><figcaption>図表2：帰無仮説の下でのsup-Waldの実際の分布（CAPEギャップ）— 大部分が漸近5%臨界値の右側にある</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-break-null.svg" alt="モンテカルロ帰無分布のヒストグラムと臨界値、観測値" /><p class="exhibit__src">出所：GAFRC計算（パス4,000本、150以上は最後の区間に合算）。</p></figure>
+
+<h2 id="5-実証結果--リアルタイムアラーム規則のバックテスト">5. 実証結果 — リアルタイム・アラーム規則のバックテスト</h2>
+
+<p class="tcap">表5：リアルタイム・アラーム規則の成果（予測2000-01〜2025-12、ベンチマーク＝過去平均）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>予測変数</th>
+      <th>拡張窓OLS R²_OS</th>
+      <th>漸近臨界値：アラーム年数 / リセットR²_OS（CW p）</th>
+      <th>有限標本臨界値：アラーム年数 / リセットR²_OS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>イールドギャップ</td>
+      <td>−18.0%</td>
+      <td>15 / −56.0% (0.99)</td>
+      <td>4 / −18.0%</td>
+    </tr>
+    <tr>
+      <td>CAPEギャップ</td>
+      <td>−10.7%</td>
+      <td>26 / −29.7% (0.31)</td>
+      <td>7 / −14.1%</td>
+    </tr>
+    <tr>
+      <td>信用スプレッド</td>
+      <td>−31.1%</td>
+      <td>26 / <strong>−12.8% (0.08)</strong></td>
+      <td>23 / −40.8%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。アラーム年数は26年（2000〜2025年の1月）のうちアラームが鳴った年の数。イールドギャップの有限標本アラーム4回は、いずれも変化後のデータが60か月未満のためリセットされませんでした。</p>
+
+<figure class="exhibit"><figcaption>図表3：信用スプレッド予測の累積SSE差 — 2009年1月に学習窓を2002年7月へ移した規則は、危機直後の2009年の予測で大きな損失を避けた</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-break-realtime.svg" alt="信用スプレッド予測の拡張窓と2つのリセット規則の累積誤差二乗差" /><p class="exhibit__src">出所：GAFRC計算。線が下がる区間は過去平均より外れた区間です。</p></figure>
+
+<p>結果は分かれます。信用スプレッドは2002年以降の関係（傾き+5.4）がそれ以前（−24.1）と正反対で、2009年1月に学習窓を変化時点（2002-07）へ移した規則が2009年の予測で大きな損失を避けました（2008〜2009年の予測区間の累積SSE差：拡張窓 −20,700、リセット +2,400；全体R²_OS −31.1% → −12.8%、CW p 0.08）。一方、イールドギャップとCAPEギャップはアラームがほぼ毎年鳴って学習窓が短くなり、係数推定のノイズが増えて予測が悪化しました。有限標本臨界値を使った信用スプレッドの規則は2009〜2010年にアラームが鳴らず（統計量37.4、41.2 &lt; 49.9）、窓を2011年になってようやく2002年へ移したため、2009年の損失を避けられませんでした。2つのリセット規則はいずれも2001〜2004年には窓を1994年へ移したため、拡張窓より悪い結果でした。</p>
+
+<h2 id="6-研究モデルと分析結果の解説">6. 研究モデルと分析結果の解説</h2>
+
+<p><strong>① 漸近臨界値は重なるデータではアラームとして使えない。</strong> 変化のないデータで70%の確率で鳴るアラームはアラームではありません。有限標本臨界値（約50）、重ならないデータ（年1回の観測）、fixed-b漸近理論のように小標本に強い方法が必要です。</p>
+
+<p><strong>② GAFRC週報の判断を修正する。</strong> 12/25週報はCAPEギャップ（1998-09）と信用スプレッド（2002-07）の構造変化を漸近臨界値で「1%有意」と報告しました。有限標本基準では信用スプレッドのみ5%有意（p 0.031）で、CAPEギャップは10%でも有意ではありません（p 0.14）。このように過去の判断を再検証して公に直すことが、SR 11-7のいう「効果的な反論（effective challenge）」です。</p>
+
+<p><strong>③ アラームは再検証の引き金である。</strong> 同じアラーム規則が、ある変数には役立ち（信用スプレッド）、別の変数には害になりました（イールドギャップ）。学習窓のリセットはそれ自体がモデル変更であり、アラーム → 事例⑦の成果分析 → 変更承認の手続きを経るべきです。</p>
+
+<p><strong>④ 経済的解釈が統計を補う。</strong> 信用スプレッドの2002年の変化は、2000年代初めの会計スキャンダル・信用サイクルの後にスプレッドが「リスク回避指標」から「期待リターン指標」に変わったものと解釈できます（傾き −24 → +5）。CAPEギャップの1998年の変化はドットコム・バブルの頂点付近の極端な値数個に左右されうるため、統計的にも経済的にも根拠が弱いといえます。</p>
+
+<p><strong>⑤ 実務上の結論。</strong> (1) モニタリング方針の構造変化臨界値を有限標本値（5% ≈ 50）に変える。(2) 信用スプレッドの2002年の変化は有意なので、週報の信用スプレッド特徴量を2002年以降のデータで学習する代替案を事例⑦の基準で再検証する。(3) アラーム記録（年、統計量、推定時点、措置）をモデル台帳に残す。</p>
+
+<h2 id="7-excelpython実装">7. Excel・Python実装</h2>
+
+<p class="tcap">表6：Excelシート構成（黄色セル＝入力、青字＝Python値、その他＝セル数式）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>シート</th>
+      <th>内容</th>
+      <th>主な数式</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>요약（要約）</td>
+      <td>予測変数別のChow、sup-Wald、有限標本臨界値、判定</td>
+      <td>他シートを参照</td>
+    </tr>
+    <tr>
+      <td>입력（入力）</td>
+      <td>432か月のy12・GAP・CGAP・CS、Chow時点、トリミング比率</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>Chow</td>
+      <td>全体・区間回帰、SSR、等分散Fとp、HAC Wald（Python）</td>
+      <td><code>DEVSQ</code>、<code>SLOPE</code>、<code>OFFSET</code>、<code>F.DIST.RT</code></td>
+    </tr>
+    <tr>
+      <td>supF경로（sup-F経路）</td>
+      <td>累積和（Σy、Σy²、Σx、Σx²、Σxy）による全候補時点のChow F</td>
+      <td>SSR = Syy − Sxy²/Sxxの閉じた式</td>
+    </tr>
+    <tr>
+      <td>supWald</td>
+      <td>HAC Wald経路（Python）、最大値・時点・臨界値・判定</td>
+      <td><code>MAX</code>、<code>INDEX</code>・<code>MATCH</code></td>
+    </tr>
+    <tr>
+      <td>MC결과（MC結果）</td>
+      <td>有限標本分布の裾確率・臨界値、分散削減倍率</td>
+      <td>Python値</td>
+    </tr>
+    <tr>
+      <td>실시간규칙（リアルタイム規則）</td>
+      <td>312か月の予測（過去平均・拡張窓・リセット）、R²_OS</td>
+      <td><code>SUMXMY2</code></td>
+    </tr>
+    <tr>
+      <td>경보기록（アラーム記録）</td>
+      <td>年別のリアルタイムsup-Wald、推定時点、アラーム、学習開始</td>
+      <td>Python値</td>
+    </tr>
+    <tr>
+      <td>검증（照合）</td>
+      <td>Excel＝Python 30項目照合</td>
+      <td>最大相対差4.1×10⁻¹⁴</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">def wald_at(x, y, k, L=12):                           # 時点kの構造変化Wald（HAC）
+    d = (np.arange(len(y)) &gt;= k).astype(float)
+    X = np.column_stack([np.ones(len(y)), x, d, d * x]); b, u, XtXi = ols(X, y)
+    V = XtXi @ hac(X, u, L) @ XtXi; rb = b[2:]
+    return rb @ np.linalg.solve(V[2:, 2:], rb)
+sup = max(wald_at(x, y, k) for k in range(int(.15 * n), int(.85 * n)))
+# 有限標本：u_t = ε_t + … + ε_{t+11} で帰無データを作り、同じsupを4,000回計算
+</code></pre>
+
+<h2 id="8-ベストプラクティスチェックリスト監督基準">8. ベストプラクティス・チェックリスト（監督基準）</h2>
+
+<ol>
+  <li><strong>モニタリング対象の明示</strong>：成果（事例⑦のR²_OS・CW）とともにモデル構造（係数の安定性）を定期点検項目に定める（SR 11-7 継続的モニタリング）。</li>
+  <li><strong>データ構造に合った検定</strong>：重なるリターン・自己相関のあるデータでは、HACとともに有限標本臨界値（モンテカルロ、ブートストラップ、fixed-b）を使う。</li>
+  <li><strong>既知の事象と未知の時点を併せて</strong>：危機・制度変更などの既知時点はChowで、未知の時点はsup-Waldで検定する。</li>
+  <li><strong>リアルタイム検定</strong>：アラーム規則はその時点で確定したデータだけでバックテストする（将来情報の使用禁止）。</li>
+  <li><strong>アラーム → 再検証 → 承認</strong>：アラームはそのままモデル変更ではない。変更案は成果分析を通過しなければならず、承認記録を残す（PRA SS1/23原則5）。</li>
+  <li><strong>モンテカルロの管理</strong>：分散削減手法とその効果（倍率）を報告し、効果が小さければ原因と代替策（パス数の増加）を記す。</li>
+  <li><strong>過去の判断の再検証</strong>：新しい証拠で過去の報告を直す必要があるときは公に修正する（効果的な反論）。</li>
+</ol>
+
+<h2 id="参考文献">参考文献</h2>
+
+<ol>
+  <li>Board of Governors of the Federal Reserve System &amp; OCC (2011). <em>Supervisory Guidance on Model Risk Management</em> (SR 11-7 / OCC 2011-12).</li>
+  <li>Prudential Regulation Authority (2023). <em>SS1/23 — Model risk management principles for banks</em> (effective 17 May 2024).</li>
+  <li>Chow, G. C. (1960). Tests of Equality Between Sets of Coefficients in Two Linear Regressions. <em>Econometrica</em>, 28(3), 591–605.</li>
+  <li>Andrews, D. W. K. (1993). Tests for Parameter Instability and Structural Change With Unknown Change Point. <em>Econometrica</em>, 61(4), 821–856.</li>
+  <li>Bai, J., &amp; Perron, P. (1998). Estimating and Testing Linear Models with Multiple Structural Changes. <em>Econometrica</em>, 66(1), 47–78.</li>
+  <li>Hansen, B. E. (2001). The New Econometrics of Structural Change: Dating Breaks in U.S. Labor Productivity. <em>Journal of Economic Perspectives</em>, 15(4), 117–128.</li>
+  <li>Kiefer, N. M., &amp; Vogelsang, T. J. (2005). A New Asymptotic Theory for Heteroskedasticity-Autocorrelation Robust Tests. <em>Econometric Theory</em>, 21(6), 1130–1164.</li>
+  <li>Pesaran, M. H., &amp; Timmermann, A. (2007). Selection of Estimation Window in the Presence of Breaks. <em>Journal of Econometrics</em>, 137(1), 134–161.</li>
+  <li>Paye, B. S., &amp; Timmermann, A. (2006). Instability of Return Prediction Models. <em>Journal of Empirical Finance</em>, 13(3), 274–315.</li>
+  <li>Glasserman, P. (2004). <em>Monte Carlo Methods in Financial Engineering</em>. Springer（制御変量）.</li>
+  <li>データ：Robert Shiller, <em>Irrational Exuberance</em> データ；Federal Reserve Bank of St. Louis, FRED (BAA10Y).</li>
+</ol>
+
+<div class="callout"><b>同じシリーズ</b><a href="/ja/posts/2026-12-31-bp-04-credit-economic-capital.html">事例④ 信用リスク</a> ・ <a href="/ja/posts/2026-12-31-bp-05-market-risk-frtb.html">事例⑤ 市場リスク</a> ・ <a href="/ja/posts/2026-12-31-bp-06-irrbb.html">事例⑥ 金利リスク</a> ・ <a href="/ja/posts/2026-12-31-bp-07-model-validation.html">事例⑦ モデル検証</a> ・ コードとExcel：<a href="/downloads/gafrc-best-practice-breaks-2026-12.zip">gafrc-best-practice-breaks-2026-12.zip</a>（パスワード保護）</div>
+
+<div class="disclosure">本資料はGLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER（GAFRC）の研究・教育目的の事例分析であり、特定の金融商品の売買を勧誘するものではありません。データはShillerの公開データとFREDの公表データであり、アラーム基準は例示です。</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

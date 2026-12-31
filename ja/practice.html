@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>ベストプラクティス | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="ベストプラクティス | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/practice">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="alternate" hreflang="ko" href="https://gaiquantum.github.io/practice.html">
+<link rel="alternate" hreflang="en" href="https://gaiquantum.github.io/en/practice.html">
+<link rel="alternate" hreflang="ja" href="https://gaiquantum.github.io/ja/practice.html">
+<link rel="alternate" hreflang="fr" href="https://gaiquantum.github.io/fr/practice.html">
+<link rel="alternate" hreflang="x-default" href="https://gaiquantum.github.io/practice.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/practice.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/practice.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/practice.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/practice.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html" aria-current="page">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" data-deck data-scene="2" data-photos='[{"src":"/assets/img/pixabay/px-911619-1600.jpg"},{"src":"/assets/img/pixabay/px-5475664-1600.jpg"},{"src":"/assets/img/pixabay/px-4937349-1600.jpg"},{"src":"/assets/img/pixabay/px-767776-1600.jpg"},{"src":"/assets/img/pixabay/px-6525084-1600.jpg"},{"src":"/assets/img/pixabay/px-1905225-1600.jpg"},{"src":"/assets/img/pixabay/px-544956-1600.jpg"},{"src":"/assets/img/pixabay/px-4937349-1600.jpg"},{"src":"/assets/img/pixabay/px-767776-1600.jpg"},{"src":"/assets/img/pixabay/px-1853262-1600.jpg"},{"src":"/assets/img/pixabay/px-5475664-1600.jpg"},{"src":"/assets/img/pixabay/px-1853262-1600.jpg"},{"src":"/assets/img/pixabay/px-767776-1600.jpg"},{"src":"/assets/img/pixabay/px-767776-1600.jpg"}]' aria-label="ベストプラクティス">
+  <div class="deck__bg" data-bg><canvas class="stage__gl" aria-hidden="true"></canvas><img class="stage__poster" src="/assets/img/emblem.svg" alt="" width="124" height="120"></div>
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb"><p class="pb__en" lang="en">Global best practice</p>
+    <h1 class="hero__title--page">ベストプラクティス</h1>
+    <p class="pb__lead">月報各章のモデルを実際の証券・金融の実務例題に適用し、解析解とExcel・Pythonモデルでまとめたグローバル・ベストプラクティス事例分析です。</p>
+  </div>
+  <a class="stage__scroll" href="#main" aria-label="下へ"><i></i></a>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html">週間レポート</a><a data-i="7" href="/ja/practice.html" aria-current="page">ベストプラクティス</a><a data-i="5" href="/ja/board.html">掲示板</a></div></nav>
+
+
+<main id="main">
+<section class="section">
+  <div class="container" data-board><p class="mt-note">🌐 掲示板と週間レポートの記事は韓国語で作成し、日本語訳を掲載しています。各記事から韓国語の原文も確認できます。</p><div class="board-tools">
+      <div class="tabs" role="group" aria-label="分類">
+        <button type="button" data-filter="all" aria-pressed="true">すべての事例</button>
+      </div>
+      <label class="search"><span class="skip">検索</span><input type="search" placeholder="事例を検索" aria-label="事例を検索"></label>
+    </div>
+    <div class="reports"><a class="card report" href="/ja/posts/2026-12-31-bp-01-ridge-regression.html" data-item data-cat="사례 분석">
+        <div class="report__date"><b>12.31</b><span>2026</span></div>
+        <div>
+          <h3>グローバル・ベストプラクティス事例分析 ① リッジ回帰 — バリュエーションと信用スプレッドで株式リスクプレミアムを予測し、罰則λを閉じた式で選ぶ</h3>
+          <p>月報第1章のAI予測モデルのうちリッジ回帰を実務例題として解きました。2000〜2024年の年末データ25個でS&P 500の今後12か月の超過リターンをCAPE利回りギャップと信用スプレッドで予測し、解析解 β=(Z′Z+λI)⁻¹...</p>
+          <span hidden>글로벌 베스트 프랙티스 사례 분석 ① 릿지 회귀 — 밸류에이션과 신용스프레드로 주식위험프리미엄을 예측하고 벌점 λ를 닫힌 식으로 고르기</span>
+        </div>
+        <span class="badge">事例分析</span>
+      </a><a class="card report" href="/ja/posts/2026-12-31-bp-02-gradient-boosting.html" data-item data-cat="사례 분석">
+        <div class="report__date"><b>12.31</b><span>2026</span></div>
+        <div>
+          <h3>グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面を3本の木で手計算し、過学習を抑える</h3>
+          <p>月報第1章のAI予測モデルのうち勾配ブースティング（GBM）を実務例題として解きました。同じ25個の年末データで深さ1の木（スタンプ）の分割利得と葉の値を閉じた式で求め、ブースティング3段階を手計算しました。続いて実戦設定（50本、学...</p>
+          <span hidden>글로벌 베스트 프랙티스 사례 분석 ② 그래디언트 부스팅(GBM) — 비선형 밸류에이션 국면을 나무 세 그루로 손풀이하고 과적합을 통제하기</span>
+        </div>
+        <span class="badge">事例分析</span>
+      </a><a class="card report" href="/ja/posts/2026-12-31-bp-03-ensemble.html" data-item data-cat="사례 분석">
+        <div class="report__date"><b>12.31</b><span>2026</span></div>
+        <div>
+          <h3>グローバル・ベストプラクティス事例分析 ③ アンサンブル — リッジとGBM予測の最小分散結合、縮小、そしてブラック・リッターマンのビューへの接続</h3>
+          <p>月報第1章AI予測モデルの最終段階であるアンサンブルを実務例題として解きました。リッジとGBMのサンプル外（LOO）予測誤差からBates–Grangerの最小分散結合ウェイトを閉じた式で求め、誤差相関0.98でウェイトが2.56に暴...</p>
+          <span hidden>글로벌 베스트 프랙티스 사례 분석 ③ 앙상블(Ensemble) — 릿지와 GBM 예측의 최소분산 결합, 축소, 그리고 블랙-리터만 전망으로 연결하기</span>
+        </div>
+        <span class="badge">事例分析</span>
+      </a><a class="card report" href="/ja/posts/2026-12-31-bp-04-credit-economic-capital.html" data-item data-cat="사례 분석">
+        <div class="report__date"><b>12.31</b><span>2026</span></div>
+        <div>
+          <h3>グローバル・ベストプラクティス事例分析 ④ 信用リスク — CreditMetrics（MSCI）方式で社債ポートフォリオの信用VaRと経済資本を算出し、バーゼルIRB規制資本と比較する</h3>
+          <p>監督当局の規制を受ける銀行の実務基準で信用リスクの経済資本を算出しました。CreditMetrics（現MSCI）の方法論に従い、S&P 2024年の格付遷移行列と2026年12月29日の国債利回り・格付別スプレッドで債券を格付別に再...</p>
+          <span hidden>글로벌 베스트 프랙티스 사례 분석 ④ 신용리스크 — CreditMetrics(MSCI) 방식으로 회사채 장부의 신용 VaR와 경제적 자본을 산출하고 바젤 IRB 규제자본과 비교하기</span>
+        </div>
+        <span class="badge">事例分析</span>
+      </a><a class="card report" href="/ja/posts/2026-12-31-bp-05-market-risk-frtb.html" data-item data-cat="사례 분석">
+        <div class="report__date"><b>12.31</b><span>2026</span></div>
+        <div>
+          <h3>グローバル・ベストプラクティス事例分析 ⑤ 市場リスク — バーゼルFRTB内部モデル：ES 97.5%の算出、VaRバックテストと信号機、そして資本乗数</h3>
+          <p>監督当局が定めた市場リスク内部モデル基準（バーゼルFRTB、MAR32・MAR33）を1億ドルの米国株式デスクに適用しました。FREDのS&P 500・NASDAQ-100の10年分の日次データで、ヒストリカル・シミュレーション、正規...</p>
+          <span hidden>글로벌 베스트 프랙티스 사례 분석 ⑤ 시장리스크 — 바젤 FRTB 내부모형: ES 97.5% 산출, VaR 백테스트·신호등, 그리고 자본 승수</span>
+        </div>
+        <span class="badge">事例分析</span>
+      </a><a class="card report" href="/ja/posts/2026-12-31-bp-06-irrbb.html" data-item data-cat="사례 분석">
+        <div class="report__date"><b>12.31</b><span>2026</span></div>
+        <div>
+          <h3>グローバル・ベストプラクティス事例分析 ⑥ 金利リスク — バーゼルIRRBB（2026年再較正ショック）で銀行勘定のEVE・NII感応度を測定し、アウトライヤー基準を満たすスワップ・ヘッジを設計する</h3>
+          <p>バーゼル委員会の銀行勘定金利リスク基準（SRP31、2026年1月施行の再較正ショック）を仮想の米国地方銀行の帳簿（資産11億ドル、Tier 1 9,500万ドル）に適用しました。2026年12月29日の国債カーブをブートストラップし...</p>
+          <span hidden>글로벌 베스트 프랙티스 사례 분석 ⑥ 금리리스크 — 바젤 IRRBB(2026년 재보정 충격)로 은행계정 EVE·NII 민감도를 측정하고 이상치 검정을 통과하는 스왑 헤지 설계하기</span>
+        </div>
+        <span class="badge">事例分析</span>
+      </a><a class="card report" href="/ja/posts/2026-12-31-bp-07-model-validation.html" data-item data-cat="사례 분석">
+        <div class="report__date"><b>12.31</b><span>2026</span></div>
+        <div>
+          <h3>グローバル・ベストプラクティス事例分析 ⑦ モデル検証 — SR 11-7・PRA SS1/23の成果分析でAI株式リスクプレミアム予測モデルを独立検証し、使用範囲を決める</h3>
+          <p>米連銀・OCCのモデルリスク管理指針（SR 11-7）と英PRAのSS1/23が求める「成果分析（outcomes analysis）」をGAFRC週報のAI株式リスクプレミアム予測モデルに適用しました。2000年1月〜2025年12...</p>
+          <span hidden>글로벌 베스트 프랙티스 사례 분석 ⑦ 모형 검증 — SR 11-7·PRA SS1/23 성과분석으로 AI 주식위험프리미엄 예측모형을 독립 검증하고 사용 범위를 결정하기</span>
+        </div>
+        <span class="badge">事例分析</span>
+      </a><a class="card report" href="/ja/posts/2026-12-31-bp-08-structural-breaks.html" data-item data-cat="사례 분석">
+        <div class="report__date"><b>12.31</b><span>2026</span></div>
+        <div>
+          <h3>グローバル・ベストプラクティス事例分析 ⑧ 構造変化モニタリング — Chow・sup-Wald検定と有限標本モンテカルロで予測モデルの「レジーム変化アラーム」を設計する</h3>
+          <p>SR 11-7とPRA SS1/23が求める「継続的モニタリング」の中核である構造変化の検知を、株式リスクプレミアム予測回帰（今後12か月のS&P 500超過リターン ~ イールドギャップ・CAPEギャップ・信用スプレッド、1990-...</p>
+          <span hidden>글로벌 베스트 프랙티스 사례 분석 ⑧ 구조변화 모니터링 — Chow·sup-Wald 검정과 유한표본 몬테카를로로 예측모형의 '레짐 변화 경보'를 설계하기</span>
+        </div>
+        <span class="badge">事例分析</span>
+      </a><a class="card report" href="/ja/posts/2026-12-31-bp-weekly-2026-12-31.html" data-item data-cat="실증분석 주보">
+        <div class="report__date"><b>12.31</b><span>2026</span></div>
+        <div>
+          <h3>グローバルAIクオンタム・ベストプラクティス実証分析週報 第1号 — 規制基準は下限にすぎない：8つの事例が共に語ること</h3>
+          <p>今週公開したグローバル・ベストプラクティス事例分析8本（リッジ・GBM・アンサンブル、CreditMetrics経済資本、FRTB ES、IRRBB、SR 11-7モデル検証、構造変化モニタリング）を一枚の実証マップにまとめました。5...</p>
+          <span hidden>글로벌 AI퀀텀 베스트 프랙티스 실증분석 주보 제1호 — 규제 기준은 바닥일 뿐: 여덟 사례가 함께 말하는 것</span>
+        </div>
+        <span class="badge">実証分析週報</span>
+      </a><a class="card report" href="/ja/posts/2026-12-31-bp-monthly-2026-12.html" data-item data-cat="월간 책자">
+        <div class="report__date"><b>12.31</b><span>2026</span></div>
+        <div>
+          <h3>グローバルAIクオンタム・ベストプラクティス実証分析月報 — 2026年12月号（創刊号）</h3>
+          <p>12月に公開したグローバル・ベストプラクティス事例分析8本と実証分析週報第1号を1冊のPDF冊子にまとめました。表紙・センター長挨拶・目次・今月の要約・頁番号・しおり付きで、韓国語・英語・日本語・フランス語版をダウンロードできます。</p>
+          <span hidden>글로벌 AI 퀀텀 베스트 프랙티스 실증분석 월보 — 2026년 12월호 (창간호)</span>
+        </div>
+        <span class="badge">月刊冊子</span>
+      </a><div class="empty empty-row" hidden>条件に合う事例はありません。</div>
+    </div>
+
+    <div class="card howto reveal">
+      <h3>事例分析の構成</h3>
+      <div class="grid grid--4" style="margin-top:14px">
+        <div class="value"><b>01</b><span>実務課題と理論</span><br><small class="muted">業務の状況、理論的背景と数式の導出</small></div>
+        <div class="value"><b>02</b><span>実証分析</span><br><small class="muted">実際の市場データ、解析解を段階的に</small></div>
+        <div class="value"><b>03</b><span>モデルと結果の解説</span><br><small class="muted">研究モデル・分析結果の意味と限界</small></div>
+        <div class="value"><b>04</b><span>Excel・Pythonと参考文献</span><br><small class="muted">セル数式Excel、Pythonコード、文献</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</main>
+<nav class="pager2" aria-label="メインメニュー">
+  <a href="/ja/weekly.html" rel="prev"><img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async"><span>前のページ</span><strong>週間レポート</strong></a>
+  <a href="/ja/board.html" rel="next"><img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async"><span>次のページ</span><strong>掲示板</strong></a>
+</nav>
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+<script type="module" src="/assets/js/intro.js?v=1798735477"></script>
+
+</body>
+</html>

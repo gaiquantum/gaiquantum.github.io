@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[学術] 政策ニュースの衝撃をどう測るか — イベントスタディと超過リターン・累積超過リターン（CAR） | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="[学術] 政策ニュースの衝撃をどう測るか — イベントスタディと超過リターン・累積超過リターン（CAR） | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2026-12-23-event-study">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2026-12-23-event-study.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-23-event-study.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-23-event-study.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2026-12-23-event-study.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html" aria-current="page">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[学術] 政策ニュースの衝撃をどう測るか — イベントスタディと超過リターン・累積超過リターン（CAR）">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[学術] 政策ニュースの衝撃をどう測るか — イベントスタディと超過リターン・累積超過リターン（CAR）</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html">週間レポート</a><a data-i="7" href="/ja/practice.html">ベストプラクティス</a><a data-i="5" href="/ja/board.html" aria-current="page">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[学術] 政策ニュースの衝撃をどう測るか — イベントスタディと超過リターン・累積超過リターン（CAR）","back":"게시판 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[学術] 政策ニュースの衝撃をどう測るか — イベントスタディと超過リターン・累積超過リターン（CAR）","back":"Board list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[学術] 政策ニュースの衝撃をどう測るか — イベントスタディと超過リターン・累積超過リターン（CAR）","back":"掲示板 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[学術] 政策ニュースの衝撃をどう測るか — イベントスタディと超過リターン・累積超過リターン（CAR）","back":"Actualités liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/board.html">← 掲示板 一覧</a>
+    <span>2026.12.23</span>
+    <span>リサーチセンター</span>
+    <span class="badge">知識・学術</span>
+    <a class="orig" href="/posts/2026-12-23-event-study.html" lang="ko">韓国語原文</a>
+  </div><div class="prose">
+  <p>昨日（現地22日）、米議会が対中AI半導体輸出規制法案を可決すると、エヌビディアは4.6%、ケイデンスは13.9%下落しました。しかし同じ日にS&amp;P500も0.42%下落しています。株価下落のうち<strong>どれだけがこのニュースによるものか</strong>を測る標準的な道具が、イベントスタディ（event study）です。</p>
+
+<h2 id="1-マーケットモデルと超過リターン">1. マーケットモデルと超過リターン</h2>
+
+<p>まず、イベントと無関係な期間（推定期間）のデータで、銘柄\(i\)と市場\(m\)の関係を推定します。</p>
+
+\[R_{i,t}=\alpha_i+\beta_i R_{m,t}+\varepsilon_{i,t}\]
+
+<p>イベント日の<strong>超過リターン（abnormal return）</strong>は、実際のリターンからマーケットモデルが予測する「正常」リターンを差し引いた値です。</p>
+
+\[AR_{i,t}=R_{i,t}-\left(\hat\alpha_i+\hat\beta_i R_{m,t}\right)\]
+
+<p>ニュースが1日で織り込まれないこともあるため、イベント期間\([\tau_1,\tau_2]\)にわたって合計した<strong>累積超過リターン</strong>を見ます。</p>
+
+\[CAR_i(\tau_1,\tau_2)=\sum_{t=\tau_1}^{\tau_2}AR_{i,t}\]
+
+<h2 id="2-統計的有意性">2. 統計的有意性</h2>
+
+<p>超過リターンが偶然かどうかを判断するには、推定期間の残差の標準偏差\(\hat\sigma_{\varepsilon,i}\)と比べます。期間の長さを\(L=\tau_2-\tau_1+1\)とすると</p>
+
+\[t_i=\frac{CAR_i(\tau_1,\tau_2)}{\hat\sigma_{\varepsilon,i}\sqrt{L}}\]
+
+<p>となり、おおむね\(\lvert t\rvert &gt;1.96\)なら5%水準で有意とみなします。同じイベントを受けた\(N\)銘柄をまとめ、平均\(\overline{CAR}=\frac{1}{N}\sum_i CAR_i\)を使えばノイズを減らせます。</p>
+
+<h2 id="3-仮想例--昨日のリターンで計算">3. 仮想例 — 昨日のリターンで計算</h2>
+
+<p>実際のリターンは昨日の終値に基づき、\(\hat\alpha=0\)と下表の\(\hat\beta\)、\(\hat\sigma_\varepsilon\)は<strong>説明のために仮定した値</strong>です（実際の推定値ではありません）。市場リターンは、米国銘柄はS&amp;P500（−0.42%）、韓国銘柄はKOSPI（−2.21%）です。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>銘柄</th>
+      <th>実際のリターン</th>
+      <th>仮定\(\hat\beta\)</th>
+      <th>正常リターン</th>
+      <th>超過リターン</th>
+      <th>仮定\(\hat\sigma_\varepsilon\)</th>
+      <th>\(t\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>エヌビディア</td>
+      <td>−4.60%</td>
+      <td>1.8</td>
+      <td>−0.76%</td>
+      <td>−3.84%</td>
+      <td>2.5%</td>
+      <td>−1.54</td>
+    </tr>
+    <tr>
+      <td>ケイデンス</td>
+      <td>−13.90%</td>
+      <td>1.3</td>
+      <td>−0.55%</td>
+      <td>−13.35%</td>
+      <td>2.0%</td>
+      <td>−6.68</td>
+    </tr>
+    <tr>
+      <td>SKハイニックス</td>
+      <td>−5.21%</td>
+      <td>1.4</td>
+      <td>−3.09%</td>
+      <td>−2.12%</td>
+      <td>2.5%</td>
+      <td>−0.85</td>
+    </tr>
+    <tr>
+      <td>サムスン電子</td>
+      <td>−3.61%</td>
+      <td>1.1</td>
+      <td>−2.43%</td>
+      <td>−1.18%</td>
+      <td>1.8%</td>
+      <td>−0.66</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>エヌビディアの超過リターン−3.84%は大きく見えますが、普段のボラティリティが高いと仮定すると、1日分では\(\lvert t\rvert &lt;1.96\)で統計的に明確ではありません。一方、ケイデンスは普段よりはるかに大きな衝撃を受けました。SKハイニックスの−5.21%の多くはKOSPI全体の下落（市場要因）で説明され、固有の衝撃は−2.12%にとどまります。</p>
+
+<h2 id="4-実務上のポイント">4. 実務上のポイント</h2>
+
+<ul>
+  <li><strong>イベント日を正確に設定する必要があります。</strong> 米国のニュースは翌営業日に韓国市場に反映されるため、韓国銘柄では期間を1日後ろに広げるべきです。</li>
+  <li><strong>推定期間に他の大きなイベントが混ざらないように</strong>しないと、\(\hat\beta\)と\(\hat\sigma_\varepsilon\)が汚染されます。</li>
+  <li>同じ日に多くの銘柄が一斉に衝撃を受けると残差同士が相関し、\(\overline{CAR}\)の標準誤差が過小評価されます。この場合は業種ポートフォリオにまとめて検定するほうが安全です。</li>
+  <li>昨日のように均等加重指数（−0.1%）と時価総額加重指数（−0.42%）の差が大きい場合、衝撃が少数の大型業種に集中したサインです。<a href="/ja/posts/2026-12-21-earnings-expectations.html">決算サプライズの記事</a>もご参照ください。</li>
+</ul>
+
+<p><strong>出典・資料：</strong> 米国銘柄・指数のリターンは<a href="https://thecompanychronicle.com/story/stocks-close-chips-nvidia-cadence-sp500-december-22-2026">The Company Chronicle</a>、韓国銘柄・KOSPIのリターンは<a href="https://www.newspim.com/news/view/20261222000968">ニュースピム</a>に基づきます。方法論はMacKinlay, A. C. (1997), “Event Studies in Economics and Finance”, <em>Journal of Economic Literature</em> 35(1)、およびFama, E. F., L. Fisher, M. C. Jensen and R. Roll (1969), “The Adjustment of Stock Prices to New Information”, <em>International Economic Review</em> 10(1)を参照しました。表の\(\hat\beta\)、\(\hat\sigma_\varepsilon\)は仮定値で、計算はリサーチセンターが行いました。</p>
+
+<blockquote>
+  <p>本資料は研究目的の情報提供資料であり、投資勧誘ではありません。</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

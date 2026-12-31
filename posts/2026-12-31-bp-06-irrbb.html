@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>글로벌 베스트 프랙티스 사례 분석 ⑥ 금리리스크 — 바젤 IRRBB(2026년 재보정 충격)로 은행계정 EVE·NII 민감도를 측정하고 이상치 검정을 통과하는 스왑 헤지 설계하기 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:title" content="글로벌 베스트 프랙티스 사례 분석 ⑥ 금리리스크 — 바젤 IRRBB(2026년 재보정 충격)로 은행계정 EVE·NII 민감도를 측정하고 이상치 검정을 통과하는 스왑 헤지 설계하기 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/posts/2026-12-31-bp-06-irrbb.html">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER 홈">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="언어 선택"><a href="/posts/2026-12-31-bp-06-irrbb.html" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/en/posts/2026-12-31-bp-06-irrbb.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-31-bp-06-irrbb.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-31-bp-06-irrbb.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="주 메뉴">
+  <button class="fmenu__close" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/greeting.html">연구센터</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/greeting.html">센터장 인사말</a></li><li><a data-i="1" href="/about.html">연혁 및 조직</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/research.html">연구</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/research.html">주요 연구분야</a></li><li><a data-i="3" href="/methodology.html">분석방법론</a></li><li><a data-i="4" href="/systems.html">패키지 & 시스템</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/weekly.html">인사이트</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/weekly.html">주간 리포팅</a></li><li><a data-i="7" href="/practice.html" aria-current="page">베스트 프랙티스</a></li><li><a data-i="5" href="/board.html">게시판</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/library.html">자료·미디어</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/library.html">자료실</a></li><li><a data-i="9" href="/media.html">음악·영상</a></li><li><a href="/app.html">앱 설치</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="글로벌 베스트 프랙티스 사례 분석 ⑥ 금리리스크 — 바젤 IRRBB(2026년 재보정 충격)로 은행계정 EVE·NII 민감도를 측정하고 이상치 검정을 통과하는 스왑 헤지 설계하기">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">글로벌 베스트 프랙티스 사례 분석 ⑥ 금리리스크 — 바젤 IRRBB(2026년 재보정 충격)로 은행계정 EVE·NII 민감도를 측정하고 이상치 검정을 통과하는 스왑 헤지 설계하기</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="인사이트"><div><a data-i="6" href="/weekly.html">주간 리포팅</a><a data-i="7" href="/practice.html" aria-current="page">베스트 프랙티스</a><a data-i="5" href="/board.html">게시판</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__sum">We applied the Basel Committee's standard on interest rate risk in the banking book (SRP31, with the recalibrated shocks effective January 2026) to the book of a hypothetical US regional bank ($1.1bn assets, $95m Tier 1). Bootstrapping the Treasury curve of 29 December 2026, we computed the change in economic value (ΔEVE) under six standard shocks across 19 time buckets and the 12-month change in net interest income (ΔNII), solved analytically for the payer-swap size that passes the outlier test (ΔEVE > 15% of Tier 1), and measured one-year EVE-at-Risk with a principal-component Monte Carlo of the Treasury curve.</p><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__sum">バーゼル委員会の銀行勘定金利リスク基準（SRP31、2026年1月施行の再較正ショック）を仮想の米国地方銀行の帳簿（資産11億ドル、Tier 1 9,500万ドル）に適用しました。2026年12月29日の国債カーブをブートストラップし、19の時間バケットで6つの標準ショックの経済価値変化（ΔEVE）と12か月の純金利収益変化（ΔNII）を計算し、アウトライヤー基準（ΔEVE > Tier 1の15%）を満たす払い固定スワップの規模を解析的に求め、国債カーブの主成分モンテカルロで1年EVE-at-Riskを測定しました。</p><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__sum">Nous avons appliqué la norme du Comité de Bâle sur le risque de taux du portefeuille bancaire (SRP31, chocs recalibrés en vigueur en janvier 2026) au bilan d’une banque régionale américaine fictive (1,1 Md$ d’actifs, 95 M$ de Tier 1). En bootstrappant la courbe du Trésor du 29 décembre 2026, nous avons calculé la variation de valeur économique (ΔEVE) sous six chocs standard sur 19 tranches de temps et la variation de marge d’intérêt à 12 mois (ΔNII), résolu analytiquement la taille du swap payeur qui passe le test des valeurs aberrantes (ΔEVE > 15 % du Tier 1), et mesuré l’EVE-at-Risk à un an par Monte-Carlo en composantes principales de la courbe du Trésor.</p><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"글로벌 베스트 프랙티스 사례 분석 ⑥ 금리리스크 — 바젤 IRRBB(2026년 재보정 충격)로 은행계정 EVE·NII 민감도를 측정하고 이상치 검정을 통과하는 스왑 헤지 설계하기","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Global Best Practice Case Analysis ⑥ Interest rate risk — measuring banking-book EVE and NII sensitivity with Basel IRRBB (2026 recalibrated shocks) and designing a swap hedge that passes the outlier test","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"グローバル・ベストプラクティス事例分析 ⑥ 金利リスク — バーゼルIRRBB（2026年再較正ショック）で銀行勘定のEVE・NII感応度を測定し、アウトライヤー基準を満たすスワップ・ヘッジを設計する","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Analyse de cas de bonnes pratiques mondiales ⑥ Risque de taux — mesurer la sensibilité EVE et NII du portefeuille bancaire avec l’IRRBB de Bâle (chocs recalibrés 2026) et concevoir une couverture par swap qui passe le test des valeurs aberrantes","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/practice.html">← 베스트 프랙티스 목록</a>
+    <span>2026.12.31</span>
+    <span>리서치 센터 (GAFRC ALM팀)</span>
+    <span class="badge">사례 분석</span>
+    
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC 글로벌 베스트 프랙티스</span><span class="rn__type">글로벌 베스트 프랙티스 사례 분석 (Global Best Practice Case Analysis)</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>작성: 리서치 센터 (GAFRC ALM팀)</span><span>문서 번호: GAFRC-BP-2026-12-06</span><span>판 1.0 (2026-12-31)</span></div><p class="rn__call">평행 상승 충격(+200bp)에서 이 은행의 경제가치는 2,001만 달러(Tier 1의 21.1%) 줄어 감독기관의 이상치 기준(15%)을 넘는다. 그런데 12개월 순이자이익은 거의 변하지 않는다(+0.002백만). 두 지표가 정반대로 말하는 전형적인 'EVE와 NII의 괴리'다. 5년 지급 고정 스왑 9,750만 달러로 최대 손실을 Tier 1의 13.2%로 낮추면서 금리 상승 시 NII는 오히려 176만 달러 늘어난다.</p><div class="rn__stats"><div class="tn-h"><b>−21.1%</b><span>최대 ΔEVE (평행 상승) / Tier 1</span></div><div class="tn-n"><b>≈ 0</b><span>ΔNII 12개월 (±200bp)</span></div><div class="tn-b"><b>$97.5m</b><span>헤지: 5년 지급 스왑</span></div><div class="tn-g"><b>50배</b><span>EaR 99% MC 분산감소</span></div></div><div class="rn__kp">
+      <h2>핵심 요약</h2>
+      <ul><li><strong>과제:</strong> 은행 ALM 부서가 감독기관 기준(SRP31)의 6개 표준 금리 충격으로 은행계정의 경제가치(EVE)와 순이자이익(NII) 민감도를 측정하고, 이상치 검정(최대 ΔEVE &gt; Tier 1의 15%) 결과에 따라 헤지 방안을 이사회에 제시한다.</li><li><strong>해법:</strong> 국채 수익률을 부트스트래핑해 제로 곡선을 만들고, 모든 현금흐름(요구불예금은 핵심·비핵심 분리, 주택담보대출은 조기상환 반영)을 19개 버킷에 배정한다. USD 충격(평행 200, 단기 300, 장기 225bp; 2024년 재보정)을 적용해 ΔEVE = Σ CF·(DF충격 − DF기준)을 계산하고, 스왑 1달러당 ΔEVE로 헤지 명목금액을 닫힌 식으로 푼다.</li><li><strong>결과:</strong> ΔEVE 평행 상승 −2,001만(−21.1%), 스티프너 −1,713만(−18.0%), 평행 하락 +2,584만. 손실의 주범은 주택담보대출(−1,996만)과 국채·고정 대출이며, 요구불·저축성 예금의 핵심 부분(+2,190만)이 일부 상쇄한다. 헤지 후 최대 손실 −1,257만(스티프너, −13.2%). 1년 EVE-at-Risk 99%는 1,909만 달러.</li><li><strong>시사점:</strong> NII만 보면 ‘금리 중립’인 은행도 EVE로는 이상치일 수 있다. 감독기관이 두 지표를 함께 요구하는 이유다. 지급 고정 스왑은 EVE 손실을 줄이고 금리 상승 시 NII를 늘리지만, 금리 하락 시 NII를 줄이므로 두 지표의 균형으로 규모를 정해야 한다.</li></ul>
+    </div></header><div class="prose">
+  <p><strong>한 줄 요약.</strong> 은행계정 금리리스크(IRRBB)는 ‘지금 가진 자산·부채의 가치가 금리 충격에 얼마나 변하는가(EVE)’와 ‘앞으로 1년 이자이익이 얼마나 변하는가(NII)’의 두 렌즈로 봅니다. 이 사례는 바젤 표준 충격을 실제 국채 곡선과 가상의 은행 장부에 적용해 두 렌즈가 왜 다른 답을 내는지 보여 주고, 감독기관의 이상치 기준을 맞추는 헤지를 손으로 풉니다.</p>
+
+<div class="callout"><b>사례 개요</b>대상 모형: 표준 충격 기반 EVE·NII 민감도, 현금흐름 버킷 배정(repricing gap), 주성분 기반 EVE-at-Risk · 규제 기준: 바젤 프레임워크 SRP31(은행계정 금리리스크, 2024년 7월 충격 재보정·2026년 1월 시행), 이상치 검정(ΔEVE &gt; Tier 1의 15%), 모형리스크 관리 SR 11-7 · 자료: FRED 국채 수익률(1개월~30년, 2026-12-29), 월말 국채 수익률(2000~2026) · 산출물: 파이썬 <code>irrbb.py</code>, 셀 수식 엑셀 9개 시트</div>
+
+<h2 id="1-실무-과제">1. 실무 과제</h2>
+
+<p>가상의 미국 지역은행을 가정합니다. 자산 11억 달러, 자기자본 1억 달러, Tier 1 자본 9,500만 달러입니다. 금리부 장부는 아래와 같습니다(비금리부 자산 9,000만 달러 제외).</p>
+
+<p class="tcap">표 1: 금리부 장부 ($백만)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>자산</th>
+      <th>금액</th>
+      <th>부채</th>
+      <th>금액</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>현금·지준 (익일)</td>
+      <td>60</td>
+      <td>결제성 요구불예금 (핵심 70%)</td>
+      <td>350</td>
+    </tr>
+    <tr>
+      <td>변동금리 기업대출 (3개월 재설정)</td>
+      <td>400</td>
+      <td>저축성 예금 (핵심 60%)</td>
+      <td>250</td>
+    </tr>
+    <tr>
+      <td>고정금리 기업대출 3년 5.6%</td>
+      <td>150</td>
+      <td>정기예금 1년 4.6% (매월 균등 만기)</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>주택담보대출 30년 5.75% (CPR 8%)</td>
+      <td>170</td>
+      <td>정기예금 2년 4.7%</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td>미국 국채 2년·5년·10년 (4.9·4.9·5.0%)</td>
+      <td>100·90·40</td>
+      <td>도매조달 3개월 변동</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td><strong>합계</strong></td>
+      <td><strong>1,010</strong></td>
+      <td><strong>합계</strong></td>
+      <td><strong>1,000</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">자료: GAFRC 가정. 요구불예금 핵심 부분은 0.375~8.5년 버킷 10개에 균등 배정(평균 4.2년, SRP31 결제성 소매예금 평균 만기 한도 5년 이내), 저축성 핵심 부분은 8개 버킷(평균 3.2년, 한도 4.5년 이내).</p>
+
+<p>ALM 부서의 과제는 세 가지입니다.</p>
+
+<ol>
+  <li><strong>표준 충격 측정:</strong> SRP31의 6개 충격(평행 상승·하락, 스티프너, 플래트너, 단기 상승·하락)에서 ΔEVE를, 평행 ±200bp에서 12개월 ΔNII를 계산한다.</li>
+  <li><strong>이상치 검정과 헤지:</strong> 최대 ΔEVE 손실이 Tier 1의 15%를 넘으면 감독기관의 이상치 은행이 되므로, 이를 해소할 헤지 규모를 정한다.</li>
+  <li><strong>내부 측정:</strong> 규제 충격과 별도로 과거 금리 변동으로 1년 EVE-at-Risk 99%를 구해 위험성향과 비교한다.</li>
+</ol>
+
+<h2 id="2-이론적-배경">2. 이론적 배경</h2>
+
+<h3 id="21-eve와-nii">2.1 EVE와 NII</h3>
+
+<p>경제가치(EVE)는 금리부 자산의 현재가치에서 부채의 현재가치를 뺀 값입니다. 현금흐름 \(CF_k\)를 시간 버킷 \(k\)의 중간값 \(t_k\)에 배정하고 무위험 제로금리 \(R(t)\)로 할인합니다.</p>
+
+\[EVE=\sum_{k=1}^{19}CF_k\,e^{-R(t_k)\,t_k},\qquad \Delta EVE_i=\sum_{k}CF_k\left(e^{-(R(t_k)+\Delta R_i(t_k))\,t_k}-e^{-R(t_k)\,t_k}\right)\]
+
+<p>NII는 1년 동안 만기·재조정되는 금액이 새 금리로 바뀌는 효과입니다. 일정 잔액(constant balance sheet) 가정에서</p>
+
+\[\Delta NII=\sum_{j}\pm\,N_j\,\beta_j\,\Delta r\,(1-t_j)\]
+
+<p>이고, \(t_j\)는 재조정 시점, \(\beta_j\)는 금리 전가율(예금 베타)입니다.</p>
+
+<h3 id="22-srp31-표준-충격-2026년-시행-재보정">2.2 SRP31 표준 충격 (2026년 시행 재보정)</h3>
+
+<p>바젤위원회는 2024년 7월 통화별 충격을 다시 보정했습니다(자료 기간 2015년 12월~2023년 12월로 확대, 통화별 국지 충격, 99.9% 분위, 25bp 단위). USD는 평행 200bp, 단기 300bp, 장기 225bp입니다(이전 150bp에서 상향). 만기 \(t\)에서</p>
+
+\[\Delta R_{short}(t)=\pm R_{short}\,e^{-t/4},\qquad \Delta R_{long}(t)=\pm R_{long}\left(1-e^{-t/4}\right)\]
+
+\[\Delta R_{steep}(t)=-0.65\,|\Delta R_{short}(t)|+0.9\,|\Delta R_{long}(t)|,\qquad \Delta R_{flat}(t)=0.8\,|\Delta R_{short}(t)|-0.6\,|\Delta R_{long}(t)|\]
+
+<p>충격 후 금리 하한은 감독기관 재량(0 이하)이며, 이 사례는 0%를 쓰지만 현재 금리 수준에서는 구속되지 않습니다.</p>
+
+<h3 id="23-이상치-검정과-비만기-예금">2.3 이상치 검정과 비만기 예금</h3>
+
+<p>감독기관은 6개 충격 중 최대 ΔEVE 손실이 <strong>Tier 1의 15%</strong>를 넘는 은행을 이상치로 보고 추가 감독 조치를 할 수 있습니다(SRP31). 만기가 없는 예금(NMD)은 안정·핵심 부분을 나누어 버킷에 배정하되, 핵심 비율과 평균 만기에 상한이 있습니다(결제성 소매예금 90%·5년, 비결제성 소매 70%·4.5년, 도매 50%·4년).</p>
+
+<h3 id="24-스왑-헤지의-해석해">2.4 스왑 헤지의 해석해</h3>
+
+<p>지급 고정 스왑 1달러의 충격별 ΔEVE를 \(\delta_i\)라 하면 명목금액 \(N\)의 헤지 후 손익은 선형입니다.</p>
+
+\[\Delta EVE_i(N)=\Delta EVE_i+N\,\delta_i\quad\Rightarrow\quad N^{*}=\frac{\text{목표}-\Delta EVE_{up}}{\delta_{up}}\]
+
+<h2 id="3-자료와-실증-설계">3. 자료와 실증 설계</h2>
+
+<ul>
+  <li><strong>곡선:</strong> FRED 국채 수익률(1·3·6개월, 1·2·3·5·7·10·20·30년, 2026-12-29). 1년 이상은 반기 파 수익률로 보고 0.5년 간격으로 보간·부트스트래핑, 1·3개월은 할인 수익률을 연속금리로 변환.</li>
+  <li><strong>현금흐름:</strong> 계약 현금흐름(원금 + 이자, 상업적 마진 포함)을 무위험 제로금리로 할인. 주택담보대출은 월 원리금 + CPR 8% 조기상환, 정기예금 1년물은 매월 1/12씩 만기.</li>
+  <li><strong>NII:</strong> 평행 ±200bp, 12개월, 일정 잔액. 베타: 현금·변동대출·도매조달·만기 정기예금 1, 결제성 예금 0.3, 저축성 0.5. 재조정 시점: 3개월 재설정은 평균 0.125년, 1년 정기예금은 평균 0.5년.</li>
+  <li><strong>EVE-at-Risk:</strong> 2000~2026년 월말 국채 수익률의 12개월 변화 312개로 공분산을 추정하고 주성분 3개(수준·기울기·곡률)로 다변량 정규 시나리오를 만들어 전체 재평가.</li>
+</ul>
+
+<h2 id="4-해석적-풀이">4. 해석적 풀이</h2>
+
+<h3 id="1단계-충격-곡선-t--25년-버킷">1단계: 충격 곡선 (t = 2.5년 버킷)</h3>
+
+\[\Delta R_{short}=3.00\,e^{-0.625}=1.606\%,\qquad \Delta R_{long}=2.25\,(1-e^{-0.625})=1.046\%\]
+
+\[\Delta R_{steep}=-0.65\times1.606+0.9\times1.046=-0.103\%,\qquad \Delta R_{flat}=0.8\times1.606-0.6\times1.046=+0.657\%\]
+
+<figure class="exhibit"><figcaption>도표 1: SRP31 USD 6개 충격 — 스티프너는 2.6년 부근에서 부호가 바뀐다</figcaption><img src="/assets/img/reports/2026-12-31/ko/bp-irrbb-shocks.svg" alt="만기별 6개 표준 금리 충격 곡선" /><p class="exhibit__src">자료: BCBS SRP31(2026년 1월 시행), GAFRC 계산.</p></figure>
+
+<h3 id="2단계-버킷-하나의-δeve-1015년-버킷-평행-상승">2단계: 버킷 하나의 ΔEVE (10~15년 버킷, 평행 상승)</h3>
+
+<p>이 버킷의 순현금흐름은 +8,203만 달러(주로 10년 국채, 주택담보대출 후반부)이고, 중간값 12.5년의 제로금리는 5.168%입니다.</p>
+
+\[82.03\times\left(e^{-0.07168\times12.5}-e^{-0.05168\times12.5}\right)=82.03\times(0.4082-0.5242)=-9.51\]
+
+<p>한 버킷이 평행 상승 손실의 절반 가까이를 만듭니다. 반대로 1~3개월 버킷의 +3억 6,945만 달러(변동대출)는 \(369.45\times(0.9894-0.9927)=-1.22\)로 영향이 작습니다. <strong>만기가 길수록 같은 충격의 가치 효과가 커진다</strong>는 듀레이션의 직관입니다.</p>
+
+<figure class="exhibit"><figcaption>도표 2: 버킷별 순현금흐름 — 1~3개월(변동대출)과 3·5년·10년 이후는 자산 초과, 익일과 3~12개월은 부채 초과</figcaption><img src="/assets/img/reports/2026-12-31/ko/bp-irrbb-gap.svg" alt="19개 시간 버킷별 순현금흐름 막대그래프" /><p class="exhibit__src">자료: GAFRC 계산. 익일 버킷 −1억 4,500만 = 현금 6,000만 − 비핵심 예금 2억 500만.</p></figure>
+
+<h3 id="3단계-6개-충격과-이상치-검정">3단계: 6개 충격과 이상치 검정</h3>
+
+<p class="tcap">표 2: 충격별 ΔEVE ($백만)와 Tier 1 대비 비율</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>충격</th>
+      <th>ΔEVE</th>
+      <th>/ Tier 1</th>
+      <th>헤지 후 ΔEVE</th>
+      <th>헤지 후 / Tier 1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>평행 상승</td>
+      <td><strong>−20.01</strong></td>
+      <td><strong>−21.1%</strong></td>
+      <td>−11.40</td>
+      <td>−12.0%</td>
+    </tr>
+    <tr>
+      <td>평행 하락</td>
+      <td>+25.84</td>
+      <td>+27.2%</td>
+      <td>+16.24</td>
+      <td>+17.1%</td>
+    </tr>
+    <tr>
+      <td>스티프너</td>
+      <td>−17.13</td>
+      <td>−18.0%</td>
+      <td><strong>−12.57</strong></td>
+      <td><strong>−13.2%</strong></td>
+    </tr>
+    <tr>
+      <td>플래트너</td>
+      <td>+12.95</td>
+      <td>+13.6%</td>
+      <td>+11.06</td>
+      <td>+11.6%</td>
+    </tr>
+    <tr>
+      <td>단기 상승</td>
+      <td>−2.65</td>
+      <td>−2.8%</td>
+      <td>+0.69</td>
+      <td>+0.7%</td>
+    </tr>
+    <tr>
+      <td>단기 하락</td>
+      <td>+2.81</td>
+      <td>+3.0%</td>
+      <td>−0.68</td>
+      <td>−0.7%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">자료: GAFRC 계산. 기준 EVE 6,917만 달러. 최대 손실 −21.1% &gt; 15% → 이상치. 헤지 = 5년 지급 고정 스왑 9,749만 달러(고정 4.89%).</p>
+
+<figure class="exhibit"><figcaption>도표 3: 헤지 전 평행 상승과 스티프너가 이상치 기준을 넘고, 헤지 후에는 모든 충격이 기준 안에 든다</figcaption><img src="/assets/img/reports/2026-12-31/ko/bp-irrbb-eve.svg" alt="6개 충격의 헤지 전후 ΔEVE 막대와 이상치 기준선" /><p class="exhibit__src">자료: GAFRC 계산.</p></figure>
+
+<h3 id="4단계-손실의-원천-평행-상승">4단계: 손실의 원천 (평행 상승)</h3>
+
+<p class="tcap">표 3: 평행 상승 ΔEVE 기여 ($백만)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>항목</th>
+      <th>기여</th>
+      <th>항목</th>
+      <th>기여</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>주택담보대출 30년</td>
+      <td>−19.96</td>
+      <td>결제성 요구불예금</td>
+      <td>+14.52</td>
+    </tr>
+    <tr>
+      <td>고정금리 기업대출 3년</td>
+      <td>−9.45</td>
+      <td>저축성 예금</td>
+      <td>+7.39</td>
+    </tr>
+    <tr>
+      <td>국채 5년</td>
+      <td>−8.25</td>
+      <td>정기예금 2년</td>
+      <td>+4.64</td>
+    </tr>
+    <tr>
+      <td>국채 10년</td>
+      <td>−6.11</td>
+      <td>정기예금 1년</td>
+      <td>+2.41</td>
+    </tr>
+    <tr>
+      <td>국채 2년</td>
+      <td>−4.60</td>
+      <td>도매조달</td>
+      <td>+0.73</td>
+    </tr>
+    <tr>
+      <td>변동대출·현금</td>
+      <td>−1.32</td>
+      <td><strong>합계</strong></td>
+      <td><strong>−20.01</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">자료: GAFRC 계산. 자산 −49.69, 부채 +29.68.</p>
+
+<h3 id="5단계-nii">5단계: NII</h3>
+
+<p class="tcap">표 4: 12개월 ΔNII, 평행 +200bp ($백만)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>항목</th>
+      <th>ΔNII</th>
+      <th>계산</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>현금·지준</td>
+      <td>+1.20</td>
+      <td>60 × 1.0 × 2% × (1 − 0)</td>
+    </tr>
+    <tr>
+      <td>변동대출</td>
+      <td>+7.00</td>
+      <td>400 × 1.0 × 2% × (1 − 0.125)</td>
+    </tr>
+    <tr>
+      <td>주택담보대출 상환 원금 재투자</td>
+      <td>+0.15</td>
+      <td>15.19 × 2% × 0.5</td>
+    </tr>
+    <tr>
+      <td>결제성 예금</td>
+      <td>−2.10</td>
+      <td>350 × 0.3 × 2%</td>
+    </tr>
+    <tr>
+      <td>저축성 예금</td>
+      <td>−2.50</td>
+      <td>250 × 0.5 × 2%</td>
+    </tr>
+    <tr>
+      <td>정기예금 1년</td>
+      <td>−2.00</td>
+      <td>200 × 2% × (1 − 0.5)</td>
+    </tr>
+    <tr>
+      <td>도매조달</td>
+      <td>−1.75</td>
+      <td>100 × 2% × (1 − 0.125)</td>
+    </tr>
+    <tr>
+      <td><strong>합계</strong></td>
+      <td><strong>+0.002</strong></td>
+      <td>기준 NII 2,954만 대비 0.0%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>자산 쪽 재조정(+835만)과 부채 쪽 재조정(−835만)이 거의 정확히 상쇄합니다. <strong>NII로는 금리 중립이지만, EVE로는 이상치</strong>입니다.</p>
+
+<h3 id="6단계-헤지-규모">6단계: 헤지 규모</h3>
+
+<p>5년 지급 고정 스왑(고정 4.89% 지급, 3개월 변동 수취) 1달러의 평행 상승 ΔEVE는 \(\delta_{up}=+0.0883\)입니다. 목표를 Tier 1의 −12%(−1,140만)로 두면</p>
+
+\[N^{*}=\frac{-11.40-(-20.01)}{0.0883}=\$97.5\text{백만}\]
+
+<p>헤지 후 최대 손실은 스티프너 −1,257만(−13.2%)으로 15% 기준 안입니다. 스왑은 변동금리를 받으므로 금리 상승 시 NII가 +176만 달러(97.5 × 2% × 0.9) 늘고, 하락 시 같은 금액만큼 줄어듭니다.</p>
+
+<h2 id="5-실증-결과--1년-eve-at-risk-몬테카를로">5. 실증 결과 — 1년 EVE-at-Risk 몬테카를로</h2>
+
+<p>12개월 국채 수익률 변화의 주성분은 수준 86.4%, 기울기 11.0%, 곡률 2.3%를 설명합니다. 세 요인을 정규로 뽑아 장부를 전체 재평가합니다.</p>
+
+<p class="tcap">표 5: 1년 EVE-at-Risk 99% ($백만, 헤지 전)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>방법</th>
+      <th>EaR 99%</th>
+      <th>20회 반복 표준편차</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>선형 근사 (키레이트 민감도, 해석해)</td>
+      <td>21.24</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>단순 MC (20만 경로, 전체 재평가)</td>
+      <td>19.08</td>
+      <td>0.0495</td>
+    </tr>
+    <tr>
+      <td>중요도 표본추출 + 대칭변수</td>
+      <td><strong>19.09</strong></td>
+      <td><strong>0.0070</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">자료: FRED 월말 국채 수익률(2000-01~2026-12), GAFRC 계산. 분산감소 배수 50. 중요도 표본추출은 선형 손실 방향으로 요인 평균을 2.33 표준편차 이동하고 우도비 가중, 그 위에 대칭 쌍.</p>
+
+<p>과거 변동성 기준 1년 99% 손실(1,909만 달러, Tier 1의 20.1%)은 규제 평행 상승 충격(2,001만 달러)과 비슷합니다. 선형 근사가 손실을 11% 과대평가하는 것은 자산의 볼록성(convexity) 때문입니다.</p>
+
+<h2 id="6-연구모형과-분석결과-해설">6. 연구모형과 분석결과 해설</h2>
+
+<p><strong>① EVE와 NII는 다른 시간을 본다.</strong> NII는 1년 안에 재조정되는 금액만 보므로 변동대출 4억 달러와 단기 부채가 균형을 이루면 중립으로 나옵니다. EVE는 30년 주택담보대출과 5·10년 국채처럼 1년 뒤에도 고정되어 있는 자산의 가치 손실을 봅니다. 두 지표가 반대 방향을 가리키는 것은 오류가 아니라 ‘장기 고정 자산을 단기·무만기 부채로 조달’한 은행의 전형적 모습입니다(2023년 미국 지역은행 사태의 교훈).</p>
+
+<p><strong>② 요구불예금 가정이 결과를 좌우한다.</strong> 핵심 예금을 평균 4.2년으로 배정했기 때문에 예금이 2,190만 달러의 가치 이익을 내 손실을 상쇄했습니다. 핵심 비율이나 평균 만기를 낮추면(예금 이탈 가정) ΔEVE 손실은 더 커집니다. 감독기관이 핵심 비율·만기에 상한을 두고 근거 자료를 요구하는 이유입니다.</p>
+
+<p><strong>③ 2024년 재보정이 결과를 바꿨다.</strong> USD 장기 충격이 150bp에서 225bp로 오르면서 장기 자산이 많은 은행의 스티프너 손실이 커졌습니다. 이 장부에서도 헤지 후 최대 손실 시나리오는 평행 상승이 아니라 스티프너입니다. 헤지 설계는 ‘평행 상승 하나’가 아니라 6개 충격 전체로 점검해야 합니다.</p>
+
+<p><strong>④ 헤지는 두 지표의 균형이다.</strong> 지급 고정 스왑은 EVE 손실을 줄이고 금리 상승 시 NII를 늘리지만, 금리 하락 시 NII를 176만 달러(기준 NII의 6%) 줄입니다. 감독기관(예: EBA의 NII 이상치 기준)과 이사회 위험성향은 두 지표 모두에 한도를 둡니다.</p>
+
+<p><strong>⑤ 실무 결론.</strong> (1) 5년 지급 고정 스왑 약 1억 달러로 이상치 상태를 해소한다. (2) 요구불예금 행태 모형(핵심 비율·만기·베타)을 정기 검증하고 민감도를 공시한다. (3) 규제 충격과 함께 내부 EaR(1,909만 달러)을 위험성향 지표로 운영한다.</p>
+
+<h2 id="7-엑셀파이썬-구현">7. 엑셀·파이썬 구현</h2>
+
+<p class="tcap">표 6: 엑셀 시트 구성 (노란 칸 = 입력, 나머지 = 셀 수식)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>시트</th>
+      <th>내용</th>
+      <th>핵심 수식</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>검증</td>
+      <td>엑셀 = 파이썬 21개 항목 대조</td>
+      <td>최대 차이 1.6×10⁻¹²</td>
+    </tr>
+    <tr>
+      <td>입력</td>
+      <td>국채 수익률, 충격 크기, Tier 1, 장부 항목, 예금 가정</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>금리곡선</td>
+      <td>파 수익률 보간, 부트스트래핑 할인계수, 제로금리</td>
+      <td><code>INDEX</code>·<code>MATCH</code> 보간, DF 재귀</td>
+    </tr>
+    <tr>
+      <td>현금흐름</td>
+      <td>항목별 현금흐름 목록과 버킷 번호</td>
+      <td><code>MATCH</code></td>
+    </tr>
+    <tr>
+      <td>주택담보대출</td>
+      <td>360개월 원리금·조기상환</td>
+      <td>SMM = 1 − (1 − CPR)^(1/12)</td>
+    </tr>
+    <tr>
+      <td>버킷</td>
+      <td>항목 × 19개 버킷 현금흐름 행렬, 평행 상승 기여</td>
+      <td><code>SUMIFS</code>, <code>SUMPRODUCT</code></td>
+    </tr>
+    <tr>
+      <td>EVE</td>
+      <td>제로금리, 6개 충격, 충격 후 할인계수, ΔEVE, 이상치 판정, 헤지 명목금액</td>
+      <td><code>EXP</code>, <code>MIN</code>, <code>IF</code></td>
+    </tr>
+    <tr>
+      <td>NII</td>
+      <td>기준 NII, ±200bp ΔNII, 헤지 효과</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>MC결과</td>
+      <td>주성분 적재값, EaR 몬테카를로 결과</td>
+      <td>파이썬 값</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">R0 = np.interp(MID, t_zero, z_zero)                       # 19개 버킷 중간값의 제로금리
+CF = np.array([side * slot(cf) for _, side, cf, _ in BOOK])  # 항목 × 버킷
+net = CF.sum(0); EVE0 = net @ np.exp(-R0 * MID)
+for name, dR in shocks().items():                        # SRP31: 평행·단기(e^{-t/4})·장기(1−e^{-t/4}) 조합
+    dEVE[name] = net @ np.exp(-np.maximum(R0 + dR / 100, 0) * MID) - EVE0
+N_hedge = (-0.12 * TIER1 - dEVE['평행 상승']) / swap_dEVE_per_unit['평행 상승']
+</code></pre>
+
+<h2 id="8-베스트-프랙티스-체크리스트-감독기관-기준">8. 베스트 프랙티스 체크리스트 (감독기관 기준)</h2>
+
+<ol>
+  <li><strong>최신 충격 사용</strong>: 2024년 재보정 통화별 충격(2026년 1월 시행)을 적용하고, 이전 충격과의 차이를 문서화한다.</li>
+  <li><strong>무위험 곡선과 현금흐름 일관성</strong>: 상업적 마진을 현금흐름에 넣을지 여부와 할인 곡선을 일관되게 정하고 공시한다.</li>
+  <li><strong>비만기 예금 행태 가정의 근거</strong>: 핵심 비율·평균 만기·베타를 과거 자료로 추정하고, 감독 상한과 민감도를 함께 보고한다.</li>
+  <li><strong>조기상환·옵션성 반영</strong>: 주택담보대출 조기상환(CPR), 정기예금 중도해지 같은 행태 옵션을 시나리오별로 반영한다.</li>
+  <li><strong>EVE와 NII 동시 관리</strong>: 두 지표의 한도를 위험성향에 함께 두고, 헤지가 두 지표에 주는 효과를 같이 제시한다.</li>
+  <li><strong>6개 충격 전체로 헤지 점검</strong>: 평행 충격만이 아니라 스티프너·플래트너에서 헤지 후 결과를 확인한다.</li>
+  <li><strong>내부 측정과 모형 검증</strong>: 과거 곡선 변동 기반 EaR을 분산감소 몬테카를로로 산출하고, 선형 근사와 전체 재평가의 차이를 검증한다(SR 11-7).</li>
+</ol>
+
+<h2 id="레퍼런스">레퍼런스</h2>
+
+<ol>
+  <li>Basel Committee on Banking Supervision. <em>The Basel Framework</em>, SRP31 Interest rate risk in the banking book (version effective 1 January 2026).</li>
+  <li>Basel Committee on Banking Supervision (2024). <em>Recalibration of shocks for interest rate risk in the banking book</em>, July 2024.</li>
+  <li>Basel Committee on Banking Supervision (2016). <em>Standards — Interest rate risk in the banking book</em>, April 2016.</li>
+  <li>European Banking Authority (2022). <em>Guidelines on IRRBB and CSRBB</em> (EBA/GL/2022/14); Commission Delegated Regulation (EU) 2024/856 on supervisory outlier tests.</li>
+  <li>Board of Governors of the Federal Reserve System &amp; OCC (2011). <em>Supervisory Guidance on Model Risk Management</em> (SR 11-7).</li>
+  <li>Litterman, R., &amp; Scheinkman, J. (1991). Common Factors Affecting Bond Returns. <em>Journal of Fixed Income</em>, 1(1), 54–61.</li>
+  <li>Hull, J. C. (2023). <em>Risk Management and Financial Institutions</em>, 6th ed. Wiley (ALM·듀레이션·EVE 장).</li>
+  <li>Fabozzi, F. J. (2016). <em>Bond Markets, Analysis, and Strategies</em>, 9th ed. Pearson (부트스트래핑·조기상환).</li>
+  <li>Glasserman, P., Heidelberger, P., &amp; Shahabuddin, P. (2000). Variance Reduction Techniques for Estimating Value-at-Risk. <em>Management Science</em>, 46(10), 1349–1364.</li>
+  <li>자료: Federal Reserve Bank of St. Louis, FRED (DGS1MO–DGS30).</li>
+</ol>
+
+<div class="callout"><b>같은 시리즈</b><a href="/posts/2026-12-31-bp-04-credit-economic-capital.html">사례 ④ 신용리스크</a> · <a href="/posts/2026-12-31-bp-05-market-risk-frtb.html">사례 ⑤ 시장리스크</a> · <a href="/posts/2026-12-31-bp-07-model-validation.html">사례 ⑦ 모형 검증</a> · <a href="/posts/2026-12-31-bp-08-structural-breaks.html">사례 ⑧ 구조변화 모니터링</a> · 코드와 엑셀: <a href="/downloads/gafrc-best-practice-irrbb-2026-12.zip">gafrc-best-practice-irrbb-2026-12.zip</a> (비밀번호 보호)</div>
+
+<div class="disclosure">본 자료는 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER(GAFRC)의 연구·교육 목적 사례 분석이며 특정 금융상품의 매매를 권유하지 않습니다. 은행 장부와 행태 가정은 가상이며, 금리 자료는 FRED 공표 자료입니다.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>글로벌 AIQUANTUM 금융연구센터</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">리서치 센터장</span> Ph.D. 이홍재 · Ph.D. Lee Hong Jae (Charles)</p><p><span class="muted">상호</span> 글로벌에이아이퀀텀연구소 (GLOBAL AIQUANTUM RESEARCH)</p>
+      <p><span class="muted">소재지</span> 서울특별시 강남구 테헤란로70길 12, 402-C65호 (대치동, H타워)</p>
+      <p><span class="muted">업태·종목</span> 전문, 과학 및 기술서비스업 · 경영 컨설팅업</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">010-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 본 사이트의 연구 자료는 정보 제공 목적이며 투자 권유가 아닙니다.<br>© 2026 Lee Hong Jae. 무단 복제·변형·배포 금지</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

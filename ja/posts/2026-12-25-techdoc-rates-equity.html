@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>技術文書 GAFRC-TD-2026-12-RTE — 株価・金利相関、実質金利分解、60/40分散減少モンテカルロ：データ・数式・Python・Excel仕様（v1.0） | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="技術文書 GAFRC-TD-2026-12-RTE — 株価・金利相関、実質金利分解、60/40分散減少モンテカルロ：データ・数式・Python・Excel仕様（v1.0） | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2026-12-25-techdoc-rates-equity">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2026-12-25-techdoc-rates-equity.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-25-techdoc-rates-equity.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-25-techdoc-rates-equity.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2026-12-25-techdoc-rates-equity.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html" aria-current="page">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="技術文書 GAFRC-TD-2026-12-RTE — 株価・金利相関、実質金利分解、60/40分散減少モンテカルロ：データ・数式・Python・Excel仕様（v1.0）">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">技術文書 GAFRC-TD-2026-12-RTE — 株価・金利相関、実質金利分解、60/40分散減少モンテカルロ：データ・数式・Python・Excel仕様（v1.0）</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html" aria-current="page">週間レポート</a><a data-i="7" href="/ja/practice.html">ベストプラクティス</a><a data-i="5" href="/ja/board.html">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"技術文書 GAFRC-TD-2026-12-RTE — 株価・金利相関、実質金利分解、60/40分散減少モンテカルロ：データ・数式・Python・Excel仕様（v1.0）","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"技術文書 GAFRC-TD-2026-12-RTE — 株価・金利相関、実質金利分解、60/40分散減少モンテカルロ：データ・数式・Python・Excel仕様（v1.0）","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"技術文書 GAFRC-TD-2026-12-RTE — 株価・金利相関、実質金利分解、60/40分散減少モンテカルロ：データ・数式・Python・Excel仕様（v1.0）","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"技術文書 GAFRC-TD-2026-12-RTE — 株価・金利相関、実質金利分解、60/40分散減少モンテカルロ：データ・数式・Python・Excel仕様（v1.0）","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--techdoc">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/weekly.html">← 週間レポート 一覧</a>
+    <span>2026.12.25</span>
+    <span>リサーチセンター（GAFRCクロスアセット戦略チーム）</span>
+    <span class="badge">技術文書</span>
+    <a class="orig" href="/posts/2026-12-25-techdoc-rates-equity.html" lang="ko">韓国語原文</a>
+  </div><header class="rn rn--techdoc">
+    <div class="rn__bar"><span class="rn__series">GAFRC グローバル・マクロ／資産配分リサーチ</span><span class="rn__type">技術文書（Technology Document）</span></div>
+    <div class="rn__meta">
+      <span>2026-12-25</span>
+      <span>執筆: リサーチセンター（GAFRCクロスアセット戦略チーム）</span><span>文書番号: GAFRC-TD-2026-12-RTE</span><span>版 1.0 (2026-12-25)</span></div><p class="rn__call">FRED日次4系列・2,488営業日で相関・回帰・損失確率を計算し、制御変量の厳密確率はExcelのNORM.S.DISTで再計算される。</p><div class="rn__stats"><div class="tn-h"><b>5.7×10⁻¹⁴</b><span>相関の最大差</span></div><div class="tn-g"><b>4–67×</b><span>分散減少倍率</span></div><div class="tn-n"><b>2,488</b><span>営業日</span></div><div class="tn-g"><b>0</b><span>エラーセル</span></div></div><div class="rn__kp">
+      <h2>要点</h2>
+      <ul><li><strong>範囲：</strong> S&amp;P 500日次リターンと10年債の名目・実質・期待インフレ金利の変化の関係（相関・回帰）、および株式・債券相関の局面別に見た60/40ポートフォリオの12か月損失確率。</li><li><strong>データ：</strong> FRED APIの日次4系列（SP500・DGS10・DFII10・T10YIE）、2017-01-03〜2026-12-22、リターン2,488個。</li><li><strong>分散減少：</strong> 対称変量＋線形近似の制御変量（厳密に正規）。同じパス数の独立した単純MCに対し分散減少4〜67倍。</li><li><strong>検証：</strong> LibreOffice再計算 — 相関の最大差5.7×10⁻¹⁴、制御変量の厳密確率の差2.6×10⁻¹⁵、エラーセル0。</li></ul>
+    </div><a class="rn__comp" href="/ja/posts/2026-12-25-weekly-issue-rates-5pct-stocks.html">📘 本文書が裏付けるリサーチノート →</a></header><div class="prose">
+  <p class="tcap">表0：文書情報</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>項目</th>
+      <th>内容</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>文書番号／版</td>
+      <td>GAFRC-TD-2026-12-RTE / v1.0（2026-12-25）</td>
+    </tr>
+    <tr>
+      <td>対象リサーチノート</td>
+      <td><a href="/ja/posts/2026-12-25-weekly-issue-rates-5pct-stocks.html">金利と株式 — 10年債5%でもダウ5万ドル</a></td>
+    </tr>
+    <tr>
+      <td>パッケージ</td>
+      <td><code>weekly-issue-rates-equity-2026-12-25.zip</code>（AES-256、8ファイル、0.5MB）</td>
+    </tr>
+    <tr>
+      <td>実行環境</td>
+      <td>Python 3.10+、numpy · pandas · scipy · openpyxl、Excel 2016+またはLibreOffice 7+</td>
+    </tr>
+    <tr>
+      <td>データ基準日</td>
+      <td>2026-12-22（FREDの最新共通日付）</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="目的と範囲">目的と範囲</h2>
+
+<p>リサーチノートの相関・回帰・損失確率がどのデータと式から得られたかを記録し、Excelで同じ値をセル数式で再計算できるようにします。</p>
+
+<h2 id="システム構成">システム構成</h2>
+
+<figure class="exhibit"><figcaption>図1：処理フロー</figcaption><img src="/assets/img/reports/2026-12-25/ja/td-rte-flow.svg" alt="FRED API → CSV → Python分析 → 結果 → Excel → 検証 → レポート" /><p class="exhibit__src">紺色の箱＝計算段階。</p></figure>
+
+<h2 id="データ仕様">データ仕様</h2>
+
+<p class="tcap">表1：入力データ（FRED API、日次）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>系列</th>
+      <th>内容</th>
+      <th>単位</th>
+      <th>変換</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SP500</td>
+      <td>S&amp;P 500指数終値</td>
+      <td>ポイント</td>
+      <td>\(r_t=100\ln(P_t/P_{t-1})\)（%）</td>
+    </tr>
+    <tr>
+      <td>DGS10</td>
+      <td>10年国債の固定満期利回り</td>
+      <td>%</td>
+      <td>\(\Delta y_t=100(y_t-y_{t-1})\)（bp）</td>
+    </tr>
+    <tr>
+      <td>DFII10</td>
+      <td>10年物価連動国債（TIPS）実質利回り</td>
+      <td>%</td>
+      <td>Δ実質（bp）</td>
+    </tr>
+    <tr>
+      <td>T10YIE</td>
+      <td>10年期待インフレ率（BEI = DGS10 − DFII10）</td>
+      <td>%</td>
+      <td>ΔBEI（bp）</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>4系列がすべてそろう日だけを使います（休場日・欠測を除外）。ファイル：<code>data/fred_daily.csv</code>（NASDAQ100・DGS2も保存、分析には未使用）。キーは環境変数<code>FRED_API_KEY</code>からのみ読み込みます。</p>
+
+<h2 id="方法論">方法論</h2>
+
+<h3 id="相関">相関</h3>
+
+<ul>
+  <li><strong>ローリング：</strong> 直近63営業日の<code>corr(r, Δy)</code>。</li>
+  <li><strong>EWMA（λ=0.94、平均ゼロ）：</strong> \(\sigma^2<em>{r,t}=\lambda\sigma^2</em>{r,t-1}+(1-\lambda)r_{t-1}^2\)、\(\sigma^2<em>{y,t}\)・\(\sigma</em>{ry,t}\)も同じ式、\(\rho_t=\sigma_{ry,t}/(\sigma_{r,t}\sigma_{y,t})\)。最初の20日の二乗・積の平均から開始。</li>
+  <li>株式・債券相関 ≈ \(-\mathrm{corr}(r,\Delta y)\)（債券価格リターン ≈ \(-D\Delta y\)）。</li>
+</ul>
+
+<h3 id="回帰">回帰</h3>
+
+<p>期間別OLS：\(r_t=a+b\,\Delta y_t+e_t\) と \(r_t=a+b_1\Delta\text{real}_t+b_2\Delta\text{BEI}_t+e_t\)。報告値は \(b\times50\)（金利+50bp時の株価反応%）。期間：2017–19、2020–21、2022、2023–25、2026、直近63日。</p>
+
+<h3 id="6040の12か月損失確率">60/40の12か月損失確率</h3>
+
+<ul>
+  <li>株式：\(\ell_e=(\mu_e-\tfrac12\sigma_e^2)+\sigma_eZ_1\)、\(R_e=e^{\ell_e}-1\)。\(\sigma_e\)=15.8%（直近252日）、\(\mu_e=y_0+3\)%p（仮定）。</li>
+  <li>債券（10年パー、半年利払い、1年保有）：\(R_b=y_0-D\Delta y+\tfrac12C\Delta y^2\)、\(\Delta y=\sigma_y(-\rho Z_1+\sqrt{1-\rho^2}Z_2)\)。\(y_0\)=5.02%、\(\sigma_y\)=75bp、\(D\)=7.787、\(C\)=73.53（キャッシュフロー表で計算）。</li>
+  <li>\(\rho\)＝局面別の株式・債券相関（回帰の期間と同じ）。ポートフォリオ \(R_p=0.6R_e+0.4R_b\)。</li>
+  <li><strong>制御変量：</strong> \(L=0.6\ell_e+0.4(y_0-D\Delta y)+0.4\cdot\tfrac12C\sigma_y^2\) は厳密に正規 \(N(m_L,s_L^2)\)、\(s_L^2=(0.6\sigma_e)^2+(0.4D\sigma_y)^2+2(0.6)(0.4)\sigma_eD\sigma_y\rho\)。\(X=\mathbf 1{L&lt;\ln(1+c)}\)、\(E[X]=\Phi((\ln(1+c)-m_L)/s_L)\)。</li>
+  <li><strong>推定：</strong> 対称ペア20,000組（パス40,000本）のペア平均 \(\bar Y_k,\bar X_k\) で \(\hat p=\overline{\bar Y}-\hat\beta(\overline{\bar X}-E[X])\)。比較用の単純MCは独立パス40,000本。損失基準 c = 0、−5%、−10%。</li>
+</ul>
+
+<h2 id="python実装">Python実装</h2>
+
+<p class="tcap">表2：モジュール</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>ファイル</th>
+      <th>関数・オブジェクト</th>
+      <th>役割</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>fetch_fred.py</td>
+      <td><code>fred(sid, start)</code></td>
+      <td>FRED API日次系列 → data/fred_daily.csv</td>
+    </tr>
+    <tr>
+      <td>rates_equity.py</td>
+      <td><code>d</code>, <code>roll</code>, <code>ew</code></td>
+      <td>リターン・金利変化、ローリング・EWMA相関</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>ols(Y, X)</code></td>
+      <td>係数・標準誤差・R²</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>eras</code>, <code>weekly</code></td>
+      <td>期間別の相関・回帰、直近の週間変化</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>mc(rho, seed)</code></td>
+      <td>60/40損失確率（単純・対称・制御変量）、VaR・ES</td>
+    </tr>
+    <tr>
+      <td>build_excel.py</td>
+      <td>–</td>
+      <td>Excel 7シートを作成</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="tcap">表3：パラメータ</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>名前</th>
+      <th>値</th>
+      <th>意味</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>LAM</code>, <code>WIN</code></td>
+      <td>0.94, 63</td>
+      <td>EWMA減衰係数、ローリングウィンドウ（営業日）</td>
+    </tr>
+    <tr>
+      <td><code>NP</code>, <code>H</code></td>
+      <td>40,000, 1.0</td>
+      <td>MCパス数、期間（年）</td>
+    </tr>
+    <tr>
+      <td><code>W</code>, <code>CUTS</code></td>
+      <td>(0.6, 0.4), (0, −5%, −10%)</td>
+      <td>ウェイト、損失基準</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code>export FRED_API_KEY=...      # データ更新時のみ
+python fetch_fred.py
+python rates_equity.py       # 約1秒 → results.json, daily_calc.csv
+python build_excel.py        # → Rates_Equity_Weekly_Issue_2026-12-25.xlsx
+</code></pre>
+
+<h2 id="excelブック仕様">Excelブック仕様</h2>
+
+<p class="tcap">表4：シート構成（7）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>シート</th>
+      <th>内容</th>
+      <th>代表的な数式</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>요약（要約）</td>
+      <td>主要数値</td>
+      <td>他シート参照、<code>TEXT</code></td>
+    </tr>
+    <tr>
+      <td>데이터（データ）</td>
+      <td>FRED元データ2,489行、リターン・金利変化</td>
+      <td><code>LN</code>、差分</td>
+    </tr>
+    <tr>
+      <td>상관（相関）</td>
+      <td>ローリング63日、EWMA再帰式、Python照合</td>
+      <td><code>CORREL</code>, <code>SUMSQ</code>, <code>SUMPRODUCT</code>, <code>COUNTIF</code></td>
+    </tr>
+    <tr>
+      <td>구간회귀（期間回帰）</td>
+      <td>期間別の相関・係数・t・R²、+50bp反応</td>
+      <td><code>SLOPE</code>, <code>LINEST</code>（INDEXで係数・標準誤差・R²）, <code>STDEV.S</code></td>
+    </tr>
+    <tr>
+      <td>주간（週間）</td>
+      <td>直近7週の変化</td>
+      <td><code>INDEX</code></td>
+    </tr>
+    <tr>
+      <td>밸류에이션（バリュエーション）</td>
+      <td>E/P vs 名目・実質金利</td>
+      <td>差</td>
+    </tr>
+    <tr>
+      <td>몬테카를로（モンテカルロ）</td>
+      <td>σ・D・C、m_L・s_L、制御変量の厳密確率、MC結果</td>
+      <td><code>STDEV.S</code>, <code>SUMPRODUCT</code>（キャッシュフロー）, <code>NORM.S.DIST</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>λ（상관!B2）やローリングウィンドウを変えると相関が再計算されます。局面相関ρは期間回帰シートを参照するため、厳密確率（F列）も連動して変わります（PythonのMC結果は入力値）。</p>
+
+<h2 id="検証結果">検証結果</h2>
+
+<p class="tcap">表5：照合検証（2026-12-25）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>項目</th>
+      <th>方法</th>
+      <th>結果</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ローリング・EWMA相関（2,488日）</td>
+      <td>セル数式 vs Python</td>
+      <td>最大差5.7×10⁻¹⁴</td>
+    </tr>
+    <tr>
+      <td>期間回帰の係数</td>
+      <td>LINEST vs numpy</td>
+      <td>差 &lt; 10⁻¹²</td>
+    </tr>
+    <tr>
+      <td>デュレーション・σ_e</td>
+      <td>セル数式 vs Python</td>
+      <td>差9.7×10⁻¹⁶</td>
+    </tr>
+    <tr>
+      <td>制御変量の厳密確率（18個）</td>
+      <td>NORM.S.DIST vs scipy</td>
+      <td>最大差2.6×10⁻¹⁵</td>
+    </tr>
+    <tr>
+      <td>MC推定</td>
+      <td>制御変量推定 vs 200万パスの単純MC</td>
+      <td>一致（例：2022局面0%基準 27.09% vs 27.09%）</td>
+    </tr>
+    <tr>
+      <td>エラーセル</td>
+      <td>7シートをスキャン</td>
+      <td>0個</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>MCの確認過程で、初版の比較用単純MCがパスの半分（20,000本）で推定値を出しながら標準誤差は40,000本基準で表示し、両者が合わない問題を見つけました。公開前に独立パス40,000本に変更しました（制御変量の推定値と分散減少倍率の定義はそのまま）。</p>
+
+<h2 id="限界">限界</h2>
+
+<ul>
+  <li>正規の金利変化・固定ボラティリティの仮定 → テールリスクを過小評価する可能性。局面別に相関だけを変えた結果は下限と解釈します。</li>
+  <li>63日相関の標準誤差 ≈ 0.13。</li>
+  <li>FREDは約1営業日遅れて更新されます。</li>
+</ul>
+
+<h2 id="ダウンロード">ダウンロード</h2>
+
+<p><a href="/downloads/weekly-issue-rates-equity-2026-12-25.zip">📦 weekly-issue-rates-equity-2026-12-25.zip（0.5MB）</a> — Excel、Pythonファイル3個、FRED日次CSV、結果ファイル、README。🔒 AES-256暗号化ファイルです。パスワードは研究センターにお問い合わせください。</p>
+
+<p><strong>データ出所：</strong> FRED <a href="https://fred.stlouisfed.org/series/SP500">SP500</a> · <a href="https://fred.stlouisfed.org/series/DGS10">DGS10</a> · <a href="https://fred.stlouisfed.org/series/DFII10">DFII10</a> · <a href="https://fred.stlouisfed.org/series/T10YIE">T10YIE</a>。</p>
+
+<div class="disclosure">本文書はGAFRCリサーチの方法論の記録であり、投資勧誘ではありません。</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

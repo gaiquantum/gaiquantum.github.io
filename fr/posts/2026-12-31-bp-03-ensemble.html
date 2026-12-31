@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Analyse de cas de bonnes pratiques mondiales ③ Ensemble — combinaison à variance minimale des prévisions ridge et GBM, rétrécissement, et intégration comme vue Black-Litterman | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:title" content="Analyse de cas de bonnes pratiques mondiales ③ Ensemble — combinaison à variance minimale des prévisions ridge et GBM, rétrécissement, et intégration comme vue Black-Litterman | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/fr/posts/2026-12-31-bp-03-ensemble">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/fr/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Accueil">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choisir la langue"><a href="/posts/2026-12-31-bp-03-ensemble.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-bp-03-ensemble.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-31-bp-03-ensemble.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-31-bp-03-ensemble.html" hreflang="fr" lang="fr" title="Français" aria-current="true">FR</a></nav>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Menu principal">
+  <button class="fmenu__close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/greeting.html">Le Centre</a></h2>
+      
+      <ul><li><a data-i="0" href="/fr/greeting.html">Mot du directeur</a></li><li><a data-i="1" href="/fr/about.html">Histoire & organisation</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/research.html">Nos recherches</a></h2>
+      
+      <ul><li><a data-i="2" href="/fr/research.html">Domaines de recherche</a></li><li><a data-i="3" href="/fr/methodology.html">Méthodologie</a></li><li><a data-i="4" href="/fr/systems.html">Outils & systèmes</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/weekly.html">Nos publications</a></h2>
+      
+      <ul><li><a data-i="6" href="/fr/weekly.html">Rapports hebdo</a></li><li><a data-i="7" href="/fr/practice.html" aria-current="page">Bonnes pratiques</a></li><li><a data-i="5" href="/fr/board.html">Actualités</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/library.html">Fichiers et médias</a></h2>
+      
+      <ul><li><a data-i="8" href="/fr/library.html">Documents</a></li><li><a data-i="9" href="/fr/media.html">Médias</a></li><li><a href="/fr/app.html">Application</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Analyse de cas de bonnes pratiques mondiales ③ Ensemble — combinaison à variance minimale des prévisions ridge et GBM, rétrécissement, et intégration comme vue Black-Litterman">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Analyse de cas de bonnes pratiques mondiales ③ Ensemble — combinaison à variance minimale des prévisions ridge et GBM, rétrécissement, et intégration comme vue Black-Litterman</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="Nos publications"><div><a data-i="6" href="/fr/weekly.html">Rapports hebdo</a><a data-i="7" href="/fr/practice.html" aria-current="page">Bonnes pratiques</a><a data-i="5" href="/fr/board.html">Actualités</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Analyse de cas de bonnes pratiques mondiales ③ Ensemble — combinaison à variance minimale des prévisions ridge et GBM, rétrécissement, et intégration comme vue Black-Litterman","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Analyse de cas de bonnes pratiques mondiales ③ Ensemble — combinaison à variance minimale des prévisions ridge et GBM, rétrécissement, et intégration comme vue Black-Litterman","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Analyse de cas de bonnes pratiques mondiales ③ Ensemble — combinaison à variance minimale des prévisions ridge et GBM, rétrécissement, et intégration comme vue Black-Litterman","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Analyse de cas de bonnes pratiques mondiales ③ Ensemble — combinaison à variance minimale des prévisions ridge et GBM, rétrécissement, et intégration comme vue Black-Litterman","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/fr/practice.html">← Bonnes pratiques liste</a>
+    <span>2026.12.31</span>
+    <span>Centre de recherche (GAFRC Allocation quantitative)</span>
+    <span class="badge">Analyse de cas</span>
+    <a class="orig" href="/posts/2026-12-31-bp-03-ensemble.html" lang="ko">original coréen</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC Bonnes pratiques mondiales</span><span class="rn__type">Analyse de cas de bonnes pratiques mondiales (Global Best Practice Case Analysis)</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>Auteurs: Centre de recherche (GAFRC Allocation quantitative)</span><span>N° de document: GAFRC-BP-2026-12-03</span><span>Version 1.0 (2026-12-31)</span></div><p class="rn__call">Quand les erreurs de deux modèles sont corrélées à 0,98, le poids à variance minimale perd son sens (w* = 2,56). Avec une contrainte 0–1 et un rétrécissement vers l’équipondération, w = 0,75 donne une prévision combinée de −5,1 % ; prise en compte à hauteur de son R² hors échantillon de 12,7 % dans Black-Litterman, elle abaisse le rendement espéré des actions américaines de 3,27 % à 2,21 % et leur poids de 60 % à 45 %.</p><div class="rn__stats"><div class="tn-h"><b>−5,1 %</b><span>Prévision combinée (fin 2026 → 12 mois)</span></div><div class="tn-b"><b>2,56</b><span>Poids à variance minimale sans contrainte</span></div><div class="tn-n"><b>12,7 %</b><span>Confiance de la vue k = R²_OS</span></div><div class="tn-g"><b>60→45 %</b><span>Poids actions BL (somme = 1)</span></div></div><div class="rn__kp">
+      <h2>Points clés</h2>
+      <ul><li><strong>Problème :</strong> Réduire les prévisions de deux modèles IA différents (ridge, GBM) à un seul chiffre, décider du crédit à lui accorder et l’intégrer à l’allocation.</li><li><strong>Solution :</strong> Calculer à partir des erreurs LOO le poids qui minimise la variance de l’erreur combinée, w* = (σ₂² − σ₁₂)/(σ₁² + σ₂² − 2σ₁₂). Dans Black-Litterman, poser Ω = τΣ₁₁(1 − k)/k donne un rendement a posteriori π + k(Q − π) : la confiance k se lit directement comme le R² hors échantillon.</li><li><strong>Résultat :</strong> σ₁² = 270,4, σ₂² = 336,6, σ₁₂ = 295,5 → w* = 41,2/16,1 = 2,56 (vente à découvert du GBM). Après contrainte w = 1 ; après rétrécissement (κ = 0,5) w = 0,75. Prévision combinée −5,09 %, P(rendement excédentaire &lt; 0) = 61,9 % (MC à variance réduite 62,1 %, VR 2,6×).</li><li><strong>Enseignement :</strong> Des modèles qui utilisent la même information se trompent ensemble. Les poids de combinaison portent une forte erreur d’estimation : les ramener vers la moyenne simple est la norme pratique (énigme de la combinaison), et la confiance d’une vue pèse davantage sur l’allocation que sa taille.</li></ul>
+    </div></header><div class="prose">
+  <p><strong>En une ligne.</strong> La clé d’un ensemble n’est pas « la moyenne réduit l’erreur » mais « la moyenne réduit l’erreur <strong>seulement si les erreurs diffèrent</strong> ». Ce cas traite en chiffres le poids de combinaison en forme fermée, les raisons de son échec en pratique, et la dernière étape : intégrer la prévision combinée dans une allocation Black-Litterman.</p>
+
+<div class="callout"><b>Aperçu du cas</b>Modèles : combinaison de prévisions (Bates &amp; Granger 1969) et Black-Litterman (Black &amp; Litterman 1992) · Usage : intégration de prévisions multi-modèles, fixation des vues d’allocation et de leur confiance · Données : prévisions LOO des cas ① et ② (25 fins d’année 2000–2024) · Livrables : Python <code>combo_weight</code>, <code>bl_two_asset</code>, <code>mc_check</code> ; feuille Excel <code>3_앙상블</code> (ensemble)</div>
+
+<h2 id="1-le-problème-métier">1. Le problème métier</h2>
+
+<p>L’équipe de recherche a deux réponses à la même question (le rendement excédentaire des actions américaines l’an prochain). La <a href="/fr/posts/2026-12-31-bp-01-ridge-regression.html">régression ridge</a> dit −6,2 %, le <a href="/fr/posts/2026-12-31-bp-02-gradient-boosting.html">GBM</a> −1,8 %. Le comité d’allocation veut (1) un seul chiffre, (2) sa confiance et (3) la variation de poids qui en résulte. Choisir un modèle s’appuie trop sur le passé, et une moyenne simple semble mal fondée.</p>
+
+<h2 id="2-cadre-théorique">2. Cadre théorique</h2>
+
+<h3 id="21-combinaison-à-variance-minimale-batesgranger">2.1 Combinaison à variance minimale (Bates–Granger)</h3>
+
+<p>Soient \(e_1,e_2\) les erreurs de deux prévisions \(\hat y_1,\hat y_2\) (moyenne 0, variances \(\sigma_1^2,\sigma_2^2\), covariance \(\sigma_{12}\)), et la combinaison \(\hat y_c=w\hat y_1+(1-w)\hat y_2\). L’erreur combinée \(e_c=we_1+(1-w)e_2\) a pour variance</p>
+
+\[\mathrm{Var}(e_c)=w^2\sigma_1^2+(1-w)^2\sigma_2^2+2w(1-w)\sigma_{12}\]
+
+<p>et l’annulation de la dérivée en w donne la forme fermée</p>
+
+\[w^*=\frac{\sigma_2^2-\sigma_{12}}{\sigma_1^2+\sigma_2^2-2\sigma_{12}},\qquad \mathrm{Var}(e_c^*)=\frac{\sigma_1^2\sigma_2^2-\sigma_{12}^2}{\sigma_1^2+\sigma_2^2-2\sigma_{12}}\]
+
+<p>Le dénominateur est \(\mathrm{Var}(e_1-e_2)\). <strong>Quand les deux erreurs sont presque identiques (corrélation → 1), il tend vers zéro et w* s’envole.</strong> Un w* supérieur à 1 revient à vendre à découvert le moins bon modèle.</p>
+
+<h3 id="22-lénigme-de-la-combinaison-et-le-rétrécissement">2.2 L’énigme de la combinaison et le rétrécissement</h3>
+
+<p>Le w* théoriquement optimal doit être estimé sur l’échantillon, et quand l’erreur d’estimation dépasse le gain de la combinaison, la moyenne simple fait mieux. C’est l’« énigme de la combinaison de prévisions » (Stock &amp; Watson 2004 ; Smith &amp; Wallis 2009 ; Claeskens et al. 2016). Deux remèdes pratiques :</p>
+
+\[\text{contrainte : } 0\le w\le1,\qquad \text{rétrécissement : } w_s=\kappa\cdot\tfrac12+(1-\kappa)\,w_c\]
+
+<p>κ est fixé à l’avance (ici 0,5). Estimer et évaluer le poids sur le même échantillon flatte la performance : l’essentiel est de ne pas optimiser κ sur l’échantillon.</p>
+
+<h3 id="23-black-litterman--vues-et-confiance">2.3 Black-Litterman : vues et confiance</h3>
+
+<p>Le rendement excédentaire d’équilibre provient de l’optimisation inverse : \(\pi=\delta\Sigma w_m\). Combiné à la vue \(P\mu=Q+\varepsilon,\ \varepsilon\sim N(0,\Omega)\), le rendement espéré a posteriori est</p>
+
+\[\mu_{BL}=\pi+\tau\Sigma P^{\top}\big(P\tau\Sigma P^{\top}+\Omega\big)^{-1}(Q-P\pi)\]
+
+<p>Pour une vue absolue sur les seules actions (\(P=[1,0]\)), il se réduit à des scalaires.</p>
+
+\[\mu_{1}=\pi_1+k\,(Q-\pi_1),\qquad k=\frac{\tau\Sigma_{11}}{\tau\Sigma_{11}+\Omega},\qquad \mu_2=\pi_2+\frac{\tau\Sigma_{21}}{\tau\Sigma_{11}+\Omega}(Q-\pi_1)\]
+
+<p><strong>Fixer la confiance.</strong> Avec \(\Omega=\tau\Sigma_{11}(1-k)/k\), le k ci-dessus devient exactement « la part de la vue prise en compte ». Ce cas fixe k au <strong>R² hors échantillon</strong> de la prévision combinée : une règle auditable qui ne s’éloigne de l’équilibre vers la vue qu’à hauteur de la part d’erreur que la prévision retire face à la moyenne historique (dans l’esprit de la méthode de confiance d’Idzorek 2005).</p>
+
+<h3 id="24-poids-optimaux">2.4 Poids optimaux</h3>
+
+<p>Les poids moyenne-variance sans contrainte sont \(w=(\delta\Sigma)^{-1}\mu_{BL}\). Avec une vue sur les seules actions, <strong>le poids obligataire reste au poids de marché</strong> et seules les actions bougent (propriété montrée par He &amp; Litterman 1999). Sous la contrainte de somme à 1, le multiplicateur de Lagrange \(\lambda=(\mathbf 1^{\top}\Sigma^{-1}\mu-\delta)/(\mathbf 1^{\top}\Sigma^{-1}\mathbf 1)\) donne \(w=\Sigma^{-1}(\mu-\lambda\mathbf 1)/\delta\).</p>
+
+<h2 id="3-données-et-protocole-empirique">3. Données et protocole empirique</h2>
+
+<ul>
+  <li>Les poids de combinaison doivent être estimés sur des <strong>erreurs hors échantillon</strong>. Les prévisions LOO de la ridge viennent de la forme fermée (cas ①) ; celles du GBM réentraînent 50 arbres pour chaque observation (cas ②). La LOO de la moyenne historique vaut \((\sum y-y_i)/24\).</li>
+  <li>Entrées Black-Litterman : poids de marché actions 60 % · obligations 40 %, σ actions 15 % · obligations 7 %, corrélation −0,10, δ = 2,5, τ = 0,05. Vue Q = prévision combinée.</li>
+  <li>Probabilité de baisse : loi normale de moyenne la prévision combinée et de volatilité l’écart-type des erreurs LOO combinées. Conformément à la règle du Centre, le Monte-Carlo réduit la variance par variables antithétiques et de contrôle, et est confronté à la solution analytique.</li>
+</ul>
+
+<h2 id="4-solution-analytique--pas-à-pas">4. Solution analytique — pas à pas</h2>
+
+<h3 id="étape-1--covariance-des-erreurs">Étape 1 : Covariance des erreurs</h3>
+
+<p class="tcap">Tableau 1 : Matrice de covariance des erreurs de prévision LOO (25 observations, base population)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>Ridge e₁</th>
+      <th>GBM e₂</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ridge e₁</td>
+      <td>σ₁² = 270,38</td>
+      <td>σ₁₂ = 295,47</td>
+    </tr>
+    <tr>
+      <td>GBM e₂</td>
+      <td>295,47</td>
+      <td>σ₂² = 336,65</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. Corrélation des erreurs = 295,47/√(270,38 × 336,65) = 0,979.</p>
+
+<h3 id="étape-2--poids-à-variance-minimale">Étape 2 : Poids à variance minimale</h3>
+
+\[w^*=\frac{336.65-295.47}{270.38+336.65-2(295.47)}=\frac{41.17}{16.08}=2.561\]
+
+<p>Soit 256 % sur la ridge et −156 % sur le GBM. Le dénominateur de 16,1 ne représente que 6 % de σ₁². En retirant une année à la fois et en recalculant, w* varie entre 1,68 (sans 2007) et 2,94 (sans 2006). <strong>C’est l’instabilité d’estimation à l’état pur.</strong></p>
+
+<h3 id="étape-3--contrainte-et-rétrécissement">Étape 3 : Contrainte et rétrécissement</h3>
+
+\[w_c=\min(1,\max(0,2.561))=1,\qquad w_s=0.5\times0.5+0.5\times1=0.75\]
+
+<h3 id="étape-4--prévision-combinée-et-probabilité-de-baisse">Étape 4 : Prévision combinée et probabilité de baisse</h3>
+
+\[\hat y_c=0.75\times(-6.199)+0.25\times(-1.773)=-5.09\%\]
+
+<p>À partir de l’EQM LOO combinée de 284,1, \(\sigma_e=\sqrt{284.1}=16.86\%\).</p>
+
+\[P(y&lt;0)=\Phi\!\left(\frac{0-(-5.09)}{16.86}\right)=\Phi(0.302)=61.9\%\]
+
+<p><strong>Contrôle Monte-Carlo (réduction de variance).</strong> On tire 20 000 échantillons en paires antithétiques \((z,-z)\) et on utilise \(z\) comme variable de contrôle pour l’indicatrice \(f=\mathbf 1\{\hat y_c+\sigma_e z&lt;0\}\) : \(f^{cv}=f-\hat b\,(z-0)\), \(\hat b=\mathrm{Cov}(f,z)/\mathrm{Var}(z)\). Résultat : 62,1 % (analytique 61,9 %), erreur type de 0,343 pt à 0,214 pt, soit une <strong>réduction de variance de 2,6×</strong>. L’indicatrice est non linéaire en z, d’où une réduction modeste ; la solution analytique existant, le MC sert de contrôle.</p>
+
+<h3 id="étape-5--black-litterman">Étape 5 : Black-Litterman</h3>
+
+\[\Sigma=\begin{pmatrix}0.0225 &amp; -0.00105\\ -0.00105 &amp; 0.0049\end{pmatrix},\quad \pi=2.5\,\Sigma\begin{pmatrix}0.6\\0.4\end{pmatrix}=\begin{pmatrix}3.27\%\\0.33\%\end{pmatrix}\]
+
+<p>Confiance \(k=R^2_{OS}=12.66\%\), \(\Omega=0.05\times0.0225\times(1-0.1266)/0.1266=0.007763\).</p>
+
+\[\mu_1=3.27\%+0.1266\times(-5.09\%-3.27\%)=3.27\%-1.06\%=2.21\%\]
+
+\[\mu_2=0.33\%+\frac{0.05\times(-0.00105)}{0.001125+0.007763}\times(-8.36\%)=0.33\%+0.05\%=0.38\%\]
+
+<p>Les poids sans contrainte \((\delta\Sigma)^{-1}\mu\) sont actions 41,2 % et obligations <strong>40,0 % (poids de marché inchangé)</strong>. Sous la contrainte de somme à 1, \(\lambda=-0.00174\), actions <strong>45,0 %</strong> et obligations 55,0 %.</p>
+
+<h2 id="5-résultats-empiriques">5. Résultats empiriques</h2>
+
+<figure class="exhibit"><figcaption>Graphique 1 : Les prévisions LOO des deux modèles suivent presque le même chemin — une corrélation d’erreurs de 0,98 plafonne le gain de la combinaison</figcaption><img src="/assets/img/reports/2026-12-31/fr/bp-ensemble.svg" alt="Barres du rendement excédentaire réalisé par année et courbes des prévisions LOO ridge, GBM et ensemble" /><p class="exhibit__src">Source : calculs GAFRC. Ensemble = 0,75 × ridge + 0,25 × GBM. Aucun modèle n’a anticipé des krachs comme 2007 (−47,9 %) ou 2001.</p></figure>
+
+<p class="tcap">Tableau 2 : Performance hors échantillon par méthode de combinaison (LOO, fins d’année 2000–2024)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Méthode</th>
+      <th>Poids ridge</th>
+      <th>EQM LOO</th>
+      <th>R²_OS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Moyenne historique (référence)</td>
+      <td>–</td>
+      <td>325,3</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Ridge seule</td>
+      <td>1</td>
+      <td>270,4</td>
+      <td>16,9 %</td>
+    </tr>
+    <tr>
+      <td>GBM seul</td>
+      <td>0</td>
+      <td>337,6</td>
+      <td>−3,8 %</td>
+    </tr>
+    <tr>
+      <td>Équipondérée ½·½</td>
+      <td>0,5</td>
+      <td>299,8</td>
+      <td>7,8 %</td>
+    </tr>
+    <tr>
+      <td>Variance minimale (sans contrainte, optimum dans l’échantillon)</td>
+      <td>2,56</td>
+      <td>232,2</td>
+      <td>28,6 %*</td>
+    </tr>
+    <tr>
+      <td><strong>Rétrécie (retenue, κ = 0,5)</strong></td>
+      <td><strong>0,75</strong></td>
+      <td><strong>284,1</strong></td>
+      <td><strong>12,7 %</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. *Poids estimé et évalué sur le même échantillon, donc optimiste et inaccessible en temps réel.</p>
+
+<p class="tcap">Tableau 3 : Résultats Black-Litterman (vue Q = −5,09 %, confiance k = 12,7 %)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Actif</th>
+      <th>Poids de marché</th>
+      <th>Équilibre π</th>
+      <th>A posteriori μ_BL</th>
+      <th>Poids (sans contrainte)</th>
+      <th><strong>Poids (somme = 1)</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Actions américaines</td>
+      <td>60 %</td>
+      <td>3,27 %</td>
+      <td>2,21 %</td>
+      <td>41,2 %</td>
+      <td><strong>45,0 %</strong></td>
+    </tr>
+    <tr>
+      <td>Treasuries</td>
+      <td>40 %</td>
+      <td>0,33 %</td>
+      <td>0,38 %</td>
+      <td>40,0 %</td>
+      <td><strong>55,0 %</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. δ = 2,5, τ = 0,05. À partir de Q31, la feuille Excel <code>3_앙상블</code> calcule toutes les valeurs en formules ; écart avec Python 0.</p>
+
+<h2 id="6-le-modèle-et-les-résultats-commentés">6. Le modèle et les résultats commentés</h2>
+
+<p><strong>① Le gain d’un ensemble vient de la diversité des erreurs.</strong> Les deux modèles utilisent les deux mêmes variables, et le GBM ne réagit en pratique qu’à l’écart CAPE. D’où une corrélation d’erreurs de 0,98, et une combinaison équipondérée (7,8 %) moins bonne que la ridge seule (16,9 %). Un gain important exige des modèles fondés sur une <strong>information différente</strong> (pente des taux, volatilité, révisions de bénéfices). C’est pourquoi Rapach, Strauss &amp; Zhou (2010) combinent de nombreuses prévisions à prédicteur unique.</p>
+
+<p><strong>② Le poids optimal dans l’échantillon est un piège.</strong> Le R² de 28,6 % à w* = 2,56 est tentant, mais le poids a été fixé et évalué sur les mêmes 25 observations. Retirer une seule année le fait varier entre 1,7 et 2,9. Utilisée en temps réel, la vente à découvert du GBM pourrait coûter cher. Le poids rétréci de 0,75 sacrifie un peu de performance dans l’échantillon pour acheter de la robustesse.</p>
+
+<p><strong>③ La confiance d’une vue pèse plus que sa taille.</strong> La prévision combinée de −5,1 % s’écarte de 8,4 pts de l’équilibre à 3,27 %, mais, prise en compte à 12,7 % seulement, elle n’abaisse le rendement a posteriori que de 1,06 pt. Le poids actions recule pourtant de 15 pts, de 60 % à 45 %. L’optimisation moyenne-variance est sensible aux écarts de rendement espéré ; en pratique, on l’encadre par des bandes de poids (par exemple poids de marché ±15 pts).</p>
+
+<p><strong>④ Conclusion pratique.</strong> La prévision combinée est une vue faiblement négative. Tant que le R² hors échantillon est positif, elle peut entrer dans Black-Litterman avec une faible confiance, avec pour résultat « actions sous le poids de marché ». Avec seulement 25 observations, la norme du Centre est de la mener de pair avec les contrôles mensuels en fenêtre croissante du rapport hebdomadaire (un filtre qui écarte la vue tant que le R² glissant est négatif).</p>
+
+<h2 id="7-mise-en-œuvre-excel-et-python">7. Mise en œuvre Excel et Python</h2>
+
+<p class="tcap">Tableau 4 : Organisation de la feuille Excel <code>3_앙상블</code></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Zone</th>
+      <th>Contenu</th>
+      <th>Formules clés</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Colonnes A–O</td>
+      <td>y par année, LOO ridge (liée à 1_릿지), LOO GBM (Python), LOO moyenne historique, erreurs, prévisions combinées</td>
+      <td>(SUM(y) − yᵢ)/24</td>
+    </tr>
+    <tr>
+      <td>Q5–R12</td>
+      <td>σ₁², σ₂², σ₁₂, w*, contrainte, κ, poids rétréci</td>
+      <td><code>COVARIANCE.P</code>, MIN/MAX</td>
+    </tr>
+    <tr>
+      <td>Q14–T20</td>
+      <td>EQM LOO et R²_OS par méthode, contrôle Python</td>
+      <td><code>SUMSQ</code></td>
+    </tr>
+    <tr>
+      <td>Q22–S28</td>
+      <td>prévision combinée 2026, σₑ, probabilité de baisse, résultats MC</td>
+      <td><code>NORM.DIST</code></td>
+    </tr>
+    <tr>
+      <td>Q31–S51</td>
+      <td>entrées Black-Litterman, Σ, π, k, Ω, μ_BL, poids, multiplicateur de Lagrange</td>
+      <td>inverse 2×2 en forme fermée</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">def combo_weight(e1, e2):
+    S = np.cov(np.vstack([e1, e2]), ddof=0)
+    return (S[1,1] - S[0,1]) / (S[0,0] + S[1,1] - 2*S[0,1])   # Bates–Granger
+
+w = min(max(combo_weight(e_r, e_g), 0), 1)          # 0 &lt;= w &lt;= 1
+w_s = 0.5*0.5 + 0.5*w                               # rétrécissement vers l'équipondération (κ=0.5)
+Q = w_s*f_ridge + (1-w_s)*f_gbm
+k = R2_os                                           # confiance de la vue
+omega = tau*S11*(1-k)/k                             # → μ1 = π1 + k(Q − π1)
+</code></pre>
+
+<h2 id="8-liste-de-contrôle-des-bonnes-pratiques">8. Liste de contrôle des bonnes pratiques</h2>
+
+<ol>
+  <li><strong>Estimer les poids sur des erreurs hors échantillon</strong> : les résidus dans l’échantillon poussent le poids vers le modèle surajusté.</li>
+  <li><strong>Regarder d’abord la corrélation des erreurs</strong> : au-delà de 0,9, le poids à variance minimale est instable. Faire de la contrainte (0 ≤ w ≤ 1) et du rétrécissement la règle par défaut.</li>
+  <li><strong>Fixer l’intensité du rétrécissement à l’avance</strong> : ne pas optimiser κ sur le même échantillon. C’est la leçon de l’énigme de la combinaison.</li>
+  <li><strong>Mélanger des informations diverses</strong> : un ensemble de modèles fondés sur les mêmes variables gagne peu.</li>
+  <li><strong>Fixer la confiance des vues par une règle</strong> : déterminer Ω à partir de chiffres reproductibles (R² hors échantillon, variance des erreurs) et le documenter.</li>
+  <li><strong>Contrôler les variations de poids</strong> : les poids moyenne-variance sont sensibles ; ajouter bandes et limites de rotation. Vérifier le calcul par des propriétés théoriques, comme le poids obligataire inchangé.</li>
+  <li><strong>Confronter les probabilités à la solution analytique</strong> : réduire la variance du MC par variables antithétiques et de contrôle, et publier le facteur de réduction.</li>
+</ol>
+
+<h2 id="références">Références</h2>
+
+<ol>
+  <li>Bates, J. M., &amp; Granger, C. W. J. (1969). The Combination of Forecasts. <em>Operational Research Quarterly</em>, 20(4), 451–468.</li>
+  <li>Timmermann, A. (2006). Forecast Combinations. In <em>Handbook of Economic Forecasting</em>, Vol. 1, 135–196. Elsevier.</li>
+  <li>Stock, J. H., &amp; Watson, M. W. (2004). Combination Forecasts of Output Growth in a Seven-Country Data Set. <em>Journal of Forecasting</em>, 23(6), 405–430.</li>
+  <li>Smith, J., &amp; Wallis, K. F. (2009). A Simple Explanation of the Forecast Combination Puzzle. <em>Oxford Bulletin of Economics and Statistics</em>, 71(3), 331–355.</li>
+  <li>Claeskens, G., Magnus, J. R., Vasnev, A. L., &amp; Wang, W. (2016). The Forecast Combination Puzzle: A Simple Theoretical Explanation. <em>International Journal of Forecasting</em>, 32(3), 754–762.</li>
+  <li>Rapach, D. E., Strauss, J. K., &amp; Zhou, G. (2010). Out-of-Sample Equity Premium Prediction: Combination Forecasts and Links to the Real Economy. <em>Review of Financial Studies</em>, 23(2), 821–862.</li>
+  <li>Black, F., &amp; Litterman, R. (1992). Global Portfolio Optimization. <em>Financial Analysts Journal</em>, 48(5), 28–43.</li>
+  <li>He, G., &amp; Litterman, R. (1999). The Intuition Behind Black-Litterman Model Portfolios. Goldman Sachs Investment Management Research.</li>
+  <li>Idzorek, T. M. (2005). A Step-by-Step Guide to the Black-Litterman Model: Incorporating User-Specified Confidence Levels. Working paper, Zephyr Associates.</li>
+  <li>Glasserman, P. (2003). <em>Monte Carlo Methods in Financial Engineering</em>, Ch. 4 Variance Reduction Techniques. Springer.</li>
+  <li>Breiman, L. (1996). Stacked Regressions. <em>Machine Learning</em>, 24(1), 49–64.</li>
+</ol>
+
+<div class="callout"><b>Dans cette série</b><a href="/fr/posts/2026-12-31-bp-01-ridge-regression.html">Cas ① Régression ridge</a> · <a href="/fr/posts/2026-12-31-bp-02-gradient-boosting.html">Cas ② Gradient boosting</a> · Code et Excel : <a href="/downloads/gafrc-best-practice-2026-12.zip">gafrc-best-practice-2026-12.zip</a> (protégé par mot de passe)</div>
+
+<div class="disclosure">Ce document est une analyse de cas à visée de recherche et d’enseignement du GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER (GAFRC) et ne constitue pas une recommandation d’achat ou de vente d’un produit financier. Les résultats calculés sur des données passées ne préjugent pas des performances futures.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Centre de recherche financière GLOBAL AIQUANTUM</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Directeur du centre de recherche</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Raison sociale</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Adresse</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Activité</span> Services professionnels, scientifiques et techniques · conseil en gestion</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Les documents de recherche de ce site sont fournis à titre d’information et ne constituent pas un conseil en investissement.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[週間レポート] 実際の米国データで試したAIによるERP予測とブラック・リターマン — モデルが過去平均に勝てないときどうするか | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="[週間レポート] 実際の米国データで試したAIによるERP予測とブラック・リターマン — モデルが過去平均に勝てないときどうするか | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2026-12-11-weekly-erp-black-litterman-real-data">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2026-12-11-weekly-erp-black-litterman-real-data.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-11-weekly-erp-black-litterman-real-data.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-11-weekly-erp-black-litterman-real-data.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2026-12-11-weekly-erp-black-litterman-real-data.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html" aria-current="page">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[週間レポート] 実際の米国データで試したAIによるERP予測とブラック・リターマン — モデルが過去平均に勝てないときどうするか">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[週間レポート] 実際の米国データで試したAIによるERP予測とブラック・リターマン — モデルが過去平均に勝てないときどうするか</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html" aria-current="page">週間レポート</a><a data-i="7" href="/ja/practice.html">ベストプラクティス</a><a data-i="5" href="/ja/board.html">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[週間レポート] 実際の米国データで試したAIによるERP予測とブラック・リターマン — モデルが過去平均に勝てないときどうするか","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[週間レポート] 実際の米国データで試したAIによるERP予測とブラック・リターマン — モデルが過去平均に勝てないときどうするか","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[週間レポート] 実際の米国データで試したAIによるERP予測とブラック・リターマン — モデルが過去平均に勝てないときどうするか","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[週間レポート] 実際の米国データで試したAIによるERP予測とブラック・リターマン — モデルが過去平均に勝てないときどうするか","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/weekly.html">← 週間レポート 一覧</a>
+    <span>2026.12.11</span>
+    <span>リサーチセンター</span>
+    <span class="badge">週間レポート</span>
+    <a class="orig" href="/posts/2026-12-11-weekly-erp-black-litterman-real-data.html" lang="ko">韓国語原文</a>
+  </div><div class="prose">
+  <p><a href="/ja/posts/2026-12-04-weekly-ai-erp-black-litterman.html">先週の週間レポート</a>では、仮想データで「AIで株式リスクプレミアム（ERP）を予測し、ブラック・リターマンの見通しとして使う」手順をたどりました。今週は<strong>同じ手順を実際の米国データにそのまま</strong>適用しました。モデルの構造、検証ルール、ブラック・リターマンの設定は変えていません。</p>
+
+<blockquote>
+  <p>結論から：実際のデータでは、AIアンサンブルのサンプル外 \(R^2<em>{OS}\) は<strong>−26.4%</strong>で、「過去平均をそのまま使う」単純な予測に及びませんでした。先週定めた原則（\(R^2</em>{OS}\le0\) なら見通しを入れない）に従い、<strong>現在の配分は市場ウェイトを維持</strong>します。これが失敗ではなく、まさにブラック・リターマンを使う理由であることを、以下で数字で説明します。</p>
+</blockquote>
+
+<h2 id="結果の要約">結果の要約</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>段階</th>
+      <th>出力</th>
+      <th>実データでの結果</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>① データ</td>
+      <td>期間 / 特徴量</td>
+      <td>1990.01〜2026.11 月次 / イールドギャップ・10年−2年・VIX（信用スプレッドは除外）</td>
+    </tr>
+    <tr>
+      <td>② モデル検証</td>
+      <td>アンサンブル \(R^2_{OS}\)（2000.01〜2025.11、311カ月）</td>
+      <td><strong>−26.4%</strong>（Ridge −32.7%、GBM −37.0%）</td>
+    </tr>
+    <tr>
+      <td>③ 現在の予測</td>
+      <td>米国株の今後12カ月超過リターン \(Q_{\text{AI}}\)（2026.11入力）</td>
+      <td><strong>+8.08%</strong></td>
+    </tr>
+    <tr>
+      <td>④ 不確実性</td>
+      <td>直近60カ月 \(\hat\sigma_e\) / ローリング \(R^2_{OS}\)</td>
+      <td><strong>14.31% / −51.4%</strong></td>
+    </tr>
+    <tr>
+      <td>⑤ 判断</td>
+      <td>\(R^2_{OS}&gt;0\) のときだけ見通しを反映</td>
+      <td><strong>見通しを除外 → 市場ウェイト60/15/25を維持</strong></td>
+    </tr>
+    <tr>
+      <td>⑥ 動的バックテスト</td>
+      <td>2006.01〜2026.10 シャープ（常に反映 / ゲート / 60・40）</td>
+      <td><strong>0.71 / 0.79 / 0.80</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="1-データ">1. データ</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>変数</th>
+      <th>定義</th>
+      <th>出所</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ターゲット \(y_t\)</td>
+      <td>S&amp;P500の今後12カ月累積超過リターン（配当込み、3カ月物を控除）</td>
+      <td>シラーのデータ</td>
+    </tr>
+    <tr>
+      <td>イールドギャップ</td>
+      <td>益回り \(E/P\) − 10年債利回り。利益は開示の遅れを考慮して<strong>3カ月遅らせて</strong>使用</td>
+      <td>シラーのデータ</td>
+    </tr>
+    <tr>
+      <td>金利の傾き</td>
+      <td>10年債 − 2年債</td>
+      <td>シラー（10年）、FRED DGS2の原データ</td>
+    </tr>
+    <tr>
+      <td>VIX</td>
+      <td>日次終値の月平均</td>
+      <td>CBOE</td>
+    </tr>
+    <tr>
+      <td>無リスク金利</td>
+      <td>3カ月物の月平均</td>
+      <td>FRED DTB3の原データ</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>サンプルはVIXが始まる<strong>1990年1月から2026年11月までの443カ月</strong>です。</li>
+  <li><strong>信用スプレッド（ムーディーズBaa − 10年債）は今回入れられませんでした。</strong> このレポートを作成した環境からFREDのサーバーに接続できなかったためです。数字を作らず、この変数を除いて計算しました。付属コードで <code>USE_CS = True</code> にすると、FREDから取得してそのまま追加します。</li>
+</ul>
+
+<p><strong>現在（2026年11月）の入力値</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>特徴量</th>
+      <th>値</th>
+      <th>1990〜2025年の学習区間の範囲</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>益回り \(E/P\)</td>
+      <td>3.85%</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>10年債 / 2年債</td>
+      <td>4.97% / 4.68%</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>イールドギャップ</td>
+      <td><strong>−1.12%pt</strong></td>
+      <td>−3.62 〜 +5.16</td>
+    </tr>
+    <tr>
+      <td>10年−2年</td>
+      <td><strong>+0.29%pt</strong></td>
+      <td>−0.93 〜 +2.83</td>
+    </tr>
+    <tr>
+      <td>VIX月平均</td>
+      <td><strong>23.7</strong></td>
+      <td>10.1 〜 62.7</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>イールドギャップがマイナスということは、株式の益回りより国債利回りが高いという意味です。金利の高かった1990年代には−3%pt台まで下がったことがあり、現在の値は学習区間の範囲内にあります。</p>
+
+<h2 id="2-モデルと検証--先週と同じルール">2. モデルと検証 — 先週と同じルール</h2>
+
+<ul>
+  <li><strong>モデル</strong>：Ridge（標準化、\(\lambda=5\)）＋勾配ブースティング（深さ2）の単純平均アンサンブル</li>
+  <li><strong>ウォークフォワード</strong>：最初の10年（1990〜1999）で学習し、2000年1月から毎月予測、モデルは1年ごとに再学習</li>
+  <li><strong>12カ月パージ</strong>：\(t\) 月の予測には、\(t\) 月までに実現したターゲット（\(t-12\) 月以前に始まる分）だけを使用</li>
+  <li><strong>基準</strong>：同じ時点までに実現したターゲットの過去平均 \(\bar y^{\text{hist}}_t\)</li>
+</ul>
+
+\[R^2_{OS}=1-\frac{\sum_t\big(y_t-\hat y_t\big)^2}{\sum_t\big(y_t-\bar y_t^{\text{hist}}\big)^2}\]
+
+<p><strong>サンプル外の成績（2000.01〜2025.11、311カ月）</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>モデル</th>
+      <th>RMSE</th>
+      <th>\(R^2_{OS}\)</th>
+      <th>予測と実現の相関</th>
+      <th>方向の的中率</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>過去平均（基準）</td>
+      <td>17.33%</td>
+      <td>0.0%</td>
+      <td>–</td>
+      <td>77.2%</td>
+    </tr>
+    <tr>
+      <td>Ridge</td>
+      <td>19.96%</td>
+      <td>−32.7%</td>
+      <td>−0.35</td>
+      <td>74.9%</td>
+    </tr>
+    <tr>
+      <td>GBM</td>
+      <td>20.29%</td>
+      <td>−37.0%</td>
+      <td>−0.17</td>
+      <td>54.3%</td>
+    </tr>
+    <tr>
+      <td><strong>アンサンブル</strong></td>
+      <td><strong>19.48%</strong></td>
+      <td><strong>−26.4%</strong></td>
+      <td><strong>−0.29</strong></td>
+      <td><strong>65.3%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>期間別アンサンブル \(R^2_{OS}\)</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>2000〜2007</th>
+      <th>2008〜2012</th>
+      <th>2013〜2019</th>
+      <th>2020〜2025</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>−26.0%</td>
+      <td>−36.5%</td>
+      <td>−24.7%</td>
+      <td>−9.9%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>どの期間でも過去平均に勝てませんでした。先週の仮想データでの \(+22.5\%\) とは正反対です。仮想データには私たちが入れた「真のシグナル」がありましたが、実際の市場にはそれほど安定したシグナルはなかったということです。</p>
+
+<h3 id="なぜ失敗したか--関係が時期によって変わる">なぜ失敗したか — 関係が時期によって変わる</h3>
+
+<p>特徴量と今後12カ月の超過リターンの相関を時期別に分けると、理由が見えます。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>期間</th>
+      <th>イールドギャップ</th>
+      <th>10年−2年</th>
+      <th>VIX</th>
+      <th>平均12カ月超過リターン</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1990〜1999</td>
+      <td>+0.37</td>
+      <td>−0.36</td>
+      <td>+0.12</td>
+      <td>12.6%</td>
+    </tr>
+    <tr>
+      <td>2000〜2012</td>
+      <td>+0.34</td>
+      <td>+0.39</td>
+      <td>+0.18</td>
+      <td>2.0%</td>
+    </tr>
+    <tr>
+      <td>2013〜2026</td>
+      <td>+0.04</td>
+      <td>−0.12</td>
+      <td>+0.29</td>
+      <td>12.1%</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>イールドギャップ</strong>の予測力は2013年以降ほぼ消えました（相関+0.04）。</li>
+  <li><strong>金利の傾き</strong>は、1990年代と2000年代で相関の符号が逆でした。学習区間で学んだ方向が次の区間で逆転すると、サンプル外の誤差はかえって大きくなります。</li>
+  <li>例えば2012年1月にはイールドギャップが+4.7%ptで株式は非常に割安に見えたのに、アンサンブルは今後12カ月を−8.4%と予測し、実際は+15.4%でした。2022年1月には+13.0%を予測しましたが、実際は−13.8%でした。</li>
+</ul>
+
+<p>この結果は、Goyal &amp; Welch（2008）が報告した「大半のERP予測変数はサンプル外で過去平均に勝てない」という結論と同じ方向です。信用スプレッドが欠けていることも成績を下げた可能性があるため、FREDのデータで改めて確認する必要があります。</p>
+
+<h2 id="3-現在の予測とブラックリターマンの判断">3. 現在の予測とブラック・リターマンの判断</h2>
+
+<p>最終モデル（2025年11月までに実現したターゲットすべてで再学習）に2026年11月の入力を入れると、次のとおりです。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>モデル</th>
+      <th>今後12カ月の超過リターン予測</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ridge</td>
+      <td>+8.06%</td>
+    </tr>
+    <tr>
+      <td>GBM</td>
+      <td>+8.10%</td>
+    </tr>
+    <tr>
+      <td><strong>アンサンブル \(Q_{\text{AI}}\)</strong></td>
+      <td><strong>+8.08%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Ridgeの寄与度分解</strong>（係数 ×（現在値 − 平均））</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>特徴量</th>
+      <th>係数（%/単位）</th>
+      <th>現在 − 平均</th>
+      <th>寄与度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>イールドギャップ</td>
+      <td>+1.15</td>
+      <td>−1.12 − 0.23</td>
+      <td><strong>−1.56%pt</strong></td>
+    </tr>
+    <tr>
+      <td>10年−2年</td>
+      <td>−0.24</td>
+      <td>0.29 − 1.01</td>
+      <td>+0.17%pt</td>
+    </tr>
+    <tr>
+      <td>VIX</td>
+      <td>+0.20</td>
+      <td>23.7 − 19.5</td>
+      <td><strong>+0.87%pt</strong></td>
+    </tr>
+    <tr>
+      <td>基準値（平均的な状態）</td>
+      <td> </td>
+      <td> </td>
+      <td>+8.58%</td>
+    </tr>
+    <tr>
+      <td><strong>合計</strong></td>
+      <td> </td>
+      <td> </td>
+      <td><strong>+8.06%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>イールドギャップの低さが期待リターンを削りますが、最近のVIX上昇（過去にはVIXが高いほどその後のリターンが高かった）が一部を相殺し、結果として<strong>過去平均（約8%）とほぼ同じ値</strong>になりました。つまり、いまモデルが出す見通しは事実上「平均的な水準」であり、それすら信頼する根拠がありません。</p>
+
+<h3 id="ルールの適用">ルールの適用</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>項目</th>
+      <th>値</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>直近60カ月の実現誤差 \(\hat\sigma_e\)（2020.12〜2025.11の予測分）</td>
+      <td>14.31%</td>
+    </tr>
+    <tr>
+      <td>同期間のローリング \(R^2_{OS}\)</td>
+      <td><strong>−51.4%</strong></td>
+    </tr>
+    <tr>
+      <td>\(\Omega=\tau\hat\sigma_e^2\)</td>
+      <td>0.00102</td>
+    </tr>
+    <tr>
+      <td><strong>判断</strong></td>
+      <td><strong>\(R^2_{OS}\le0\) → 見通しを除外、市場ウェイトを維持</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>参考までに、ルールを無視して見通しを入れた場合の結果は下のとおりです。Σ・市場ウェイト・\(\delta=2.5\)・\(\tau=0.05\) は先週の例題の仮定をそのまま使い、先週の仮定の見通し（韓国株の相対見通し）は実際の根拠がないため外しました。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>資産</th>
+      <th>均衡 \(\Pi\)</th>
+      <th>事後 \(\mu_{\text{BL}}\)（見通し反映時）</th>
+      <th>BL ±15%ptウェイト（反映時）</th>
+      <th><strong>ルール適用後のウェイト</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>米国株</td>
+      <td>4.71%</td>
+      <td>6.58%</td>
+      <td>75%</td>
+      <td><strong>60%</strong></td>
+    </tr>
+    <tr>
+      <td>韓国株</td>
+      <td>4.98%</td>
+      <td>6.53%</td>
+      <td>15%</td>
+      <td><strong>15%</strong></td>
+    </tr>
+    <tr>
+      <td>米国債10年</td>
+      <td>0.59%</td>
+      <td>0.69%</td>
+      <td>10%</td>
+      <td><strong>25%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>見通しを入れると、米国株の期待リターンが \(Q\) の方向へ56%移動し、株式ウェイトが上限（75%）まで上がります。<strong>検証で過去平均に及ばなかったモデルがポートフォリオを上限いっぱいまで動かすこと</strong>、これを防ぐのがルールの目的です。</p>
+
+<h2 id="4-ローリングωによる動的ブラックリターマンのバックテスト">4. ローリングΩによる動的ブラック・リターマンのバックテスト</h2>
+
+<p>韓国株は実際のリターンデータを使っていないため、バックテストは<strong>米国株と米国債10年の2資産</strong>で行いました。毎月次の順でウェイトを決め、翌月のリターンを記録します。</p>
+
+<ol>
+  <li>直前60カ月のリターンで共分散 \(\Sigma_t\) を推定し、市場ウェイト60/40から \(\Pi_t=\delta\Sigma_t w_{\text{mkt}}\)</li>
+  <li>その月のアンサンブル予測を \(Q_t\) とし、<strong>その時点までに実現した直近60個の予測誤差</strong>で \(\Omega_t=\tau\hat\sigma_{e,t}^2\)</li>
+  <li>事後 \(\mu_t\) から2資産の最適株式ウェイトを求め、45〜75%（±15%pt）に制限</li>
+  <li><strong>ゲート版</strong>：同じ60個の誤差で計算したローリング \(R^2_{OS}\) が0以下なら、見通しを入れず60/40</li>
+</ol>
+
+<p>単一見通しの事後式と、合計1の2資産最適ウェイトは閉じた解で計算できるため、Excelでもすべての月がセルの数式で再計算されます。</p>
+
+\[\mu_t=\Pi_t+\frac{\tau\Sigma_{t,\cdot1}}{\tau\Sigma_{t,11}+\Omega_t}\big(Q_t-\Pi_{t,1}\big),\qquad w^{\text{eq}}_t=\frac{(\mu_{t,1}-\mu_{t,2})/\delta+\Sigma_{t,22}-\Sigma_{t,12}}{\Sigma_{t,11}+\Sigma_{t,22}-2\Sigma_{t,12}}\]
+
+<p>米国債10年の月次リターンは「利回り/12 − 修正デュレーション（7.5）× 利回り変化」で近似しました。</p>
+
+<p><strong>成績（2006.01〜2026.10、250カ月、3カ月物に対する超過リターン）</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>戦略</th>
+      <th>年率超過リターン</th>
+      <th>年率ボラティリティ</th>
+      <th>シャープ</th>
+      <th>最大ドローダウン</th>
+      <th>平均株式ウェイト</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>BL（常に見通しを反映）</td>
+      <td>6.19%</td>
+      <td>8.68%</td>
+      <td>0.71</td>
+      <td>−35.7%</td>
+      <td>67.9%</td>
+    </tr>
+    <tr>
+      <td><strong>BL＋ゲート</strong></td>
+      <td><strong>6.05%</strong></td>
+      <td><strong>7.62%</strong></td>
+      <td><strong>0.79</strong></td>
+      <td><strong>−29.2%</strong></td>
+      <td><strong>60.8%</strong></td>
+    </tr>
+    <tr>
+      <td>60/40固定</td>
+      <td>6.02%</td>
+      <td>7.53%</td>
+      <td>0.80</td>
+      <td>−29.2%</td>
+      <td>60.0%</td>
+    </tr>
+    <tr>
+      <td>（参考）米国株100%</td>
+      <td>9.37%</td>
+      <td>12.77%</td>
+      <td>0.73</td>
+      <td>−50.2%</td>
+      <td>100%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>期間別（シャープ / 年率超過リターン）</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>期間</th>
+      <th>BL（常に）</th>
+      <th>BL＋ゲート</th>
+      <th>60/40</th>
+      <th>ゲートがオンの月</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2006〜2007</td>
+      <td>0.25 / 1.7%</td>
+      <td>0.36 / 1.9%</td>
+      <td>0.36 / 1.9%</td>
+      <td>0%</td>
+    </tr>
+    <tr>
+      <td>2008〜2012</td>
+      <td>0.22 / 2.3%</td>
+      <td>0.51 / 5.0%</td>
+      <td>0.51 / 5.0%</td>
+      <td>0%</td>
+    </tr>
+    <tr>
+      <td>2013〜2019</td>
+      <td>1.62 / 9.8%</td>
+      <td>1.70 / 8.5%</td>
+      <td>1.70 / 8.5%</td>
+      <td>0%</td>
+    </tr>
+    <tr>
+      <td>2020〜2026</td>
+      <td>0.66 / 6.6%</td>
+      <td>0.64 / 5.6%</td>
+      <td>0.65 / 5.5%</td>
+      <td>41%</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>常に見通しを反映したBL</strong>は、株式ウェイトが上限（75%）に張り付いた月が66%でした。モデルがおおむね平均以上を予測したためです。その結果、2008年の金融危機で下落幅が大きくなり（−35.7%）、60/40に対する超過成績の情報比率は0.08（トラッキングエラー2.1%）にとどまりました。</li>
+  <li><strong>ゲート版</strong>は、ローリング \(R^2_{OS}\) がプラスだった13.6%の月（34カ月、すべて2021〜2023年）にだけ見通しを使い、それ以外は60/40と同じでした。そのため成績も60/40とほぼ同じです。予測力のないモデルにできる最善は「害を与えないこと」だということを示しています。</li>
+  <li>ローリング \(\Omega\) 自体も機能しました。誤差が大きかった時期には \(\hat\sigma_{e}\) が27.6%（2013年6月）まで大きくなり、見通しの反映が減りました。しかし、誤差が小さくても<strong>方向が間違っている</strong>モデルは防げません。\(\Omega\) は予測の「誤差の大きさ」を、ゲートは「基準に対する優位性」を別々に点検するという点で、両方が必要です。</li>
+</ul>
+
+<h2 id="5-まとめと次のステップ">5. まとめと次のステップ</h2>
+
+<ol>
+  <li><strong>実際のデータでは、先週のモデルは過去平均に勝てませんでした。</strong> 現在の見通し（+8.08%）は反映せず、市場ウェイトを維持します。</li>
+  <li><strong>ブラック・リターマンはこの状況で本来の役割を果たします。</strong> 見通しがなければ市場均衡に戻り、ローリング \(\Omega\) と \(R^2_{OS}\) ゲートが悪い見通しの被害を限定します。</li>
+  <li>次の改善課題：
+    <ul>
+      <li><strong>信用スプレッド（Baa−10年債）の追加</strong> — FREDに接続できる環境で再計算</li>
+      <li>ターゲットを12カ月から1〜3カ月に短縮し、イールドギャップの代わりにCAPEベースの益回り（10年平均利益）と比較</li>
+      <li>時期によって関係が変わる問題に合わせ、<strong>ローリングウィンドウ学習</strong>（拡張ウィンドウの代わり）と回帰係数の符号制約を試す</li>
+    </ul>
+  </li>
+</ol>
+
+<h2 id="download">付属資料のダウンロード</h2>
+
+<p><a href="/downloads/erp-bl-real-data-2026-12-11.zip">📦 ERP_BL 実データ資料をダウンロード（zip、約340KB）</a></p>
+
+<ul>
+  <li><strong>ERP_BL_RealData.xlsx</strong> — 要約・実データ・OOS検証・BL・動的バックテストの5シート。特徴量・ターゲット・過去平均予測・検証指標・ローリングσe・ブラック・リターマン・250カ月のバックテストがすべてセルの数式で入っており、原データを変えると再計算されます。（毎年再学習したRidge・GBMの予測と制約付き最適化のウェイトのみPythonの計算値）</li>
+  <li><strong>erp_bl_real.py</strong> — データ整理からウォークフォワード検証、ブラック・リターマン、動的バックテストまでの全コード</li>
+  <li><strong>build_excel.py</strong>、<strong>data/</strong>（使用した原データCSV）、<strong>README.txt</strong>、<strong>requirements.txt</strong></li>
+</ul>
+
+<p>🔒 AES-256の暗号がかかった圧縮ファイルです。パスワードはリサーチセンターにお問い合わせください。Windows標準の展開機能はAES暗号に対応していないため、<strong>7-Zip</strong>、<strong>Bandizip</strong>（Macは<strong>Keka</strong>）で開いてください。</p>
+
+<p><strong>データの出所：</strong> <a href="https://github.com/datasets/s-and-p-500">Shiller S&amp;P 500 データ（datasets/s-and-p-500）</a>、<a href="https://github.com/datasets/finance-vix">CBOE VIX（datasets/finance-vix）</a>、<a href="https://fred.stlouisfed.org/series/DGS2">FRED DGS2</a>・<a href="https://fred.stlouisfed.org/series/DTB3">DTB3</a> の原データ（Alpha Vantage経由）</p>
+
+<p><strong>参考文献：</strong> Goyal &amp; Welch (2008), <em>A Comprehensive Look at the Empirical Performance of Equity Premium Prediction</em>; Campbell &amp; Thompson (2008), <em>Predicting Excess Stock Returns Out of Sample</em>; Black &amp; Litterman (1992); He &amp; Litterman (1999).</p>
+
+<blockquote>
+  <p>本レポートは研究目的の情報提供資料であり、特定の金融商品の売買を勧誘するものではありません。過去のデータで計算したバックテスト結果は将来の成績を保証しません。</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

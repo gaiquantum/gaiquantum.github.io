@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[학술] '조정'과 낙폭의 수학 — 10.7% 떨어지면 12.0% 올라야 회복하는 이유 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:title" content="[학술] '조정'과 낙폭의 수학 — 10.7% 떨어지면 12.0% 올라야 회복하는 이유 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/posts/2026-12-15-drawdown-recovery.html">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER 홈">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="언어 선택"><a href="/posts/2026-12-15-drawdown-recovery.html" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/en/posts/2026-12-15-drawdown-recovery.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-15-drawdown-recovery.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-15-drawdown-recovery.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="주 메뉴">
+  <button class="fmenu__close" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/greeting.html">연구센터</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/greeting.html">센터장 인사말</a></li><li><a data-i="1" href="/about.html">연혁 및 조직</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/research.html">연구</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/research.html">주요 연구분야</a></li><li><a data-i="3" href="/methodology.html">분석방법론</a></li><li><a data-i="4" href="/systems.html">패키지 & 시스템</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/weekly.html">인사이트</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/weekly.html">주간 리포팅</a></li><li><a data-i="7" href="/practice.html">베스트 프랙티스</a></li><li><a data-i="5" href="/board.html" aria-current="page">게시판</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/library.html">자료·미디어</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/library.html">자료실</a></li><li><a data-i="9" href="/media.html">음악·영상</a></li><li><a href="/app.html">앱 설치</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[학술] &#39;조정&#39;과 낙폭의 수학 — 10.7% 떨어지면 12.0% 올라야 회복하는 이유">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[학술] '조정'과 낙폭의 수학 — 10.7% 떨어지면 12.0% 올라야 회복하는 이유</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="인사이트"><div><a data-i="6" href="/weekly.html">주간 리포팅</a><a data-i="7" href="/practice.html">베스트 프랙티스</a><a data-i="5" href="/board.html" aria-current="page">게시판</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[학술] '조정'과 낙폭의 수학 — 10.7% 떨어지면 12.0% 올라야 회복하는 이유","back":"게시판 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[Research] The math of corrections and drawdowns — why a 10.7% fall needs a 12.0% gain to recover","back":"Board list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[学術] 「調整」とドローダウンの数学 — 10.7%下落すると回復に12.0%の上昇が必要な理由","back":"掲示板 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[Recherche] Les mathématiques des corrections et des drawdowns — pourquoi une baisse de 10,7 % exige une hausse de 12,0 % pour se rétablir","back":"Actualités liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/board.html">← 게시판 목록</a>
+    <span>2026.12.15</span>
+    <span>리서치 센터</span>
+    <span class="badge">지식·학술</span>
+    
+  </div><div class="prose">
+  <p>12월 14일 S&amp;P 500은 사상 최고 종가보다 10.7% 낮아져 다시 ‘조정’ 국면에 들어섰습니다. 시장에서 흔히 고점 대비 10% 이상 하락을 <strong>조정(correction)</strong>, 20% 이상 하락을 <strong>약세장(bear market)</strong>이라고 부릅니다. 이 구분의 바탕에 있는 <strong>낙폭(drawdown)</strong> 개념과, 떨어진 만큼보다 더 많이 올라야 원래 수준을 회복하는 이유를 정리합니다.</p>
+
+<h2 id="1-낙폭과-최대낙폭의-정의">1. 낙폭과 최대낙폭의 정의</h2>
+
+<p>가격 \(P_t\)의 그때까지 최고치를 \(M_t=\max_{s\le t}P_s\)라고 하면, 시점 \(t\)의 낙폭은</p>
+
+\[D_t=1-\frac{P_t}{M_t}\]
+
+<p>입니다. 기간 전체에서 가장 큰 낙폭이 <strong>최대낙폭(MDD, maximum drawdown)</strong>입니다.</p>
+
+\[\mathrm{MDD}=\max_{t}D_t\]
+
+<p>MDD는 변동성과 달리 “고점에 샀다면 최악의 경우 얼마나 잃었나”를 직접 보여 주기 때문에 실무에서 널리 쓰입니다. 연평균 수익률을 MDD로 나눈 <strong>칼마 비율(Calmar ratio)</strong>은 낙폭 대비 수익을 재는 지표입니다.</p>
+
+\[\text{Calmar}=\frac{\bar r_{\text{연}}}{|\mathrm{MDD}|}\]
+
+<h2 id="2-회복에-필요한-수익률">2. 회복에 필요한 수익률</h2>
+
+<p>낙폭이 \(d\)일 때 이전 고점으로 돌아가려면 필요한 수익률 \(g\)는</p>
+
+\[(1-d)(1+g)=1\quad\Rightarrow\quad g=\frac{1}{1-d}-1=\frac{d}{1-d}\]
+
+<p>입니다. \(d\)가 커질수록 \(g\)는 \(d\)보다 빠르게 커집니다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>낙폭 \(d\)</th>
+      <th>회복에 필요한 상승률 \(g\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>10%</td>
+      <td>11.1%</td>
+    </tr>
+    <tr>
+      <td>20%</td>
+      <td>25.0%</td>
+    </tr>
+    <tr>
+      <td>30%</td>
+      <td>42.9%</td>
+    </tr>
+    <tr>
+      <td>50%</td>
+      <td>100.0%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>12월 14일 종가 기준으로 계산하면 다음과 같습니다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>지수</th>
+      <th>고점 대비 낙폭</th>
+      <th>고점 회복에 필요한 상승률</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>S&amp;P 500</td>
+      <td>10.7%</td>
+      <td>12.0%</td>
+    </tr>
+    <tr>
+      <td>다우존스</td>
+      <td>10.8%</td>
+      <td>12.1%</td>
+    </tr>
+    <tr>
+      <td>러셀 2000</td>
+      <td>14.6%</td>
+      <td>17.1%</td>
+    </tr>
+    <tr>
+      <td>나스닥종합</td>
+      <td>15.5%</td>
+      <td>18.3%</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="3-로그수익률로-보면-대칭이-됩니다">3. 로그수익률로 보면 대칭이 됩니다</h2>
+
+<p>로그수익률로 바꾸면 하락과 회복이 같은 크기가 됩니다. 낙폭 \(d\)의 로그 크기는 \(\ell=-\ln(1-d)\)이고, 회복에도 정확히 \(\ell\)만큼의 로그수익률이 필요합니다. 연간 기대 로그수익률을 \(\mu\)라고 하면, 변동이 없다고 가정한 대략의 회복 기간은</p>
+
+\[T\approx\frac{-\ln(1-d)}{\mu}\]
+
+<p>입니다. 예시로 \(\mu=7\%\)를 가정하면 S&amp;P 500의 10.7% 낙폭(\(\ell=0.113\))은 약 <strong>1.6년</strong>, 나스닥의 15.5% 낙폭(\(\ell=0.168\))은 약 <strong>2.4년</strong>이 걸린다는 계산이 나옵니다. 이는 설명을 위한 가정이며, 실제 회복은 변동성과 경로에 따라 훨씬 빠르거나 느릴 수 있습니다.</p>
+
+<h2 id="4-실무-포인트">4. 실무 포인트</h2>
+
+<ul>
+  <li><strong>변동성이 크면 낙폭도 커집니다.</strong> 같은 기대수익률이라도 변동성이 높은 자산은 더 깊은 낙폭을 자주 겪습니다. VIX로 읽는 기대 변동폭은 <a href="/posts/2026-12-11-vix-implied-move.html">VIX 글</a>을 참고하세요.</li>
+  <li><strong>MDD는 표본에 민감합니다.</strong> 관측 기간이 길수록 MDD는 커지는 경향이 있어, 기간이 다른 전략의 MDD를 그대로 비교하면 안 됩니다.</li>
+  <li><strong>꼬리 위험과 함께 봐야 합니다.</strong> 하루 손실의 분포는 <a href="/posts/2026-12-07-var-expected-shortfall.html">VaR와 기대손실(ES)</a>로, 누적 손실의 깊이는 낙폭으로 보는 식으로 두 지표를 함께 쓰는 것이 좋습니다.</li>
+</ul>
+
+<p><strong>출처·자료:</strong> 지수별 고점 대비 낙폭은 <a href="https://thecompanychronicle.com/story/stocks-close-sp500-back-in-correction-banks-slide-oracle-december-14-2026">The Company Chronicle</a>(12월 14일 종가 기준)을 따랐고, 회복 상승률과 회복 기간은 연구센터가 위 공식으로 계산했습니다.</p>
+
+<blockquote>
+  <p>본 자료는 연구 목적의 정보 제공 자료이며 투자 권유가 아닙니다.</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>글로벌 AIQUANTUM 금융연구센터</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">리서치 센터장</span> Ph.D. 이홍재 · Ph.D. Lee Hong Jae (Charles)</p><p><span class="muted">상호</span> 글로벌에이아이퀀텀연구소 (GLOBAL AIQUANTUM RESEARCH)</p>
+      <p><span class="muted">소재지</span> 서울특별시 강남구 테헤란로70길 12, 402-C65호 (대치동, H타워)</p>
+      <p><span class="muted">업태·종목</span> 전문, 과학 및 기술서비스업 · 경영 컨설팅업</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">010-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 본 사이트의 연구 자료는 정보 제공 목적이며 투자 권유가 아닙니다.<br>© 2026 Lee Hong Jae. 무단 복제·변형·배포 금지</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

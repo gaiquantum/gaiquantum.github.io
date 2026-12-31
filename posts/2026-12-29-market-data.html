@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[마켓데이터] 12월 29일 — 코스피 −2.05%·미 증시 소폭 하락·국채금리·달러·금 한눈에, VIX 평균회귀 모형으로 본 연초 변동성 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:title" content="[마켓데이터] 12월 29일 — 코스피 −2.05%·미 증시 소폭 하락·국채금리·달러·금 한눈에, VIX 평균회귀 모형으로 본 연초 변동성 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/posts/2026-12-29-market-data.html">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER 홈">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="언어 선택"><a href="/posts/2026-12-29-market-data.html" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/en/posts/2026-12-29-market-data.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-29-market-data.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-29-market-data.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="주 메뉴">
+  <button class="fmenu__close" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/greeting.html">연구센터</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/greeting.html">센터장 인사말</a></li><li><a data-i="1" href="/about.html">연혁 및 조직</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/research.html">연구</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/research.html">주요 연구분야</a></li><li><a data-i="3" href="/methodology.html">분석방법론</a></li><li><a data-i="4" href="/systems.html">패키지 & 시스템</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/weekly.html">인사이트</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/weekly.html">주간 리포팅</a></li><li><a data-i="7" href="/practice.html">베스트 프랙티스</a></li><li><a data-i="5" href="/board.html" aria-current="page">게시판</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/library.html">자료·미디어</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/library.html">자료실</a></li><li><a data-i="9" href="/media.html">음악·영상</a></li><li><a href="/app.html">앱 설치</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[마켓데이터] 12월 29일 — 코스피 −2.05%·미 증시 소폭 하락·국채금리·달러·금 한눈에, VIX 평균회귀 모형으로 본 연초 변동성">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[마켓데이터] 12월 29일 — 코스피 −2.05%·미 증시 소폭 하락·국채금리·달러·금 한눈에, VIX 평균회귀 모형으로 본 연초 변동성</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="인사이트"><div><a data-i="6" href="/weekly.html">주간 리포팅</a><a data-i="7" href="/practice.html">베스트 프랙티스</a><a data-i="5" href="/board.html" aria-current="page">게시판</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[마켓데이터] 12월 29일 — 코스피 −2.05%·미 증시 소폭 하락·국채금리·달러·금 한눈에, VIX 평균회귀 모형으로 본 연초 변동성","back":"게시판 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[Market Data] December 29 — KOSPI −2.05%, US stocks slightly lower, Treasury yields, the dollar and gold at a glance, plus early-2027 volatility through a mean-reverting VIX model","back":"Board list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[マーケットデータ] 12月29日 — KOSPI −2.05%・米国株小幅安・米国債利回り・ドル・金をひと目で、VIX平均回帰モデルでみる年初のボラティリティ","back":"掲示板 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[Données de marché] 29 décembre — KOSPI −2,05 %, actions américaines en léger repli, taux du Trésor, dollar et or en un coup d’œil, et la volatilité de début 2027 vue par un modèle de retour à la moyenne du VIX","back":"Actualités liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/board.html">← 게시판 목록</a>
+    <span>2026.12.29</span>
+    <span>리서치 센터</span>
+    <span class="badge">마켓데이터</span>
+    
+  </div><div class="prose">
+  <h2 id="국내-증시-12월-28일-종가">국내 증시 (12월 28일 종가)</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>지수</th>
+      <th>종가</th>
+      <th>전일 대비</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>코스피</td>
+      <td><strong>5,139.09</strong></td>
+      <td>−107.34p (−2.05%)</td>
+    </tr>
+    <tr>
+      <td>코스닥</td>
+      <td><strong>737.70</strong></td>
+      <td>+0.47p (+0.06%)</td>
+    </tr>
+    <tr>
+      <td>원/달러 (오후 3시 30분)</td>
+      <td><strong>1,335.8원</strong></td>
+      <td>+1.7원</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>투자자별 순매매</th>
+      <th>코스피</th>
+      <th>코스닥</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>외국인</td>
+      <td>+3,483억 원</td>
+      <td>+2,516억 원</td>
+    </tr>
+    <tr>
+      <td>기관</td>
+      <td>+1조 9,414억 원</td>
+      <td>+1,783억 원</td>
+    </tr>
+    <tr>
+      <td>개인</td>
+      <td>−2조 2,036억 원</td>
+      <td>−4,110억 원</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>주요 종목</th>
+      <th>등락</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>셀트리온</td>
+      <td>+4.72%</td>
+    </tr>
+    <tr>
+      <td>삼성바이오로직스</td>
+      <td>+2.66%</td>
+    </tr>
+    <tr>
+      <td>삼성전자</td>
+      <td>−2.72%</td>
+    </tr>
+    <tr>
+      <td>SK하이닉스</td>
+      <td>−3.74%</td>
+    </tr>
+    <tr>
+      <td>현대차</td>
+      <td>−4.75%</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="미국-증시-12월-28일-종가">미국 증시 (12월 28일 종가)</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>지수</th>
+      <th>종가</th>
+      <th>등락</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>다우존스</td>
+      <td>50,481.92</td>
+      <td>−57.23 (−0.11%)</td>
+    </tr>
+    <tr>
+      <td>S&amp;P 500</td>
+      <td>7,418.97</td>
+      <td>−11.96 (−0.16%)</td>
+    </tr>
+    <tr>
+      <td>나스닥종합</td>
+      <td>25,090.63</td>
+      <td>−96.52 (−0.38%)</td>
+    </tr>
+    <tr>
+      <td>VIX</td>
+      <td>15.43</td>
+      <td>+0.61 (+4.12%)</td>
+    </tr>
+    <tr>
+      <td>SPY (S&amp;P 500 ETF)</td>
+      <td>738.58달러</td>
+      <td>−1.65 (−0.22%)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>지수·VIX는 Yahoo Finance, SPY는 FMP 기준입니다.</p>
+
+<h2 id="미-국채금리-재무부-고시-12월-28일">미 국채금리 (재무부 고시, 12월 28일)</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>만기</th>
+      <th>금리</th>
+      <th>24일 대비</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1개월</td>
+      <td>4.36%</td>
+      <td>+1bp</td>
+    </tr>
+    <tr>
+      <td>3개월</td>
+      <td>4.50%</td>
+      <td>+4bp</td>
+    </tr>
+    <tr>
+      <td>6개월</td>
+      <td>4.64%</td>
+      <td>−2bp</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>4.75%</td>
+      <td>−2bp</td>
+    </tr>
+    <tr>
+      <td>2년</td>
+      <td>4.85%</td>
+      <td>0bp</td>
+    </tr>
+    <tr>
+      <td>5년</td>
+      <td>4.87%</td>
+      <td>+1bp</td>
+    </tr>
+    <tr>
+      <td>10년</td>
+      <td>5.04%</td>
+      <td>0bp</td>
+    </tr>
+    <tr>
+      <td>30년</td>
+      <td>5.44%</td>
+      <td>+1bp</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>10년−2년 스프레드는 +19bp로 변화가 없었습니다.</p>
+
+<h2 id="환율원자재가상자산">환율·원자재·가상자산</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>자산</th>
+      <th>가격</th>
+      <th>등락</th>
+      <th>기준</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>달러인덱스</td>
+      <td>106.44</td>
+      <td>+0.27%</td>
+      <td>Babypips</td>
+    </tr>
+    <tr>
+      <td>엔/달러</td>
+      <td>162.71엔</td>
+      <td>+0.50%</td>
+      <td>Babypips</td>
+    </tr>
+    <tr>
+      <td>유로/달러</td>
+      <td>1.0669달러</td>
+      <td>−0.30%</td>
+      <td>Babypips</td>
+    </tr>
+    <tr>
+      <td>금 선물</td>
+      <td>3,607.00달러</td>
+      <td>−39.70 (−1.09%)</td>
+      <td>FMP 시세</td>
+    </tr>
+    <tr>
+      <td>WTI</td>
+      <td>80.81달러</td>
+      <td>−0.49%</td>
+      <td>Babypips</td>
+    </tr>
+    <tr>
+      <td>비트코인</td>
+      <td>약 48,620달러</td>
+      <td>−1.87%</td>
+      <td>Babypips</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="미국-경제지표-12월-28일-발표">미국 경제지표 (12월 28일 발표)</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>지표</th>
+      <th>결과</th>
+      <th>예상</th>
+      <th>이전</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>11월 상품수지 (속보)</td>
+      <td>−1,627억 달러</td>
+      <td>−1,450억 달러</td>
+      <td>−1,497억 달러</td>
+    </tr>
+    <tr>
+      <td>12월 댈러스 연은 제조업지수</td>
+      <td>−1.9</td>
+      <td>6.5</td>
+      <td>6.8</td>
+    </tr>
+    <tr>
+      <td>11월 도매재고 (속보)</td>
+      <td>+0.2%</td>
+      <td>+0.7%</td>
+      <td>+1.1%</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="해설">해설</h2>
+
+<ul>
+  <li><strong>세금이 만든 하락</strong>: 코스피 2% 하락은 실적이나 해외 악재가 아니라 대주주 양도세 기준일을 앞둔 개인 매도(−2.2조 원)가 원인이었습니다. 외국인과 기관이 모두 순매수했다는 점이 이를 보여 줍니다. 대형 반도체·자동차주가 개인 보유가 많아 낙폭이 컸고, 경기 방어적인 제약·바이오는 올랐습니다.</li>
+  <li><strong>지정학 충격에도 차분한 미국</strong>: 쿠바 공습에도 S&amp;P 500은 0.16%만 내렸고 VIX는 15.43으로 장기 평균(아래 모형 약 17.5)보다 낮습니다. 국채금리도 거의 움직이지 않았습니다.</li>
+  <li><strong>금 대신 달러</strong>: 위험 사건에도 금이 1% 넘게 내리고 달러인덱스와 엔/달러가 올랐습니다. 연준 인상이 예상되는 환경에서는 높은 금리를 주는 달러가 안전자산 수요를 흡수합니다.</li>
+  <li><strong>약해진 미국 제조업 지표</strong>: 댈러스 연은 지수가 −1.9로 예상(6.5)을 크게 밑돌았고 상품수지 적자는 1,627억 달러로 커졌습니다. 4분기 성장 둔화 신호와 맞물립니다.</li>
+</ul>
+
+<h2 id="모델-분석">모델 분석</h2>
+
+<h3 id="-넬슨-시겔-수익률곡선-12월-28일">① 넬슨-시겔 수익률곡선 (12월 28일)</h3>
+
+<p>12개 만기에 넬슨-시겔 모형을 적합한 결과입니다(수식과 방법은 <a href="/posts/2026-12-25-market-data.html">12월 25일 마켓데이터 글</a> 참고).</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>수준 β0</th>
+      <th>기울기 β1</th>
+      <th>곡률 β2</th>
+      <th>λ</th>
+      <th>오차(RMSE)</th>
+      <th>1년 뒤 선도</th>
+      <th>5년 뒤 선도</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>5.68%</td>
+      <td>−1.16</td>
+      <td>0.00</td>
+      <td>0.178</td>
+      <td>9.6bp</td>
+      <td>4.71%</td>
+      <td>5.21%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>곡선 대비 가장 싼(금리가 높은) 만기는 2년물(+14.4bp)과 1년물(+13.1bp), 가장 비싼 만기는 1개월물(−16.9bp)과 10년물(−10.1bp)입니다. 지난주와 같은 구도가 이어지고 있습니다.</p>
+
+<h3 id="-vix-평균회귀-모형--연초-변동성-점검">② VIX 평균회귀 모형 — 연초 변동성 점검</h3>
+
+<p>VIX의 로그값 \(x_t=\ln \mathrm{VIX}_t\)를 일간 AR(1), 즉 이산 오른슈타인-울렌벡 과정으로 추정했습니다.</p>
+
+\[x_{t+1}=a+b\,x_t+\varepsilon_{t+1},\qquad \varepsilon_{t+1}\sim N(0,\sigma^2),\qquad \theta=\frac{a}{1-b}\]
+
+<p><strong>추정(일간, 2010-01-04~2026-12-24, n=4,304)</strong>: \(b=0.9678\), 장기 수준 \(e^{\theta}=17.45\), 일간 충격 표준편차 \(\sigma=0.078\), 반감기 약 21거래일. 시작값은 12월 28일 VIX 15.43입니다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>기간</th>
+      <th>중앙값</th>
+      <th>90% 구간</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>5거래일 뒤</td>
+      <td>15.72</td>
+      <td>12.01~20.57</td>
+    </tr>
+    <tr>
+      <td>21거래일 뒤 (약 1개월)</td>
+      <td>16.40</td>
+      <td>10.56~25.48</td>
+    </tr>
+    <tr>
+      <td>63거래일 뒤 (약 3개월)</td>
+      <td>17.18</td>
+      <td>10.37~28.48</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>몬테카를로</strong>: 앞으로 21거래일 안에 VIX 종가가 한 번이라도 <strong>20 이상</strong>이 될 확률은 <strong>44.6%</strong>(표준오차 0.09%p)입니다. 대조변량만 쓰면 분산이 2.40배, 여기에 제어변량(정확한 확률 23.0%를 아는 ‘21거래일 뒤 20 이상’ 지표)을 더하면 <strong>2.81배</strong> 줄어, 10만 경로로 단순 MC 약 28만 1천 경로 수준의 정밀도를 얻었습니다.</p>
+
+<p><strong>실제 자료로 검증</strong>: 2010년 이후 VIX가 14.5~16.5에서 출발한 날(777일)의 다음 21거래일 중 20 이상을 찍은 비율은 <strong>43.8%</strong>로, 모형 값과 비슷했습니다(겹치는 구간을 포함한 단순 빈도).</p>
+
+<p><strong>가정과 한계</strong>: 잔차의 초과첨도가 7.1로 정규분포보다 꼬리가 두껍습니다. 큰 급등(예: VIX 30 이상)의 확률은 이 모형이 과소평가할 수 있습니다. 모형은 연준·지정학 일정 같은 사건을 반영하지 않습니다.</p>
+
+<h2 id="투자-인사이트">투자 인사이트</h2>
+
+<ul>
+  <li><strong>변동성은 ‘싸다’</strong>: VIX 15대는 장기 수준(17.5)보다 낮고, 한 달 안에 20을 넘을 확률이 절반에 가깝습니다. 연초 FOMC(1월 말)와 4분기 실적 시즌을 앞두고, 주식 비중이 큰 투자자는 변동성이 낮을 때 풋옵션 등 하방 헤지 비용을 미리 점검할 만합니다.</li>
+  <li><strong>국내 수급은 새해에 정상화될 가능성</strong>: 세금 회피 매도는 기준일이 지나면 사라지는 일회성 요인입니다. 오늘(29일) 배당락과 기관의 배당차익 청산을 지나면, 외국인·기관이 순매수한 반도체 대형주 중심으로 수급이 회복되는지가 관전 포인트입니다.</li>
+  <li><strong>달러 강세 지속 시 원화 부담</strong>: 달러인덱스 106대, 엔/달러 162엔대의 강달러가 이어지면 원/달러도 1,340원대 위로 오를 수 있습니다. 수출주에는 우호적이지만 외국인 수급에는 부담입니다.</li>
+  <li><strong>채권</strong>: 넬슨-시겔 기준 1~2년물이 곡선 대비 싼 구도가 이어져, 단기 자금 운용처로 매력적입니다. 10년물은 상대적으로 비싸 추가 매수를 서두를 이유가 적습니다.</li>
+</ul>
+
+<p><strong>출처:</strong> <a href="https://www.etoday.co.kr/news/view/2665956">이투데이 (코스피 마감)</a>, <a href="https://finance.yahoo.com/markets/live/stock-market-today-monday-december-28-dow-sp-500-nasdaq-cuba-strike-143308358.html">Yahoo Finance (미 증시 마감)</a>, <a href="https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-28">Babypips (환율·원자재·지표)</a>, <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve">미 재무부 국채금리</a>, <a href="https://github.com/datasets/finance-vix">VIX 일간 자료 (datasets)</a>, FMP (SPY·금 시세)</p>
+
+<blockquote>
+  <p>본 자료는 연구 목적의 정보 제공 자료이며 투자 권유가 아닙니다.</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>글로벌 AIQUANTUM 금융연구센터</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">리서치 센터장</span> Ph.D. 이홍재 · Ph.D. Lee Hong Jae (Charles)</p><p><span class="muted">상호</span> 글로벌에이아이퀀텀연구소 (GLOBAL AIQUANTUM RESEARCH)</p>
+      <p><span class="muted">소재지</span> 서울특별시 강남구 테헤란로70길 12, 402-C65호 (대치동, H타워)</p>
+      <p><span class="muted">업태·종목</span> 전문, 과학 및 기술서비스업 · 경영 컨설팅업</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">010-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 본 사이트의 연구 자료는 정보 제공 목적이며 투자 권유가 아닙니다.<br>© 2026 Lee Hong Jae. 무단 복제·변형·배포 금지</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

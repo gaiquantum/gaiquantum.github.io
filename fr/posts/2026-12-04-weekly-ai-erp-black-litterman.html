@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[Rapport hebdo] Prévoir la prime de risque actions par l’IA et l’utiliser comme vue Black-Litterman — exemple chiffré | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:title" content="[Rapport hebdo] Prévoir la prime de risque actions par l’IA et l’utiliser comme vue Black-Litterman — exemple chiffré | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/fr/posts/2026-12-04-weekly-ai-erp-black-litterman">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/fr/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Accueil">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choisir la langue"><a href="/posts/2026-12-04-weekly-ai-erp-black-litterman.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-04-weekly-ai-erp-black-litterman.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-04-weekly-ai-erp-black-litterman.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-04-weekly-ai-erp-black-litterman.html" hreflang="fr" lang="fr" title="Français" aria-current="true">FR</a></nav>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Menu principal">
+  <button class="fmenu__close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/greeting.html">Le Centre</a></h2>
+      
+      <ul><li><a data-i="0" href="/fr/greeting.html">Mot du directeur</a></li><li><a data-i="1" href="/fr/about.html">Histoire & organisation</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/research.html">Nos recherches</a></h2>
+      
+      <ul><li><a data-i="2" href="/fr/research.html">Domaines de recherche</a></li><li><a data-i="3" href="/fr/methodology.html">Méthodologie</a></li><li><a data-i="4" href="/fr/systems.html">Outils & systèmes</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/weekly.html">Nos publications</a></h2>
+      
+      <ul><li><a data-i="6" href="/fr/weekly.html" aria-current="page">Rapports hebdo</a></li><li><a data-i="7" href="/fr/practice.html">Bonnes pratiques</a></li><li><a data-i="5" href="/fr/board.html">Actualités</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/library.html">Fichiers et médias</a></h2>
+      
+      <ul><li><a data-i="8" href="/fr/library.html">Documents</a></li><li><a data-i="9" href="/fr/media.html">Médias</a></li><li><a href="/fr/app.html">Application</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[Rapport hebdo] Prévoir la prime de risque actions par l’IA et l’utiliser comme vue Black-Litterman — exemple chiffré">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[Rapport hebdo] Prévoir la prime de risque actions par l’IA et l’utiliser comme vue Black-Litterman — exemple chiffré</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="Nos publications"><div><a data-i="6" href="/fr/weekly.html" aria-current="page">Rapports hebdo</a><a data-i="7" href="/fr/practice.html">Bonnes pratiques</a><a data-i="5" href="/fr/board.html">Actualités</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[Rapport hebdo] Prévoir la prime de risque actions par l’IA et l’utiliser comme vue Black-Litterman — exemple chiffré","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[Rapport hebdo] Prévoir la prime de risque actions par l’IA et l’utiliser comme vue Black-Litterman — exemple chiffré","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[Rapport hebdo] Prévoir la prime de risque actions par l’IA et l’utiliser comme vue Black-Litterman — exemple chiffré","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[Rapport hebdo] Prévoir la prime de risque actions par l’IA et l’utiliser comme vue Black-Litterman — exemple chiffré","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/fr/weekly.html">← Rapports hebdo liste</a>
+    <span>2026.12.04</span>
+    <span>Centre de recherche</span>
+    <span class="badge">Rapport hebdo</span>
+    <a class="orig" href="/posts/2026-12-04-weekly-ai-erp-black-litterman.html" lang="ko">original coréen</a>
+  </div><div class="prose">
+  <p>Dans notre <a href="/fr/posts/2026-12-03-equity-risk-premium.html">note de recherche du 3 décembre</a>, nous expliquions que nous « prévoyons l’ERP par l’IA et l’utilisons comme vue IA dans Black-Litterman ». Ce rapport hebdomadaire déroule ce processus <strong>de bout en bout sur des données d’exemple</strong>.</p>
+
+<blockquote>
+  <p>⚠️ Les données de cet article sont des <strong>données simulées</strong> construites pour expliquer la méthode. Il ne s’agit ni d’une prévision de marché réelle ni d’une opinion d’investissement. Le classeur Excel (avec formules) et le code Python sont disponibles dans les <a href="#download">fichiers annexes</a> en fin d’article.</p>
+</blockquote>
+
+<h2 id="les-résultats-en-un-coup-dœil">Les résultats en un coup d’œil</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Étape</th>
+      <th>Résultat</th>
+      <th>Valeur de l’exemple</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>① Prévision IA</td>
+      <td>Rendement excédentaire des actions US à 12 mois \(Q_{\text{AI}}\)</td>
+      <td><strong>−1,15 %</strong></td>
+    </tr>
+    <tr>
+      <td>② Validation</td>
+      <td>\(R^2_{OS}\) hors échantillon / erreur de prévision \(\hat\sigma_e\)</td>
+      <td><strong>22,5 % / 11,48 %</strong></td>
+    </tr>
+    <tr>
+      <td>③ Incertitude</td>
+      <td>Variance de la vue \(\Omega=\tau\hat\sigma_e^2\)</td>
+      <td><strong>0,00066</strong></td>
+    </tr>
+    <tr>
+      <td>④ Black-Litterman</td>
+      <td>Rendement excédentaire attendu des actions US (équilibre → a posteriori)</td>
+      <td><strong>4,71 % → 0,81 %</strong></td>
+    </tr>
+    <tr>
+      <td>⑤ Allocation</td>
+      <td>Poids des actions US (marché → BL limité à ±15 points)</td>
+      <td><strong>60 % → 45 %</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Avec des taux élevés qui rendent l’écart de rendement négatif (−1,08 point), le modèle d’IA anticipe un faible rendement excédentaire des actions américaines. Black-Litterman n’intègre cette vue qu’à hauteur de la précision du modèle, et fait pencher le portefeuille vers moins d’actions et plus d’obligations.</p>
+
+<hr />
+
+<h2 id="étape-1-que-prévoit-on---définir-la-cible">Étape 1. Que prévoit-on ? — définir la cible</h2>
+
+<p>La cible est le <strong>rendement excédentaire cumulé des actions sur les 12 mois suivants</strong> (rendement des actions moins le taux sans risque), à la fin du mois \(t\).</p>
+
+\[y_t=R^{e}_{t\rightarrow t+12}=\sum_{k=1}^{12} r^{e}_{t+k}\]
+
+<p>Son espérance est précisément l’<strong>ERP ex ante</strong>. Le modèle de Gordon et l’écart de rendement estiment l’ERP avec une seule formule ; un modèle d’IA l’estime en apprenant conjointement plusieurs indicateurs et leurs relations non linéaires.</p>
+
+<h2 id="étape-2-concevoir-les-variables-entrées">Étape 2. Concevoir les variables (entrées)</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Variable</th>
+      <th>Signification</th>
+      <th>Valeur actuelle (exemple)</th>
+      <th>Effet attendu</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Écart de rendement \(E/P-y^{(10)}\)</td>
+      <td>Rendement bénéficiaire − taux à 10 ans</td>
+      <td>4,00 % − 5,08 % = <strong>−1,08 point</strong></td>
+      <td>Plus il est élevé, plus les actions sont favorisées</td>
+    </tr>
+    <tr>
+      <td>Pente des taux \(S^{10-2}\)</td>
+      <td>10 ans − 2 ans</td>
+      <td><strong>+0,22 point</strong></td>
+      <td>Plus elle est forte, plus l’économie est en expansion</td>
+    </tr>
+    <tr>
+      <td>Spread de crédit \(\mathrm{CS}\)</td>
+      <td>Taux des entreprises − taux souverain</td>
+      <td><strong>0,90 point</strong></td>
+      <td>Plus il est large, plus la rémunération du risque est forte</td>
+    </tr>
+    <tr>
+      <td>Indice de volatilité \(\mathrm{VIX}\)</td>
+      <td>Niveau de peur du marché</td>
+      <td><strong>17,0</strong></td>
+      <td>Rebond après des niveaux extrêmes</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Les données d’exemple suivent un processus AR(1) pour chaque variable sur 60 ans (720 mois), et les rendements effectifs sont générés à partir du « vrai modèle » suivant, auquel on ajoute du bruit. L’effet de rebond en phase de peur (VIX au-dessus de 26) est un terme <strong>non linéaire</strong> qu’un modèle linéaire capte mal.</p>
+
+\[\mu_t=2.5+3.5\,\mathrm{GAP}_t+3.0\,S^{10-2}_t+6.0\,(\mathrm{CS}_t-1)+1.2\,\max(\mathrm{VIX}_t-26,\,0)\]
+
+\[r^{e}_{t+1}=\frac{\mu_t}{12}+\varepsilon_{t+1},\qquad \varepsilon_{t+1}\sim\mathcal N(0,\;2.6\%^2)\]
+
+<p>Dans une vraie recherche, \(\mu_t\) est inconnu : l’apprendre à partir des données est le rôle du modèle d’IA.</p>
+
+<h2 id="étape-3-entraînement--un-ensemble-linéaire--arbres">Étape 3. Entraînement — un ensemble linéaire + arbres</h2>
+
+<p>Nous entraînons deux modèles et faisons la moyenne.</p>
+
+<ul>
+  <li><strong>Régression Ridge</strong> : un modèle linéaire de référence, facile à interpréter
+\(\hat\beta=\arg\min_\beta\sum_t\big(y_t-x_t^{\top}\beta\big)^2+\lambda\lVert\beta\rVert^2\)</li>
+  <li><strong>Gradient boosting (GBM)</strong> : ajoute successivement des arbres peu profonds (profondeur 2) pour capter non-linéarités et interactions
+\(F_m(x)=F_{m-1}(x)+\nu\,h_m(x),\qquad h_m=\arg\min_h\sum_t\big(y_t-F_{m-1}(x_t)-h(x_t)\big)^2\)</li>
+  <li><strong>Ensemble</strong> : \(\hat y_t=\tfrac12\hat y^{\text{Ridge}}_t+\tfrac12\hat y^{\text{GBM}}_t\)</li>
+</ul>
+
+<h2 id="étape-4-validation--un-walk-forward-qui-ne-regarde-pas-lavenir">Étape 4. Validation — un walk-forward qui ne regarde pas l’avenir</h2>
+
+<p>Les rendements à 12 mois se chevauchent d’un mois à l’autre : mélanger les données pour la validation ferait fuiter de l’information future (biais d’anticipation). Nous avons donc respecté les règles suivantes.</p>
+
+<ol>
+  <li><strong>Walk-forward à fenêtre croissante</strong> : entraînement sur les 20 premières années, puis prévision mois par mois. Les modèles sont réentraînés chaque année.</li>
+  <li><strong>Purge de 12 mois</strong> : la prévision du mois \(t\) n’utilise que les cibles <strong>déjà réalisées</strong> au mois \(t\) (celles qui commencent avant le mois \(t-12\)).</li>
+  <li><strong>Comparaison avec une référence</strong> : nous vérifions avec le \(R^2\) hors échantillon de Campbell–Thompson si le modèle fait mieux qu’une prévision naïve fondée sur la moyenne historique.</li>
+</ol>
+
+\[R^2_{OS}=1-\frac{\sum_t\big(y_t-\hat y_t\big)^2}{\sum_t\big(y_t-\bar y_t^{\text{hist}}\big)^2}\]
+
+<p><strong>Performance hors échantillon (468 mois)</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Modèle</th>
+      <th>RMSE</th>
+      <th>\(R^2_{OS}\)</th>
+      <th>Corrélation prévision–réalisé</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Moyenne historique (référence)</td>
+      <td>13,04 %</td>
+      <td>0,0 %</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>Ridge</td>
+      <td>11,39 %</td>
+      <td>23,7 %</td>
+      <td>0,49</td>
+    </tr>
+    <tr>
+      <td>GBM</td>
+      <td>11,80 %</td>
+      <td>18,2 %</td>
+      <td>0,40</td>
+    </tr>
+    <tr>
+      <td><strong>Ensemble</strong></td>
+      <td><strong>11,48 %</strong></td>
+      <td><strong>22,5 %</strong></td>
+      <td><strong>0,47</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Le taux de bonne direction (hausse ou baisse) de l’ensemble est de 72,6 %, et <strong>l’écart-type de son erreur de prévision est \(\hat\sigma_e=11.48\%\)</strong>. Ce chiffre devient l’incertitude \(\Omega\) de Black-Litterman à l’étape 6.</p>
+
+<blockquote>
+  <p>Test de robustesse : en générant six fois les données avec les mêmes paramètres mais des graines aléatoires différentes, le \(R^2<em>{OS}\) de l’ensemble varie fortement, de <strong>−7,5 % à +22,5 %</strong> (graines 1, 2, 3, 4, 5, 2026 : 22,5 %, 9,4 %, −7,3 %, −3,2 %, −7,5 %, 13,5 % ; cet article utilise la graine 1). La prévision des rendements contient beaucoup plus de bruit que de signal : même un bon modèle voit sa performance varier selon l’échantillon. C’est pourquoi il faut Black-Litterman, qui ne prend pas la prévision de l’IA pour argent comptant mais <strong>la décote à hauteur de son erreur</strong>. (Sur les marchés réels, le \(R^2</em>{OS}\) des prévisions d’ERP à 12 mois est généralement bien plus faible, à un chiffre.)</p>
+</blockquote>
+
+<h2 id="étape-5-la-prévision-actuelle-et-ses-déterminants">Étape 5. La prévision actuelle et ses déterminants</h2>
+
+<p>En injectant les valeurs actuelles dans le modèle final (réentraîné sur tout l’échantillon), on obtient :</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Modèle</th>
+      <th>Prévision du rendement excédentaire à 12 mois</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ridge</td>
+      <td>−0,62 %</td>
+    </tr>
+    <tr>
+      <td>GBM</td>
+      <td>−1,68 %</td>
+    </tr>
+    <tr>
+      <td><strong>Ensemble \(Q_{\text{AI}}\)</strong></td>
+      <td><strong>−1,15 %</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Comme les données sont simulées, la vraie valeur est connue : le vrai modèle donne −1,22 %, proche de la prévision.</p>
+
+<p><strong>Pourquoi si bas ? — décomposition des contributions Ridge</strong> (coefficient × (valeur actuelle − moyenne))</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Variable</th>
+      <th>Actuel − moyenne</th>
+      <th>Contribution</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Écart de rendement</td>
+      <td>−1,08 − (−0,04)</td>
+      <td><strong>−2,26 points</strong></td>
+    </tr>
+    <tr>
+      <td>Pente des taux</td>
+      <td>0,22 − 1,18</td>
+      <td><strong>−2,33 points</strong></td>
+    </tr>
+    <tr>
+      <td>Spread de crédit</td>
+      <td>0,90 − 1,00</td>
+      <td>−0,58 point</td>
+    </tr>
+    <tr>
+      <td>VIX</td>
+      <td>17,0 − 20,35</td>
+      <td>−1,89 point</td>
+    </tr>
+    <tr>
+      <td>Valeur de base (prévision en conditions moyennes)</td>
+      <td> </td>
+      <td>+6,45 %</td>
+    </tr>
+    <tr>
+      <td><strong>Total (prévision Ridge)</strong></td>
+      <td> </td>
+      <td><strong>−0,62 %</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>En conditions moyennes, on attendrait 6,45 %, mais le rendement attendu est fortement réduit parce que <strong>les taux obligataires dépassent le rendement bénéficiaire (écart négatif), la courbe est plate et la rémunération du risque (spreads, VIX) est faible</strong>. Pour le modèle GBM, la même décomposition se fait avec les valeurs de Shapley (SHAP) (voir <a href="/fr/methodology.html#stock">Méthodologie 01</a>).</p>
+
+<hr />
+
+<h2 id="étape-6-intégrer-la-vue-ia-dans-black-litterman">Étape 6. Intégrer la vue IA dans Black-Litterman</h2>
+
+<h3 id="6-1-point-de-départ--les-rendements-déquilibre-du-marché">6-1. Point de départ : les rendements d’équilibre du marché</h3>
+
+<p>Nous prenons trois actifs (actions américaines, actions coréennes, bons du Trésor US à 10 ans). Les paramètres ci-dessous sont aussi des exemples.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Actif</th>
+      <th>Volatilité annuelle</th>
+      <th>Poids de marché \(w_{\text{mkt}}\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Actions américaines</td>
+      <td>16 %</td>
+      <td>60 %</td>
+    </tr>
+    <tr>
+      <td>Actions coréennes</td>
+      <td>22 %</td>
+      <td>15 %</td>
+    </tr>
+    <tr>
+      <td>Trésor US à 10 ans</td>
+      <td>8 %</td>
+      <td>25 %</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Corrélations : actions US–actions coréennes 0,6 ; actions US–Trésor 0,1 ; actions coréennes–Trésor 0,0. Aversion au risque \(\delta=2.5\), échelle d’incertitude \(\tau=0.05\).</p>
+
+<p>En supposant que les poids détenus par l’ensemble du marché sont optimaux et en résolvant à rebours, on obtient les rendements excédentaires d’équilibre.</p>
+
+\[\Pi=\delta\,\Sigma\,w_{\text{mkt}}=\begin{bmatrix}4.71\%\\4.98\%\\0.59\%\end{bmatrix}\]
+
+<h3 id="6-2-écrire-les-vues-ia-sous-forme-matricielle--p-q-ω">6-2. Écrire les vues IA sous forme matricielle : P, Q, Ω</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Vue</th>
+      <th>Contenu</th>
+      <th>Ligne de \(P\)</th>
+      <th>\(Q\)</th>
+      <th>Erreur de prévision \(\hat\sigma_e\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>① Vue absolue (modèle ERP IA)</td>
+      <td>Rendement excédentaire des actions US = −1,15 %</td>
+      <td>[1, 0, 0]</td>
+      <td>−1,15 %</td>
+      <td>11,48 % (validé à l’étape 4)</td>
+    </tr>
+    <tr>
+      <td>② Vue relative (modèle pays IA, hypothèse)</td>
+      <td>Les actions coréennes battent les actions US de 2,0 points</td>
+      <td>[−1, 1, 0]</td>
+      <td>+2,00 %</td>
+      <td>10,00 % (hypothèse)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>L’essentiel, c’est \(\Omega\).</strong> L’incertitude de chaque vue n’est pas fixée « au jugé » mais à partir de <strong>l’erreur de prévision mesurée lors de la validation walk-forward</strong>. On multiplie par \(\tau\) pour rester à la même échelle que l’incertitude a priori \(\tau\Sigma\).</p>
+
+\[\Omega_{\text{AI}}=\tau\cdot\operatorname{diag}\big(\hat\sigma_{e,1}^2,\;\hat\sigma_{e,2}^2\big)=\operatorname{diag}(0.00066,\;0.00050)\]
+
+<p>Plus le modèle est précis, plus \(\hat\sigma_e\) est faible et plus sa vue pèse.</p>
+
+<h3 id="6-3-rendements-attendus-a-posteriori">6-3. Rendements attendus a posteriori</h3>
+
+\[\mu_{\text{BL}}=\Big[(\tau\Sigma)^{-1}+P^{\top}\Omega_{\text{AI}}^{-1}P\Big]^{-1}\Big[(\tau\Sigma)^{-1}\Pi+P^{\top}\Omega_{\text{AI}}^{-1}Q_{\text{AI}}\Big]\]
+
+<table>
+  <thead>
+    <tr>
+      <th>Actif</th>
+      <th>Équilibre \(\Pi\)</th>
+      <th>Vue IA</th>
+      <th>A posteriori \(\mu_{\text{BL}}\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Actions américaines</td>
+      <td>4,71 %</td>
+      <td>−1,15 %</td>
+      <td><strong>0,81 %</strong></td>
+    </tr>
+    <tr>
+      <td>Actions coréennes</td>
+      <td>4,98 %</td>
+      <td>(+2,0 points vs US)</td>
+      <td><strong>2,55 %</strong></td>
+    </tr>
+    <tr>
+      <td>Trésor US à 10 ans</td>
+      <td>0,59 %</td>
+      <td>–</td>
+      <td><strong>0,37 %</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Le rendement attendu des actions américaines s’est déplacé d’<strong>environ 67 %</strong> de la distance entre l’équilibre (4,71 %) et la vue IA (−1,15 %), pour s’établir à 0,81 %. Les actions coréennes baissent aussi en raison de leur corrélation de 0,6 avec les actions US, mais la vue relative les maintient 1,74 point au-dessus.</p>
+
+<h3 id="6-4-allocation-dactifs">6-4. Allocation d’actifs</h3>
+
+\[w^\ast=\arg\max_w\;w^{\top}\mu_{\text{BL}}-\frac{\delta}{2}\,w^{\top}\Sigma w\quad\text{s.t.}\quad \mathbf 1^{\top}w=1,\;\;w\ge0,\;\;|w-w_{\text{mkt}}|\le 15\%\text{p}\]
+
+<table>
+  <thead>
+    <tr>
+      <th>Actif</th>
+      <th>Poids de marché</th>
+      <th>BL (long seulement, sans limite)</th>
+      <th><strong>BL (poids de marché ±15 points)</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Actions américaines</td>
+      <td>60 %</td>
+      <td>0 %</td>
+      <td><strong>45 %</strong></td>
+    </tr>
+    <tr>
+      <td>Actions coréennes</td>
+      <td>15 %</td>
+      <td>27,6 %</td>
+      <td><strong>15 %</strong></td>
+    </tr>
+    <tr>
+      <td>Trésor US à 10 ans</td>
+      <td>25 %</td>
+      <td>72,4 %</td>
+      <td><strong>40 %</strong></td>
+    </tr>
+    <tr>
+      <td>Rendement excédentaire attendu / volatilité</td>
+      <td>0,96 % / 12,20 %</td>
+      <td>0,97 % / 8,39 %</td>
+      <td>0,89 % / 10,30 %</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Sans limite, l’optimisation moyenne-variance produit la solution extrême de ramener les actions US à 0 %. En pratique, on fixe <strong>des limites d’écart par rapport aux poids de marché (par ex. ±15 points) ou une limite de tracking error</strong> pour borner les pertes si la vue IA se révèle fausse.</p>
+
+<h3 id="6-5-sensibilité-à-la-précision-du-modèle">6-5. Sensibilité à la précision du modèle</h3>
+
+<p>Une même vue est intégrée plus ou moins fortement selon la précision du modèle (\(\hat\sigma_e\)).</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Erreur de prévision \(\hat\sigma_e\)</th>
+      <th>\(\mu_{\text{BL}}\) a posteriori des actions US</th>
+      <th>Poids sans contrainte (US / Corée / Trésor)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>5 % (très précis)</td>
+      <td>−0,63 %</td>
+      <td>−29,9 % / 22,7 % / 25 %</td>
+    </tr>
+    <tr>
+      <td><strong>11,48 % (ce modèle)</strong></td>
+      <td><strong>0,81 %</strong></td>
+      <td>−9,5 % / 25,2 % / 25 %</td>
+    </tr>
+    <tr>
+      <td>25 % (imprécis)</td>
+      <td>2,90 %</td>
+      <td>20,3 % / 28,8 % / 25 %</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Moins le modèle est précis, plus le rendement a posteriori revient vers l’équilibre (4,71 %). En principe, un modèle dont le \(R^2_{OS}\le0\) en validation ne doit pas du tout être utilisé comme vue.</p>
+
+<hr />
+
+<h2 id="liste-de-contrôle-pratique">Liste de contrôle pratique</h2>
+
+<ol>
+  <li><strong>Aligner les dates des cibles et des variables</strong> — saisir les indicateurs publiés avec retard (bénéfices, données macro) à leur date de publication effective.</li>
+  <li><strong>Valider les rendements qui se chevauchent avec purge et embargo</strong> — n’utiliser une prévision comme vue que si son \(R^2\) hors échantillon bat la moyenne historique.</li>
+  <li><strong>Fixer \(\Omega\) à partir de l’erreur de validation</strong> — une erreur de prévision glissante sur 36 à 60 mois réduit automatiquement le poids de la vue quand la performance du modèle se dégrade.</li>
+  <li><strong>Se méfier des entrées hors du domaine d’entraînement</strong> — les modèles à arbres (GBM) extrapolent mal à des niveaux jamais observés (par ex. un écart de rendement très bas). L’ensemble avec un modèle linéaire compense ce défaut.</li>
+  <li><strong>Fixer des limites d’écart</strong> — Black-Litterman reste une optimisation moyenne-variance : des limites de poids ou de tracking error sont nécessaires.</li>
+</ol>
+
+<h2 id="download">Fichiers annexes</h2>
+
+<p><a href="/downloads/erp-bl-example-2026-12-04.zip">📦 Télécharger les fichiers ERP_BL_example (zip, environ 100 Ko)</a></p>
+
+<ul>
+  <li><strong>ERP_BlackLitterman_Example.xlsx</strong> — six feuilles : synthèse, données, validation hors échantillon, Ridge, BL et sensibilité. Tous les calculs sont des formules (y compris des formules matricielles MMULT et MINVERSE) : modifier une entrée recalcule l’ensemble.</li>
+  <li><strong>erp_bl_example.py</strong> — le code Python complet, de la génération des données à la validation walk-forward, Black-Litterman et l’optimisation sous contraintes</li>
+  <li><strong>build_excel.py</strong> — exécute l’analyse et reconstruit le classeur ci-dessus</li>
+  <li><strong>README.txt</strong>, <strong>requirements.txt</strong></li>
+</ul>
+
+<p>🔒 L’archive est chiffrée en AES-256. Le mot de passe est disponible auprès du Centre de recherche. L’extracteur intégré de Windows ne gère pas le chiffrement AES : ouvrez-la avec <strong>7-Zip</strong> ou <strong>Bandizip</strong> (<strong>Keka</strong> sur Mac). Le classeur est en coréen.</p>
+
+<h2 id="la-semaine-prochaine">La semaine prochaine</h2>
+
+<p>Nous appliquerons la même procédure à des données américaines réelles (rendement bénéficiaire CAPE de Shiller, bons du Trésor, spreads des obligations d’entreprises, VIX) et présenterons un backtest Black-Litterman dynamique avec un \(\Omega\) glissant.</p>
+
+<p><strong>Références :</strong> Black &amp; Litterman (1992), <em>Global Portfolio Optimization</em> ; He &amp; Litterman (1999), <em>The Intuition Behind Black-Litterman Model Portfolios</em> ; Campbell &amp; Thompson (2008), <em>Predicting Excess Stock Returns Out of Sample</em> ; Gu, Kelly &amp; Xiu (2020), <em>Empirical Asset Pricing via Machine Learning</em>.</p>
+
+<blockquote>
+  <p>Ce rapport est fourni à des fins de recherche et d’information et ne recommande l’achat ou la vente d’aucun produit financier. Tous les chiffres de l’exemple sont calculés à partir de données simulées.</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Centre de recherche financière GLOBAL AIQUANTUM</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Directeur du centre de recherche</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Raison sociale</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Adresse</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Activité</span> Services professionnels, scientifiques et techniques · conseil en gestion</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Les documents de recherche de ce site sont fournis à titre d’information et ne constituent pas un conseil en investissement.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

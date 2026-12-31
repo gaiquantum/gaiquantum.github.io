@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面を3本の木で手計算し、過学習を抑える | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面を3本の木で手計算し、過学習を抑える | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2026-12-31-bp-02-gradient-boosting">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2026-12-31-bp-02-gradient-boosting.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-bp-02-gradient-boosting.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-31-bp-02-gradient-boosting.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2026-12-31-bp-02-gradient-boosting.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html" aria-current="page">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面を3本の木で手計算し、過学習を抑える">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面を3本の木で手計算し、過学習を抑える</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html">週間レポート</a><a data-i="7" href="/ja/practice.html" aria-current="page">ベストプラクティス</a><a data-i="5" href="/ja/board.html">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面を3本の木で手計算し、過学習を抑える","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面を3本の木で手計算し、過学習を抑える","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面を3本の木で手計算し、過学習を抑える","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面を3本の木で手計算し、過学習を抑える","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/practice.html">← ベストプラクティス 一覧</a>
+    <span>2026.12.31</span>
+    <span>リサーチセンター（GAFRC クオンツ資産配分チーム）</span>
+    <span class="badge">事例分析</span>
+    <a class="orig" href="/posts/2026-12-31-bp-02-gradient-boosting.html" lang="ko">韓国語原文</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC グローバル・ベストプラクティス</span><span class="rn__type">グローバル・ベストプラクティス事例分析 (Global Best Practice Case Analysis)</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>執筆: リサーチセンター（GAFRC クオンツ資産配分チーム）</span><span>文書番号: GAFRC-BP-2026-12-02</span><span>版 1.0 (2026-12-31)</span></div><p class="rn__call">3本の木で手計算したGBMはCAPE利回りギャップの3つの閾値（−1.78、−0.22、+1.82%pt）を見つけ、現在の値（−2.50%pt）は最も低い区間にある。しかし25個の標本では実戦GBMはサンプル外で過去平均に勝てなかった（R² −3.8%）。非線形モデルは単独ではなく結合の材料として使う。</p><div class="rn__stats"><div class="tn-b"><b>−3.8%</b><span>実戦GBMのサンプル外R²</span></div><div class="tn-n"><b>1,583</b><span>第1段階の最大分割利得</span></div><div class="tn-h"><b>−9.8%</b><span>手計算の2026年末予測</span></div><div class="tn-g"><b>0</b><span>Excel−Python 最大差</span></div></div><div class="rn__kp">
+      <h2>要点</h2>
+      <ul><li><strong>課題:</strong> バリュエーションと期待リターンの関係は直線ではなく「区間」で変わる（非常に割高なときだけ大きく下がる）という実務感覚をモデルで検証する。</li><li><strong>解法:</strong> 二乗誤差では葉の値は残差の平均、分割利得は G = S_L²/n_L + S_R²/n_R − S²/n の閉じた式。48個の候補分割（変数2 × 閾値24）をすべて計算して最大の利得を選び、F ← F + ν·葉の値 で更新する。</li><li><strong>結果:</strong> 第1段階はCAPEギャップ−0.22%ptで分割（利得1,583）、第2段階は−1.78%pt（ドットコムバブルの2年）、第3段階は+1.82%pt（危機後の割安な4年）。SSE 7,494 → 4,995。2026年末の手計算予測−9.8%。</li><li><strong>示唆:</strong> 実戦設定はサンプル内SSEを52%減らしたが、LOO誤差337.6は過去平均325.3より大きい。深さ・学習率・葉の大きさ・早期終了を交差検証で決め、単調制約をかける。</li></ul>
+    </div></header><div class="prose">
+  <p><strong>一行要約。</strong> 勾配ブースティングは「前のモデルが外した分を次の木が学ぶ」段階的な学習です。本事例では、木1本の計算が平均と二乗和だけで済むことを示し、その単純さゆえに小標本でいかに簡単に過学習するかも数字で確かめます。</p>
+
+<div class="callout"><b>事例の概要</b>対象モデル：勾配ブースティング回帰（Friedman 2001）・活用業務：非線形局面の検出とERP予測・データ：事例①と同じ2000〜2024年の年末25個（CAPE利回りギャップ、信用スプレッド）・成果物：Python <code>gbm_fit</code>、Excelシート <code>2_GBM</code>（候補分割144個をすべてセル数式で計算）</div>
+
+<h2 id="1-実務課題">1. 実務課題</h2>
+
+<p>運用担当者は「株は割高だからといってすぐには下がらない、<strong>非常に割高なとき</strong>に大きく下がる」と言います。直線回帰はこうした閾値効果を表現できません。リサーチチームの課題は2つです。(1) データが本当に閾値を示しているか、示すならどこかを見つける。(2) 閾値モデルがサンプル外でも役に立つかを検証する。監査可能性のため、すべての分割計算をExcelでやり直せる必要があります。</p>
+
+<h2 id="2-理論的背景">2. 理論的背景</h2>
+
+<h3 id="21-関数空間の勾配降下法">2.1 関数空間の勾配降下法</h3>
+
+<p>ブースティングは予測関数 \(F(x)\) を弱学習器 \(h_m\) の和として積み上げます。</p>
+
+\[F_M(x)=F_0+\nu\sum_{m=1}^{M}h_m(x),\qquad F_0=\arg\min_c\sum_i L(y_i,c)\]
+
+<p>m段階では損失の負の勾配（擬似残差）を計算し、木 \(h_m\) をその残差に当てはめます（Friedman 2001）。</p>
+
+\[r_{im}=-\left[\frac{\partial L(y_i,F(x_i))}{\partial F(x_i)}\right]_{F=F_{m-1}}\]
+
+<p>二乗誤差 \(L=\tfrac12(y-F)^2\) では \(r_{im}=y_i-F_{m-1}(x_i)\)、すなわち<strong>通常の残差</strong>です。また \(F_0=\bar y\) です。</p>
+
+<h3 id="22-深さ1の木スタンプの閉じた解">2.2 深さ1の木（スタンプ）の閉じた解</h3>
+
+<p>スタンプは変数jと閾値tで標本を2つに分け、それぞれに定数（葉の値）を置きます。左 \(L=\{i:x_{ij}\le t\}\)、右Rで二乗誤差を最小にする葉の値は各側の残差の平均です。</p>
+
+\[\gamma_L=\frac{S_L}{n_L},\quad \gamma_R=\frac{S_R}{n_R},\qquad S_L=\sum_{i\in L}r_i,\;S_R=\sum_{i\in R}r_i\]
+
+<p>分割前後の残差二乗和の減少（分割利得）も閉じた式です。\(\sum(r-\gamma)^2=\sum r^2-S^2/n\) を両側に適用すると</p>
+
+\[G(j,t)=\frac{S_L^2}{n_L}+\frac{S_R^2}{n_R}-\frac{S^2}{n}\]
+
+<p>となります。最適な分割は、すべての変数とすべての中間点閾値でGが最大の箇所です。<strong>木1本の学習は和と個数だけで終わります。</strong> Excelの <code>SUMIF</code>、<code>COUNTIF</code> で正確に再現できる理由です。</p>
+
+<h3 id="23-縮小学習率と正則化">2.3 縮小（学習率）と正則化</h3>
+
+<p>更新 \(F_m=F_{m-1}+\nu\,h_m\) において学習率 \(0&lt;\nu\le1\) は一度に残差の一部だけを減らし、過学習を遅らせます。Friedman（2001）は小さなνと多数の木が汎化に有利であることを示しました。実務の正則化手段は次のとおりです。</p>
+
+<ul>
+  <li>木の深さ（交互作用の次数）、葉の最小観測数</li>
+  <li>木の本数Mの早期終了（交差検証誤差が上がり始めたとき）</li>
+  <li>部分標本抽出（確率的ブースティング、Friedman 2002）</li>
+  <li>単調制約：理論上増加すべき変数には、葉の値が閾値に沿って増加するよう強制する</li>
+</ul>
+
+<h3 id="24-バイアス分散の観点">2.4 バイアス・分散の観点</h3>
+
+<p>GBMはバイアスが低く分散が大きいモデルです。25個の観測値で閾値1つは「自由パラメータ3つ」（閾値、2つの葉の値）を使います。木が50本なら自由度は標本の大きさを簡単に超えます。したがってサンプル外の評価が欠かせません。</p>
+
+<h2 id="3-データと実証設計">3. データと実証設計</h2>
+
+<ul>
+  <li>データは<a href="/ja/posts/2026-12-31-bp-01-ridge-regression.html">事例①</a>と同じです：2000〜2024年の年末25個、目標y = 今後12か月の超過リターン（%）、特徴量 x₁ = CAPE利回りギャップ（%pt）、x₂ = 信用スプレッド（%pt）。木は単調変換の影響を受けないので標準化しません。</li>
+  <li><strong>手計算の設定：</strong> スタンプ（深さ1）、ν = 0.5、M = 3、葉の最小2個。閾値の候補は並べ替えた観測値の中間点（変数ごとに24個）。</li>
+  <li><strong>実戦の設定：</strong> スタンプ、ν = 0.1、M = 50、葉の最小2個。サンプル外成績はLOO（観測値を1つ除いて50本を最初から学習し直す）で測ります。</li>
+</ul>
+
+<h2 id="4-解析解--ブースティング3段階">4. 解析解 — ブースティング3段階</h2>
+
+<p><strong>第0段階。</strong> \(F_0=\bar y=7.480\%\)、初期残差二乗和 \(SSE_0=\sum(y_i-\bar y)^2=7{,}494.0\)。</p>
+
+<h3 id="第1段階最良の分割を見つける">第1段階：最良の分割を見つける</h3>
+
+<p>残差の和S = 0なので、利得は \(G=S_L^2/n_L+S_L^2/n_R\) と単純になります。48個の候補のうち上位の分割は次のとおりです。</p>
+
+<p class="tcap">表1：第1段階の候補分割の利得（上位5個と信用スプレッドの最良）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>順位</th>
+      <th>変数</th>
+      <th>閾値 t</th>
+      <th>n_L / n_R</th>
+      <th>左の葉 γ_L</th>
+      <th>利得 G</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1</strong></td>
+      <td><strong>CAPEギャップ</strong></td>
+      <td><strong>−0.223</strong></td>
+      <td><strong>9 / 16</strong></td>
+      <td><strong>−10.61</strong></td>
+      <td><strong>1,582.9</strong></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>CAPEギャップ</td>
+      <td>−1.780</td>
+      <td>2 / 23</td>
+      <td>−26.82</td>
+      <td>1,563.9</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>CAPEギャップ</td>
+      <td>1.070</td>
+      <td>14 / 11</td>
+      <td>−6.89</td>
+      <td>1,509.2</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>CAPEギャップ</td>
+      <td>1.092</td>
+      <td>15 / 10</td>
+      <td>−5.93</td>
+      <td>1,317.3</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>CAPEギャップ</td>
+      <td>0.076</td>
+      <td>10 / 15</td>
+      <td>–</td>
+      <td>1,286.9</td>
+    </tr>
+    <tr>
+      <td>–</td>
+      <td>信用スプレッドの最良</td>
+      <td>3.242</td>
+      <td>22 / 3</td>
+      <td>−1.88</td>
+      <td>645.4</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。Excelの <code>2_GBM</code> シートのR〜X列が48個の候補をすべてセル数式で計算し、MAX・MATCHで最良を選びます。</p>
+
+<p>最良分割の計算：左の9年の残差の和 \(S_L=-95.484\)、右 \(S_R=+95.484\)。</p>
+
+\[G=\frac{(-95.484)^2}{9}+\frac{(95.484)^2}{16}=1013.0+569.8=1582.9\]
+
+\[\gamma_L=-95.484/9=-10.609,\qquad \gamma_R=95.484/16=+5.968\]
+
+<p>更新：CAPEギャップ ≤ −0.223の年は \(F_1=7.480+0.5\times(-10.609)=2.175\)、残りは \(7.480+0.5\times5.968=10.464\)。\(SSE_1=6{,}306.9\)。</p>
+
+<h3 id="第2段階">第2段階</h3>
+
+<p>新しい残差 \(r_2=y-F_1\) で再び48個の候補を評価します。最良は<strong>CAPEギャップ ≤ −1.780</strong>（左2個：2000年、2001年のドットコムバブルの頂点と崩壊）で利得1,006.4です。葉の値 \(\gamma_L=-21.517\)、\(\gamma_R=+1.871\)。\(SSE_2=5{,}552.0\)。</p>
+
+<h3 id="第3段階">第3段階</h3>
+
+<p>最良は<strong>CAPEギャップ ≤ 1.824</strong>（右4個：2008、2011、2012、2020年の危機直後の割安）で利得743.1です。\(\gamma_L=-2.379\)、\(\gamma_R=+12.492\)。\(SSE_3=4{,}994.7\)（初期比−33%）。</p>
+
+<h3 id="予測">予測</h3>
+
+<p>2026年末のCAPEギャップ−2.503%ptは3つの閾値すべての左側です。</p>
+
+\[F_3(x_{2026})=7.480+0.5\,(-10.609-21.517-2.379)=7.480-17.253=-9.77\%\]
+
+<h2 id="5-実証結果">5. 実証結果</h2>
+
+<figure class="exhibit"><figcaption>図表1：3本の木が作った階段関数 — 現在のCAPE利回りギャップは最も低い区間にある</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-gbm.svg" alt="CAPE利回りギャップと今後12か月の超過リターンの散布図に重ねたGBM手計算の階段関数" /><p class="exhibit__src">出所：GAFRC計算。点線は3つの閾値（−1.78、−0.22、+1.82%pt）、赤い破線は2026年末の値（−2.50%pt）。3本の木はすべてCAPEギャップを選び、信用スプレッドは使われなかった。</p></figure>
+
+<p class="tcap">表2：手計算と実戦設定の比較</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>項目</th>
+      <th>手計算（M = 3、ν = 0.5）</th>
+      <th>実戦（M = 50、ν = 0.1）</th>
+      <th>比較：リッジ（λ = 5）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>サンプル内SSE（初期7,494）</td>
+      <td>4,995（−33%）</td>
+      <td>3,602（−52%）</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>LOO平均二乗誤差</td>
+      <td>–</td>
+      <td>337.6</td>
+      <td>270.4</td>
+    </tr>
+    <tr>
+      <td>サンプル外R²（過去平均対比）</td>
+      <td>–</td>
+      <td><strong>−3.8%</strong></td>
+      <td>+16.9%</td>
+    </tr>
+    <tr>
+      <td>2025年末の予測 → 実現</td>
+      <td>–</td>
+      <td>+3.56% → +5.54%</td>
+      <td>−2.27% → +5.54%</td>
+    </tr>
+    <tr>
+      <td>2026年末の予測</td>
+      <td>−9.77%</td>
+      <td><strong>−1.77%</strong></td>
+      <td>−6.20%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。実戦設定のLOOは観測値ごとに50本を最初から学習し直した値（Python）。手計算3段階はExcel数式とPythonの差0。</p>
+
+<h2 id="6-研究モデルと分析結果の解説">6. 研究モデルと分析結果の解説</h2>
+
+<p><strong>① データは閾値を示している。</strong> 3つの閾値は経済的に解釈できます。−1.78%pt以下は2000〜2001年のバブル局面（平均超過リターン−19%）、+1.82%pt以上は2008・2011・2012・2020年の危機後の割安局面（平均+24%）です。運用担当者の「非常に割高なときだけ大きく下がる」という感覚がデータにも表れています。</p>
+
+<p><strong>② しかしその閾値は2〜3年で作られている。</strong> 第2段階の左の葉は観測値2個、第3段階の右の葉は4個です。こうした葉は標本が変われば消えます。実際LOOで該当年を除くと閾値が移動し、その年の予測は大きく外れます。実戦GBMのサンプル内適合はリッジより良いものの、サンプル外では過去平均よりも悪い（R² −3.8%）典型的な過学習です。</p>
+
+<p><strong>③ 現在の予測は設定によって大きく異なる。</strong> 手計算（ν = 0.5、3本）は−9.8%、実戦（ν = 0.1、50本）は−1.8%です。現在の値が標本の最低（2000年 −2.61%pt）付近にあるため、木は外挿できず最も左の葉の平均をそのまま使います。<strong>木モデルは標本範囲の外では平らになる</strong>ことを実務では必ず覚えておく必要があります。</p>
+
+<p><strong>④ 実務上の結論。</strong> GBMは非線形局面を探す診断ツールとして使い、予測値は線形モデルと<strong>結合</strong>して使います。結合の理論とウェイトは<a href="/ja/posts/2026-12-31-bp-03-ensemble.html">事例③</a>で扱います。</p>
+
+<h2 id="7-excelpythonによる実装">7. Excel・Pythonによる実装</h2>
+
+<p class="tcap">表3：Excel <code>2_GBM</code> シートの構成</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>領域</th>
+      <th>内容</th>
+      <th>主な数式</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A〜J列</td>
+      <td>年、x₁、x₂、y、残差 r₁·r₂·r₃、適合値 F₁·F₂·F₃</td>
+      <td>F₁ = F₀ + ν·IF(CHOOSE(特徴量, x₁, x₂) ≤ t, γ_L, γ_R)</td>
+    </tr>
+    <tr>
+      <td>M〜P列</td>
+      <td>段階別の選択結果（特徴量、閾値、葉の値、利得、n_L）</td>
+      <td><code>MAX</code>、<code>INDEX</code>/<code>MATCH</code></td>
+    </tr>
+    <tr>
+      <td>R列以降</td>
+      <td>段階別の48個の候補：t = (SMALL(x,k)+SMALL(x,k+1))/2</td>
+      <td><code>COUNTIF</code>、<code>SUMIF</code>、利得Gの閉じた式</td>
+    </tr>
+    <tr>
+      <td>38〜43行</td>
+      <td>2025・2026の予測、実戦設定の値</td>
+      <td>3本の木の和</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">def best_stump(X, r):
+    best = None
+    for j in range(X.shape[1]):
+        xs = np.unique(X[:, j])
+        for t in (xs[:-1] + xs[1:]) / 2:                  # 中間点の閾値
+            L = X[:, j] &lt;= t; R = ~L
+            if L.sum() &lt; 2 or R.sum() &lt; 2: continue
+            gain = r[L].sum()**2/L.sum() + r[R].sum()**2/R.sum() - r.sum()**2/len(r)
+            if best is None or gain &gt; best[2]: best = (j, t, gain, r[L].mean(), r[R].mean())
+    return best
+
+F = np.full(len(y), y.mean())
+for m in range(M):
+    j, t, g, gl, gr = best_stump(X, y - F)               # 残差にスタンプを当てはめる
+    F += nu * np.where(X[:, j] &lt;= t, gl, gr)
+</code></pre>
+
+<h2 id="8-ベストプラクティスチェックリスト">8. ベストプラクティス・チェックリスト</h2>
+
+<ol>
+  <li><strong>ハイパーパラメータは交差検証で</strong>：深さ、ν、M、葉の最小サイズをサンプル外誤差で選ぶ。サンプル内適合は成績指標ではない。</li>
+  <li><strong>小標本では浅くゆっくり</strong>：スタンプ + 小さなν + 早期終了。葉の最小サイズを標本の10%以上にする。</li>
+  <li><strong>単調制約</strong>：理論上方向が決まっている変数（バリュエーション、信用スプレッド）には単調制約をかけ、「逆方向の階段」を防ぐ。</li>
+  <li><strong>外挿の点検</strong>：現在の入力が学習範囲の端にあれば木の予測は平らになる。線形モデルと比較して報告する。</li>
+  <li><strong>分割の安定性</strong>：ブートストラップ・LOOで閾値がどれだけ動くか確かめる。観測値2〜4個の葉は信頼しない。</li>
+  <li><strong>説明可能性</strong>：木ごとの閾値と葉の値（またはSHAP）を表に残し、委員会と監査人が確認できるようにする。</li>
+  <li><strong>結合の材料として</strong>：単独使用より線形モデルとの結合で価値が大きい（事例③）。</li>
+</ol>
+
+<h2 id="参考文献">参考文献</h2>
+
+<ol>
+  <li>Friedman, J. H. (2001). Greedy Function Approximation: A Gradient Boosting Machine. <em>Annals of Statistics</em>, 29(5), 1189–1232.</li>
+  <li>Friedman, J. H. (2002). Stochastic Gradient Boosting. <em>Computational Statistics &amp; Data Analysis</em>, 38(4), 367–378.</li>
+  <li>Breiman, L., Friedman, J. H., Olshen, R. A., &amp; Stone, C. J. (1984). <em>Classification and Regression Trees</em>. Wadsworth.</li>
+  <li>Hastie, T., Tibshirani, R., &amp; Friedman, J. (2009). <em>The Elements of Statistical Learning</em> (2nd ed.), Ch. 10 Boosting and Additive Trees. Springer.</li>
+  <li>Chen, T., &amp; Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. <em>Proceedings of the 22nd ACM SIGKDD</em>, 785–794.</li>
+  <li>Gu, S., Kelly, B., &amp; Xiu, D. (2020). Empirical Asset Pricing via Machine Learning. <em>Review of Financial Studies</em>, 33(5), 2223–2273.</li>
+  <li>Lundberg, S. M., &amp; Lee, S.-I. (2017). A Unified Approach to Interpreting Model Predictions. <em>Advances in Neural Information Processing Systems</em>, 30.</li>
+  <li>Campbell, J. Y., &amp; Thompson, S. B. (2008). Predicting Excess Stock Returns Out of Sample. <em>Review of Financial Studies</em>, 21(4), 1509–1531.</li>
+</ol>
+
+<div class="callout"><b>同じシリーズ</b><a href="/ja/posts/2026-12-31-bp-01-ridge-regression.html">事例① リッジ回帰</a> · <a href="/ja/posts/2026-12-31-bp-03-ensemble.html">事例③ アンサンブルとブラック・リッターマンへの接続</a> · コードとExcel：<a href="/downloads/gafrc-best-practice-2026-12.zip">gafrc-best-practice-2026-12.zip</a>（パスワード保護）</div>
+
+<div class="disclosure">本資料はGLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER（GAFRC）の研究・教育目的の事例分析であり、特定の金融商品の売買を推奨するものではありません。過去のデータで計算した結果は将来の成果を保証しません。</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

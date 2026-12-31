@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>グローバル・ベストプラクティス事例分析 ③ アンサンブル — リッジとGBM予測の最小分散結合、縮小、そしてブラック・リッターマンのビューへの接続 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="グローバル・ベストプラクティス事例分析 ③ アンサンブル — リッジとGBM予測の最小分散結合、縮小、そしてブラック・リッターマンのビューへの接続 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2026-12-31-bp-03-ensemble">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2026-12-31-bp-03-ensemble.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-bp-03-ensemble.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-31-bp-03-ensemble.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2026-12-31-bp-03-ensemble.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html" aria-current="page">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="グローバル・ベストプラクティス事例分析 ③ アンサンブル — リッジとGBM予測の最小分散結合、縮小、そしてブラック・リッターマンのビューへの接続">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">グローバル・ベストプラクティス事例分析 ③ アンサンブル — リッジとGBM予測の最小分散結合、縮小、そしてブラック・リッターマンのビューへの接続</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html">週間レポート</a><a data-i="7" href="/ja/practice.html" aria-current="page">ベストプラクティス</a><a data-i="5" href="/ja/board.html">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"グローバル・ベストプラクティス事例分析 ③ アンサンブル — リッジとGBM予測の最小分散結合、縮小、そしてブラック・リッターマンのビューへの接続","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"グローバル・ベストプラクティス事例分析 ③ アンサンブル — リッジとGBM予測の最小分散結合、縮小、そしてブラック・リッターマンのビューへの接続","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"グローバル・ベストプラクティス事例分析 ③ アンサンブル — リッジとGBM予測の最小分散結合、縮小、そしてブラック・リッターマンのビューへの接続","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"グローバル・ベストプラクティス事例分析 ③ アンサンブル — リッジとGBM予測の最小分散結合、縮小、そしてブラック・リッターマンのビューへの接続","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/practice.html">← ベストプラクティス 一覧</a>
+    <span>2026.12.31</span>
+    <span>リサーチセンター（GAFRC クオンツ資産配分チーム）</span>
+    <span class="badge">事例分析</span>
+    <a class="orig" href="/posts/2026-12-31-bp-03-ensemble.html" lang="ko">韓国語原文</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC グローバル・ベストプラクティス</span><span class="rn__type">グローバル・ベストプラクティス事例分析 (Global Best Practice Case Analysis)</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>執筆: リサーチセンター（GAFRC クオンツ資産配分チーム）</span><span>文書番号: GAFRC-BP-2026-12-03</span><span>版 1.0 (2026-12-31)</span></div><p class="rn__call">2つのモデルの誤差相関が0.98だと最小分散ウェイトは意味を失う（w* = 2.56）。0〜1の制約と均等ウェイト方向への縮小で w = 0.75 を使うと結合予測は−5.1%となり、サンプル外R² 12.7%の分だけ信頼してブラック・リッターマンに入れると、米国株の期待リターンは3.27%から2.21%へ、株式比率は60%から45%へ下がる。</p><div class="rn__stats"><div class="tn-h"><b>−5.1%</b><span>結合予測（2026年末 → 12か月）</span></div><div class="tn-b"><b>2.56</b><span>制約なしの最小分散ウェイト</span></div><div class="tn-n"><b>12.7%</b><span>ビューの信頼度 k = R²_OS</span></div><div class="tn-g"><b>60→45%</b><span>BL 株式比率（合計 = 1）</span></div></div><div class="rn__kp">
+      <h2>要点</h2>
+      <ul><li><strong>課題:</strong> 異なる2つのAIモデル（リッジ、GBM）の予測を1つの数値にまとめ、それをどこまで信頼するかまで決めて資産配分に入れる。</li><li><strong>解法:</strong> 結合誤差の分散を最小にする w* = (σ₂² − σ₁₂)/(σ₁² + σ₂² − 2σ₁₂) をLOO誤差で計算する。ブラック・リッターマンでは Ω = τΣ₁₁(1 − k)/k とおくと事後期待リターンが π + k(Q − π) となり、信頼度kをサンプル外R²として直接解釈できる。</li><li><strong>結果:</strong> σ₁² = 270.4、σ₂² = 336.6、σ₁₂ = 295.5 → w* = 41.2/16.1 = 2.56（GBMを空売り）。制約後 w = 1、縮小（κ = 0.5）後 w = 0.75。結合予測−5.09%、P(超過リターン &lt; 0) = 61.9%（分散減少MC 62.1%、VR 2.6倍）。</li><li><strong>示唆:</strong> 同じ情報を使うモデルどうしは一緒に外れる。結合ウェイトは推定誤差が大きいので単純平均の方向へ引き寄せるのが実務の標準であり（結合パズル）、ビューの大きさより信頼度が配分を左右する。</li></ul>
+    </div></header><div class="prose">
+  <p><strong>一行要約。</strong> アンサンブルの核心は「平均すれば誤差が減る」ではなく「<strong>誤差が互いに異なるときだけ</strong>減る」です。本事例では、結合ウェイトの閉じた式、それが実務で崩れる理由、そして結合予測をブラック・リッターマン資産配分に入れる最後の段階まで数字で解きます。</p>
+
+<div class="callout"><b>事例の概要</b>対象モデル：予測結合（Bates &amp; Granger 1969）とブラック・リッターマン（Black &amp; Litterman 1992）・活用業務：複数モデル予測の統合、資産配分のビューと信頼度の設定・データ：事例①・②のLOO予測（2000〜2024年の年末25個）・成果物：Python <code>combo_weight</code>・<code>bl_two_asset</code>・<code>mc_check</code>、Excelシート <code>3_앙상블</code>（アンサンブル）</div>
+
+<h2 id="1-実務課題">1. 実務課題</h2>
+
+<p>リサーチチームは同じ問い（来年の米国株の超過リターン）に2つの答えを持っています。<a href="/ja/posts/2026-12-31-bp-01-ridge-regression.html">リッジ回帰</a>は−6.2%、<a href="/ja/posts/2026-12-31-bp-02-gradient-boosting.html">GBM</a>は−1.8%と言います。資産配分委員会は (1) 1つの数値、(2) その数値の信頼度、(3) その結果変わる比率を求めます。2つのモデルの一方を選ぶのは過去の成績に頼りすぎる選択であり、単純平均は根拠が弱く見えます。</p>
+
+<h2 id="2-理論的背景">2. 理論的背景</h2>
+
+<h3 id="21-最小分散結合batesgranger">2.1 最小分散結合（Bates–Granger）</h3>
+
+<p>2つの予測 \(\hat y_1,\hat y_2\) の誤差を \(e_1,e_2\)（平均0、分散 \(\sigma_1^2,\sigma_2^2\)、共分散 \(\sigma_{12}\)）とし、結合 \(\hat y_c=w\hat y_1+(1-w)\hat y_2\) を考えます。結合誤差 \(e_c=we_1+(1-w)e_2\) の分散は</p>
+
+\[\mathrm{Var}(e_c)=w^2\sigma_1^2+(1-w)^2\sigma_2^2+2w(1-w)\sigma_{12}\]
+
+<p>であり、wで微分して0とおくと閉じた式が得られます。</p>
+
+\[w^*=\frac{\sigma_2^2-\sigma_{12}}{\sigma_1^2+\sigma_2^2-2\sigma_{12}},\qquad \mathrm{Var}(e_c^*)=\frac{\sigma_1^2\sigma_2^2-\sigma_{12}^2}{\sigma_1^2+\sigma_2^2-2\sigma_{12}}\]
+
+<p>分母は \(\mathrm{Var}(e_1-e_2)\) です。<strong>2つの誤差がほぼ同じ（相関 → 1）なら分母が0に近づき、w*が暴走します。</strong> このとき w* &gt; 1 は悪いモデルを空売りする解です。</p>
+
+<h3 id="22-結合パズルと縮小">2.2 結合パズルと縮小</h3>
+
+<p>理論上最適な w* は標本から推定する必要があり、推定誤差が結合の利得より大きければ単純平均の方が優れます。これが「予測結合パズル」です（Stock &amp; Watson 2004; Smith &amp; Wallis 2009; Claeskens ほか 2016）。実務の処方は2つです。</p>
+
+\[\text{制約: } 0\le w\le1,\qquad \text{縮小: } w_s=\kappa\cdot\tfrac12+(1-\kappa)\,w_c\]
+
+<p>κはあらかじめ決めます（ここでは0.5）。結合ウェイトを同じ標本で推定して評価すると成績が楽観的に出るため、κを標本で最適化しないことが肝心です。</p>
+
+<h3 id="23-ブラックリッターマンビューと信頼度">2.3 ブラック・リッターマン：ビューと信頼度</h3>
+
+<p>市場均衡の期待超過リターンは逆最適化で得られます：\(\pi=\delta\Sigma w_m\)。ビュー \(P\mu=Q+\varepsilon,\ \varepsilon\sim N(0,\Omega)\) を結合した事後期待リターンは</p>
+
+\[\mu_{BL}=\pi+\tau\Sigma P^{\top}\big(P\tau\Sigma P^{\top}+\Omega\big)^{-1}(Q-P\pi)\]
+
+<p>です。株式1資産に対する絶対ビュー（\(P=[1,0]\)）ならスカラーの式になります。</p>
+
+\[\mu_{1}=\pi_1+k\,(Q-\pi_1),\qquad k=\frac{\tau\Sigma_{11}}{\tau\Sigma_{11}+\Omega},\qquad \mu_2=\pi_2+\frac{\tau\Sigma_{21}}{\tau\Sigma_{11}+\Omega}(Q-\pi_1)\]
+
+<p><strong>信頼度の設定。</strong> \(\Omega=\tau\Sigma_{11}(1-k)/k\) とおくと、上式のkがそのまま「ビューを反映する比率」になります。本事例ではkを結合予測の<strong>サンプル外R²</strong>とします。予測が過去平均対比で減らした誤差の比率の分だけ均衡からビューの方向へ動くという、監査可能なルールです（Idzorek 2005の信頼度方式と同じ趣旨）。</p>
+
+<h3 id="24-最適ウェイト">2.4 最適ウェイト</h3>
+
+<p>制約なしの平均・分散ウェイトは \(w=(\delta\Sigma)^{-1}\mu_{BL}\) です。株式だけにビューを置くと<strong>債券ウェイトは市場ウェイトのまま</strong>で株式だけが変わります（He &amp; Litterman 1999の性質）。ウェイト合計 = 1 の制約では、ラグランジュ乗数 \(\lambda=(\mathbf 1^{\top}\Sigma^{-1}\mu-\delta)/(\mathbf 1^{\top}\Sigma^{-1}\mathbf 1)\) により \(w=\Sigma^{-1}(\mu-\lambda\mathbf 1)/\delta\) です。</p>
+
+<h2 id="3-データと実証設計">3. データと実証設計</h2>
+
+<ul>
+  <li>結合ウェイトは<strong>サンプル外誤差</strong>で推定する必要があります。リッジのLOO予測は解析式（事例①）、GBMのLOO予測は観測値ごとに50本を学習し直した値（事例②）です。過去平均のLOOは \((\sum y-y_i)/24\)。</li>
+  <li>ブラック・リッターマンの入力：市場ウェイト 株式60%・債券40%、σ 株式15%・債券7%、相関−0.10、δ = 2.5、τ = 0.05。ビューQ = 結合予測。</li>
+  <li>下方確率：結合予測を平均、結合LOO誤差の標準偏差をボラティリティとする正規分布。モンテカルロはセンターの原則に従い対称変量 + 制御変量で分散を減らし、解析解と照合します。</li>
+</ul>
+
+<h2 id="4-解析解--段階別の計算">4. 解析解 — 段階別の計算</h2>
+
+<h3 id="第1段階誤差の共分散">第1段階：誤差の共分散</h3>
+
+<p class="tcap">表1：LOO予測誤差の共分散行列（25個、母集団基準）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>リッジ e₁</th>
+      <th>GBM e₂</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>リッジ e₁</td>
+      <td>σ₁² = 270.38</td>
+      <td>σ₁₂ = 295.47</td>
+    </tr>
+    <tr>
+      <td>GBM e₂</td>
+      <td>295.47</td>
+      <td>σ₂² = 336.65</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。誤差相関 = 295.47/√(270.38 × 336.65) = 0.979。</p>
+
+<h3 id="第2段階最小分散ウェイト">第2段階：最小分散ウェイト</h3>
+
+\[w^*=\frac{336.65-295.47}{270.38+336.65-2(295.47)}=\frac{41.17}{16.08}=2.561\]
+
+<p>リッジに256%、GBMに−156%を置けという解です。分母16.1はσ₁²のわずか6%です。観測値を1年ずつ除いて再計算すると、w* は1.68（2007年除外）〜2.94（2006年除外）の間を行き来します。<strong>推定の不安定性そのもの</strong>です。</p>
+
+<h3 id="第3段階制約と縮小">第3段階：制約と縮小</h3>
+
+\[w_c=\min(1,\max(0,2.561))=1,\qquad w_s=0.5\times0.5+0.5\times1=0.75\]
+
+<h3 id="第4段階結合予測と下方確率">第4段階：結合予測と下方確率</h3>
+
+\[\hat y_c=0.75\times(-6.199)+0.25\times(-1.773)=-5.09\%\]
+
+<p>結合LOO平均二乗誤差284.1から \(\sigma_e=\sqrt{284.1}=16.86\%\)。</p>
+
+\[P(y&lt;0)=\Phi\!\left(\frac{0-(-5.09)}{16.86}\right)=\Phi(0.302)=61.9\%\]
+
+<p><strong>モンテカルロ検証（分散減少）。</strong> 20,000個の標本を対称ペア \((z,-z)\) で作り、指示関数 \(f=\mathbf 1\{\hat y_c+\sigma_e z&lt;0\}\) に \(z\) を制御変量として使います：\(f^{cv}=f-\hat b\,(z-0)\)、\(\hat b=\mathrm{Cov}(f,z)/\mathrm{Var}(z)\)。結果は62.1%（解析解61.9%）、標準誤差0.343%pt → 0.214%pt、<strong>分散減少2.6倍</strong>です。指示関数はzと非線形の関係にあるため減少幅は小さく、解析解がある問題なのでMCは検証用です。</p>
+
+<h3 id="第5段階ブラックリッターマン">第5段階：ブラック・リッターマン</h3>
+
+\[\Sigma=\begin{pmatrix}0.0225 &amp; -0.00105\\ -0.00105 &amp; 0.0049\end{pmatrix},\quad \pi=2.5\,\Sigma\begin{pmatrix}0.6\\0.4\end{pmatrix}=\begin{pmatrix}3.27\%\\0.33\%\end{pmatrix}\]
+
+<p>信頼度 \(k=R^2_{OS}=12.66\%\)、\(\Omega=0.05\times0.0225\times(1-0.1266)/0.1266=0.007763\)。</p>
+
+\[\mu_1=3.27\%+0.1266\times(-5.09\%-3.27\%)=3.27\%-1.06\%=2.21\%\]
+
+\[\mu_2=0.33\%+\frac{0.05\times(-0.00105)}{0.001125+0.007763}\times(-8.36\%)=0.33\%+0.05\%=0.38\%\]
+
+<p>制約なしのウェイト \((\delta\Sigma)^{-1}\mu\) は株式41.2%、債券<strong>40.0%（市場ウェイトのまま）</strong>。合計 = 1 の制約では \(\lambda=-0.00174\)、株式<strong>45.0%</strong>、債券55.0%です。</p>
+
+<h2 id="5-実証結果">5. 実証結果</h2>
+
+<figure class="exhibit"><figcaption>図表1：2つのモデルのLOO予測はほぼ同じ道をたどる — 誤差相関0.98が結合の利得を制限する</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-ensemble.svg" alt="年別の実現超過リターンの棒とリッジ、GBM、アンサンブルのLOO予測線" /><p class="exhibit__src">出所：GAFRC計算。アンサンブル = 0.75 × リッジ + 0.25 × GBM。2007年（−47.9%）や2001年のような急落はどのモデルも予測できなかった。</p></figure>
+
+<p class="tcap">表2：結合方式別のサンプル外成績（LOO、2000〜2024年の年末）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>結合方式</th>
+      <th>リッジのウェイト</th>
+      <th>LOO MSE</th>
+      <th>R²_OS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>過去平均（基準）</td>
+      <td>–</td>
+      <td>325.3</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>リッジ単独</td>
+      <td>1</td>
+      <td>270.4</td>
+      <td>16.9%</td>
+    </tr>
+    <tr>
+      <td>GBM単独</td>
+      <td>0</td>
+      <td>337.6</td>
+      <td>−3.8%</td>
+    </tr>
+    <tr>
+      <td>均等 ½·½</td>
+      <td>0.5</td>
+      <td>299.8</td>
+      <td>7.8%</td>
+    </tr>
+    <tr>
+      <td>最小分散（制約なし、サンプル内最適）</td>
+      <td>2.56</td>
+      <td>232.2</td>
+      <td>28.6%*</td>
+    </tr>
+    <tr>
+      <td><strong>縮小（採用、κ = 0.5）</strong></td>
+      <td><strong>0.75</strong></td>
+      <td><strong>284.1</strong></td>
+      <td><strong>12.7%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。*同じ標本でウェイトを推定して評価した値のため楽観的であり、リアルタイムでは得られない成績です。</p>
+
+<p class="tcap">表3：ブラック・リッターマンの結果（ビューQ = −5.09%、信頼度 k = 12.7%）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>資産</th>
+      <th>市場ウェイト</th>
+      <th>均衡 π</th>
+      <th>事後 μ_BL</th>
+      <th>ウェイト（制約なし）</th>
+      <th><strong>ウェイト（合計 = 1）</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>米国株</td>
+      <td>60%</td>
+      <td>3.27%</td>
+      <td>2.21%</td>
+      <td>41.2%</td>
+      <td><strong>45.0%</strong></td>
+    </tr>
+    <tr>
+      <td>米国債</td>
+      <td>40%</td>
+      <td>0.33%</td>
+      <td>0.38%</td>
+      <td>40.0%</td>
+      <td><strong>55.0%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。δ = 2.5、τ = 0.05。Excelの <code>3_앙상블</code> シートのQ31以降がすべての値をセル数式で計算し、Pythonとの差は0。</p>
+
+<h2 id="6-研究モデルと分析結果の解説">6. 研究モデルと分析結果の解説</h2>
+
+<p><strong>① アンサンブルの利得は誤差の多様性から生まれる。</strong> 2つのモデルは同じ2変数を使い、GBMも事実上CAPEギャップ1つに反応します。そのため誤差相関が0.98となり、均等結合（7.8%）がリッジ単独（16.9%）に劣ります。結合で大きな利得を得るには<strong>異なる情報</strong>（例：金利の傾き、ボラティリティ、業績修正）を使うモデルを混ぜる必要があります。Rapach, Strauss &amp; Zhou（2010）が単一変数予測を多数結合した理由です。</p>
+
+<p><strong>② サンプル内の最適ウェイトは罠である。</strong> w* = 2.56のR² 28.6%は魅力的ですが、同じ25個の観測値でウェイトを決めて評価した数字です。1年除くだけでウェイトは1.7〜2.9へ動きます。リアルタイムで使えば、GBMの空売りが大きな損失になって返ってくる可能性があります。縮小ウェイト0.75はサンプル内の成績を少し諦めて頑健性を買うものです。</p>
+
+<p><strong>③ ビューの大きさより信頼度が配分を決める。</strong> 結合予測−5.1%は均衡期待リターン3.27%と8.4%ptの差がありますが、信頼度12.7%の分だけ反映するため事後期待リターンは1.06%ptしか下がりません。それでも株式比率は60%から45%へ15%pt減ります。平均・分散最適化が期待リターンの差に敏感なためであり、実務ではウェイトのバンド（例：市場ウェイト±15%pt）をあわせて置きます。</p>
+
+<p><strong>④ 実務上の結論。</strong> 結合予測は弱いマイナスのビューです。サンプル外R²が正である限りブラック・リッターマンに低い信頼度で入れることができ、その結果は「株式比率を市場より低く」です。ただし標本が25個しかないため、週間レポートの月次拡張ウィンドウ検証（ローリングR²が負ならビューを入れないゲート）とあわせて運用するのがセンターの基準です。</p>
+
+<h2 id="7-excelpythonによる実装">7. Excel・Pythonによる実装</h2>
+
+<p class="tcap">表4：Excel <code>3_앙상블</code> シートの構成</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>領域</th>
+      <th>内容</th>
+      <th>主な数式</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A〜O列</td>
+      <td>年別のy、リッジLOO（1_릿지にリンク）、GBM LOO（Python）、過去平均LOO、誤差、結合予測</td>
+      <td>(SUM(y) − yᵢ)/24</td>
+    </tr>
+    <tr>
+      <td>Q5〜R12</td>
+      <td>σ₁²、σ₂²、σ₁₂、w*、制約、κ、縮小ウェイト</td>
+      <td><code>COVARIANCE.P</code>、MIN/MAX</td>
+    </tr>
+    <tr>
+      <td>Q14〜T20</td>
+      <td>結合方式別のLOO MSE・R²_OS、Python照合</td>
+      <td><code>SUMSQ</code></td>
+    </tr>
+    <tr>
+      <td>Q22〜S28</td>
+      <td>2026の結合予測、σₑ、下方確率、MC結果</td>
+      <td><code>NORM.DIST</code></td>
+    </tr>
+    <tr>
+      <td>Q31〜S51</td>
+      <td>ブラック・リッターマンの入力、Σ、π、k、Ω、μ_BL、ウェイト、ラグランジュ乗数</td>
+      <td>2×2逆行列の閉じた式</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">def combo_weight(e1, e2):
+    S = np.cov(np.vstack([e1, e2]), ddof=0)
+    return (S[1,1] - S[0,1]) / (S[0,0] + S[1,1] - 2*S[0,1])   # Bates–Granger
+
+w = min(max(combo_weight(e_r, e_g), 0), 1)          # 0 &lt;= w &lt;= 1
+w_s = 0.5*0.5 + 0.5*w                               # 均等ウェイト方向への縮小（κ=0.5）
+Q = w_s*f_ridge + (1-w_s)*f_gbm
+k = R2_os                                           # ビューの信頼度
+omega = tau*S11*(1-k)/k                             # → μ1 = π1 + k(Q − π1)
+</code></pre>
+
+<h2 id="8-ベストプラクティスチェックリスト">8. ベストプラクティス・チェックリスト</h2>
+
+<ol>
+  <li><strong>結合ウェイトはサンプル外誤差で</strong>：サンプル内残差で推定すると過学習モデルにウェイトが偏る。</li>
+  <li><strong>まず誤差相関を見る</strong>：0.9を超えると最小分散ウェイトは不安定。制約（0 ≤ w ≤ 1）と縮小を基本とする。</li>
+  <li><strong>縮小の強さはあらかじめ決める</strong>：κを同じ標本で最適化しない。結合パズルの教訓である。</li>
+  <li><strong>多様な情報を混ぜる</strong>：同じ変数を使うモデルどうしのアンサンブルは利得が小さい。</li>
+  <li><strong>ビューの信頼度をルールで決める</strong>：Ωをサンプル外R²、予測誤差分散など再現可能な数値で決め、文書化する。</li>
+  <li><strong>ウェイトの変化を点検する</strong>：平均・分散ウェイトは敏感なので、バンド・回転率の上限をあわせて置く。債券ウェイトが市場ウェイトのままかといった理論的性質で計算を検証する。</li>
+  <li><strong>確率の記述は解析解とMCを照合する</strong>：MCは対称変量 + 制御変量で分散を減らし、分散減少倍率を報告する。</li>
+</ol>
+
+<h2 id="参考文献">参考文献</h2>
+
+<ol>
+  <li>Bates, J. M., &amp; Granger, C. W. J. (1969). The Combination of Forecasts. <em>Operational Research Quarterly</em>, 20(4), 451–468.</li>
+  <li>Timmermann, A. (2006). Forecast Combinations. In <em>Handbook of Economic Forecasting</em>, Vol. 1, 135–196. Elsevier.</li>
+  <li>Stock, J. H., &amp; Watson, M. W. (2004). Combination Forecasts of Output Growth in a Seven-Country Data Set. <em>Journal of Forecasting</em>, 23(6), 405–430.</li>
+  <li>Smith, J., &amp; Wallis, K. F. (2009). A Simple Explanation of the Forecast Combination Puzzle. <em>Oxford Bulletin of Economics and Statistics</em>, 71(3), 331–355.</li>
+  <li>Claeskens, G., Magnus, J. R., Vasnev, A. L., &amp; Wang, W. (2016). The Forecast Combination Puzzle: A Simple Theoretical Explanation. <em>International Journal of Forecasting</em>, 32(3), 754–762.</li>
+  <li>Rapach, D. E., Strauss, J. K., &amp; Zhou, G. (2010). Out-of-Sample Equity Premium Prediction: Combination Forecasts and Links to the Real Economy. <em>Review of Financial Studies</em>, 23(2), 821–862.</li>
+  <li>Black, F., &amp; Litterman, R. (1992). Global Portfolio Optimization. <em>Financial Analysts Journal</em>, 48(5), 28–43.</li>
+  <li>He, G., &amp; Litterman, R. (1999). The Intuition Behind Black-Litterman Model Portfolios. Goldman Sachs Investment Management Research.</li>
+  <li>Idzorek, T. M. (2005). A Step-by-Step Guide to the Black-Litterman Model: Incorporating User-Specified Confidence Levels. Working paper, Zephyr Associates.</li>
+  <li>Glasserman, P. (2003). <em>Monte Carlo Methods in Financial Engineering</em>, Ch. 4 Variance Reduction Techniques. Springer.</li>
+  <li>Breiman, L. (1996). Stacked Regressions. <em>Machine Learning</em>, 24(1), 49–64.</li>
+</ol>
+
+<div class="callout"><b>同じシリーズ</b><a href="/ja/posts/2026-12-31-bp-01-ridge-regression.html">事例① リッジ回帰</a> · <a href="/ja/posts/2026-12-31-bp-02-gradient-boosting.html">事例② 勾配ブースティング</a> · コードとExcel：<a href="/downloads/gafrc-best-practice-2026-12.zip">gafrc-best-practice-2026-12.zip</a>（パスワード保護）</div>
+
+<div class="disclosure">本資料はGLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER（GAFRC）の研究・教育目的の事例分析であり、特定の金融商品の売買を推奨するものではありません。過去のデータで計算した結果は将来の成果を保証しません。</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Global Best Practice Case Analysis ⑦ Model validation — independently validating an AI equity-risk-premium forecast with SR 11-7 and PRA SS1/23 outcomes analysis, and deciding how it may be used | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:title" content="Global Best Practice Case Analysis ⑦ Model validation — independently validating an AI equity-risk-premium forecast with SR 11-7 and PRA SS1/23 outcomes analysis, and deciding how it may be used | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/en/posts/2026-12-31-bp-07-model-validation">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/en/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Home">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choose language"><a href="/posts/2026-12-31-bp-07-model-validation.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-bp-07-model-validation.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/posts/2026-12-31-bp-07-model-validation.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-31-bp-07-model-validation.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Main menu">
+  <button class="fmenu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/greeting.html">About the Center</a></h2>
+      
+      <ul><li><a data-i="0" href="/en/greeting.html">Director's Greeting</a></li><li><a data-i="1" href="/en/about.html">History & Organization</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/research.html">What we study</a></h2>
+      
+      <ul><li><a data-i="2" href="/en/research.html">Research Areas</a></li><li><a data-i="3" href="/en/methodology.html">Methodology</a></li><li><a data-i="4" href="/en/systems.html">Packages & Systems</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/weekly.html">What we publish</a></h2>
+      
+      <ul><li><a data-i="6" href="/en/weekly.html">Weekly Reports</a></li><li><a data-i="7" href="/en/practice.html" aria-current="page">Best Practice</a></li><li><a data-i="5" href="/en/board.html">Board</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/library.html">Files and media</a></h2>
+      
+      <ul><li><a data-i="8" href="/en/library.html">Library</a></li><li><a data-i="9" href="/en/media.html">Media</a></li><li><a href="/en/app.html">Get the app</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Global Best Practice Case Analysis ⑦ Model validation — independently validating an AI equity-risk-premium forecast with SR 11-7 and PRA SS1/23 outcomes analysis, and deciding how it may be used">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Global Best Practice Case Analysis ⑦ Model validation — independently validating an AI equity-risk-premium forecast with SR 11-7 and PRA SS1/23 outcomes analysis, and deciding how it may be used</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="What we publish"><div><a data-i="6" href="/en/weekly.html">Weekly Reports</a><a data-i="7" href="/en/practice.html" aria-current="page">Best Practice</a><a data-i="5" href="/en/board.html">Board</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Global Best Practice Case Analysis ⑦ Model validation — independently validating an AI equity-risk-premium forecast with SR 11-7 and PRA SS1/23 outcomes analysis, and deciding how it may be used","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Global Best Practice Case Analysis ⑦ Model validation — independently validating an AI equity-risk-premium forecast with SR 11-7 and PRA SS1/23 outcomes analysis, and deciding how it may be used","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Global Best Practice Case Analysis ⑦ Model validation — independently validating an AI equity-risk-premium forecast with SR 11-7 and PRA SS1/23 outcomes analysis, and deciding how it may be used","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Global Best Practice Case Analysis ⑦ Model validation — independently validating an AI equity-risk-premium forecast with SR 11-7 and PRA SS1/23 outcomes analysis, and deciding how it may be used","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/en/practice.html">← Best Practice list</a>
+    <span>2026.12.31</span>
+    <span>Research Center (GAFRC Model Validation)</span>
+    <span class="badge">Case Analysis</span>
+    <a class="orig" href="/posts/2026-12-31-bp-07-model-validation.html" lang="ko">Korean original</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC Global Best Practice</span><span class="rn__type">Global Best Practice Case Analysis</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>Authors: Research Center (GAFRC Model Validation)</span><span>Document no.: GAFRC-BP-2026-12-07</span><span>Version 1.0 (2026-12-31)</span></div><p class="rn__call">Over 26 years the official model V0 had squared forecast errors 40% larger than a simple historical mean (R²_OS −40.4%), and the shortfall is statistically significant (finite-sample DM p 0.047). Even the best challenger, the shrunk model S4, did not beat the historical mean (R²_OS −1.5%, CW p 0.38). The validation verdict is 'not to be used as an asset-allocation view; keep as an observation model only', which matches the weekly report's current practice of entering no Black–Litterman view.</p><div class="rn__stats"><div class="tn-h"><b>−40.4%</b><span>V0 official model R²_OS</span></div><div class="tn-n"><b>−1.5%</b><span>S4 shrunk model R²_OS</span></div><div class="tn-b"><b>0.024 → 0.047</b><span>V0 shortfall DM p (asymptotic → finite sample)</span></div><div class="tn-g"><b>14–19×</b><span>MC variance reduction</span></div></div><div class="rn__kp">
+      <h2>Key points</h2>
+      <ul><li><strong>Problem:</strong> An independent model validation team must validate the weekly report’s AI equity-risk-premium forecast (official V0; challengers V1, V4 and S4), focusing on outcomes analysis among the three elements of SR 11-7 (conceptual soundness, ongoing monitoring, outcomes analysis), and decide whether it may be used as a Black–Litterman view.</li><li><strong>Solution:</strong> Compute R²_OS against the historical mean on 312 real-time out-of-sample forecasts (2000-01 to 2025-12), and Diebold–Mariano and Clark–West t statistics with a Newey–West (lag 11) long-run variance because the 12-month returns overlap. Check small-sample distortion with the HLN correction and a variance-reduced Monte Carlo, and diagnose ‘how the model is wrong’ with the encompassing weight λ and Mincer–Zarnowitz.</li><li><strong>Result:</strong> V0 R²_OS −40.4%, DM t −2.26 (finite-sample two-sided p 0.047), CW p 0.84, MZ slope −0.40 (Wald p &lt; 0.001). V4 −9.8% (CW p 0.38), S4 −1.5%. The optimal combination weight on V4 from the encompassing test is 0.14, far below the weekly report’s shrinkage κ = 0.5. All four models are red on the overall KPI signal.</li><li><strong>Takeaway:</strong> With overlapping returns a naive t is inflated threefold, and even the HAC t has fat finite-sample tails, so p-values should be read as roughly double. Whether a model is ‘usable’ is judged by a traffic light that covers bias, slope and stability as well as accuracy, and the decision (use restriction) is documented: this is what supervisors expect.</li></ul>
+    </div></header><div class="prose">
+  <p><strong>In one line.</strong> Model validation asks independently ‘is this model really better than a simple alternative, and if not, how far may it be used?’. This case validates the AI equity-risk-premium forecast that GAFRC publishes every week using the outcomes-analysis procedure of supervisory guidance, and works through to the conclusion (a use restriction) by hand.</p>
+
+<div class="callout"><b>Case overview</b>Models: the Ridge + GBM ensemble forecast of 12-month S&amp;P 500 excess returns in the GAFRC weekly report (V0 official, V1 CAPE gap, V4 combined, S4 shrunk) · Supervisory standards: Fed/OCC SR 11-7 (2011) model risk management guidance, UK PRA SS1/23 (effective 17 May 2024) model risk management principles, OCC Comptroller's Handbook “Model Risk Management” (2021) · Data: real-time out-of-sample forecasts from the GAFRC weekly report of 2026-12-25 (2000-01 to 2025-12, 312 months; Shiller S&amp;P 500, FRED rates and credit spread, CBOE VIX) · Outputs: Python <code>validation.py</code>, 8-sheet live-formula Excel</div>
+
+<h2 id="1-the-business-problem">1. The business problem</h2>
+
+<p>Every week the GAFRC weekly report publishes ‘AI forecast → Black–Litterman asset allocation’. When the forecast enters Black–Litterman as a view, portfolio weights change, so this forecasting model is <strong>a model used for decisions</strong> in the supervisory sense. The independent validation team’s task is as follows.</p>
+
+<p class="tcap">Table 1: Models under validation</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Model</th>
+      <th>Features</th>
+      <th>Training window</th>
+      <th>Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Benchmark: historical mean</td>
+      <td>–</td>
+      <td>Expanding</td>
+      <td>Mean of 12-month excess returns realised up to the forecast date</td>
+    </tr>
+    <tr>
+      <td>V0 official model</td>
+      <td>Yield gap, 10y−2y, VIX, credit spread</td>
+      <td>Expanding</td>
+      <td>The weekly report’s official forecast</td>
+    </tr>
+    <tr>
+      <td>V1 CAPE gap</td>
+      <td>1/CAPE − 10y instead of the yield gap</td>
+      <td>Expanding</td>
+      <td>Observation model</td>
+    </tr>
+    <tr>
+      <td>V4 combined</td>
+      <td>CAPE gap + rolling 120 months + sign and monotone constraints</td>
+      <td>Rolling</td>
+      <td>Observation model</td>
+    </tr>
+    <tr>
+      <td>S4 shrunk</td>
+      <td>Historical mean + κ(V4 − historical mean), κ = 0.5</td>
+      <td>–</td>
+      <td>Second observation model of the 12/25 report</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC weekly report, 2026-12-25. All forecasts are real-time out-of-sample forecasts, retrained every January and using only data available at the forecast date.</p>
+
+<ol>
+  <li><strong>Outcomes analysis:</strong> compare 312 months of forecasts with outcomes, and decide whether the model is more accurate than the benchmark (historical mean) and whether the difference is statistically significant.</li>
+  <li><strong>Diagnosis:</strong> if it is wrong, find out how (bias, slope, stability over time) and whether mixing it with the benchmark helps.</li>
+  <li><strong>Decision:</strong> set the permitted use (full use / conditional / restricted) with a KPI traffic light, and define ongoing monitoring criteria.</li>
+</ol>
+
+<h2 id="2-theoretical-background">2. Theoretical background</h2>
+
+<h3 id="21-model-validation-in-supervisory-terms">2.1 Model validation in supervisory terms</h3>
+
+<p>SR 11-7 divides validation into three elements: ① <strong>conceptual soundness</strong> (do the theory, design and data fit the purpose?), ② <strong>ongoing monitoring</strong> (does performance hold up in use, including benchmarking?), ③ <strong>outcomes analysis</strong> (compare predictions with actual outcomes, including back-testing). PRA SS1/23 extends this into five principles (model identification and classification, governance, development, implementation and use, independent validation, risk mitigants) and requires <strong>use restrictions or post-model adjustments</strong> for models that fall short. This case performs ③ and ② quantitatively.</p>
+
+<h3 id="22-out-of-sample-r-and-the-loss-differential">2.2 Out-of-sample R² and the loss differential</h3>
+
+<p>Let \(y_t\) be the realised 12-month excess return from forecast date \(t\), \(\hat y_{0,t}\) the benchmark (historical mean) forecast and \(\hat y_{1,t}\) the model forecast. The errors are \(e_{0,t}=y_t-\hat y_{0,t}\) and \(e_{1,t}=y_t-\hat y_{1,t}\).</p>
+
+\[R^2_{OS}=1-\frac{\sum_t e_{1,t}^2}{\sum_t e_{0,t}^2},\qquad d_t=e_{0,t}^2-e_{1,t}^2\]
+
+<p>\(R^2_{OS}&gt;0\) means the model is more accurate than the benchmark, which is the same as a positive mean loss differential \(d_t\) (Campbell–Thompson, 2008).</p>
+
+<h3 id="23-overlapping-forecasts-and-the-neweywest-long-run-variance">2.3 Overlapping forecasts and the Newey–West long-run variance</h3>
+
+<p>When 12-month returns are forecast every month, adjacent outcomes share 11 months. \(d_t\) is autocorrelated up to lag 11, so the variance of its mean is computed from the long-run variance, not the simple variance \(\gamma_0/n\).</p>
+
+\[\hat\sigma^2_{LR}=\hat\gamma_0+2\sum_{l=1}^{11}\left(1-\frac{l}{12}\right)\hat\gamma_l,\qquad \hat\gamma_l=\frac1n\sum_{t=l+1}^{n}(d_t-\bar d)(d_{t-l}-\bar d)\]
+
+<h3 id="24-dieboldmariano-and-the-hln-correction">2.4 Diebold–Mariano and the HLN correction</h3>
+
+\[DM=\frac{\bar d}{\sqrt{\hat\sigma^2_{LR}/n}},\qquad HLN=DM\sqrt{\frac{n+1-2h+h(h-1)/n}{n}},\ \ HLN\sim t(n-1)\]
+
+<p>DM tests ‘the two forecasts are equally accurate’. The Harvey–Leybourne–Newbold (1997) correction reduces small-sample over-rejection when forecasts overlap (\(h=12\)).</p>
+
+<h3 id="25-clarkwest-a-fair-comparison-of-nested-models">2.5 Clark–West: a fair comparison of nested models</h3>
+
+<p>The historical mean is the model ‘with predictor coefficients equal to zero’, so it is nested in the AI model. Even when the null is true the larger model estimates useless coefficients and its errors grow, so DM is biased against the larger model. Clark–West (2007) adds that noise back.</p>
+
+\[f_t=e_{0,t}^2-\left[e_{1,t}^2-(\hat y_{0,t}-\hat y_{1,t})^2\right],\qquad CW=\frac{\bar f}{\sqrt{\hat\sigma^2_{LR,f}/n}}\ \ (\text{one-sided, }N(0,1))\]
+
+<h3 id="26-forecast-encompassing-and-mincerzarnowitz">2.6 Forecast encompassing and Mincer–Zarnowitz</h3>
+
+<p>The weight that minimises the error of the combined forecast \(\hat y_0+\lambda(\hat y_1-\hat y_0)\) is the coefficient of the regression \(e_{0,t}=\lambda(e_{0,t}-e_{1,t})+u_t\) (Harvey–Leybourne–Newbold, 1998).</p>
+
+\[\hat\lambda=\frac{\sum_t e_{0,t}x_t}{\sum_t x_t^2},\quad x_t=e_{0,t}-e_{1,t}\]
+
+<p>If \(\lambda=0\) the benchmark encompasses the model (the model adds no information). In the Mincer–Zarnowitz regression \(y_t=a+b\,\hat y_{1,t}+u_t\) a good forecast has \(a=0,\ b=1\), tested with a Wald test (\(\chi^2_2\)) using the HAC covariance \(V=Q^{-1}SQ^{-1}/n\).</p>
+
+<h3 id="27-finite-sample-monte-carlo">2.7 Finite-sample Monte Carlo</h3>
+
+<p>With \(n=312\) and lag 11 the HAC variance tends to be underestimated, which fattens the tails of the t statistic. Under the null (\(E[d_t]=0\)) we generate \(d\) as a Gaussian process with the observed autocovariances and obtain the true distribution of the HAC t. Two variance-reduction techniques are used to estimate tail probabilities.</p>
+
+<ul>
+  <li><strong>Importance sampling:</strong> shift the mean of every \(d_t\) by \(\delta=c\,\sigma_{\bar d}\) to draw heavily near the observed tail, and correct with the likelihood ratio \(w=\exp\!\left(-\delta\,\mathbf 1'\Gamma^{-1}d+\tfrac12\delta^2\,\mathbf 1'\Gamma^{-1}\mathbf 1\right)\).</li>
+  <li><strong>Control variate:</strong> the mean standardised by its true standard deviation, \(\bar d/\sigma_{\bar d}\), is exactly \(N(0,1)\), so the expectation of its tail indicator, \(\Phi(c)\), is known. It is highly correlated with the HAC t indicator and cuts the variance sharply.</li>
+</ul>
+
+<h2 id="3-data-and-empirical-design">3. Data and empirical design</h2>
+
+<ul>
+  <li><strong>Sample:</strong> forecast dates 2000-01 to 2025-12 (312 months). Forecasts made in 2026 are excluded because their 12-month outcomes are not yet known.</li>
+  <li><strong>Target:</strong> the S&amp;P 500’s next-12-month excess return (%, computed from Shiller data). Forecasts and benchmark are the walk-forward output of the weekly report of 2026-12-25 (the validation team re-ran the development code and reproduced the numbers: V0 −40.4%, V4 −9.8%, S4 −1.5%).</li>
+  <li><strong>Tests:</strong> R²_OS, DM and HLN (two-sided), CW (one-sided), encompassing λ (one-sided), MZ Wald, R²_OS by period, 60-month rolling R²_OS, cumulative SSE difference.</li>
+  <li><strong>Monte Carlo:</strong> DM and CW statistics for V0 and S4, 20,000 paths × 20 repetitions, importance sampling + control variate.</li>
+</ul>
+
+<h2 id="4-analytical-solution">4. Analytical solution</h2>
+
+<h3 id="step-1-the-first-months-loss-differential-january-2000-v0">Step 1: the first month’s loss differential (January 2000, V0)</h3>
+
+<p>At January 2000 the historical-mean forecast was 13.50% and the V0 forecast 12.29%; the actual 12-month excess return was −10.93% (the dot-com crash).</p>
+
+\[e_0=-10.93-13.50=-24.43,\qquad e_1=-10.93-12.29=-23.21\]
+
+\[d=24.43^2-23.21^2=596.58-538.83=57.76\]
+
+\[f=57.76+(13.50-12.29)^2=57.76+1.47=59.23\]
+
+<p>In this month V0 was slightly more accurate (\(d&gt;0\)). The 312-month mean is \(\bar d=-121.10\): on average V0’s squared error is 121 larger.</p>
+
+<h3 id="step-2-neweywest-long-run-variance">Step 2: Newey–West long-run variance</h3>
+
+<p>The sample autocovariances of \(d\) (lags 0–11) are 178,050, 144,136, 118,391, 95,479, 65,666, 34,550, 17,867, 1,548, −13,454, −26,037, −28,882 and −30,237.</p>
+
+\[\hat\sigma^2_{LR}=178{,}050+2\left(\tfrac{11}{12}144{,}136+\tfrac{10}{12}118{,}391+\cdots+\tfrac{1}{12}(-30{,}237)\right)=178{,}050+2\times357{,}575=893{,}200\]
+
+<p>The long-run variance is 5.0 times the simple variance. Ignoring the overlap would make the standard error \(\sqrt{5.0}=2.24\) times too small.</p>
+
+<h3 id="step-3-dm-and-hln">Step 3: DM and HLN</h3>
+
+\[DM=\frac{-121.10}{\sqrt{893{,}200/312}}=\frac{-121.10}{53.51}=-2.263,\qquad p=2\Phi(-2.263)=0.024\]
+
+\[HLN=-2.263\times\sqrt{\frac{313-24+132/312}{312}}=-2.263\times0.9631=-2.180,\qquad p_{t(311)}=0.030\]
+
+<p>(A naive t that ignores the overlap, \(-121.10/\sqrt{178{,}050/312}=-5.07\), overstates the shortfall more than twofold.)</p>
+
+<h3 id="step-4-clarkwest">Step 4: Clark–West</h3>
+
+\[\bar f=-42.69,\quad \hat\sigma^2_{LR,f}=581{,}966,\quad CW=\frac{-42.69}{\sqrt{581{,}966/312}}=-0.989,\quad p=1-\Phi(-0.989)=0.839\]
+
+<p>Even after the noise adjustment V0 carries no better information than the benchmark.</p>
+
+<h3 id="step-5-shrinkage-cannot-change-cw">Step 5: shrinkage cannot change CW</h3>
+
+<p>With S4 = historical mean + κ(V4 − historical mean) and \(\Delta_t=\hat y_{V4,t}-\hat y_{0,t}\), we have \(e_{1,t}=e_{0,t}-\kappa\Delta_t\), so</p>
+
+\[f_t=e_0^2-\left[(e_0-\kappa\Delta)^2-\kappa^2\Delta^2\right]=2\kappa\,e_{0,t}\Delta_t\]
+
+<p>\(\kappa\) cancels between numerator and denominator, so the CW t is <strong>independent of the shrinkage factor</strong> (0.303 for both V4 and S4). Shrinkage improves MSE (R²_OS) but cannot change the answer to ‘does the model contain information?’.</p>
+
+<h3 id="step-6-optimal-combination-weight">Step 6: optimal combination weight</h3>
+
+\[\hat\lambda_{V4}=\frac{\sum e_0x}{\sum x^2}=0.140\ (\text{HAC s.e. }0.449,\ p=0.38),\qquad \hat\lambda_{V0}=-0.272\ (0.250)\]
+
+<p>The data-implied optimal weight on V4 is 14%, far below the weekly report’s κ = 0.5 and indistinguishable from zero. V0’s weight is negative, meaning ‘you would do better using it the other way round’.</p>
+
+<h3 id="step-7-mincerzarnowitz">Step 7: Mincer–Zarnowitz</h3>
+
+<p>V0: \(\hat a=9.22\ (2.69)\), \(\hat b=-0.40\ (0.21)\), Wald\((a=0,b=1)=47.3\), \(p&lt;0.001\). The core problem is the <strong>negative slope</strong>: the higher the forecast, the lower the outcome (correlation between forecast and outcome −0.22).</p>
+
+<p class="tcap">Table 2: Outcomes analysis (2000-01 to 2025-12, n = 312)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Measure</th>
+      <th>V0 official</th>
+      <th>V1 CAPE gap</th>
+      <th>V4 combined</th>
+      <th>S4 shrunk</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>RMSE (benchmark 17.31)</td>
+      <td>20.51</td>
+      <td>18.78</td>
+      <td>18.13</td>
+      <td>17.44</td>
+    </tr>
+    <tr>
+      <td>R²_OS</td>
+      <td><strong>−40.4%</strong></td>
+      <td>−17.8%</td>
+      <td>−9.8%</td>
+      <td><strong>−1.5%</strong></td>
+    </tr>
+    <tr>
+      <td>DM t (HLN p, two-sided)</td>
+      <td>−2.26 (0.030)</td>
+      <td>−1.32 (0.205)</td>
+      <td>−0.84 (0.417)</td>
+      <td>−0.25 (0.809)</td>
+    </tr>
+    <tr>
+      <td>CW t (p, one-sided)</td>
+      <td>−0.99 (0.839)</td>
+      <td>0.10 (0.461)</td>
+      <td>0.30 (0.381)</td>
+      <td>0.30 (0.381)</td>
+    </tr>
+    <tr>
+      <td>Encompassing λ (s.e.)</td>
+      <td>−0.27 (0.25)</td>
+      <td>0.04 (0.36)</td>
+      <td>0.14 (0.45)</td>
+      <td>0.28 (0.90)</td>
+    </tr>
+    <tr>
+      <td>MZ slope b (Wald p)</td>
+      <td>−0.40 (&lt;0.001)</td>
+      <td>−0.17 (0.003)</td>
+      <td>−0.26 (0.010)</td>
+      <td>−1.16 (0.029)</td>
+    </tr>
+    <tr>
+      <td>Last 60 months R²_OS</td>
+      <td>−69.5%</td>
+      <td>−73.9%</td>
+      <td>−68.3%</td>
+      <td>−28.5%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. All HAC statistics use Newey–West lag 11. The Excel 'test' sheet reproduces the same values with cell formulas (difference 1.2×10⁻¹³).</p>
+
+<h2 id="5-empirical-results">5. Empirical results</h2>
+
+<h3 id="51-stability-over-time">5.1 Stability over time</h3>
+
+<p class="tcap">Table 3: R²_OS by period</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Period</th>
+      <th>V0</th>
+      <th>V1</th>
+      <th>V4</th>
+      <th>S4</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2000–2007</td>
+      <td>−17.3%</td>
+      <td>−22.7%</td>
+      <td>−22.4%</td>
+      <td>−9.8%</td>
+    </tr>
+    <tr>
+      <td>2008–2012</td>
+      <td>−75.5%</td>
+      <td>−21.8%</td>
+      <td>+4.6%</td>
+      <td>+6.5%</td>
+    </tr>
+    <tr>
+      <td>2013–2019</td>
+      <td>−104.8%</td>
+      <td>−8.8%</td>
+      <td>−2.5%</td>
+      <td>+6.8%</td>
+    </tr>
+    <tr>
+      <td>2020–2025</td>
+      <td>−18.6%</td>
+      <td>+0.5%</td>
+      <td>−0.8%</td>
+      <td>+5.5%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations.</p>
+
+<figure class="exhibit"><figcaption>Exhibit 1: Cumulative SSE difference — V0 broke down in 2009 and in 2012–2013, and only S4 stays near zero</figcaption><img src="/assets/img/reports/2026-12-31/en/bp-valid-cumsse.svg" alt="Time series of the cumulative squared-error difference for four models" /><p class="exhibit__src">Source: GAFRC calculations, following Goyal–Welch (2008). Falling stretches are periods in which the model was less accurate than the historical mean.</p></figure>
+
+<figure class="exhibit"><figcaption>Exhibit 2: 60-month rolling R²_OS — in 2025 all four models fell below the monitoring threshold (−10%)</figcaption><img src="/assets/img/reports/2026-12-31/en/bp-valid-rolling.svg" alt="60-month rolling out-of-sample R-squared of four models with a −10% threshold" /><p class="exhibit__src">Source: GAFRC calculations. Dashed line = ongoing-monitoring threshold of −10%.</p></figure>
+
+<h3 id="52-finite-sample-p-values-variance-reduced-monte-carlo">5.2 Finite-sample p-values (variance-reduced Monte Carlo)</h3>
+
+<p class="tcap">Table 4: Asymptotic and finite-sample p-values</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Model and test</th>
+      <th>Asymptotic p</th>
+      <th>Plain MC p (s.d.)</th>
+      <th>IS + control variate p (s.d.)</th>
+      <th>Variance reduction</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>V0 DM (two-sided)</td>
+      <td>0.024</td>
+      <td>0.0471 (0.0020)</td>
+      <td><strong>0.0473 (0.0005)</strong></td>
+      <td>19.4</td>
+    </tr>
+    <tr>
+      <td>V0 CW (one-sided)</td>
+      <td>0.839</td>
+      <td>0.8171 (0.0035)</td>
+      <td>0.8175 (0.0009)</td>
+      <td>14.0</td>
+    </tr>
+    <tr>
+      <td>S4 DM (two-sided)</td>
+      <td>0.802</td>
+      <td>0.8279 (0.0069)</td>
+      <td>0.8264 (0.0016)</td>
+      <td>18.1</td>
+    </tr>
+    <tr>
+      <td>S4 CW (one-sided)</td>
+      <td>0.381</td>
+      <td>0.3942 (0.0034)</td>
+      <td><strong>0.3950 (0.0008)</strong></td>
+      <td>17.7</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. 20,000 paths × 20 repetitions. Two-sided p and its s.d. are twice the one-sided tail. Variance reduction = (plain MC s.d. ÷ variance-reduced MC s.d.)².</p>
+
+<figure class="exhibit"><figcaption>Exhibit 3: Under the null the true distribution of the HAC t is wider than the standard normal (s.d. 1.14) — V0's DM p is 0.047, not the asymptotic 0.024</figcaption><img src="/assets/img/reports/2026-12-31/en/bp-valid-null.svg" alt="Monte Carlo null histogram with the standard normal density and V0's observed statistic" /><p class="exhibit__src">Source: GAFRC calculations (40,000 paths).</p></figure>
+
+<h3 id="53-kpi-traffic-light-and-validation-verdict">5.3 KPI traffic light and validation verdict</h3>
+
+<p class="tcap">Table 5: KPI traffic light (illustrative GAFRC model risk policy)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>KPI</th>
+      <th>Green</th>
+      <th>Amber</th>
+      <th>V0</th>
+      <th>V1</th>
+      <th>V4</th>
+      <th>S4</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>R²_OS</td>
+      <td>&gt; 0</td>
+      <td>&gt; −5%</td>
+      <td>Red</td>
+      <td>Red</td>
+      <td>Red</td>
+      <td>Amber</td>
+    </tr>
+    <tr>
+      <td>CW p</td>
+      <td>&lt; 10%</td>
+      <td>&lt; 50%</td>
+      <td>Red</td>
+      <td>Amber</td>
+      <td>Amber</td>
+      <td>Amber</td>
+    </tr>
+    <tr>
+      <td>Last 60 months R²_OS</td>
+      <td>&gt; 0</td>
+      <td>&gt; −10%</td>
+      <td>Red</td>
+      <td>Red</td>
+      <td>Red</td>
+      <td>Red</td>
+    </tr>
+    <tr>
+      <td>MZ Wald p</td>
+      <td>&gt; 10%</td>
+      <td>&gt; 1%</td>
+      <td>Red</td>
+      <td>Red</td>
+      <td>Red</td>
+      <td>Amber</td>
+    </tr>
+    <tr>
+      <td><strong>Overall</strong></td>
+      <td> </td>
+      <td> </td>
+      <td><strong>Red</strong></td>
+      <td><strong>Red</strong></td>
+      <td><strong>Red</strong></td>
+      <td><strong>Red</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. Overall = worst signal. Thresholds are illustrative; each institution sets them to its own model risk appetite.</p>
+
+<p><strong>Validation verdict:</strong> all four models are ‘not to be used as asset-allocation views (restricted use)’. V0 is significantly worse than the benchmark, so its status as the official forecast should be reviewed. S4 stays an observation model, but views are withheld until its last-60-month R²_OS recovers above −10%. The weekly report’s decision to enter no Black–Litterman view and keep the equilibrium weights (60/15/25) is supported by this validation.</p>
+
+<h2 id="6-research-model-and-discussion">6. Research model and discussion</h2>
+
+<p><strong>① The accuracy shortfall is not bad luck.</strong> V0’s DM t of −2.26 is significant at a two-sided 4.7% even under the finite-sample distribution. A 26-year real-time record worse than the historical mean points to a design problem (structural change in the yield gap, expanding-window training), not ‘bad luck so far’. Case ⑧ deals with that structural change.</p>
+
+<p><strong>② With overlapping returns, t statistics are easily inflated.</strong> The naive t (−5.07) is more than twice the HAC t (−2.26), and even the HAC t has fat finite-sample tails, so the p-value doubles from 0.024 to 0.047. A development team’s claim of ‘significance’ can be inflated in the same way, so the validation team should require the HLN correction and simulated p-values together.</p>
+
+<p><strong>③ Shrinkage reduces losses but creates no information.</strong> S4’s R²_OS of −1.5% is close to the benchmark, but its CW t is identical to V4’s. Shrinkage is a risk-management device for ‘trusting the model less’, not a source of predictive power. The data-implied optimal weight (14%) is also indistinguishable from zero.</p>
+
+<p><strong>④ How the model is wrong determines the remedy.</strong> A negative MZ slope means ‘the direction is reversed’, which a bias correction (intercept adjustment) alone cannot fix. The large losses in 2013–2019 (V0 −104.8%) came while the yield gap kept signalling ‘equities are cheap’ at low rates and actual excess returns moved against the forecast.</p>
+
+<p><strong>⑤ Practical conclusion.</strong> (1) Bar V0, V1, V4 and S4 from entering Black–Litterman views and record the use restriction in the model inventory. (2) Compute the ongoing-monitoring KPIs (60-month R²_OS &gt; −10%, CW p &lt; 50%) monthly and revalidate on recovery. (3) Assign the development team structural-break detection and training-window resetting (case ⑧) as remediation.</p>
+
+<h2 id="7-excel-and-python-implementation">7. Excel and Python implementation</h2>
+
+<p class="tcap">Table 6: Excel sheets (yellow = inputs, blue text = Python values, the rest = cell formulas)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Sheet</th>
+      <th>Contents</th>
+      <th>Key formulas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>요약 (summary)</td>
+      <td>Key measures and overall signal by model</td>
+      <td>References to the test sheet</td>
+    </tr>
+    <tr>
+      <td>입력 (inputs)</td>
+      <td>312 months of outcomes, historical mean, forecasts, κ, h</td>
+      <td>S4 = mean + κ(V4 − mean)</td>
+    </tr>
+    <tr>
+      <td>오차 (errors)</td>
+      <td>e0, e1, d, CW f, x, encompassing g, MZ residual u, forecast·u</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>자기공분산 (autocovariances)</td>
+      <td>Autocovariances at lags 0–11 (4 models × 6 series), Bartlett weights</td>
+      <td><code>SUMPRODUCT(OFFSET(…))</code></td>
+    </tr>
+    <tr>
+      <td>검정 (tests)</td>
+      <td>R²_OS, DM, HLN, CW, encompassing λ, MZ HAC Wald, R² by period, KPI traffic light</td>
+      <td><code>NORM.S.DIST</code>, <code>T.DIST</code>, <code>CHISQ.DIST</code>, 2×2 inverse</td>
+    </tr>
+    <tr>
+      <td>모니터링 (monitoring)</td>
+      <td>60-month rolling R²_OS, cumulative SSE difference</td>
+      <td><code>SUMXMY2</code></td>
+    </tr>
+    <tr>
+      <td>MC결과 (MC results)</td>
+      <td>Finite-sample p-values, variance-reduction factors</td>
+      <td>Python values</td>
+    </tr>
+    <tr>
+      <td>검증 (check)</td>
+      <td>Excel = Python on 56 items</td>
+      <td>Max difference 1.2×10⁻¹³</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">def nw_lrv(u, L=11):                                  # Newey–West long-run variance (Bartlett)
+    s = u @ u / len(u)
+    for l in range(1, L + 1): s += 2 * (1 - l / (L + 1)) * (u[l:] @ u[:-l]) / len(u)
+    return s
+d = e0**2 - e1**2; dm = d.mean() / np.sqrt(nw_lrv(d - d.mean()) / n)
+hln = dm * np.sqrt((n + 1 - 2*h + h*(h - 1)/n) / n)   # t(n−1)
+f = e0**2 - (e1**2 - (p0 - p1)**2); cw = f.mean() / np.sqrt(nw_lrv(f - f.mean()) / n)
+lam = (e0 @ (e0 - e1)) / ((e0 - e1) @ (e0 - e1))     # encompassing: optimal combination weight
+</code></pre>
+
+<h2 id="8-best-practice-checklist-supervisory-standards">8. Best-practice checklist (supervisory standards)</h2>
+
+<ol>
+  <li><strong>Independence</strong>: validation is performed by a function separate from development, and starts by independently reproducing the developers’ numbers (SR 11-7; SS1/23 principle 4).</li>
+  <li><strong>Real-time out-of-sample evaluation</strong>: evaluate forecasts that use only data and a retraining schedule available at the forecast date. In-sample fit is not outcomes analysis.</li>
+  <li><strong>A proper benchmark</strong>: compare with a simple but hard-to-beat benchmark (the historical mean); use CW for nested models and DM/HLN for accuracy comparisons.</li>
+  <li><strong>Overlap and small-sample corrections</strong>: use HAC (lag h − 1) for multi-period forecasts and check finite-sample p-values by simulation. Apply variance reduction to Monte Carlo and report the factor.</li>
+  <li><strong>Diagnostics beyond accuracy</strong>: look at bias and slope (MZ), combination weight (encompassing) and stability over time together.</li>
+  <li><strong>Pre-set KPIs and a traffic light</strong>: set thresholds as policy before validation, and record the permitted use according to the result (model inventory, use restrictions, adjustments).</li>
+  <li><strong>Ongoing monitoring and revalidation triggers</strong>: compute rolling performance measures monthly, and start revalidation automatically on a breach or recovery.</li>
+</ol>
+
+<h2 id="references">References</h2>
+
+<ol>
+  <li>Board of Governors of the Federal Reserve System &amp; OCC (2011). <em>Supervisory Guidance on Model Risk Management</em> (SR 11-7 / OCC 2011-12).</li>
+  <li>Prudential Regulation Authority (2023). <em>SS1/23 — Model risk management principles for banks</em> (effective 17 May 2024).</li>
+  <li>Office of the Comptroller of the Currency (2021). <em>Comptroller’s Handbook: Model Risk Management</em>.</li>
+  <li>Diebold, F. X., &amp; Mariano, R. S. (1995). Comparing Predictive Accuracy. <em>Journal of Business &amp; Economic Statistics</em>, 13(3), 253–263.</li>
+  <li>Harvey, D., Leybourne, S., &amp; Newbold, P. (1997). Testing the Equality of Prediction Mean Squared Errors. <em>International Journal of Forecasting</em>, 13(2), 281–291.</li>
+  <li>Harvey, D., Leybourne, S., &amp; Newbold, P. (1998). Tests for Forecast Encompassing. <em>Journal of Business &amp; Economic Statistics</em>, 16(2), 254–259.</li>
+  <li>Clark, T. E., &amp; West, K. D. (2007). Approximately Normal Tests for Equal Predictive Accuracy in Nested Models. <em>Journal of Econometrics</em>, 138(1), 291–311.</li>
+  <li>Campbell, J. Y., &amp; Thompson, S. B. (2008). Predicting Excess Stock Returns Out of Sample. <em>Review of Financial Studies</em>, 21(4), 1509–1531.</li>
+  <li>Goyal, A., &amp; Welch, I. (2008). A Comprehensive Look at the Empirical Performance of Equity Premium Prediction. <em>Review of Financial Studies</em>, 21(4), 1455–1508.</li>
+  <li>Mincer, J., &amp; Zarnowitz, V. (1969). The Evaluation of Economic Forecasts. In <em>Economic Forecasts and Expectations</em>, NBER.</li>
+  <li>Newey, W. K., &amp; West, K. D. (1987). A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix. <em>Econometrica</em>, 55(3), 703–708.</li>
+  <li>Data: GAFRC weekly report of 2026-12-25 (Shiller S&amp;P 500, FRED DGS2, DGS3MO and BAA10Y, CBOE VIX).</li>
+</ol>
+
+<div class="callout"><b>In this series</b><a href="/en/posts/2026-12-31-bp-04-credit-economic-capital.html">Case ④ Credit risk</a> · <a href="/en/posts/2026-12-31-bp-05-market-risk-frtb.html">Case ⑤ Market risk</a> · <a href="/en/posts/2026-12-31-bp-06-irrbb.html">Case ⑥ Interest rate risk</a> · <a href="/en/posts/2026-12-31-bp-08-structural-breaks.html">Case ⑧ Structural breaks</a> · Code and Excel: <a href="/downloads/gafrc-best-practice-validation-2026-12.zip">gafrc-best-practice-validation-2026-12.zip</a> (password protected)</div>
+
+<div class="disclosure">This is a research and teaching case analysis by the GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER (GAFRC) and does not recommend buying or selling any financial product. The KPI thresholds are illustrative; the forecast data are published output of the GAFRC weekly report.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Global AIQUANTUM Financial Research Center</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Director, Research Center</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Business name</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Address</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Business type</span> Professional, scientific and technical services · management consulting</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Research materials on this site are for information only and do not constitute investment advice.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

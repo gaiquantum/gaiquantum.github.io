@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Document technique GAFRC-TD-2026-12-RTE — Corrélation actions–taux, décomposition du taux réel et Monte-Carlo 60/40 à variance réduite : spécification des données, formules, Python et Excel (v1.0) | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:title" content="Document technique GAFRC-TD-2026-12-RTE — Corrélation actions–taux, décomposition du taux réel et Monte-Carlo 60/40 à variance réduite : spécification des données, formules, Python et Excel (v1.0) | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/fr/posts/2026-12-25-techdoc-rates-equity">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/fr/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Accueil">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choisir la langue"><a href="/posts/2026-12-25-techdoc-rates-equity.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-25-techdoc-rates-equity.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-25-techdoc-rates-equity.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-25-techdoc-rates-equity.html" hreflang="fr" lang="fr" title="Français" aria-current="true">FR</a></nav>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Menu principal">
+  <button class="fmenu__close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/greeting.html">Le Centre</a></h2>
+      
+      <ul><li><a data-i="0" href="/fr/greeting.html">Mot du directeur</a></li><li><a data-i="1" href="/fr/about.html">Histoire & organisation</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/research.html">Nos recherches</a></h2>
+      
+      <ul><li><a data-i="2" href="/fr/research.html">Domaines de recherche</a></li><li><a data-i="3" href="/fr/methodology.html">Méthodologie</a></li><li><a data-i="4" href="/fr/systems.html">Outils & systèmes</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/weekly.html">Nos publications</a></h2>
+      
+      <ul><li><a data-i="6" href="/fr/weekly.html" aria-current="page">Rapports hebdo</a></li><li><a data-i="7" href="/fr/practice.html">Bonnes pratiques</a></li><li><a data-i="5" href="/fr/board.html">Actualités</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/library.html">Fichiers et médias</a></h2>
+      
+      <ul><li><a data-i="8" href="/fr/library.html">Documents</a></li><li><a data-i="9" href="/fr/media.html">Médias</a></li><li><a href="/fr/app.html">Application</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Document technique GAFRC-TD-2026-12-RTE — Corrélation actions–taux, décomposition du taux réel et Monte-Carlo 60/40 à variance réduite : spécification des données, formules, Python et Excel (v1.0)">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Document technique GAFRC-TD-2026-12-RTE — Corrélation actions–taux, décomposition du taux réel et Monte-Carlo 60/40 à variance réduite : spécification des données, formules, Python et Excel (v1.0)</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="Nos publications"><div><a data-i="6" href="/fr/weekly.html" aria-current="page">Rapports hebdo</a><a data-i="7" href="/fr/practice.html">Bonnes pratiques</a><a data-i="5" href="/fr/board.html">Actualités</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Document technique GAFRC-TD-2026-12-RTE — Corrélation actions–taux, décomposition du taux réel et Monte-Carlo 60/40 à variance réduite : spécification des données, formules, Python et Excel (v1.0)","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Document technique GAFRC-TD-2026-12-RTE — Corrélation actions–taux, décomposition du taux réel et Monte-Carlo 60/40 à variance réduite : spécification des données, formules, Python et Excel (v1.0)","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Document technique GAFRC-TD-2026-12-RTE — Corrélation actions–taux, décomposition du taux réel et Monte-Carlo 60/40 à variance réduite : spécification des données, formules, Python et Excel (v1.0)","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Document technique GAFRC-TD-2026-12-RTE — Corrélation actions–taux, décomposition du taux réel et Monte-Carlo 60/40 à variance réduite : spécification des données, formules, Python et Excel (v1.0)","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--techdoc">
+  <div class="post__meta">
+    <a class="post__back" href="/fr/weekly.html">← Rapports hebdo liste</a>
+    <span>2026.12.25</span>
+    <span>Centre de recherche (stratégie multi-actifs GAFRC)</span>
+    <span class="badge">Document technique</span>
+    <a class="orig" href="/posts/2026-12-25-techdoc-rates-equity.html" lang="ko">original coréen</a>
+  </div><header class="rn rn--techdoc">
+    <div class="rn__bar"><span class="rn__series">GAFRC Recherche macro mondiale et allocation d’actifs</span><span class="rn__type">Document technique (Technology Document)</span></div>
+    <div class="rn__meta">
+      <span>2026-12-25</span>
+      <span>Auteurs: Centre de recherche (stratégie multi-actifs GAFRC)</span><span>N° de document: GAFRC-TD-2026-12-RTE</span><span>Version 1.0 (2026-12-25)</span></div><p class="rn__call">Corrélations, régressions et probabilités de perte sont calculées sur quatre séries FRED quotidiennes (2 488 séances), et les probabilités exactes de la variable de contrôle sont recalculées avec NORM.S.DIST dans Excel.</p><div class="rn__stats"><div class="tn-h"><b>5,7×10⁻¹⁴</b><span>Écart max corrélation</span></div><div class="tn-g"><b>4–67×</b><span>Réduction de variance</span></div><div class="tn-n"><b>2 488</b><span>Séances</span></div><div class="tn-g"><b>0</b><span>Cellules en erreur</span></div></div><div class="rn__kp">
+      <h2>Points clés</h2>
+      <ul><li><strong>Périmètre :</strong> la relation (corrélation, régression) entre les rendements quotidiens du S&amp;P 500 et les variations des taux à 10 ans nominal, réel et d’inflation anticipée, et les probabilités de perte à 12 mois d’un portefeuille 60/40 selon le régime de corrélation actions–obligations.</li><li><strong>Données :</strong> quatre séries quotidiennes de l’API FRED (SP500, DGS10, DFII10, T10YIE), du 2017-01-03 au 2026-12-22, 2 488 rendements.</li><li><strong>Réduction de variance :</strong> antithétiques + variable de contrôle par approximation linéaire (exactement normale). Réduction de variance de 4 à 67× face à un MC simple indépendant de même nombre de trajectoires.</li><li><strong>Validation :</strong> recalcul LibreOffice : écart max des corrélations 5,7×10⁻¹⁴, écart des probabilités exactes 2,6×10⁻¹⁵, cellules en erreur 0.</li></ul>
+    </div><a class="rn__comp" href="/fr/posts/2026-12-25-weekly-issue-rates-5pct-stocks.html">📘 La note de recherche appuyée par ce document →</a></header><div class="prose">
+  <p class="tcap">Tableau 0 : informations sur le document</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Élément</th>
+      <th>Détail</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>N° de document / version</td>
+      <td>GAFRC-TD-2026-12-RTE / v1.0 (2026-12-25)</td>
+    </tr>
+    <tr>
+      <td>Note de recherche associée</td>
+      <td><a href="/fr/posts/2026-12-25-weekly-issue-rates-5pct-stocks.html">Taux et actions — Le Dow à 50 000 avec le 10 ans à 5 %</a></td>
+    </tr>
+    <tr>
+      <td>Paquet</td>
+      <td><code>weekly-issue-rates-equity-2026-12-25.zip</code> (AES-256, 8 fichiers, 0,5 Mo)</td>
+    </tr>
+    <tr>
+      <td>Environnement</td>
+      <td>Python 3.10+, numpy · pandas · scipy · openpyxl, Excel 2016+ ou LibreOffice 7+</td>
+    </tr>
+    <tr>
+      <td>Données arrêtées au</td>
+      <td>2026-12-22 (dernière date commune FRED)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="objet-et-périmètre">Objet et périmètre</h2>
+
+<p>Ce document indique de quelles données et formules proviennent les corrélations, régressions et probabilités de perte de la note de recherche, et permet de recalculer les mêmes valeurs en formules dans Excel.</p>
+
+<h2 id="architecture-du-système">Architecture du système</h2>
+
+<figure class="exhibit"><figcaption>Figure 1 : flux de traitement</figcaption><img src="/assets/img/reports/2026-12-25/fr/td-rte-flow.svg" alt="API FRED → CSV → analyse Python → résultats → Excel → contrôle → rapport" /><p class="exhibit__src">Cases bleu marine = étapes de calcul.</p></figure>
+
+<h2 id="spécification-des-données">Spécification des données</h2>
+
+<p class="tcap">Tableau 1 : données d’entrée (API FRED, quotidiennes)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Série</th>
+      <th>Contenu</th>
+      <th>Unité</th>
+      <th>Transformation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SP500</td>
+      <td>Clôture de l’indice S&amp;P 500</td>
+      <td>points</td>
+      <td>\(r_t=100\ln(P_t/P_{t-1})\) (%)</td>
+    </tr>
+    <tr>
+      <td>DGS10</td>
+      <td>Rendement à échéance constante du Trésor à 10 ans</td>
+      <td>%</td>
+      <td>\(\Delta y_t=100(y_t-y_{t-1})\) (pb)</td>
+    </tr>
+    <tr>
+      <td>DFII10</td>
+      <td>Rendement réel des TIPS à 10 ans</td>
+      <td>%</td>
+      <td>Δréel (pb)</td>
+    </tr>
+    <tr>
+      <td>T10YIE</td>
+      <td>Inflation anticipée à 10 ans (BEI = DGS10 − DFII10)</td>
+      <td>%</td>
+      <td>ΔBEI (pb)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Seuls les jours où les quatre séries existent sont retenus (jours fériés et lacunes exclus). Fichier : <code>data/fred_daily.csv</code> (NASDAQ100 et DGS2 y sont aussi enregistrés mais non utilisés). La clé n’est lue que dans la variable d’environnement <code>FRED_API_KEY</code>.</p>
+
+<h2 id="méthodologie">Méthodologie</h2>
+
+<h3 id="corrélation">Corrélation</h3>
+
+<ul>
+  <li><strong>Glissante :</strong> <code>corr(r, Δy)</code> sur les 63 dernières séances.</li>
+  <li><strong>EWMA (λ=0,94, moyenne nulle) :</strong> \(\sigma^2<em>{r,t}=\lambda\sigma^2</em>{r,t-1}+(1-\lambda)r_{t-1}^2\) ; \(\sigma^2<em>{y,t}\) et \(\sigma</em>{ry,t}\) suivent la même récurrence ; \(\rho_t=\sigma_{ry,t}/(\sigma_{r,t}\sigma_{y,t})\). Initialisation par la moyenne des carrés et produits des 20 premiers jours.</li>
+  <li>Corrélation actions–obligations ≈ \(-\mathrm{corr}(r,\Delta y)\) (rendement-prix obligataire ≈ \(-D\Delta y\)).</li>
+</ul>
+
+<h3 id="régression">Régression</h3>
+
+<p>MCO par période : \(r_t=a+b\,\Delta y_t+e_t\) et \(r_t=a+b_1\Delta\text{réel}_t+b_2\Delta\text{BEI}_t+e_t\). Publié sous la forme \(b\times50\) (réaction des actions en % à +50 pb). Périodes : 2017–19, 2020–21, 2022, 2023–25, 2026, 63 dernières séances.</p>
+
+<h3 id="probabilité-de-perte-à-12-mois-du-6040">Probabilité de perte à 12 mois du 60/40</h3>
+
+<ul>
+  <li>Actions : \(\ell_e=(\mu_e-\tfrac12\sigma_e^2)+\sigma_eZ_1\), \(R_e=e^{\ell_e}-1\). \(\sigma_e\)=15,8 % (252 dernières séances), \(\mu_e=y_0+3\) pts (hypothèse).</li>
+  <li>Obligations (10 ans au pair, coupons semestriels, détention d’un an) : \(R_b=y_0-D\Delta y+\tfrac12C\Delta y^2\), \(\Delta y=\sigma_y(-\rho Z_1+\sqrt{1-\rho^2}Z_2)\). \(y_0\)=5,02 %, \(\sigma_y\)=75 pb, \(D\)=7,787, \(C\)=73,53 (calculés à partir de l’échéancier).</li>
+  <li>\(\rho\) = corrélation actions–obligations du régime (mêmes périodes que les régressions). Portefeuille \(R_p=0,6R_e+0,4R_b\).</li>
+  <li><strong>Variable de contrôle :</strong> \(L=0,6\ell_e+0,4(y_0-D\Delta y)+0,4\cdot\tfrac12C\sigma_y^2\) suit exactement \(N(m_L,s_L^2)\), \(s_L^2=(0,6\sigma_e)^2+(0,4D\sigma_y)^2+2(0,6)(0,4)\sigma_eD\sigma_y\rho\). \(X=\mathbf 1{L&lt;\ln(1+c)}\), \(E[X]=\Phi((\ln(1+c)-m_L)/s_L)\).</li>
+  <li><strong>Estimateur :</strong> avec les moyennes par paire \(\bar Y_k,\bar X_k\) de 20 000 paires antithétiques (40 000 trajectoires), \(\hat p=\overline{\bar Y}-\hat\beta(\overline{\bar X}-E[X])\). Le MC simple de comparaison utilise 40 000 trajectoires indépendantes. Seuils de perte c = 0, −5 %, −10 %.</li>
+</ul>
+
+<h2 id="implémentation-python">Implémentation Python</h2>
+
+<p class="tcap">Tableau 2 : modules</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Fichier</th>
+      <th>Fonction · objet</th>
+      <th>Rôle</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>fetch_fred.py</td>
+      <td><code>fred(sid, start)</code></td>
+      <td>Séries quotidiennes de l’API FRED → data/fred_daily.csv</td>
+    </tr>
+    <tr>
+      <td>rates_equity.py</td>
+      <td><code>d</code>, <code>roll</code>, <code>ew</code></td>
+      <td>Rendements et variations de taux, corrélations glissante et EWMA</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>ols(Y, X)</code></td>
+      <td>Coefficients, écarts-types, R²</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>eras</code>, <code>weekly</code></td>
+      <td>Corrélations et régressions par période, variations hebdomadaires récentes</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>mc(rho, seed)</code></td>
+      <td>Probabilités de perte du 60/40 (simple, antithétique, variable de contrôle), VaR et ES</td>
+    </tr>
+    <tr>
+      <td>build_excel.py</td>
+      <td>–</td>
+      <td>Génère le classeur Excel de 7 feuilles</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="tcap">Tableau 3 : paramètres</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Valeur</th>
+      <th>Signification</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>LAM</code>, <code>WIN</code></td>
+      <td>0,94, 63</td>
+      <td>Décroissance EWMA, fenêtre glissante (séances)</td>
+    </tr>
+    <tr>
+      <td><code>NP</code>, <code>H</code></td>
+      <td>40 000, 1,0</td>
+      <td>Trajectoires MC, horizon (années)</td>
+    </tr>
+    <tr>
+      <td><code>W</code>, <code>CUTS</code></td>
+      <td>(0,6, 0,4), (0, −5 %, −10 %)</td>
+      <td>Poids, seuils de perte</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code>export FRED_API_KEY=...      # uniquement pour rafraîchir les données
+python fetch_fred.py
+python rates_equity.py       # ~1 s → results.json, daily_calc.csv
+python build_excel.py        # → Rates_Equity_Weekly_Issue_2026-12-25.xlsx
+</code></pre>
+
+<h2 id="spécification-du-classeur-excel">Spécification du classeur Excel</h2>
+
+<p class="tcap">Tableau 4 : feuilles (7)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Feuille</th>
+      <th>Contenu</th>
+      <th>Formules typiques</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>요약 (Synthèse)</td>
+      <td>Chiffres clés</td>
+      <td>Références aux autres feuilles, <code>TEXT</code></td>
+    </tr>
+    <tr>
+      <td>데이터 (Données)</td>
+      <td>2 489 lignes FRED, rendements et variations de taux</td>
+      <td><code>LN</code>, différences</td>
+    </tr>
+    <tr>
+      <td>상관 (Corrélation)</td>
+      <td>Glissante 63 jours, récurrence EWMA, contrôle Python</td>
+      <td><code>CORREL</code>, <code>SUMSQ</code>, <code>SUMPRODUCT</code>, <code>COUNTIF</code></td>
+    </tr>
+    <tr>
+      <td>구간회귀 (Régressions par période)</td>
+      <td>Corrélation, coefficients, t, R² par période, réaction à +50 pb</td>
+      <td><code>SLOPE</code>, <code>LINEST</code> (coefficients, écarts-types et R² via INDEX), <code>STDEV.S</code></td>
+    </tr>
+    <tr>
+      <td>주간 (Hebdomadaire)</td>
+      <td>Variations des sept dernières semaines</td>
+      <td><code>INDEX</code></td>
+    </tr>
+    <tr>
+      <td>밸류에이션 (Valorisation)</td>
+      <td>E/P vs taux nominal et réel</td>
+      <td>Différences</td>
+    </tr>
+    <tr>
+      <td>몬테카를로 (Monte-Carlo)</td>
+      <td>σ, D, C, m_L, s_L, probabilités exactes, résultats MC</td>
+      <td><code>STDEV.S</code>, <code>SUMPRODUCT</code> (flux), <code>NORM.S.DIST</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Modifier λ (cellule 상관!B2) ou la fenêtre glissante recalcule les corrélations. La corrélation de régime ρ renvoie à la feuille des régressions, si bien que les probabilités exactes (colonne F) suivent (les résultats MC Python sont des entrées).</p>
+
+<h2 id="validation">Validation</h2>
+
+<p class="tcap">Tableau 5 : contrôles croisés (2026-12-25)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Élément</th>
+      <th>Méthode</th>
+      <th>Résultat</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Corrélations glissante et EWMA (2 488 jours)</td>
+      <td>Formules vs Python</td>
+      <td>Écart max 5,7×10⁻¹⁴</td>
+    </tr>
+    <tr>
+      <td>Coefficients des régressions par période</td>
+      <td>LINEST vs numpy</td>
+      <td>Écart &lt; 10⁻¹²</td>
+    </tr>
+    <tr>
+      <td>Duration, σ_e</td>
+      <td>Formules vs Python</td>
+      <td>Écart 9,7×10⁻¹⁶</td>
+    </tr>
+    <tr>
+      <td>Probabilités exactes de la variable de contrôle (18)</td>
+      <td>NORM.S.DIST vs scipy</td>
+      <td>Écart max 2,6×10⁻¹⁵</td>
+    </tr>
+    <tr>
+      <td>Estimations MC</td>
+      <td>Variable de contrôle vs MC simple à 2 millions de trajectoires</td>
+      <td>Concordantes (ex. régime 2022, seuil 0 % : 27,09 % vs 27,09 %)</td>
+    </tr>
+    <tr>
+      <td>Cellules en erreur</td>
+      <td>Balayage des 7 feuilles</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>En contrôlant le MC, nous avons constaté que le MC simple de la première version estimait sur la moitié des trajectoires (20 000) tout en affichant un écart-type calculé sur 40 000, d’où une incohérence. Avant publication, il a été basculé sur 40 000 trajectoires indépendantes (l’estimation par variable de contrôle et la définition du facteur de réduction sont inchangées).</p>
+
+<h2 id="limites">Limites</h2>
+
+<ul>
+  <li>Variations de taux normales et volatilité fixe → risque de queue possiblement sous-estimé. Les résultats qui ne changent que la corrélation par régime se lisent comme un minimum.</li>
+  <li>Écart-type de la corrélation à 63 jours ≈ 0,13.</li>
+  <li>La FRED se met à jour avec environ un jour ouvré de retard.</li>
+</ul>
+
+<h2 id="téléchargement">Téléchargement</h2>
+
+<p><a href="/downloads/weekly-issue-rates-equity-2026-12-25.zip">📦 weekly-issue-rates-equity-2026-12-25.zip (0,5 Mo)</a> — Excel, 3 fichiers Python, CSV quotidien FRED, fichiers de résultats, README. 🔒 Chiffré AES-256 ; le mot de passe est à demander au Centre de recherche.</p>
+
+<p><strong>Sources des données :</strong> FRED <a href="https://fred.stlouisfed.org/series/SP500">SP500</a> · <a href="https://fred.stlouisfed.org/series/DGS10">DGS10</a> · <a href="https://fred.stlouisfed.org/series/DFII10">DFII10</a> · <a href="https://fred.stlouisfed.org/series/T10YIE">T10YIE</a>.</p>
+
+<div class="disclosure">Ce document est un relevé méthodologique de la recherche GAFRC et ne constitue pas une recommandation d’investissement.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Centre de recherche financière GLOBAL AIQUANTUM</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Directeur du centre de recherche</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Raison sociale</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Adresse</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Activité</span> Services professionnels, scientifiques et techniques · conseil en gestion</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Les documents de recherche de ce site sont fournis à titre d’information et ne constituent pas un conseil en investissement.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

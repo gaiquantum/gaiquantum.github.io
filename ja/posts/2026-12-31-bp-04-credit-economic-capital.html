@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>グローバル・ベストプラクティス事例分析 ④ 信用リスク — CreditMetrics（MSCI）方式で社債ポートフォリオの信用VaRと経済資本を算出し、バーゼルIRB規制資本と比較する | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="グローバル・ベストプラクティス事例分析 ④ 信用リスク — CreditMetrics（MSCI）方式で社債ポートフォリオの信用VaRと経済資本を算出し、バーゼルIRB規制資本と比較する | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2026-12-31-bp-04-credit-economic-capital">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2026-12-31-bp-04-credit-economic-capital.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-bp-04-credit-economic-capital.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-31-bp-04-credit-economic-capital.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2026-12-31-bp-04-credit-economic-capital.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html" aria-current="page">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="グローバル・ベストプラクティス事例分析 ④ 信用リスク — CreditMetrics（MSCI）方式で社債ポートフォリオの信用VaRと経済資本を算出し、バーゼルIRB規制資本と比較する">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">グローバル・ベストプラクティス事例分析 ④ 信用リスク — CreditMetrics（MSCI）方式で社債ポートフォリオの信用VaRと経済資本を算出し、バーゼルIRB規制資本と比較する</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html">週間レポート</a><a data-i="7" href="/ja/practice.html" aria-current="page">ベストプラクティス</a><a data-i="5" href="/ja/board.html">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"グローバル・ベストプラクティス事例分析 ④ 信用リスク — CreditMetrics（MSCI）方式で社債ポートフォリオの信用VaRと経済資本を算出し、バーゼルIRB規制資本と比較する","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"グローバル・ベストプラクティス事例分析 ④ 信用リスク — CreditMetrics（MSCI）方式で社債ポートフォリオの信用VaRと経済資本を算出し、バーゼルIRB規制資本と比較する","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"グローバル・ベストプラクティス事例分析 ④ 信用リスク — CreditMetrics（MSCI）方式で社債ポートフォリオの信用VaRと経済資本を算出し、バーゼルIRB規制資本と比較する","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"グローバル・ベストプラクティス事例分析 ④ 信用リスク — CreditMetrics（MSCI）方式で社債ポートフォリオの信用VaRと経済資本を算出し、バーゼルIRB規制資本と比較する","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/practice.html">← ベストプラクティス 一覧</a>
+    <span>2026.12.31</span>
+    <span>リサーチセンター（GAFRC 信用リスクチーム）</span>
+    <span class="badge">事例分析</span>
+    <a class="orig" href="/posts/2026-12-31-bp-04-credit-economic-capital.html" lang="ko">韓国語原文</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC グローバル・ベストプラクティス</span><span class="rn__type">グローバル・ベストプラクティス事例分析 (Global Best Practice Case Analysis)</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>執筆: リサーチセンター（GAFRC 信用リスクチーム）</span><span>文書番号: GAFRC-BP-2026-12-04</span><span>版 1.0 (2026-12-31)</span></div><p class="rn__call">額面9億9,000万ドル・20銘柄の社債ポートフォリオで、CreditMetricsの99.9%経済資本は9,620万ドルと、バーゼルIRB規制資本4,990万ドルの1.9倍である。差の大半（約5,900万ドル）は1発行体に1億5,000万ドルを置いた単一名集中から生じ、IRBが捉えずピラー2（ICAAP）で扱うべきリスクである。</p><div class="rn__stats"><div class="tn-h"><b>$96.2m</b><span>経済資本 99.9%</span></div><div class="tn-n"><b>$49.9m</b><span>バーゼルIRB規制資本</span></div><div class="tn-b"><b>+$59m</b><span>単一名集中が加えた資本</span></div><div class="tn-g"><b>1×10⁻¹²</b><span>Excel−Pythonの最大差</span></div></div><div class="rn__kp">
+      <h2>要点</h2>
+      <ul><li><strong>課題：</strong> 銀行のALM・リスク部門が社債ポートフォリオ（20発行体、額面9.9億ドル）の1年信用VaRと99.9%経済資本を算出し、規制資本（バーゼルIRB）との差を取締役会リスク委員会に説明する。</li><li><strong>解法：</strong> CreditMetrics — 格付遷移行列で1年後の格付分布を、フォワード国債金利＋格付別スプレッドで格付別の価値を求め、資産収益率の閾値と相関で同時遷移をモデル化する。2銘柄は二変量正規確率64個で厳密に解き、20銘柄は重点サンプリング・対称変量・制御変量のモンテカルロ（100万パス）で解く。</li><li><strong>結果：</strong> 期待価値10億4,535万ドル、標準偏差1,017万、信用VaR 99% 4,058万、経済資本99.9% 9,618万（標準誤差約110万）。分解：ASRFデフォルトのみ2,506万 → IRB（満期調整）4,994万 → 20銘柄デフォルトのみ8,396万 → 格付遷移込み9,618万。</li><li><strong>示唆：</strong> 1億5,000万ドルのBBB 1銘柄のデフォルト確率（0.148%）が99.9%基準（0.1%）を上回るため、その1銘柄が資本を決める。3,000万ドル×5銘柄に分けると資本は7,667万ドルへ20%減る。限度管理とピラー2集中資本が実務上の解決策である。</li></ul>
+    </div></header><div class="prose">
+  <p><strong>一行要約。</strong> 規制資本（バーゼルIRB）は「無限に分散された仮想ポートフォリオ」を前提とするため、実際のポートフォリオの集中リスクと格下げ損失は銀行自身が経済資本として測る必要があります。本事例はその標準手法であるCreditMetricsを実際の格付遷移行列と市場金利で最初から最後まで解き、監督当局が求める検証形式で整理します。</p>
+
+<div class="callout"><b>事例概要</b>対象モデル：CreditMetrics（J.P. Morgan 1997、現MSCI）の格付遷移型信用VaR ・ 規制基準：バーゼル枠組みCRE31（IRBリスクウェイト関数）・CRE32（PD下限）、ピラー2 ICAAP・信用集中リスク、モデルリスク管理SR 11-7 ・ データ：S&amp;P Global 2024年格付遷移調査（1981〜2024年平均）、FRED国債利回り・ICE BofA格付別OAS（2026-12-29） ・ 成果物：Python <code>creditmetrics.py</code>、Excel 8シート</div>
+
+<h2 id="1-実務課題">1. 実務課題</h2>
+
+<p>銀行の外貨建て社債ポートフォリオを想定します。発行体20社（AA 2、A 5、BBB 6、BB 4、B 2、CCC 1）、額面合計9億9,000万ドルで、最大の単一エクスポージャーはBBB発行体O08の1億5,000万ドルです。リスク管理部門の課題は三つです。</p>
+
+<ol>
+  <li><strong>信用VaRと経済資本（EC）：</strong> 1年後のポートフォリオ価値分布から99.9%信頼水準の非期待損失を算出する（ピラー2の内部自己資本充実度評価、ICAAP）。</li>
+  <li><strong>規制資本との比較：</strong> 同じポートフォリオのバーゼルIRB資本（ピラー1）を計算し、差を説明する。</li>
+  <li><strong>監査可能性：</strong> 主要な全ステップをExcelのセル数式で再現し、モンテカルロの精度を文書化する（SR 11-7のモデル検証要件）。</li>
+</ol>
+
+<p>ポートフォリオは教育用の仮想ですが、遷移確率・金利・スプレッド・回収率はすべて実際の公表データです。</p>
+
+<h2 id="2-理論的背景">2. 理論的背景</h2>
+
+<h3 id="21-creditmetricsの三つの構成要素">2.1 CreditMetricsの三つの構成要素</h3>
+
+<p>CreditMetrics（Gupton, Finger &amp; Bhatia 1997）は信用リスクを<strong>デフォルトだけでなく格付変化による価値変化</strong>として測ります。1年のリスク期間で三つを組み合わせます。</p>
+
+<p>① <strong>格付遷移行列</strong> \(P=[p_{rs}]\)：現在格付rの発行体が1年後に格付sとなる確率。</p>
+
+<p>② <strong>格付別再評価：</strong> 1年後の格付がsなら、残りのキャッシュフローを「1年後開始のフォワード無リスク金利＋格付sのスプレッド」で割り引きます。</p>
+
+\[V_s=c+\sum_{k=1}^{T-1}\frac{CF_k}{\big(1+f(1,1+k)+s_s\big)^{k}},\qquad V_D=\bar R\times\text{額面}\]
+
+<p>③ <strong>相関：</strong> 発行体iの標準化資産収益率 \(A_i\) が閾値をまたぐと格付が変わると考えます（Merton 1974の構造型モデル）。格付sの区間はデフォルト側から累積した確率の正規分位点です。</p>
+
+\[Z_D=\Phi^{-1}(p_{rD}),\quad Z_{CCC}=\Phi^{-1}(p_{rD}+p_{r,CCC}),\ \ldots,\qquad A_i\in(Z_{s}^{\text{下}},Z_{s}^{\text{上}}]\Rightarrow\text{格付 } s\]
+
+<p>2発行体の資産相関をρとすると、同時遷移確率は二変量正規分布の矩形確率です。</p>
+
+\[\Pr(s_1,s_2)=\Phi_2(b_1,b_2;\rho)-\Phi_2(a_1,b_2;\rho)-\Phi_2(b_1,a_2;\rho)+\Phi_2(a_1,a_2;\rho)\]
+
+<h3 id="22-信用varと経済資本">2.2 信用VaRと経済資本</h3>
+
+<p>ポートフォリオ価値 \(V\) の分布で、期待価値 \(\mu=E[V]\) と分位点 \(q_\alpha\) により定義します。</p>
+
+\[\text{信用VaR}_{\alpha}=\mu-q_{1-\alpha}(V),\qquad EC_{99.9\%}=\mu-q_{0.001}(V)\]
+
+<p>期待損失（EL）は価格・引当金でカバーし、経済資本は<strong>非期待損失</strong>をカバーする資本です。信頼水準99.9%はバーゼルIRBと同じ基準なので、二つの数字を直接比較できます。</p>
+
+<h3 id="23-モンテカルロと1ファクターモデル">2.3 モンテカルロと1ファクターモデル</h3>
+
+<p>発行体が多いと同時確率を直接数えられないため、シミュレーションします。1ファクターモデルでは</p>
+
+\[A_i=\sqrt{\rho_i}\,Z+\sqrt{1-\rho_i}\,\varepsilon_i,\qquad Z,\varepsilon_i\overset{iid}{\sim}N(0,1)\]
+
+<p>であり、相関 \(\rho_i\) にはバーゼルIRBの監督上の相関 \(R(PD_i)\) を使います（規制資本と同じ相関仮定で差の要因を切り分けるため）。デフォルト時の回収率は平均51.13%、標準偏差25.45%のベータ分布から抽出します。</p>
+
+<p><strong>分散減少（センター原則）。</strong> ① 体系的ファクターZを平均−2.0にずらして抽出し、重み \(w=\varphi(Z)/\varphi(Z+2)=e^{2Z+2}\) を掛ける重点サンプリング（Glasserman &amp; Li 2005）、② 個別ショックの対称変量ペア \((\varepsilon,-\varepsilon)\)、③ 期待価値の推定には条件付き期待価値 \(E[V\mid Z]\)（解析式で平均が既知）を制御変量として使います。</p>
+
+<h3 id="24-バーゼルirb規制資本cre315316">2.4 バーゼルIRB規制資本（CRE31.5–31.6）</h3>
+
+<p>IRBは無限に分散されたポートフォリオの1ファクターモデル（ASRF、Gordy 2003；Vasicek 2002）から導かれた閉じた式です。</p>
+
+\[R=0.12\,\frac{1-e^{-50PD}}{1-e^{-50}}+0.24\left(1-\frac{1-e^{-50PD}}{1-e^{-50}}\right),\qquad b=(0.11852-0.05478\ln PD)^2\]
+
+\[K=\left[LGD\cdot\Phi\!\left(\frac{\Phi^{-1}(PD)+\sqrt R\,\Phi^{-1}(0.999)}{\sqrt{1-R}}\right)-PD\cdot LGD\right]\frac{1+(M-2.5)\,b}{1-1.5\,b},\qquad RWA=12.5\,K\cdot EAD\]
+
+<p>事業法人のPD下限は0.05%（CRE32.3）です。最後の項は満期調整（MA）で、デフォルトではなく<strong>格下げリスク</strong>を式に近似的に織り込みます。IRB資本は各エクスポージャー資本の単純合計（ポートフォリオ不変性）なので、<strong>集中リスクを反映しません</strong>。バーゼル委員会はこれをピラー2で扱うよう求めています（BCBS 2006、信用集中リスクの研究）。</p>
+
+<h2 id="3-データと実証設計">3. データと実証設計</h2>
+
+<p class="tcap">表1：S&amp;P世界社債の平均1年格付遷移率（1981〜2024年、NR再配分後、%）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>現在 \ 1年後</th>
+      <th>AAA</th>
+      <th>AA</th>
+      <th>A</th>
+      <th>BBB</th>
+      <th>BB</th>
+      <th>B</th>
+      <th>CCC</th>
+      <th>D</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>AAA</td>
+      <td>90.05</td>
+      <td>9.20</td>
+      <td>0.53</td>
+      <td>0.03</td>
+      <td>0.10</td>
+      <td>0.03</td>
+      <td>0.05</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>AA</td>
+      <td>0.47</td>
+      <td>91.13</td>
+      <td>7.79</td>
+      <td>0.46</td>
+      <td>0.05</td>
+      <td>0.06</td>
+      <td>0.02</td>
+      <td>0.02</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>0.02</td>
+      <td>1.54</td>
+      <td>93.19</td>
+      <td>4.84</td>
+      <td>0.24</td>
+      <td>0.10</td>
+      <td>0.01</td>
+      <td>0.05</td>
+    </tr>
+    <tr>
+      <td>BBB</td>
+      <td>0.00</td>
+      <td>0.07</td>
+      <td>3.23</td>
+      <td><strong>92.62</strong></td>
+      <td>3.40</td>
+      <td>0.42</td>
+      <td>0.10</td>
+      <td>0.15</td>
+    </tr>
+    <tr>
+      <td>BB</td>
+      <td>0.01</td>
+      <td>0.02</td>
+      <td>0.11</td>
+      <td>4.89</td>
+      <td>86.91</td>
+      <td>6.89</td>
+      <td>0.55</td>
+      <td>0.62</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>0.00</td>
+      <td>0.02</td>
+      <td>0.07</td>
+      <td>0.16</td>
+      <td>5.10</td>
+      <td>85.83</td>
+      <td>5.47</td>
+      <td>3.35</td>
+    </tr>
+    <tr>
+      <td>CCC</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.08</td>
+      <td>0.15</td>
+      <td>0.47</td>
+      <td>15.51</td>
+      <td>53.04</td>
+      <td>30.74</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：S&amp;P Global Ratings, 2024 Annual Global Corporate Default And Rating Transition Study (2025-03-27)。格付取り下げ（NR）は行ごとに比例再配分（例：BBB→D = 0.14/(100 − 5.71) = 0.148%）。</p>
+
+<ul>
+  <li><strong>金利：</strong> FRED国債CMT（1・2・3・5・7・10年、2026-12-29：4.75〜5.07%）を年単位で補間してブートストラップ、1年後開始のフォワード金利 f(1,2)=4.955%、f(1,5)=4.930%。</li>
+  <li><strong>スプレッド：</strong> ICE BofA格付別OAS（同日）：AAA 0.46、AA 0.67、A 0.79、BBB 1.21、BB 2.04、B 3.91、CCC 13.35%pt。満期に関係なく一定と仮定します。</li>
+  <li><strong>回収率：</strong> シニア無担保平均51.13%、標準偏差25.45%（CreditMetrics技術文書 表7.4）。IRB比較にも同じLGD 48.87%を使います（F-IRBの監督上のLGDは非金融事業法人のシニア無担保で40%）。</li>
+</ul>
+
+<h2 id="4-解析的解法--債券2銘柄">4. 解析的解法 — 債券2銘柄</h2>
+
+<p>債券1：BBB、満期5年、クーポン6.1%。債券2：A、満期3年、クーポン5.6%。資産相関 ρ = 0.30。</p>
+
+<h3 id="ステップ1格付別再評価">ステップ1：格付別再評価</h3>
+
+<p>債券1が1年後もBBBなら、割引率は f(1,1+k) + 1.21%ptです。</p>
+
+\[V_{BBB}=6.1+\frac{6.1}{1.06165}+\frac{6.1}{1.06128^2}+\frac{6.1}{1.06130^3}+\frac{106.1}{1.06140^4}=105.96\]
+
+<p class="tcap">表2：1年後の格付別債券価値（額面100）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>1年後の格付</th>
+      <th>AAA</th>
+      <th>AA</th>
+      <th>A</th>
+      <th>BBB</th>
+      <th>BB</th>
+      <th>B</th>
+      <th>CCC</th>
+      <th>D</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>債券1（BBB、5年）</td>
+      <td>108.60</td>
+      <td>107.85</td>
+      <td>107.43</td>
+      <td><strong>105.96</strong></td>
+      <td>103.15</td>
+      <td>97.19</td>
+      <td>73.51</td>
+      <td>51.13</td>
+    </tr>
+    <tr>
+      <td>債券2（A、3年）</td>
+      <td>106.01</td>
+      <td>105.62</td>
+      <td><strong>105.40</strong></td>
+      <td>104.63</td>
+      <td>103.14</td>
+      <td>99.91</td>
+      <td>85.83</td>
+      <td>51.13</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。Excelの <code>재평가</code>（再評価）シートが全ての値を割引数式で計算。</p>
+
+<h3 id="ステップ21銘柄の分布">ステップ2：1銘柄の分布</h3>
+
+<p>債券1の期待価値と分散は</p>
+
+\[\mu_1=\sum_s p_{BBB,s}V_s=105.77,\qquad \sigma_1^2=\sum_s p_sV_s^2+p_D\,\sigma_{R}^2-\mu_1^2\;\Rightarrow\;\sigma_1=2.66\]
+
+<p>です（\(\sigma_R=25.45\) は回収率の不確実性）。1%点は累積確率が初めて1%を超えるBBの価値103.15なので、<strong>信用VaR 99% = 105.77 − 103.15 = 2.61</strong>（額面100当たり）です。債券2は μ = 105.32、σ = 1.41。</p>
+
+<h3 id="ステップ3資産収益率の閾値">ステップ3：資産収益率の閾値</h3>
+
+<p>債券1（BBB）の閾値はデフォルトから累積した確率の正規分位点です。</p>
+
+\[Z_D=\Phi^{-1}(0.00148)=-2.971,\quad Z_{CCC}=\Phi^{-1}(0.00243)=-2.816,\quad Z_{B}=\Phi^{-1}(0.00667)=-2.475,\quad Z_{BB}=\Phi^{-1}(0.04071)=-1.743\]
+
+<p>資産収益率が−1.743と+1.837の間ならBBBを維持します。</p>
+
+<h3 id="ステップ4同時遷移確率">ステップ4：同時遷移確率</h3>
+
+<p>64状態の確率を二変量正規の矩形確率で計算します。例えば2銘柄がともに格付を維持する確率は<strong>86.68%</strong>、ともにデフォルトする確率は<strong>0.0012%</strong>です。独立なら0.148% × 0.052% = 0.000077%なので、相関0.30が同時デフォルト確率を約16倍に高めます。Excelの <code>결합전이</code>（同時遷移）シートは \(\Phi_2\) をガウス・ルジャンドル48点積分でセル上で直接計算し、Python（SciPy）との差は \(10^{-12}\) 以下です。</p>
+
+<h3 id="ステップ52銘柄ポートフォリオ">ステップ5：2銘柄ポートフォリオ</h3>
+
+\[\mu=\sum_{s_1,s_2}\Pr(s_1,s_2)\,(V_{1,s_1}+V_{2,s_2})=211.09,\qquad \sigma=3.04\ (\text{独立なら }3.01),\qquad q_{0.01}=207.78\]
+
+<p>信用VaR 99%は211.09 − 207.78 = 3.31です。高格付の2銘柄では相関は標準偏差をほとんど増やしませんが、裾（同時デフォルト）を大きく厚くします。<strong>標準偏差ではなく分位点で資本を測るべき理由</strong>です。</p>
+
+<h2 id="5-実証結果--20銘柄ポートフォリオ">5. 実証結果 — 20銘柄ポートフォリオ</h2>
+
+<h3 id="51-バーゼルirb資本o08の手計算">5.1 バーゼルIRB資本：O08の手計算</h3>
+
+<p>O08（BBB、EAD 150、M = 5）：PD = 0.148%、\(R=0.2314\)、\(b=0.2259\)。</p>
+
+\[\frac{\Phi^{-1}(0.00148)+\sqrt{0.2314}\times3.090}{\sqrt{0.7686}}=\frac{-2.971+1.487}{0.8767}=-1.693,\qquad \Phi(-1.693)=0.0452\]
+
+\[K=(0.4887\times0.0452-0.00148\times0.4887)\times\frac{1+2.5\times0.2259}{1-1.5\times0.2259}=0.02136\times2.367=5.06\%\]
+
+<p>O08の資本 = 150 × 5.06% = 759万ドル。20銘柄合計は<strong>4,994万ドル</strong>（RWA 6億2,400万ドル）です。</p>
+
+<h3 id="52-モンテカルロ結果">5.2 モンテカルロ結果</h3>
+
+<figure class="exhibit"><figcaption>図表1：損失分布は右裾が長い — 99% VaR（4,058万）と99.9%資本（9,618万）の距離が大きい</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-credit-loss.svg" alt="20銘柄社債ポートフォリオの1年損失分布の対数目盛ヒストグラムとVaR 99%、経済資本99.9%の表示" /><p class="exhibit__src">出所：GAFRC計算。損失 = 期待価値 − 1年後の価値。重点サンプリングの重みを反映した60万パスのヒストグラム。</p></figure>
+
+<p class="tcap">表3：ポートフォリオの信用リスク指標（百万ドル）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>項目</th>
+      <th>値</th>
+      <th>備考</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>額面合計</td>
+      <td>990.0</td>
+      <td>20発行体</td>
+    </tr>
+    <tr>
+      <td>期待価値（解析解）</td>
+      <td>1,045.35</td>
+      <td>発行体ごとの Σ p·V の合計</td>
+    </tr>
+    <tr>
+      <td>遷移がない場合の価値</td>
+      <td>1,050.51</td>
+      <td>全発行体が現格付を維持</td>
+    </tr>
+    <tr>
+      <td>期待損失：価値基準 / PD·LGD基準</td>
+      <td>5.16 / 2.91</td>
+      <td>差 = 格下げの期待損失</td>
+    </tr>
+    <tr>
+      <td>価値の標準偏差</td>
+      <td>10.17</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>信用VaR 95% / 99%</td>
+      <td>17.21 / 40.58</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><strong>経済資本 99.9%</strong></td>
+      <td><strong>96.18</strong></td>
+      <td>標準誤差約1.1</td>
+    </tr>
+    <tr>
+      <td>バーゼルIRB資本（ピラー1）</td>
+      <td>49.94</td>
+      <td>満期調整込み</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。100万パス。分散減少：裾確率推定の分散2.0倍、期待価値推定1.9倍の減少。独立反復10回（各6万パス）でECの標準偏差は4.99 → 4.61。</p>
+
+<h3 id="53-差の分解">5.3 差の分解</h3>
+
+<figure class="exhibit"><figcaption>図表2：経済資本と規制資本の差は大部分が単一名集中から生じる</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-credit-ec.svg" alt="ASRF、バーゼルIRB、デフォルトのみMC、CreditMetrics、集中緩和ポートフォリオの99.9%資本の棒グラフ" /><p class="exhibit__src">出所：GAFRC計算。全ての棒が同じPD・LGD・相関（バーゼルR(PD)）を使用。</p></figure>
+
+<p class="tcap">表4：99.9%資本の段階的分解（百万ドル）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>段階</th>
+      <th>資本</th>
+      <th>増分</th>
+      <th>何が加わったか</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>① ASRF：デフォルトのみ、無限分散、満期調整なし</td>
+      <td>25.06</td>
+      <td>–</td>
+      <td>IRB式の核心（条件付きEL − EL）</td>
+    </tr>
+    <tr>
+      <td>② バーゼルIRB（満期調整込み）</td>
+      <td>49.94</td>
+      <td>+24.9</td>
+      <td>満期調整が近似した格下げリスク</td>
+    </tr>
+    <tr>
+      <td>③ 20銘柄、デフォルトのみ（MC）</td>
+      <td>83.96</td>
+      <td>+58.9（①比）</td>
+      <td><strong>単一名集中</strong>（有限ポートフォリオ）</td>
+    </tr>
+    <tr>
+      <td>④ CreditMetrics、格付遷移込み</td>
+      <td>96.18</td>
+      <td>+12.2</td>
+      <td>実際のスプレッドで測った格下げ損失</td>
+    </tr>
+    <tr>
+      <td>参考：O08を30 × 5に分散</td>
+      <td>76.67</td>
+      <td>−19.5</td>
+      <td>集中緩和の効果</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。相関感応度（全発行体同一ρ）：0.10 → 82.0、0.20 → 96.1、0.30 → 110.1、0.40 → 131.3。</p>
+
+<h2 id="6-研究モデルと分析結果の解説">6. 研究モデルと分析結果の解説</h2>
+
+<p><strong>① 99.9%資本は「1銘柄」が決める。</strong> O08のデフォルト確率0.148%は、99.9%基準が許容する0.1%を上回ります。したがって千年に一度の損失シナリオにはO08のデフォルト（期待価値比の損失約8,200万ドル）がほぼ常に含まれます。無限分散を仮定したASRF（2,506万）と20銘柄デフォルトのみMC（8,396万）の差5,890万ドルが、まさに単一名集中のコストです。O08を3,000万ドル×5銘柄に分けると資本は1,950万ドル（20%）減ります。</p>
+
+<p><strong>② IRBの満期調整は格付遷移を「平均的に」反映する。</strong> 満期調整はASRF資本を2倍にしました（2,506万 → 4,994万）。CreditMetricsで格付遷移が加えた分は1,220万でした。IRBの満期調整はKMV型モデルで較正された平均的な仮定であり、CreditMetricsは今日のスプレッド（例：BBB 1.21%pt、B 3.91%pt、CCC 13.35%pt）で格下げ損失を直接測ります。スプレッドが拡大する局面ではこの部分が大きくなります。</p>
+
+<p><strong>③ 相関の仮定は資本を大きく動かす。</strong> 全発行体に同じ相関を置くと、ρが0.10から0.40になるにつれ資本は8,200万から1億3,130万へ60%増えます。相関は観測されないパラメータなので、監督当局は相関推定の根拠と感応度分析をモデル文書に求めます。</p>
+
+<p><strong>④ 分散減少の限界も結果である。</strong> 体系的ファクターのシフト（IS）は裾確率の分散を半減させましたが、裾が体系的ショックより<strong>個別の大口デフォルト</strong>に左右されるため、効果は限定的です。実務標準は2段階重点サンプリング（ファクターシフト＋条件付きデフォルト確率の指数ひねり、Glasserman &amp; Li 2005）で、今回のような集中したポートフォリオでは特に推奨されます。</p>
+
+<p><strong>⑤ 実務上の結論。</strong> 規制資本4,990万ドルだけを見ればこのポートフォリオは資本が十分に見えますが、内部の経済資本は9,620万ドルです。取締役会への報告では、(1) 単一エクスポージャー限度（例：資本対比率）の設定、(2) ピラー2集中資本の加算、(3) O08エクスポージャーの一部売却・CDSヘッジによる資本削減効果（最大約1,950万ドル）を併せて示します。</p>
+
+<h2 id="7-excelpython実装">7. Excel・Python実装</h2>
+
+<p class="tcap">表5：Excelシート構成（黄色のセル = 入力、その他 = セル数式）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>シート</th>
+      <th>内容</th>
+      <th>主要数式</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>입력（入力）</td>
+      <td>S&amp;P遷移行列の原データ、NR再配分行列、FRED金利・スプレッド、回収率</td>
+      <td>p / Σp（NR除く）</td>
+    </tr>
+    <tr>
+      <td>금리곡선（金利曲線）</td>
+      <td>補間、ブートストラップ割引係数、ゼロ金利、フォワード金利</td>
+      <td>DF_t = (1 − c·ΣDF)/(1 + c)</td>
+    </tr>
+    <tr>
+      <td>재평가（再評価）</td>
+      <td>2銘柄の格付別1年後価値</td>
+      <td>割引数式</td>
+    </tr>
+    <tr>
+      <td>단일채권（単一債券）</td>
+      <td>平均、標準偏差（回収率分散込み）、閾値</td>
+      <td><code>NORM.S.INV</code></td>
+    </tr>
+    <tr>
+      <td>결합전이（同時遷移）</td>
+      <td>Φ₂格子81点（ガウス・ルジャンドル48点）、同時確率64個、2銘柄平均</td>
+      <td><code>SUMPRODUCT</code>, <code>NORM.S.DIST</code></td>
+    </tr>
+    <tr>
+      <td>바젤IRB（バーゼルIRB）</td>
+      <td>20発行体のR、b、K、資本、RWA、ASRF</td>
+      <td>CRE31の式そのまま</td>
+    </tr>
+    <tr>
+      <td>MC결과（MC結果）</td>
+      <td>Pythonモンテカルロ結果、分解、感応度、チャート</td>
+      <td>入力値</td>
+    </tr>
+    <tr>
+      <td>검증（検証）</td>
+      <td>Excel = Python 12項目の照合</td>
+      <td>最大差 1.3×10⁻¹²</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">def simulate(rows, n, shift):                          # 1ファクター + 重点サンプリング + 対称変量
+    Z = rng.standard_normal(n//2) - shift; Z = np.concatenate([Z, Z])
+    w = np.exp(shift*Z + 0.5*shift**2)                 # φ(Z)/φ(Z+shift)
+    eps = rng.standard_normal((n//2, k)); eps = np.vstack([eps, -eps])
+    A = np.sqrt(rho)*Z[:, None] + np.sqrt(1-rho)*eps
+    for j, r in enumerate(rows):                       # 閾値で1年後の格付を決定 → 格付別の価値
+        state = 7 - np.searchsorted(r['thr'], A[:, j])
+        V += r['v'][state]                             # デフォルトはベータ分布の回収率 × 額面
+    return V, w
+
+EC = exact_mean - weighted_quantile(V, w, 0.001)       # 99.9% 経済資本
+</code></pre>
+
+<h2 id="8-ベストプラクティスチェックリスト監督基準">8. ベストプラクティス・チェックリスト（監督基準）</h2>
+
+<ol>
+  <li><strong>データの出所と期間を文書化</strong>：格付遷移行列は公表調査の長期平均（1981〜2024年）を使い、NRの処理方法を明記する。景気後退期の行列によるストレステストを併用する。</li>
+  <li><strong>市場入力は評価基準日に固定</strong>：国債曲線と格付別スプレッドを同じ日付に揃え、曲線構築方法（補間・ブートストラップ）を再現可能に残す。</li>
+  <li><strong>解析解でモンテカルロを検証</strong>：2銘柄の同時確率、期待価値（解析解）、無限分散の極限（ASRF）でシミュレーションコードを点検する。</li>
+  <li><strong>分位点の精度を報告</strong>：99.9%分位点は標準誤差とともに報告し、重点サンプリングなどの分散減少手法と減少倍率を文書化する。</li>
+  <li><strong>規制資本との照合（リコンシリエーション）</strong>：同じPD・LGD・相関でIRBとECの差を段階別（集中、格付遷移、満期）に分解し、取締役会と監督当局に説明する。</li>
+  <li><strong>集中リスクをピラー2で管理</strong>：単一名・業種の集中を測定し、限度と資本加算に結び付ける（BCBS 2006；ICAAP）。</li>
+  <li><strong>パラメータ感応度とモデルの限界</strong>：相関、回収率、スプレッド期間構造の仮定の感応度を示し、1ファクター仮定と一定スプレッドの限界を明記する（SR 11-7）。</li>
+</ol>
+
+<h2 id="レファレンス">レファレンス</h2>
+
+<ol>
+  <li>Gupton, G. M., Finger, C. C., &amp; Bhatia, M. (1997). <em>CreditMetrics — Technical Document</em>. J.P. Morgan（現在はMSCIが提供）.</li>
+  <li>Basel Committee on Banking Supervision. <em>The Basel Framework</em>, CRE31 IRB approach: risk weight functions; CRE32 IRB approach: risk components（2023年施行基準）.</li>
+  <li>Basel Committee on Banking Supervision (2005). <em>An Explanatory Note on the Basel II IRB Risk Weight Functions</em>.</li>
+  <li>Basel Committee on Banking Supervision (2006). <em>Studies on Credit Risk Concentration</em>, Working Paper No. 15.</li>
+  <li>Board of Governors of the Federal Reserve System &amp; OCC (2011). <em>Supervisory Guidance on Model Risk Management</em> (SR 11-7 / OCC 2011-12).</li>
+  <li>European Central Bank (2018). <em>ECB Guide to the Internal Capital Adequacy Assessment Process (ICAAP)</em>.</li>
+  <li>Merton, R. C. (1974). On the Pricing of Corporate Debt: The Risk Structure of Interest Rates. <em>Journal of Finance</em>, 29(2), 449–470.</li>
+  <li>Vasicek, O. (2002). The Distribution of Loan Portfolio Value. <em>Risk</em>, 15(12), 160–162.</li>
+  <li>Gordy, M. B. (2003). A Risk-Factor Model Foundation for Ratings-Based Bank Capital Rules. <em>Journal of Financial Intermediation</em>, 12(3), 199–232.</li>
+  <li>Glasserman, P., &amp; Li, J. (2005). Importance Sampling for Portfolio Credit Risk. <em>Management Science</em>, 51(11), 1643–1656.</li>
+  <li>Carty, L. V., &amp; Lieberman, D. (1996). <em>Defaulted Bank Loan Recoveries</em>. Moody’s Investors Service.</li>
+  <li>データ：S&amp;P Global Ratings (2025). <em>Default, Transition, and Recovery: 2024 Annual Global Corporate Default And Rating Transition Study</em>；FRED（DGS1–DGS10、ICE BofA格付別OAS）.</li>
+</ol>
+
+<div class="callout"><b>同じシリーズ</b><a href="/ja/posts/2026-12-31-bp-01-ridge-regression.html">事例① リッジ回帰</a> ・ <a href="/ja/posts/2026-12-31-bp-02-gradient-boosting.html">事例② 勾配ブースティング</a> ・ <a href="/ja/posts/2026-12-31-bp-03-ensemble.html">事例③ アンサンブル</a> ・ <a href="/ja/posts/2026-12-31-bp-05-market-risk-frtb.html">事例⑤ 市場リスク</a> ・ <a href="/ja/posts/2026-12-31-bp-07-model-validation.html">事例⑦ モデル検証</a> ・ <a href="/ja/posts/2026-12-31-bp-08-structural-breaks.html">事例⑧ 構造変化モニタリング</a> ・ コードとExcel：<a href="/downloads/gafrc-best-practice-credit-2026-12.zip">gafrc-best-practice-credit-2026-12.zip</a>（パスワード保護）</div>
+
+<div class="disclosure">本資料はGLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER（GAFRC）の研究・教育目的の事例分析であり、特定の金融商品の売買を勧誘するものではありません。ポートフォリオは仮想であり、市場データと格付遷移統計は公表データです。CreditMetricsはMSCI Inc.の商標であり、本事例は公開された方法論を独自に実装したもので、MSCIとは関係ありません。</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

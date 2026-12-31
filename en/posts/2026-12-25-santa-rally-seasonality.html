@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[Research] Is the Santa Claus rally real? — testing calendar effects and the multiple-testing trap | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:title" content="[Research] Is the Santa Claus rally real? — testing calendar effects and the multiple-testing trap | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/en/posts/2026-12-25-santa-rally-seasonality">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/en/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Home">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choose language"><a href="/posts/2026-12-25-santa-rally-seasonality.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-25-santa-rally-seasonality.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/posts/2026-12-25-santa-rally-seasonality.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-25-santa-rally-seasonality.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Main menu">
+  <button class="fmenu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/greeting.html">About the Center</a></h2>
+      
+      <ul><li><a data-i="0" href="/en/greeting.html">Director's Greeting</a></li><li><a data-i="1" href="/en/about.html">History & Organization</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/research.html">What we study</a></h2>
+      
+      <ul><li><a data-i="2" href="/en/research.html">Research Areas</a></li><li><a data-i="3" href="/en/methodology.html">Methodology</a></li><li><a data-i="4" href="/en/systems.html">Packages & Systems</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/weekly.html">What we publish</a></h2>
+      
+      <ul><li><a data-i="6" href="/en/weekly.html">Weekly Reports</a></li><li><a data-i="7" href="/en/practice.html">Best Practice</a></li><li><a data-i="5" href="/en/board.html" aria-current="page">Board</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/library.html">Files and media</a></h2>
+      
+      <ul><li><a data-i="8" href="/en/library.html">Library</a></li><li><a data-i="9" href="/en/media.html">Media</a></li><li><a href="/en/app.html">Get the app</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[Research] Is the Santa Claus rally real? — testing calendar effects and the multiple-testing trap">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[Research] Is the Santa Claus rally real? — testing calendar effects and the multiple-testing trap</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="What we publish"><div><a data-i="6" href="/en/weekly.html">Weekly Reports</a><a data-i="7" href="/en/practice.html">Best Practice</a><a data-i="5" href="/en/board.html" aria-current="page">Board</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[Research] Is the Santa Claus rally real? — testing calendar effects and the multiple-testing trap","back":"게시판 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[Research] Is the Santa Claus rally real? — testing calendar effects and the multiple-testing trap","back":"Board list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[Research] Is the Santa Claus rally real? — testing calendar effects and the multiple-testing trap","back":"掲示板 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[Research] Is the Santa Claus rally real? — testing calendar effects and the multiple-testing trap","back":"Actualités liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/en/board.html">← Board list</a>
+    <span>2026.12.25</span>
+    <span>Research Center</span>
+    <span class="badge">Knowledge</span>
+    <a class="orig" href="/posts/2026-12-25-santa-rally-seasonality.html" lang="ko">Korean original</a>
+  </div><div class="prose">
+  <p>Every year end, people talk about the “Santa Claus rally.” Hirsch’s <em>Stock Trader’s Almanac</em> defines it as a gain over <strong>the last five trading days of December and the first two of January</strong>, seven trading days in all. But does the fact that stocks did better than average in some period make the effect “real”? Let us examine it statistically.</p>
+
+<h2 id="1-testing-seasonality-with-a-dummy-regression">1. Testing seasonality with a dummy regression</h2>
+
+<p>For daily returns \(R_t\), regress on a dummy \(D_t\) that equals 1 in the period of interest and 0 otherwise.</p>
+
+\[R_t=a+b\,D_t+\varepsilon_t\]
+
+<p>\(\hat b\) equals “average return in the period of interest minus average return in the rest.” More simply, take one return per year for the period of interest, giving \(n\) observations. With sample mean \(\bar R_S\), standard deviation \(s\) and normal expected return \(\mu_0\) for a period of the same length,</p>
+
+\[t=\frac{\bar R_S-\mu_0}{s/\sqrt{n}}\]
+
+<p>and \(\lvert t\rvert&gt;1.96\) is significant at the 5% level.</p>
+
+<h2 id="2-the-multiple-testing-trap">2. The multiple-testing trap</h2>
+
+<p>The problem is that researchers <strong>don’t test the Santa rally alone</strong>. If you look at \(K\) calendar windows, such as the January effect, the turn of the month, day-of-the-week and pre-holiday effects, and pick the most convincing one, at least one is likely to look significant even if no effect exists. Across \(K\) independent tests, the probability that at least one is significant by chance is</p>
+
+\[P(\text{false discoveries}\ge 1)=1-(1-\alpha)^K\]
+
+<p>With \(\alpha=5\%\) and \(K=20\), that is about <strong>64%</strong>. The simplest correction is the Bonferroni threshold.</p>
+
+\[\alpha^{*}=\frac{\alpha}{K}=\frac{0.05}{20}=0.0025\quad\Rightarrow\quad \lvert t\rvert&gt;3.02\]
+
+<h2 id="3-a-hypothetical-example">3. A hypothetical example</h2>
+
+<p><strong>Assume</strong> the yearly excess return over the seven-day Santa window (relative to normal) averages 1.0 percentage point over \(n=70\) years. The figures below are a hypothetical illustration, not actual index statistics.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Assumed standard deviation \(s\)</th>
+      <th>\(t\)</th>
+      <th>Single test (1.96)</th>
+      <th>Bonferroni \(K=20\) (3.02)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2.5%</td>
+      <td>3.35</td>
+      <td>Significant</td>
+      <td>Significant</td>
+    </tr>
+    <tr>
+      <td>3.0%</td>
+      <td>2.79</td>
+      <td>Significant</td>
+      <td>Not significant</td>
+    </tr>
+    <tr>
+      <td>4.0%</td>
+      <td>2.09</td>
+      <td>Significant</td>
+      <td>Not significant</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>With the same 1-point average, large year-to-year variation makes significance disappear once you account for having searched across many calendar effects.</p>
+
+<h2 id="4-practical-points">4. Practical points</h2>
+
+<ul>
+  <li><strong>Out-of-sample checks</strong>: see whether the effect persists after it was first reported. McLean and Pontiff (2016) found that returns to anomalies published in academic journals fall sharply after publication.</li>
+  <li><strong>Trading costs</strong>: even with few trades, slippage and taxes can easily wipe out the average excess return of a seven-day effect.</li>
+  <li><strong>Multiple-testing correction</strong>: Bonferroni is conservative; when evaluating many strategies at once, raising the \(t\) threshold to around 3, as Harvey, Liu and Zhu (2016) suggest, is a starting point.</li>
+  <li>Use seasonality only as <strong>conditioning information</strong>, and measure event shocks such as policy news separately with the method in the <a href="/en/posts/2026-12-23-event-study.html">event study note</a>.</li>
+</ul>
+
+<p><strong>Sources and data:</strong> the Santa rally definition follows Hirsch, <em>Stock Trader’s Almanac</em>. On multiple testing and anomaly decay, see Harvey, C. R., Y. Liu and H. Zhu (2016), “…and the Cross-Section of Expected Returns”, <em>Review of Financial Studies</em> 29(1), and McLean, R. D. and J. Pontiff (2016), “Does Academic Research Destroy Stock Return Predictability?”, <em>Journal of Finance</em> 71(1). The table figures are a hypothetical example computed by the Research Center with the formulas above.</p>
+
+<blockquote>
+  <p>This material is provided for research and information purposes only and is not investment advice.</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Global AIQUANTUM Financial Research Center</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Director, Research Center</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Business name</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Address</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Business type</span> Professional, scientific and technical services · management consulting</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Research materials on this site are for information only and do not constitute investment advice.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

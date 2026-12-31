@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Global Best Practice Case Analysis ⑤ Market risk — Basel FRTB internal models: computing ES 97.5%, VaR backtesting and the traffic light, and the capital multiplier | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:title" content="Global Best Practice Case Analysis ⑤ Market risk — Basel FRTB internal models: computing ES 97.5%, VaR backtesting and the traffic light, and the capital multiplier | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/en/posts/2026-12-31-bp-05-market-risk-frtb">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/en/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Home">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choose language"><a href="/posts/2026-12-31-bp-05-market-risk-frtb.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-bp-05-market-risk-frtb.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/posts/2026-12-31-bp-05-market-risk-frtb.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-31-bp-05-market-risk-frtb.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Main menu">
+  <button class="fmenu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/greeting.html">About the Center</a></h2>
+      
+      <ul><li><a data-i="0" href="/en/greeting.html">Director's Greeting</a></li><li><a data-i="1" href="/en/about.html">History & Organization</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/research.html">What we study</a></h2>
+      
+      <ul><li><a data-i="2" href="/en/research.html">Research Areas</a></li><li><a data-i="3" href="/en/methodology.html">Methodology</a></li><li><a data-i="4" href="/en/systems.html">Packages & Systems</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/weekly.html">What we publish</a></h2>
+      
+      <ul><li><a data-i="6" href="/en/weekly.html">Weekly Reports</a></li><li><a data-i="7" href="/en/practice.html" aria-current="page">Best Practice</a></li><li><a data-i="5" href="/en/board.html">Board</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/library.html">Files and media</a></h2>
+      
+      <ul><li><a data-i="8" href="/en/library.html">Library</a></li><li><a data-i="9" href="/en/media.html">Media</a></li><li><a href="/en/app.html">Get the app</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Global Best Practice Case Analysis ⑤ Market risk — Basel FRTB internal models: computing ES 97.5%, VaR backtesting and the traffic light, and the capital multiplier">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Global Best Practice Case Analysis ⑤ Market risk — Basel FRTB internal models: computing ES 97.5%, VaR backtesting and the traffic light, and the capital multiplier</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="What we publish"><div><a data-i="6" href="/en/weekly.html">Weekly Reports</a><a data-i="7" href="/en/practice.html" aria-current="page">Best Practice</a><a data-i="5" href="/en/board.html">Board</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Global Best Practice Case Analysis ⑤ Market risk — Basel FRTB internal models: computing ES 97.5%, VaR backtesting and the traffic light, and the capital multiplier","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Global Best Practice Case Analysis ⑤ Market risk — Basel FRTB internal models: computing ES 97.5%, VaR backtesting and the traffic light, and the capital multiplier","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Global Best Practice Case Analysis ⑤ Market risk — Basel FRTB internal models: computing ES 97.5%, VaR backtesting and the traffic light, and the capital multiplier","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Global Best Practice Case Analysis ⑤ Market risk — Basel FRTB internal models: computing ES 97.5%, VaR backtesting and the traffic light, and the capital multiplier","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/en/practice.html">← Best Practice list</a>
+    <span>2026.12.31</span>
+    <span>Research Center (GAFRC Market Risk)</span>
+    <span class="badge">Case Analysis</span>
+    <a class="orig" href="/posts/2026-12-31-bp-05-market-risk-frtb.html" lang="ko">Korean original</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC Global Best Practice</span><span class="rn__type">Global Best Practice Case Analysis</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>Authors: Research Center (GAFRC Market Risk)</span><span>Document no.: GAFRC-BP-2026-12-05</span><span>Version 1.0 (2026-12-31)</span></div><p class="rn__call">Over the 250 days of 2026 the two simplest models (HS, normal EWMA) had 5–6 exceptions at 99% VaR, landing in the amber zone with multipliers of 1.70–1.76, and the ES test (Z2) found they understate tail losses. FHS had 3 exceptions (green), but its VaR is the largest, so on the current window it needs the most capital ($23.7m). Once the stressed-period ES that FRTB requires is used, however, the multiplier gap becomes the capital gap and FHS needs the least ($32.7m).</p><div class="rn__stats"><div class="tn-b"><b>5·6·3</b><span>99% VaR exceptions (HS·normal·FHS)</span></div><div class="tn-h"><b>$21.8m</b><span>Stressed 10-day ES (2020 Covid window)</span></div><div class="tn-n"><b>37.1→32.7</b><span>FRTB capital HS→FHS</span></div><div class="tn-g"><b>2×10⁻¹³</b><span>Max Excel − Python difference</span></div></div><div class="rn__kp">
+      <h2>Key points</h2>
+      <ul><li><strong>Problem:</strong> Validate the internal model of a bank trading desk ($60m S&amp;P 500 + $40m NASDAQ-100) to the supervisory standard: compute one-day VaR 99% and ES 97.5% every day, set the traffic-light zone and capital multiplier from the last 250 days of backtesting, and compute MAR33 internal-model capital.</li><li><strong>Solution:</strong> Apply three models (250-day historical simulation, normal EWMA with λ = 0.94, 500-day FHS standardised by EWMA) to the same P&amp;L and test the exception count (MAR32 traffic light), unconditional coverage (Kupiec), independence of exceptions (Christoffersen) and the size of ES (Acerbi–Szekely Z2). Ten-day ES scales by √10 for the 10-day large-cap liquidity horizon; the stressed window is the 250 days with the largest HS ES in the data (ending 11 June 2020; FRTB requires a search back to 2007, so this is a lower bound).</li><li><strong>Result:</strong> Exceptions HS 5 (amber, m_c 1.70), normal 6 (amber, 1.76), FHS 3 (green, 1.50). Kupiec rejects none at 5% (normal p = 0.059); Christoffersen finds no clustering; Z2 is −0.76 for HS and −1.02 for normal, below the 5% critical value (−0.70), so ES is understated, while FHS at −0.22 passes. Capital: current-window IMCC $14.8m, $18.6m, $23.7m; stressed window $37.1m, $38.4m, $32.7m.</li><li><strong>Takeaway:</strong> The model with fewer exceptions is not always the better one. On the current window FHS is the most expensive, but regulatory capital is stressed ES × multiplier, so backtesting performance is a capital cost. HS produces 12 exceptions (red) in a year like 2022, when volatility stays high for long.</li></ul>
+    </div></header><div class="prose">
+  <p><strong>In one line.</strong> Under Basel FRTB, internal-model capital for market risk is ‘stressed-period ES × a multiplier set by backtesting’. This case applies three VaR and ES models to the same desk, grades them with the tests supervisors use, and shows in numbers how those grades turn into capital.</p>
+
+<div class="callout"><b>Case overview</b>Models: historical simulation (HS), normal EWMA (RiskMetrics 1996), filtered historical simulation (FHS, Barone-Adesi et al. 1999) · Supervisory standards: Basel Framework MAR32 (backtesting and P&amp;L attribution), MAR33 (ES and capital), model risk management SR 11-7 · Data: FRED SP500 and NASDAQ100 daily closes (2017-01-03 to 2026-12-30, 2,511 daily returns) · Outputs: Python <code>marketrisk.py</code>, live-formula Excel</div>
+
+<h2 id="1-the-business-problem">1. The business problem</h2>
+
+<p>Consider a bank’s US equity trading desk holding $60m of S&amp;P 500 and $40m of NASDAQ-100 (replicated with index futures and ETFs), fixed through year-end. The market risk team has three tasks.</p>
+
+<ol>
+  <li><strong>Daily risk measurement:</strong> compute one-day VaR 99% (for backtesting) and ES 97.5% (for capital).</li>
+  <li><strong>Backtesting and the traffic light:</strong> count the days in the last 250 trading days when actual P&amp;L breached VaR (exceptions), and set the green, amber or red zone and the capital multiplier (MAR32).</li>
+  <li><strong>Internal-model capital:</strong> compute MAR33 capital with ES that reflects liquidity horizons and a stress period, and report to the board how model choice affects capital.</li>
+</ol>
+
+<h2 id="2-theoretical-background">2. Theoretical background</h2>
+
+<h3 id="21-var-and-es">2.1 VaR and ES</h3>
+
+<p>For P&amp;L \(X\), VaR and ES at confidence level α are</p>
+
+\[\text{VaR}_\alpha=-q_{1-\alpha}(X),\qquad \text{ES}_\alpha=-E\left[X\mid X\le -\text{VaR}_\alpha\right]\]
+
+<p>ES is the average loss on days worse than VaR, so it measures the ‘depth’ of the tail. In FRTB the Basel Committee moved the capital measure from VaR 99% to ES 97.5%. Under normality the two are almost the same.</p>
+
+\[\text{VaR}_{99\%}=2.326\,\sigma,\qquad \text{ES}_{97.5\%}=\frac{\varphi(1.960)}{0.025}\,\sigma=2.338\,\sigma\]
+
+<p>With fat tails ES exceeds VaR, so at the same ‘normal-equivalent’ level it captures more tail risk.</p>
+
+<h3 id="22-three-models">2.2 Three models</h3>
+
+<p><strong>① Historical simulation (HS):</strong> uses the last 250 days of P&amp;L as scenarios. VaR 99% is the 3rd-worst P&amp;L; ES 97.5% is the average of the 7 worst (250 × 2.5% = 6.25, rounded up).</p>
+
+<p><strong>② Normal EWMA:</strong> updates the covariance with exponential weights and assumes normality (RiskMetrics 1996).</p>
+
+\[\Sigma_{t}=\lambda\,\Sigma_{t-1}+(1-\lambda)\,r_{t-1}r_{t-1}^{\top},\quad \lambda=0.94,\qquad \sigma_{P,t}=\sqrt{w^{\top}\Sigma_t w}\]
+
+<p><strong>③ Filtered HS (FHS):</strong> divides the past 500 days of P&amp;L by that day’s EWMA volatility, \(z_s=X_s/\sigma_{P,s}\), and multiplies the quantiles of these standardised residuals by today’s volatility. The tail shape comes from the empirical distribution, the level from current volatility.</p>
+
+\[\text{VaR}^{FHS}_{t}=-q_{0.01}(z)\,\sigma_{P,t},\qquad \text{ES}^{FHS}_{t}=-\overline{z}_{(1..13)}\,\sigma_{P,t}\]
+
+<h3 id="23-backtesting-tests">2.3 Backtesting tests</h3>
+
+<p><strong>Traffic light (MAR32 Table 1):</strong> with 0–4 exceptions of 99% VaR in 250 days the model is green, 5–9 amber, 10 or more red. The multiplier \(m_c\) is a base of 1.5 plus a backtesting add-on (MAR33.42): 1.50 for 0–4, 1.70 for 5, 1.76 for 6, 1.83 for 7, 1.88 for 8, 1.92 for 9 and 2.00 for 10 or more. If the model is right (exception probability 1%), 5 or more occur with probability 10.8% and 10 or more with 0.025%.</p>
+
+<p><strong>Kupiec (1995) coverage test:</strong> with x exceptions in T days and target probability p,</p>
+
+\[LR_{POF}=-2\ln\frac{(1-p)^{T-x}p^{x}}{(1-\hat p)^{T-x}\hat p^{x}},\quad \hat p=\frac{x}{T},\qquad LR_{POF}\sim\chi^2_1\ (\text{5\% critical value }3.84)\]
+
+<p><strong>Christoffersen (1998) independence test:</strong> tests whether exceptions follow one another (clustering) with a two-state Markov chain; \(n_{ij}\) counts days in state i followed by state j.</p>
+
+\[LR_{ind}=-2\ln\frac{(1-\hat\pi)^{n_{00}+n_{10}}\hat\pi^{\,n_{01}+n_{11}}}{(1-\hat\pi_{01})^{n_{00}}\hat\pi_{01}^{\,n_{01}}(1-\hat\pi_{11})^{n_{10}}\hat\pi_{11}^{\,n_{11}}}\sim\chi^2_1\]
+
+<p><strong>Acerbi–Szekely (2014) Z2 test:</strong> checks whether ES has the right size; \(I_t\) indicates a 97.5% VaR exception.</p>
+
+\[Z_2=\sum_{t=1}^{T}\frac{X_t I_t}{T\,(1-\alpha)\,\text{ES}_t}+1\]
+
+<p>If the model is right its expectation is 0; a large negative value means ES understates tail losses.</p>
+
+<h3 id="24-frtb-internal-model-capital-mar33">2.4 FRTB internal-model capital (MAR33)</h3>
+
+<p>FRTB ES reflects liquidity horizons (LH). The LH for large-cap equity indices is 10 days, so the one-day ES is multiplied by \(\sqrt{10}\). ES is also calibrated to <strong>the most stressful 12 months in an observation horizon going back to at least 2007</strong> (MAR33.7). The reduced set of risk factors must explain at least 75% of the full ES, and the scaling ratio is floored at 1.</p>
+
+\[ES=ES_{R,S}\times\frac{ES_{F,C}}{ES_{R,C}},\qquad IMCC_t=\max\left(ES_{t-1},\;m_c\cdot\frac{1}{60}\sum_{i=1}^{60}ES_{t-i}\right)\]
+
+<p>This desk has only two equity risk factors, so the reduced set equals the full set and the ratio is 1. Both indices are modellable, so the non-modellable risk factor charge (SES) is 0.</p>
+
+<h2 id="3-data-and-empirical-design">3. Data and empirical design</h2>
+
+<ul>
+  <li><strong>Data:</strong> FRED SP500 and NASDAQ100 daily closes, days where both exist (2017-01-03 to 2026-12-30, 2,511 returns). P&amp;L = $60m × S&amp;P return + $40m × NASDAQ return (simple returns).</li>
+  <li><strong>Timing:</strong> every VaR and ES uses information up to the previous day and is compared with that day’s P&amp;L (ex ante).</li>
+  <li><strong>Backtest period:</strong> 2026-01-02 to 2026-12-30 (250 trading days). As a long-run check we also count exceptions by year for 2019–2026.</li>
+  <li><strong>Stressed window:</strong> among all 250-day windows in 2017–2026, the one with the largest HS ES (ending 11 June 2020, containing the Covid shock). FRED provides S&amp;P 500 daily data only for the last ten years, so 2008 is not covered and the true FRTB stressed ES may be larger (in practice licensed data are searched back to 2007).</li>
+</ul>
+
+<h2 id="4-analytical-solution--one-day-30-december-2026">4. Analytical solution — one day, 30 December 2026</h2>
+
+<h3 id="step-1-ewma-volatility-and-correlation">Step 1: EWMA volatility and correlation</h3>
+
+<p>On the morning of 30 December the EWMA estimates are 1.392% daily volatility for the S&amp;P 500, 1.984% for the NASDAQ-100 and a correlation of 0.961.</p>
+
+\[\sigma_P^2=(60\times0.01392)^2+(40\times0.01984)^2+2\times0.961\times0.8352\times0.7934\]
+
+\[\phantom{\sigma_P^2}=0.6976+0.6296+1.2737=2.601\]
+
+\[\sigma_P=\$1.613\text{m}\]
+
+<h3 id="step-2-normal-var-and-es">Step 2: normal VaR and ES</h3>
+
+\[\text{VaR}_{99\%}=2.326\times1.613=\$3.75\text{m},\qquad \text{ES}_{97.5\%}=2.338\times1.613=\$3.77\text{m}\]
+
+<h3 id="step-3-10-day-es-and-capital">Step 3: 10-day ES and capital</h3>
+
+\[ES_{10d}=3.77\times\sqrt{10}=\$11.92\text{m}\]
+
+<p>The 60-day average one-day ES is $3.35m, or $10.60m at 10 days. The normal model had 6 exceptions, so its multiplier is 1.76 and</p>
+
+\[IMCC=\max(11.92,\;1.76\times10.60)=\$18.65\text{m}\]
+
+<h3 id="step-4-kupiec-test-by-hand-hs-5-exceptions">Step 4: Kupiec test by hand (HS, 5 exceptions)</h3>
+
+\[LR=-2\left[245\ln\frac{0.99}{0.98}+5\ln\frac{0.01}{0.02}\right]=-2\,[2.487-3.466]=1.957&lt;3.84\]
+
+<p>With p = 0.162, five exceptions occur with 10.8% probability even under a correct 1% model, so they are not statistically rejected. But <strong>the traffic light is stricter than the test</strong> and raises the multiplier from five exceptions. Supervisors accept some type I error (penalising a good model) to reduce type II error (passing a bad one).</p>
+
+<h2 id="5-empirical-results">5. Empirical results</h2>
+
+<figure class="exhibit"><figcaption>Exhibit 1: 2026 P&amp;L and −VaR 99% of the three models — HS reacted slowest to the November sell-off</figcaption><img src="/assets/img/reports/2026-12-31/en/bp-market-backtest.svg" alt="Daily P&amp;L bars in 2026 with −VaR99 lines for HS, normal EWMA and FHS, and HS exceptions marked" /><p class="exhibit__src">Source: FRED, GAFRC calculations. Red dots = HS exceptions. Largest loss −$5.16m on 2026-11-05.</p></figure>
+
+<p class="tcap">Table 1: 250-day backtest results for 2026</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>HS</th>
+      <th>Normal EWMA</th>
+      <th>FHS</th>
+      <th>Standard</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>99% VaR exceptions (expected 2.5)</td>
+      <td>5</td>
+      <td>6</td>
+      <td><strong>3</strong></td>
+      <td>MAR32 traffic light</td>
+    </tr>
+    <tr>
+      <td>Zone / multiplier m_c</td>
+      <td>amber / 1.70</td>
+      <td>amber / 1.76</td>
+      <td><strong>green / 1.50</strong></td>
+      <td>Table 1</td>
+    </tr>
+    <tr>
+      <td>97.5% VaR exceptions (expected 6.25)</td>
+      <td>9</td>
+      <td>10</td>
+      <td>8</td>
+      <td>desk failure at 30</td>
+    </tr>
+    <tr>
+      <td>Kupiec LR (p-value)</td>
+      <td>1.96 (0.162)</td>
+      <td>3.56 (0.059)</td>
+      <td>0.09 (0.758)</td>
+      <td>χ²(1) 3.84</td>
+    </tr>
+    <tr>
+      <td>Christoffersen LR (p-value)</td>
+      <td>0.20 (0.651)</td>
+      <td>0.30 (0.586)</td>
+      <td>0.07 (0.787)</td>
+      <td>n11 = 0: no consecutive exceptions</td>
+    </tr>
+    <tr>
+      <td>Acerbi–Szekely Z2</td>
+      <td><strong>−0.76</strong></td>
+      <td><strong>−1.02</strong></td>
+      <td>−0.22</td>
+      <td>5% critical −0.70 (normal), −0.72 (t)</td>
+    </tr>
+    <tr>
+      <td>Verdict</td>
+      <td>ES understated (5%)</td>
+      <td>ES understated (5%, borderline 1%)</td>
+      <td>pass</td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. Z2 critical values simulated from 20,000 antithetic 250-day samples under the null of a correct model (1% critical −1.04 normal, −1.08 t). Desk failure (MAR32): more than 12 exceptions at 99% or 30 at 97.5%.</p>
+
+<figure class="exhibit"><figcaption>Exhibit 2: Exceptions by year — HS red in 2022 (persistently rising volatility), normal EWMA red in 2020 (Covid)</figcaption><img src="/assets/img/reports/2026-12-31/en/bp-market-zones.svg" alt="Annual 99% VaR exceptions of the three models from 2019 to 2026 against the traffic-light zones" /><p class="exhibit__src">Source: GAFRC calculations. 2019 starts once the 500-day FHS window is available.</p></figure>
+
+<p class="tcap">Table 2: Capital ($m, 2026-12-30)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>HS</th>
+      <th>Normal EWMA</th>
+      <th>FHS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Today’s VaR 99% (1 day)</td>
+      <td>3.49</td>
+      <td>3.75</td>
+      <td>5.29</td>
+    </tr>
+    <tr>
+      <td>Today’s ES 97.5% (1 day)</td>
+      <td>3.29</td>
+      <td>3.77</td>
+      <td>5.50</td>
+    </tr>
+    <tr>
+      <td>60-day average ES (1 day)</td>
+      <td>2.76</td>
+      <td>3.35</td>
+      <td>4.99</td>
+    </tr>
+    <tr>
+      <td>10-day ES (today)</td>
+      <td>10.41</td>
+      <td>11.92</td>
+      <td>17.40</td>
+    </tr>
+    <tr>
+      <td>IMCC, current window = max(today, m_c × average)</td>
+      <td>14.84</td>
+      <td>18.65</td>
+      <td>23.65</td>
+    </tr>
+    <tr>
+      <td><strong>IMCC, stressed window (10-day ES 21.83 × m_c)</strong></td>
+      <td><strong>37.11</strong></td>
+      <td><strong>38.42</strong></td>
+      <td><strong>32.75</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. Stressed ES from the HS 250-day window ending 2020-06-11 ($6.90m one-day, $21.83m 10-day), 2.10 times today's HS ES.</p>
+
+<figure class="exhibit"><figcaption>Exhibit 3: On the current window FHS needs the most capital; on the stressed window the multiplier gap makes it the least</figcaption><img src="/assets/img/reports/2026-12-31/en/bp-market-capital.svg" alt="Bars of 10-day ES, current-window IMCC and stressed-window IMCC for the three models" /><p class="exhibit__src">Source: GAFRC calculations. Stressed-window bars apply each model's multiplier to the same stressed ES (HS).</p></figure>
+
+<h3 id="51-fat-tails-and-a-monte-carlo-for-10-day-es">5.1 Fat tails and a Monte Carlo for 10-day ES</h3>
+
+<p>The excess kurtosis of the FHS standardised residuals is 2.17, matching a Student t with ν = 6.8 degrees of freedom. For a unit-variance t, 10-day ES is 12% higher than under normality.</p>
+
+<p class="tcap">Table 3: 10-day ES 97.5% — normal vs Student t ($m)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Value</th>
+      <th>SD over 20 runs</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Normal (analytic)</td>
+      <td>11.92</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>t, ν = 6.8 (analytic)</td>
+      <td>13.36</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>Plain MC (200,000 paths)</td>
+      <td>13.36</td>
+      <td>0.050</td>
+    </tr>
+    <tr>
+      <td>Variance-reduced MC (conditional MC + antithetic uniforms + control variate)</td>
+      <td>13.35</td>
+      <td>0.023</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. Variance reduction factor 4.8. Conditional MC: with t = normal ÷ √(chi-square/ν), fixing the chi-square W gives the tail probability and tail mean in closed form, so only W is drawn; W uses antithetic uniforms (U, 1−U) and E[W] = ν as a control variate.</p>
+
+<h2 id="6-research-model-and-discussion-of-results">6. Research model and discussion of results</h2>
+
+<p><strong>① The simple models could not keep up with 2026’s ‘volatility steps’.</strong> The losses of 5 November (−$5.16m) and 20 November breached HS VaR (about $2.5m) by a wide margin because the 250-day window had no similar days yet. Normal EWMA tracked volatility quickly, but its thin normal tails also produced exceptions on 20 January and 22 October. Both models are amber, raising the multiplier from 1.50 to 1.70–1.76.</p>
+
+<p><strong>② Exception counts and the ES test look at different things.</strong> Kupiec rejects none of the three models at 5%, but Z2 finds that HS and the normal model understate the size of tail losses. Since FRTB measures capital with ES, <strong>adding an ES test to the backtesting framework</strong> is the practical standard (supervisory approval rests on VaR backtesting, but internal validation under SR 11-7 asks for broad outcomes analysis).</p>
+
+<p><strong>③ The cost of ‘a model with few exceptions’.</strong> FHS is green with 3 exceptions, but it carries extreme residuals such as 10 October 2025 (−5.8σ standardised) in its tail, so its VaR is the largest at $5.29m. Measured on the current window, FHS is the most expensive at $23.65m. A conservative model looks like a loss unless the multiplier rewards it.</p>
+
+<p><strong>④ Under FRTB the multiplier is the capital.</strong> FRTB capital multiplies the stressed-period ES (Covid window of 2020, $21.83m at 10 days) by the multiplier, so with the same stressed ES the gap between 1.50 and 1.76 is a capital gap of $5.68m (15% of the 1.76 figure). Good backtesting turns directly into capital savings.</p>
+
+<p><strong>⑤ Long-run check: HS’s weakness is regime change.</strong> When volatility stays high all year with rate hikes, as in 2022, the HS 250-day window long retains calm days and exceptions rise to 12 (red). Normal EWMA had 12 (red) in the abrupt shift of March 2020. FHS never exceeded 7 in eight years.</p>
+
+<p><strong>⑥ Practical conclusion.</strong> (1) Adopt FHS as the capital and limit model and keep HS as a benchmark. (2) Include an ES backtest (Z2) and annual long-run checks in the model validation report alongside the VaR backtest. (3) Re-identify the stressed window regularly with data from 2007 (the 2020 window here is a lower bound given the data), and monitor the 75% explanatory power of the reduced set.</p>
+
+<h2 id="7-excel-and-python-implementation">7. Excel and Python implementation</h2>
+
+<p class="tcap">Table 4: Excel sheets (yellow cells = inputs, all others = cell formulas)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Sheet</th>
+      <th>Contents</th>
+      <th>Key formulas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>검증 (validation)</td>
+      <td>26 checks of Excel = Python</td>
+      <td>max difference 1.7×10⁻¹³</td>
+    </tr>
+    <tr>
+      <td>입력 (inputs)</td>
+      <td>positions, λ, confidence levels, windows, liquidity horizon, traffic-light table</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>데이터 (data)</td>
+      <td>2,512 FRED daily closes</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>계산 (calculation)</td>
+      <td>returns, P&amp;L, EWMA variance–covariance recursion, σ_P, z, VaR and ES of the three models, exceptions, Z2 terms</td>
+      <td><code>SMALL</code>, <code>PERCENTILE</code>, <code>NORM.S.INV</code></td>
+    </tr>
+    <tr>
+      <td>백테스트 (backtest)</td>
+      <td>exceptions, zone, multiplier, Kupiec, Christoffersen, Z2, IMCC, stressed ES, binomial probabilities</td>
+      <td><code>LOOKUP</code>, <code>CHISQ.DIST</code>, <code>BINOM.DIST</code></td>
+    </tr>
+    <tr>
+      <td>차트용 (chart)</td>
+      <td>P&amp;L and −VaR chart</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>MC결과 (MC results)</td>
+      <td>10-day ES Monte Carlo, exceptions by year</td>
+      <td>Python values</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">C = ewma_cov(R)                                          # Σ_t = λΣ_{t-1} + (1-λ) r r'
+sig = np.sqrt(np.einsum('i,nij,j-&gt;n', w, C, w))          # σ_P,t ($m)
+for i in range(500, n):
+    win = P[i-250:i]
+    var_hs = -np.quantile(win, 0.01, method='lower'); es_hs = -np.sort(win)[:7].mean()
+    var_n, es_n = 2.326*sig[i], 2.338*sig[i]
+    z = P[i-500:i] / sig[i-500:i]                        # FHS: standardised residuals × today's σ
+    var_f = -np.quantile(z, 0.01)*sig[i]; es_f = -np.sort(z)[:13].mean()*sig[i]
+x = exceptions[-250:].sum(); m_c = multiplier(x)         # MAR32 traffic light
+IMCC = max(es_last*np.sqrt(10), m_c*es_avg60*np.sqrt(10))  # MAR33
+</code></pre>
+
+<h2 id="8-best-practice-checklist-supervisory-standard">8. Best practice checklist (supervisory standard)</h2>
+
+<ol>
+  <li><strong>Compare ex ante forecasts only</strong>: build VaR and ES from information up to the previous day and compare them with the P&amp;L of the same positions (actual and hypothetical P&amp;L, MAR32).</li>
+  <li><strong>Backtest both 99% and 97.5% VaR</strong>: count exceptions at both levels per desk and monitor the failure thresholds (12 and 30).</li>
+  <li><strong>Report the traffic light with statistical tests</strong>: show the exception count, Kupiec and Christoffersen together to separate chance from model defects.</li>
+  <li><strong>Test ES itself</strong>: check tail size with an ES backtest such as Acerbi–Szekely Z2, and document the critical values by simulation.</li>
+  <li><strong>Liquidity horizons and stress calibration</strong>: apply liquidity horizons by risk factor and re-identify the stressed window regularly over an observation horizon back to 2007 (MAR33.7, MAR33.12).</li>
+  <li><strong>Model comparison and long-run checks</strong>: run alternative models in parallel on the same P&amp;L and confirm robustness to regime change with annual exceptions (SR 11-7).</li>
+  <li><strong>Document Monte Carlo precision</strong>: confirm the effect of the distributional assumption (fat tails) with analytic results and variance-reduced MC, and report the reduction factor.</li>
+</ol>
+
+<h2 id="references">References</h2>
+
+<ol>
+  <li>Basel Committee on Banking Supervision. <em>The Basel Framework</em>, MAR32 Internal models approach: backtesting and P&amp;L attribution test requirements; MAR33 Internal models approach: capital requirements calculation.</li>
+  <li>Basel Committee on Banking Supervision (2019). <em>Minimum capital requirements for market risk</em> (FRTB, revised January 2019).</li>
+  <li>Basel Committee on Banking Supervision (1996). <em>Supervisory framework for the use of “backtesting” in conjunction with the internal models approach to market risk capital requirements</em>.</li>
+  <li>Board of Governors of the Federal Reserve System &amp; OCC (2011). <em>Supervisory Guidance on Model Risk Management</em> (SR 11-7).</li>
+  <li>J.P. Morgan/Reuters (1996). <em>RiskMetrics — Technical Document</em>, 4th ed.</li>
+  <li>Barone-Adesi, G., Giannopoulos, K., &amp; Vosper, L. (1999). VaR without Correlations for Portfolios of Derivative Securities. <em>Journal of Futures Markets</em>, 19(5), 583–602.</li>
+  <li>Kupiec, P. (1995). Techniques for Verifying the Accuracy of Risk Measurement Models. <em>Journal of Derivatives</em>, 3(2), 73–84.</li>
+  <li>Christoffersen, P. F. (1998). Evaluating Interval Forecasts. <em>International Economic Review</em>, 39(4), 841–862.</li>
+  <li>Acerbi, C., &amp; Szekely, B. (2014). Backtesting Expected Shortfall. <em>Risk</em>, December 2014.</li>
+  <li>Artzner, P., Delbaen, F., Eber, J.-M., &amp; Heath, D. (1999). Coherent Measures of Risk. <em>Mathematical Finance</em>, 9(3), 203–228.</li>
+  <li>Glasserman, P. (2003). <em>Monte Carlo Methods in Financial Engineering</em>. Springer.</li>
+  <li>Data: Federal Reserve Bank of St. Louis, FRED (SP500, NASDAQ100).</li>
+</ol>
+
+<div class="callout"><b>In this series</b><a href="/en/posts/2026-12-31-bp-01-ridge-regression.html">Case ① Ridge regression</a> · <a href="/en/posts/2026-12-31-bp-02-gradient-boosting.html">Case ② Gradient boosting</a> · <a href="/en/posts/2026-12-31-bp-03-ensemble.html">Case ③ Ensemble</a> · <a href="/en/posts/2026-12-31-bp-04-credit-economic-capital.html">Case ④ Credit risk</a> · <a href="/en/posts/2026-12-31-bp-06-irrbb.html">Case ⑥ Interest rate risk</a> · <a href="/en/posts/2026-12-31-bp-07-model-validation.html">Case ⑦ Model validation</a> · <a href="/en/posts/2026-12-31-bp-08-structural-breaks.html">Case ⑧ Structural breaks</a> · Code and Excel: <a href="/downloads/gafrc-best-practice-market-2026-12.zip">gafrc-best-practice-market-2026-12.zip</a> (password protected)</div>
+
+<div class="disclosure">This is a research and teaching case analysis by the GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER (GAFRC) and does not recommend buying or selling any financial product. The desk positions are hypothetical; index data are published FRED data. Results computed on past data do not guarantee future performance.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Global AIQUANTUM Financial Research Center</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Director, Research Center</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Business name</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Address</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Business type</span> Professional, scientific and technical services · management consulting</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Research materials on this site are for information only and do not constitute investment advice.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

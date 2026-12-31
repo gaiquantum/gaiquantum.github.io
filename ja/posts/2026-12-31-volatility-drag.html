@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[知識・学術] +101%の後に−39%なら+23%になる理由 — ボラティリティ・ドラッグ、幾何平均とレバレッジの落とし穴 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="[知識・学術] +101%の後に−39%なら+23%になる理由 — ボラティリティ・ドラッグ、幾何平均とレバレッジの落とし穴 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2026-12-31-volatility-drag">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2026-12-31-volatility-drag.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-volatility-drag.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-31-volatility-drag.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2026-12-31-volatility-drag.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html" aria-current="page">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[知識・学術] +101%の後に−39%なら+23%になる理由 — ボラティリティ・ドラッグ、幾何平均とレバレッジの落とし穴">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[知識・学術] +101%の後に−39%なら+23%になる理由 — ボラティリティ・ドラッグ、幾何平均とレバレッジの落とし穴</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html">週間レポート</a><a data-i="7" href="/ja/practice.html">ベストプラクティス</a><a data-i="5" href="/ja/board.html" aria-current="page">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[知識・学術] +101%の後に−39%なら+23%になる理由 — ボラティリティ・ドラッグ、幾何平均とレバレッジの落とし穴","back":"게시판 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[知識・学術] +101%の後に−39%なら+23%になる理由 — ボラティリティ・ドラッグ、幾何平均とレバレッジの落とし穴","back":"Board list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[知識・学術] +101%の後に−39%なら+23%になる理由 — ボラティリティ・ドラッグ、幾何平均とレバレッジの落とし穴","back":"掲示板 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[知識・学術] +101%の後に−39%なら+23%になる理由 — ボラティリティ・ドラッグ、幾何平均とレバレッジの落とし穴","back":"Actualités liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/board.html">← 掲示板 一覧</a>
+    <span>2026.12.31</span>
+    <span>リサーチセンター</span>
+    <span class="badge">知識・学術</span>
+    <a class="orig" href="/posts/2026-12-31-volatility-drag.html" lang="ko">韓国語原文</a>
+  </div><div class="prose">
+  <p>KOSPIは2026年上半期に101.1%上昇し、下半期に38.9%下落して、1年間で22.9%の上昇で取引を終えました（ファイナンシャルニュース）。2つの半期リターンの単純平均は\((101.1-38.9)/2=31.1\%\)ですが、実際の半期平均成長率は10.8%にとどまります。この差を<strong>ボラティリティ・ドラッグ（volatility drag、variance drain）</strong>と呼びます。</p>
+
+<h2 id="1-算術平均と幾何平均">1. 算術平均と幾何平均</h2>
+
+<p>各期のリターンが\(r_1,\dots,r_n\)のとき、算術平均と幾何平均は次の通りです。</p>
+
+\[A=\frac{1}{n}\sum_{i=1}^{n} r_i,\qquad G=\Bigl(\prod_{i=1}^{n}(1+r_i)\Bigr)^{1/n}-1\]
+
+<p>投資家の実際の資産増加を決めるのは\(G\)であり、常に\(G\le A\)です（相加相乗平均の不等式）。リターンの振れが大きいほど、その差は広がります。</p>
+
+<h2 id="2-2期間なら正確な公式がある">2. 2期間なら正確な公式がある</h2>
+
+<p>2期間で\(A=(r_1+r_2)/2\)、\(\sigma=(r_1-r_2)/2\)とすると、次の恒等式が成り立ちます。</p>
+
+\[(1+r_1)(1+r_2)=(1+A)^2-\sigma^2\]
+
+<p>KOSPIに当てはめると\(A=0.311\)、\(\sigma=0.700\)なので</p>
+
+\[(1.311)^2-(0.700)^2=1.7187-0.4900=1.2287\]
+
+<p>つまり年間+22.9%です。平均は31.1%と高かったものの、半期リターンの標準偏差70%が\(\sigma^2=0.49\)だけ成果を削りました。</p>
+
+<h2 id="3-一般的な近似gapprox-a-sigma22">3. 一般的な近似：\(G\approx A-\sigma^2/2\)</h2>
+
+<p>リターンが小さく期間が多い場合、対数を2次まで展開すると</p>
+
+\[\ln(1+r)\approx r-\frac{r^2}{2}\quad\Longrightarrow\quad G\approx A-\frac{\sigma^2}{2}\]
+
+<p>が得られます。期待リターン年8%、ボラティリティ20%の資産の長期複利成長率は約\(8\%-0.2^2/2=6\%\)です。ボラティリティが40%に高まると\(8\%-8\%=0\%\)となり、期待リターンがプラスでも長期的に資産が増えない可能性があります。上のKOSPIのように変動が非常に大きいときは近似が不正確になるため、第2節の正確な計算を使うべきです。</p>
+
+<h2 id="4-レバレッジの落とし穴">4. レバレッジの落とし穴</h2>
+
+<p>リターンを\(L\)倍にすると算術平均は\(L\)倍になりますが、分散は\(L^2\)倍になります。無リスク金利\(r_f\)、リスク資産の期待超過リターン\(\mu-r_f\)、ボラティリティ\(\sigma\)のとき、レバレッジ\(L\)のポートフォリオの長期成長率は</p>
+
+\[g(L)\approx r_f+L(\mu-r_f)-\frac{L^2\sigma^2}{2}\]
+
+<p>であり、これを最大化するレバレッジは\(L^{\ast}=(\mu-r_f)/\sigma^2\)です（ケリー基準と同じ形）。例えば\(\mu-r_f=5\%\)、\(\sigma=20\%\)なら</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>レバレッジ \(L\)</th>
+      <th>1</th>
+      <th>1.25</th>
+      <th>2</th>
+      <th>2.5</th>
+      <th>3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>超過成長率 \(g-r_f\)</td>
+      <td>3.00%</td>
+      <td><strong>3.13%</strong>（最大）</td>
+      <td>2.00%</td>
+      <td>0.00%</td>
+      <td>−3.00%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>2.5倍を超えると、期待リターンが高まっても長期成長率はむしろ無リスク金利を下回ります。</p>
+
+<p><strong>単純化した例</strong>：KOSPIの半期リターンをそのまま2倍で受け取る商品を仮定すると（半期ごとにリバランス、実際の日次リバランスETFとは異なる）、\((1+2.022)(1-0.778)-1=-32.9\%\)です。指数は+22.9%だったのに、2倍商品は−32.9%になる計算です。</p>
+
+<h2 id="5-分散とリバランスの利益">5. 分散とリバランスの利益</h2>
+
+<p>ブースとファーマ（Booth and Fama, 1992）は、ポートフォリオの複利リターンが構成資産の複利リターンの加重平均より高くなることを示しました。近似的に</p>
+
+\[G_p\approx\sum_i w_iG_i+\frac{1}{2}\Bigl(\sum_i w_i\sigma_i^2-\sigma_p^2\Bigr)\]
+
+<p>であり、括弧内の「分散リターン（diversification return）」は資産間の相関が低いほど大きくなります。分散投資と定期的なリバランスがボラティリティ・ドラッグを減らし、長期成長率を高める仕組みです。</p>
+
+<h2 id="6-投資への示唆">6. 投資への示唆</h2>
+
+<ul>
+  <li><strong>平均リターンだけでなくボラティリティも見る</strong>：平均が同じなら、ボラティリティの低い方が長期的に資産を大きく増やします。上半期+101%という数字より、年間+22.9%と高値から−43.2%の方が実際の体験に近いでしょう。</li>
+  <li><strong>レバレッジ・インバースETFは長期保有向きではない</strong>：日次の倍率に連動する商品は、ボラティリティが大きいほど原指数に比べて成果が悪化します。今年のような相場ではその差が非常に大きくなります。</li>
+  <li><strong>適切なリスク水準</strong>：\(L^{\ast}=(\mu-r_f)/\sigma^2\)は期待リターンの過大評価に引きずられやすいため、実務ではその半分（ハーフ・ケリー）以下を使うことが多いです。</li>
+</ul>
+
+<p><strong>参考文献・出典：</strong> Booth, D. G. and Fama, E. F. (1992), “Diversification Returns and Asset Contributions,” <em>Financial Analysts Journal</em> 48(3), 26–32（<a href="https://rpc.cfainstitute.org/research/financial-analysts-journal/1992/faj-v48-n3-26">CFA Institute</a>）、<a href="https://www.fnnews.com/news/202612301607582735">ファイナンシャルニュース（KOSPI 2026年の年間総括、韓国語）</a></p>
+
+<blockquote>
+  <p>本資料は研究目的の情報提供資料であり、投資勧誘ではありません。</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

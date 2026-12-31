@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>글로벌 베스트 프랙티스 사례 분석 ① 릿지 회귀 — 밸류에이션과 신용스프레드로 주식위험프리미엄을 예측하고 벌점 λ를 닫힌 식으로 고르기 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:title" content="글로벌 베스트 프랙티스 사례 분석 ① 릿지 회귀 — 밸류에이션과 신용스프레드로 주식위험프리미엄을 예측하고 벌점 λ를 닫힌 식으로 고르기 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/posts/2026-12-31-bp-01-ridge-regression.html">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER 홈">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="언어 선택"><a href="/posts/2026-12-31-bp-01-ridge-regression.html" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/en/posts/2026-12-31-bp-01-ridge-regression.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-31-bp-01-ridge-regression.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-31-bp-01-ridge-regression.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="주 메뉴">
+  <button class="fmenu__close" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/greeting.html">연구센터</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/greeting.html">센터장 인사말</a></li><li><a data-i="1" href="/about.html">연혁 및 조직</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/research.html">연구</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/research.html">주요 연구분야</a></li><li><a data-i="3" href="/methodology.html">분석방법론</a></li><li><a data-i="4" href="/systems.html">패키지 & 시스템</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/weekly.html">인사이트</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/weekly.html">주간 리포팅</a></li><li><a data-i="7" href="/practice.html" aria-current="page">베스트 프랙티스</a></li><li><a data-i="5" href="/board.html">게시판</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/library.html">자료·미디어</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/library.html">자료실</a></li><li><a data-i="9" href="/media.html">음악·영상</a></li><li><a href="/app.html">앱 설치</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="글로벌 베스트 프랙티스 사례 분석 ① 릿지 회귀 — 밸류에이션과 신용스프레드로 주식위험프리미엄을 예측하고 벌점 λ를 닫힌 식으로 고르기">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">글로벌 베스트 프랙티스 사례 분석 ① 릿지 회귀 — 밸류에이션과 신용스프레드로 주식위험프리미엄을 예측하고 벌점 λ를 닫힌 식으로 고르기</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="인사이트"><div><a data-i="6" href="/weekly.html">주간 리포팅</a><a data-i="7" href="/practice.html" aria-current="page">베스트 프랙티스</a><a data-i="5" href="/board.html">게시판</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__sum">We work through ridge regression, one of the AI forecasting models in chapter 1 of the monthly, as a practical case. With 25 year-end observations (2000–2024) we forecast the S&P 500's next-12-month excess return from the CAPE yield gap and the credit spread, compute the closed form β=(Z′Z+λI)⁻¹Z′y by hand as a 2×2 matrix, and choose λ with the leave-one-out formula that gives exact cross-validation errors from a single fit (λ=5, out-of-sample R² 16.9%).</p><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__sum">月報第1章のAI予測モデルのうちリッジ回帰を実務例題として解きました。2000〜2024年の年末データ25個でS&P 500の今後12か月の超過リターンをCAPE利回りギャップと信用スプレッドで予測し、解析解 β=(Z′Z+λI)⁻¹Z′y を2×2行列で手計算しました。罰則λは1回の推定で正確な交差検証誤差が得られるLOOCVの解析式で選びました（λ=5、サンプル外R² 16.9%）。</p><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__sum">Nous traitons la régression ridge, l’un des modèles de prévision IA du chapitre 1 du bulletin, comme cas pratique. Avec 25 observations de fin d’année (2000–2024), nous prévoyons le rendement excédentaire à 12 mois du S&P 500 à partir de l’écart de rendement CAPE et du spread de crédit, calculons à la main la forme fermée β=(Z′Z+λI)⁻¹Z′y en 2×2, et choisissons λ par la formule leave-one-out qui donne l’erreur de validation croisée exacte en une seule estimation (λ=5, R² hors échantillon 16,9 %).</p><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"글로벌 베스트 프랙티스 사례 분석 ① 릿지 회귀 — 밸류에이션과 신용스프레드로 주식위험프리미엄을 예측하고 벌점 λ를 닫힌 식으로 고르기","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Global Best Practice Case Analysis ① Ridge regression — forecasting the equity risk premium from valuation and credit spreads, and choosing the penalty λ in closed form","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"グローバル・ベストプラクティス事例分析 ① リッジ回帰 — バリュエーションと信用スプレッドで株式リスクプレミアムを予測し、罰則λを閉じた式で選ぶ","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Analyse de cas de bonnes pratiques mondiales ① Régression ridge — prévoir la prime de risque actions par la valorisation et le spread de crédit, et choisir la pénalité λ en forme fermée","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/practice.html">← 베스트 프랙티스 목록</a>
+    <span>2026.12.31</span>
+    <span>리서치 센터 (GAFRC 퀀트 자산배분팀)</span>
+    <span class="badge">사례 분석</span>
+    
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC 글로벌 베스트 프랙티스</span><span class="rn__type">글로벌 베스트 프랙티스 사례 분석 (Global Best Practice Case Analysis)</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>작성: 리서치 센터 (GAFRC 퀀트 자산배분팀)</span><span>문서 번호: GAFRC-BP-2026-12-01</span><span>판 1.0 (2026-12-31)</span></div><p class="rn__call">벌점 λ=5의 릿지 회귀는 표본 외에서 과거 평균보다 오차를 17% 줄였고, 2026년 말 자료로는 향후 12개월 초과수익 −6.2%를 가리킨다. 다만 신용스프레드 계수의 부호는 이론과 반대여서 실무에서는 부호 제약을 함께 본다.</p><div class="rn__stats"><div class="tn-h"><b>16.9%</b><span>표본 외 R² (LOOCV)</span></div><div class="tn-n"><b>5</b><span>선택된 벌점 λ</span></div><div class="tn-b"><b>−6.2%</b><span>2026년 말 예측 (12개월)</span></div><div class="tn-g"><b>0</b><span>엑셀−파이썬 최대 차이</span></div></div><div class="rn__kp">
+      <h2>핵심 요약</h2>
+      <ul><li><strong>과제:</strong> 연기금 자산배분 위원회가 ‘내년 미국 주식이 국채보다 얼마나 더 벌까’를 숫자로 요구한다. 관측치는 연말 기준 25개뿐이고 두 예측변수의 상관은 0.59다.</li><li><strong>해법:</strong> 표준화한 두 변수로 릿지 해석해 β=(Z′Z+λI)⁻¹Z′(y−ȳ)를 2×2 역행렬로 계산한다. λ는 hᵢᵢ(햇 행렬 대각)를 쓰는 LOOCV 해석식으로 고른다. 25번 다시 적합할 필요가 없다.</li><li><strong>결과:</strong> λ=5에서 LOOCV 오차 270.4로 OLS(277.2)와 과거 평균(325.3)보다 작다. β = (7.73, −1.17), 2026년 말 예측 −6.2%(부호 제약 시 −6.3%).</li><li><strong>시사점:</strong> 벌점은 두 변수가 엇갈리는 방향(고유값 10.3)을 가장 많이 줄인다. 그 방향에 신용스프레드의 ‘틀린 부호’가 숨어 있으며, λ≈15에서 부호가 바뀐다.</li></ul>
+    </div></header><div class="prose">
+  <p><strong>한 줄 요약.</strong> 관측치가 적고 예측변수끼리 상관된 실무 예측에서 릿지 회귀는 ‘정답에 가까운 기본기’입니다. 이 사례는 월보 1장 AI 예측 모형의 첫 구성요소인 릿지 회귀를 실제 미국 자료로 처음부터 끝까지 손으로 풀고, 같은 계산을 엑셀 셀 수식과 파이썬으로 재현합니다.</p>
+
+<div class="callout"><b>사례 개요</b>대상 모형: 릿지 회귀(Hoerl &amp; Kennard 1970) · 활용 업무: 주식위험프리미엄(ERP) 예측과 자산배분 전망 · 자료: Shiller S&amp;P 500·CAPE, FRED BAA10Y·DGS10, 2000~2024년 연말 25개 · 산출물: 파이썬 `bp_models.py`, 엑셀 시트 <code>1_릿지</code>, <code>1b_λ격자</code></div>
+
+<h2 id="1-실무-과제">1. 실무 과제</h2>
+
+<p>연기금의 전략적 자산배분 위원회는 매년 12월 다음 해 주식 비중을 정합니다. 이때 블랙-리터만 모형의 ‘전망(view)’으로 넣을 숫자가 필요합니다. 바로 <strong>미국 주식의 향후 12개월 초과수익(국채 단기금리 대비)</strong>입니다. 위원회가 요구하는 조건은 세 가지입니다.</p>
+
+<ol>
+  <li>근거가 경제적으로 설명돼야 한다(밸류에이션, 신용 위험).</li>
+  <li>과거 평균보다 <strong>표본 외에서</strong> 정확해야 한다.</li>
+  <li>계산을 감사인이 엑셀로 다시 해볼 수 있어야 한다.</li>
+</ol>
+
+<p>예측변수는 두 가지입니다. <strong>CAPE 수익률 갭</strong>(경기조정 이익수익률 1/CAPE에서 10년물 금리를 뺀 값)은 주식이 채권보다 얼마나 싼지를 나타냅니다. <strong>신용스프레드</strong>(BAA 회사채 − 10년물)는 경제 전체의 위험 가격을 나타냅니다. 두 변수 모두 이론상 클수록 기대수익이 높아야 합니다.</p>
+
+<h2 id="2-이론적-배경">2. 이론적 배경</h2>
+
+<h3 id="21-ols의-문제-적은-표본과-공선성">2.1 OLS의 문제: 적은 표본과 공선성</h3>
+
+<p>선형 예측 \(y_i=\alpha+x_i^{\top}\beta+\varepsilon_i\)에서 OLS는 \(\hat\beta_{OLS}=(X^{\top}X)^{-1}X^{\top}y\)입니다. 추정량의 분산은 \(\sigma^2(X^{\top}X)^{-1}\)이므로 \(X^{\top}X\)의 고유값 \(d_j\)가 작을수록 그 방향의 분산이 \(\sigma^2/d_j\)로 커집니다. 변수끼리 상관이 높으면 ‘두 변수의 차이’ 방향의 고유값이 작아지고, 계수가 크게 출렁이며 부호까지 뒤집힙니다.</p>
+
+<h3 id="22-릿지-회귀의-정의와-해석해">2.2 릿지 회귀의 정의와 해석해</h3>
+
+<p>릿지는 오차제곱합에 계수 크기의 벌점을 더합니다.</p>
+
+\[\hat\beta_{R}(\lambda)=\arg\min_{\beta}\;\lVert y-\bar y\mathbf 1-Z\beta\rVert^2+\lambda\lVert\beta\rVert^2\]
+
+<p>여기서 \(Z\)는 표준화한 특성(평균 0, 표준편차 1)입니다. 표준화해야 벌점이 모든 변수에 공평하게 걸리고, 절편은 벌점 없이 \(\bar y\)가 됩니다. 목적함수를 \(\beta\)로 미분해 0으로 두면 1계 조건 \(-2Z^{\top}(y-\bar y\mathbf 1-Z\beta)+2\lambda\beta=0\)에서 닫힌 식이 나옵니다.</p>
+
+\[\hat\beta_{R}(\lambda)=(Z^{\top}Z+\lambda I)^{-1}Z^{\top}(y-\bar y\mathbf 1)\]
+
+<p>\(\lambda&gt;0\)이면 \(Z^{\top}Z+\lambda I\)는 항상 역행렬이 있습니다. 이것이 공선성에 대한 릿지의 첫째 처방입니다.</p>
+
+<h3 id="23-고유값-분해-릿지는-무엇을-줄이는가">2.3 고유값 분해: 릿지는 무엇을 줄이는가</h3>
+
+<p>\(Z^{\top}Z=VDV^{\top}\)로 분해하면 릿지 추정량은 OLS를 고유벡터 방향마다 다른 비율로 줄인 것입니다.</p>
+
+\[\hat\beta_{R}=V\,\mathrm{diag}\!\left(\frac{d_j}{d_j+\lambda}\right)V^{\top}\hat\beta_{OLS}\]
+
+<p>고유값이 큰 방향(두 변수가 함께 움직이는 공통 정보)은 거의 줄이지 않고, 작은 방향(잡음이 큰 차이 정보)은 많이 줄입니다. 편의(bias)를 조금 받아들이고 분산을 크게 줄이는 거래이며, 평균제곱오차 \(\mathrm{MSE}=\text{편의}^2+\text{분산}\)을 최소로 하는 \(\lambda\)가 존재합니다(Hoerl &amp; Kennard 1970). 베이즈 관점에서는 계수의 사전분포를 \(\beta\sim N(0,\sigma^2/\lambda\,I)\)로 둔 사후 최빈값과 같습니다.</p>
+
+<h3 id="24-λ-선택-loocv의-해석식">2.4 λ 선택: LOOCV의 해석식</h3>
+
+<p>릿지 예측은 \(\hat y=Hy\) 형태의 선형 평활기이며, 절편까지 포함한 햇 행렬은 다음과 같습니다.</p>
+
+\[H=\tfrac1n\mathbf 1\mathbf 1^{\top}+Z(Z^{\top}Z+\lambda I)^{-1}Z^{\top},\qquad h_{ii}=\tfrac1n+z_i^{\top}(Z^{\top}Z+\lambda I)^{-1}z_i\]
+
+<p>선형 평활기에서는 i번째 관측치를 빼고 다시 적합했을 때의 예측오차가 <strong>정확히</strong> 다음과 같습니다(셔먼-모리슨 공식의 결과).</p>
+
+\[e_{(-i)}=\frac{y_i-\hat y_i}{1-h_{ii}},\qquad \mathrm{CV}(\lambda)=\frac1n\sum_{i=1}^{n}e_{(-i)}^2\]
+
+<p>모형을 n번 다시 적합하지 않고 한 번의 적합으로 교차검증 오차를 얻습니다. 엑셀에서도 셀 수식만으로 λ 격자 전체를 평가할 수 있는 이유입니다(단, 표준화 평균·표준편차는 전체 표본 값으로 고정합니다).</p>
+
+<h3 id="25-표본-외-평가-지표">2.5 표본 외 평가 지표</h3>
+
+<p>예측력은 과거 평균(관측치를 하나 뺀 평균) 대비 표본 외 결정계수로 잽니다(Campbell &amp; Thompson 2008).</p>
+
+\[R^2_{OS}=1-\frac{\sum_i e_{(-i)}^2}{\sum_i\big(y_i-\bar y_{(-i)}\big)^2}\]
+
+<p>양수이면 과거 평균보다 낫다는 뜻입니다. 주식 수익률 예측에서는 몇 %만 양수여도 경제적으로 의미가 큽니다.</p>
+
+<h2 id="3-자료와-실증-설계">3. 자료와 실증 설계</h2>
+
+<p class="tcap">표 1: 변수 정의와 기술통계 (2000~2024년 연말, n = 25)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>변수</th>
+      <th>정의</th>
+      <th>평균</th>
+      <th>표준편차</th>
+      <th>출처</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>y (목표)</td>
+      <td>향후 12개월 S&amp;P 500 초과수익 (%)</td>
+      <td>7.48</td>
+      <td>17.31</td>
+      <td>Shiller, FRED</td>
+    </tr>
+    <tr>
+      <td>x₁ CGAP</td>
+      <td>100/CAPE − 10년물 금리 (%p)</td>
+      <td>0.554</td>
+      <td>1.585</td>
+      <td>Shiller, FRED DGS10</td>
+    </tr>
+    <tr>
+      <td>x₂ CS</td>
+      <td>BAA − 10년물, 12월 일별 평균 (%p)</td>
+      <td>2.521</td>
+      <td>0.893</td>
+      <td>FRED BAA10Y</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">자료: Shiller 온라인 자료(CAPE), FRED. 표준편차는 모집단 기준(n으로 나눔). x₁과 x₂의 상관계수 0.589.</p>
+
+<ul>
+  <li>학습 표본은 2000~2024년 연말 25개, 2025년 말은 사후 점검용, 2026년 말은 현재 예측용입니다.</li>
+  <li>연말 한 시점만 쓰는 이유: 월별 자료로 12개월 수익을 겹쳐 쓰면 관측치가 서로 독립이 아니어서 교차검증이 과대평가됩니다. 겹치지 않는 연간 표본은 작지만 정직합니다.</li>
+</ul>
+
+<h2 id="4-해석적-풀이--단계별-계산">4. 해석적 풀이 — 단계별 계산</h2>
+
+<h3 id="1단계-표준화와-교차곱">1단계: 표준화와 교차곱</h3>
+
+<p>표준화 \(z_{ij}=(x_{ij}-\bar x_j)/s_j\) 뒤에는 \(Z^{\top}Z\)의 대각이 n, 비대각이 n×상관계수가 됩니다.</p>
+
+\[Z^{\top}Z=\begin{pmatrix}25 &amp; 14.734\\ 14.734 &amp; 25\end{pmatrix},\qquad Z^{\top}(y-\bar y)=\begin{pmatrix}214.762\\ 78.934\end{pmatrix}\]
+
+<h3 id="2단계-λ--5에서-역행렬">2단계: λ = 5에서 역행렬</h3>
+
+\[A=Z^{\top}Z+5I=\begin{pmatrix}30 &amp; 14.734\\ 14.734 &amp; 30\end{pmatrix},\quad \det A=30^2-14.734^2=682.896\]
+
+\[A^{-1}=\frac{1}{682.896}\begin{pmatrix}30 &amp; -14.734\\ -14.734 &amp; 30\end{pmatrix}=\begin{pmatrix}0.043931 &amp; -0.021576\\ -0.021576 &amp; 0.043931\end{pmatrix}\]
+
+<h3 id="3단계-계수">3단계: 계수</h3>
+
+\[\hat\beta_1=0.043931\times214.762-0.021576\times78.934=9.4347-1.7031=7.7315\]
+
+\[\hat\beta_2=-0.021576\times214.762+0.043931\times78.934=-4.6338+3.4676=-1.1662\]
+
+<p>같은 식에서 λ = 0이면 OLS \(\hat\beta_{OLS}=(10.311,\,-2.920)\)입니다. 원래 단위로 바꾸면(\(\beta_j/s_j\)) CAPE 수익률 갭 1%p당 +4.88%p, 신용스프레드 1%p당 −1.31%p입니다.</p>
+
+<h3 id="4단계-고유값과-축소-비율">4단계: 고유값과 축소 비율</h3>
+
+<p>대각이 같은 2×2 행렬의 고유값은 \(25\pm14.734\), 즉 \(d_1=39.73\)(두 변수 합 방향)과 \(d_2=10.27\)(차이 방향)입니다. 축소 비율은 \(39.73/44.73=0.888\)과 \(10.27/15.27=0.672\)입니다. <strong>차이 방향이 33% 줄고 합 방향은 11%만 줄었습니다.</strong> 신용스프레드의 음(−) 계수는 바로 이 차이 방향에서 나옵니다. 벌점을 키우면 \(\beta_2\)는 \(25+\lambda=14.734\times214.762/78.934\), 즉 <strong>λ ≈ 15.1에서 0을 지나 양수</strong>가 됩니다.</p>
+
+<h3 id="5단계-loocv로-λ-고르기">5단계: LOOCV로 λ 고르기</h3>
+
+<p class="tcap">표 2: 벌점 λ에 따른 LOOCV 평균제곱오차 (해석식)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>λ</th>
+      <th>0 (OLS)</th>
+      <th>1</th>
+      <th>2</th>
+      <th>3</th>
+      <th><strong>5</strong></th>
+      <th>8</th>
+      <th>10</th>
+      <th>15</th>
+      <th>20</th>
+      <th>30</th>
+      <th>50</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>CV(λ)</td>
+      <td>277.18</td>
+      <td>273.48</td>
+      <td>271.54</td>
+      <td>270.63</td>
+      <td><strong>270.42</strong></td>
+      <td>271.84</td>
+      <td>273.18</td>
+      <td>276.79</td>
+      <td>280.19</td>
+      <td>285.92</td>
+      <td>294.01</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">자료: GAFRC 계산. 과거 평균의 LOO 평균제곱오차는 325.26. 엑셀 <code>1b_λ격자</code> 시트가 11개 λ를 모두 셀 수식으로 계산합니다.</p>
+
+<p>λ = 5에서 최소이며, \(R^2_{OS}=1-270.42/325.26=16.9\%\)입니다. 지렛값 \(h_{ii}\)는 0.043~0.561이고 가장 큰 해는 2008년(CAPE 수익률 갭 4.39%p로 극단값)입니다. 이 한 해의 LOO 오차는 원래 잔차의 \(1/(1-0.561)\approx2.3\)배로 부풀려집니다.</p>
+
+<h3 id="6단계-예측">6단계: 예측</h3>
+
+<p>2026년 말 값 CGAP = −2.503%p, CS = 1.578%p를 표준화하면 \(z=(-1.929,\,-1.056)\)입니다.</p>
+
+\[\hat y_{2026}=7.480+(-1.929)(7.7315)+(-1.056)(-1.1662)=7.480-14.910+1.232=-6.20\%\]
+
+<p>부호 제약(\(\beta_2\ge0\))을 두면 제약이 걸려 \(\beta_2=0\), \(\beta_1=214.762/(25+5)=7.159\)가 되고 예측은 −6.33%입니다. 두 예측의 차이는 0.13%p로 작습니다. 결론은 같습니다: <strong>밸류에이션이 기대수익을 강하게 누르고 있습니다.</strong></p>
+
+<h2 id="5-실증-결과">5. 실증 결과</h2>
+
+<figure class="exhibit"><figcaption>도표 1: LOOCV 오차는 λ = 5에서 최소이고, 신용스프레드 계수는 λ ≈ 15에서 부호가 바뀐다</figcaption><img src="/assets/img/reports/2026-12-31/ko/bp-ridge.svg" alt="벌점 λ에 따른 LOOCV 평균제곱오차 곡선과 두 표준화 계수의 경로" /><p class="exhibit__src">자료: GAFRC 계산. 왼쪽 점선은 과거 평균의 LOO 오차(325.3), 오른쪽 점선은 선택된 λ = 5.</p></figure>
+
+<p class="tcap">표 3: 추정 결과 요약</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>항목</th>
+      <th>OLS (λ = 0)</th>
+      <th>릿지 (λ = 5)</th>
+      <th>릿지 + 부호 제약</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>β₁ CAPE 수익률 갭 (표준화)</td>
+      <td>10.311</td>
+      <td><strong>7.732</strong></td>
+      <td>7.159</td>
+    </tr>
+    <tr>
+      <td>β₂ 신용스프레드 (표준화)</td>
+      <td>−2.920</td>
+      <td><strong>−1.166</strong></td>
+      <td>0 (제약)</td>
+    </tr>
+    <tr>
+      <td>LOOCV MSE</td>
+      <td>277.18</td>
+      <td><strong>270.42</strong></td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>표본 외 R²</td>
+      <td>14.8%</td>
+      <td><strong>16.9%</strong></td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>2025년 말 예측 → 실현</td>
+      <td>–</td>
+      <td>−2.27% → +5.54%</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>2026년 말 예측</td>
+      <td>–</td>
+      <td><strong>−6.20%</strong></td>
+      <td>−6.33%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">자료: GAFRC 계산. 엑셀 <code>검증</code> 시트에서 엑셀 수식과 파이썬 값의 최대 절대 차이 0 (LibreOffice 재계산).</p>
+
+<h2 id="6-연구모형과-분석결과-해설">6. 연구모형과 분석결과 해설</h2>
+
+<p><strong>① 벌점의 효과는 ‘부호가 불안한 방향’에 집중된다.</strong> OLS의 신용스프레드 계수 −2.92는 이론(스프레드가 넓을수록 기대수익이 높다)과 반대입니다. 이는 두 변수가 0.59로 상관돼 있어 ‘스프레드는 넓은데 밸류에이션은 비싼’ 해가 거의 없기 때문입니다. 릿지는 이 차이 방향을 33% 줄여 계수를 −1.17로 당겼고, 교차검증 오차도 줄었습니다. 공선성에서 생긴 잡음을 벌점이 걷어낸 것입니다.</p>
+
+<p><strong>② 과거 평균을 이기지만 큰 폭은 아니다.</strong> R²_OS 16.9%는 높아 보이지만, 월간 예측에서 흔히 보고되는 0.5~1%(Campbell &amp; Thompson 2008)와 달리 연간·겹치지 않는 표본의 수치라 직접 비교할 수 없습니다. 게다가 표준오차가 큽니다. 관측치가 25개이므로 한두 해(2008년, 닷컴 붕괴)가 결과를 좌우합니다.</p>
+
+<p><strong>③ 현재 신호는 강한 음(−)이다.</strong> CAPE 38.3, 이익수익률 2.57%가 10년물 5.07%보다 2.5%p 낮습니다. 표본에서 이만큼 낮았던 해는 2000년(−2.61%p) 하나뿐이고, 그 해 다음 12개월 초과수익은 −15.9%였습니다. 2025년 말에도 모형은 −2.3%를 예측했지만 실제는 +5.5%였습니다. 밸류에이션 신호는 시점이 아니라 <strong>기대값의 기울기</strong>를 알려줄 뿐입니다.</p>
+
+<p><strong>④ 실무 결론.</strong> 이 예측은 단독으로 비중을 크게 바꾸는 근거가 아니라, 블랙-리터만 모형에서 <strong>신뢰도를 낮게 둔 전망</strong>으로 쓰는 것이 맞습니다. 그 연결은 <a href="/posts/2026-12-31-bp-03-ensemble.html">사례 ③ 앙상블</a>에서 풉니다.</p>
+
+<h2 id="7-엑셀파이썬-구현">7. 엑셀·파이썬 구현</h2>
+
+<p class="tcap">표 4: 엑셀 시트 구성 (노란 칸 = 입력값, 나머지 = 셀 수식)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>시트</th>
+      <th>내용</th>
+      <th>핵심 수식</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>자료</td>
+      <td>연말 25개 + 2025·2026</td>
+      <td>원자료 입력</td>
+    </tr>
+    <tr>
+      <td>1_릿지</td>
+      <td>표준화, Z′Z, 2×2 역행렬, β, hᵢᵢ, e₍₋ᵢ₎, 예측</td>
+      <td><code>SUMPRODUCT</code>, <code>STDEV.P</code>, 역행렬 (1/det)·[[d, −b], [−b, a]]</td>
+    </tr>
+    <tr>
+      <td>1b_λ격자</td>
+      <td>11개 λ의 LOOCV 오차, 최소 표시, 차트</td>
+      <td>e₍₋ᵢ₎ = e/(1 − hᵢᵢ) 셀 수식</td>
+    </tr>
+    <tr>
+      <td>검증</td>
+      <td>엑셀 = 파이썬 대조</td>
+      <td>차이 열, 최대 절대 차이</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">def ridge_fit(Z, y, lam):
+    yb = y.mean(); A = Z.T @ Z + lam * np.eye(Z.shape[1])
+    beta = np.linalg.solve(A, Z.T @ (y - yb))          # (Z'Z+λI)^-1 Z'(y-ȳ)
+    return yb, beta, A
+
+def ridge_loocv(Z, y, lam):
+    n = len(y); yb, beta, A = ridge_fit(Z, y, lam)
+    H = np.full((n, n), 1/n) + Z @ np.linalg.solve(A, Z.T)
+    e = y - (yb + Z @ beta); h = np.diag(H)
+    return np.mean((e / (1 - h))**2)                    # 한 번의 적합으로 정확한 LOOCV
+</code></pre>
+
+<h2 id="8-베스트-프랙티스-체크리스트">8. 베스트 프랙티스 체크리스트</h2>
+
+<ol>
+  <li><strong>표준화 후 벌점</strong>: 단위가 다른 변수에 같은 벌점을 걸지 않는다. 절편은 벌점에서 뺀다.</li>
+  <li><strong>겹치지 않는 표본으로 검증</strong>: 12개월 목표를 월별로 겹쳐 쓰면 교차검증이 낙관적으로 나온다.</li>
+  <li><strong>λ는 해석식 LOOCV 또는 시계열 교차검증으로</strong>: 임의의 값을 쓰지 않고 근거를 남긴다. 표본이 길면 확장창(walk-forward) 검증을 함께 본다.</li>
+  <li><strong>계수 부호를 경제 이론과 대조</strong>: 부호가 틀리면 고유값 분해로 원인을 찾고, 부호 제약을 대안으로 보고한다.</li>
+  <li><strong>지렛값 점검</strong>: hᵢᵢ가 큰 관측치(여기서는 2008년)를 빼고 결과가 유지되는지 확인한다.</li>
+  <li><strong>기준 예측과 비교</strong>: R²_OS를 항상 과거 평균 대비로 보고하고, 예측을 자산배분에 넣을 때는 그 크기에 맞는 신뢰도를 쓴다.</li>
+  <li><strong>재현성</strong>: 엑셀 수식과 파이썬이 같은 값을 내는지 매번 대조한다(이 사례 최대 차이 0).</li>
+</ol>
+
+<h2 id="레퍼런스">레퍼런스</h2>
+
+<ol>
+  <li>Hoerl, A. E., &amp; Kennard, R. W. (1970). Ridge Regression: Biased Estimation for Nonorthogonal Problems. <em>Technometrics</em>, 12(1), 55–67.</li>
+  <li>Hastie, T., Tibshirani, R., &amp; Friedman, J. (2009). <em>The Elements of Statistical Learning</em> (2nd ed.), Ch. 3.4 Shrinkage Methods, Ch. 7.10 Cross-Validation. Springer.</li>
+  <li>Golub, G. H., Heath, M., &amp; Wahba, G. (1979). Generalized Cross-Validation as a Method for Choosing a Good Ridge Parameter. <em>Technometrics</em>, 21(2), 215–223.</li>
+  <li>Campbell, J. Y., &amp; Shiller, R. J. (1988). Stock Prices, Earnings, and Expected Dividends. <em>Journal of Finance</em>, 43(3), 661–676.</li>
+  <li>Campbell, J. Y., &amp; Thompson, S. B. (2008). Predicting Excess Stock Returns Out of Sample: Can Anything Beat the Historical Average? <em>Review of Financial Studies</em>, 21(4), 1509–1531.</li>
+  <li>Welch, I., &amp; Goyal, A. (2008). A Comprehensive Look at the Empirical Performance of Equity Premium Prediction. <em>Review of Financial Studies</em>, 21(4), 1455–1508.</li>
+  <li>Gu, S., Kelly, B., &amp; Xiu, D. (2020). Empirical Asset Pricing via Machine Learning. <em>Review of Financial Studies</em>, 33(5), 2223–2273.</li>
+  <li>Fama, E. F., &amp; French, K. R. (1989). Business Conditions and Expected Returns on Stocks and Bonds. <em>Journal of Financial Economics</em>, 25(1), 23–49.</li>
+  <li>자료: Shiller, R. J., Online Data (S&amp;P 500, CAPE); Federal Reserve Bank of St. Louis, FRED (BAA10Y, DGS10).</li>
+</ol>
+
+<div class="callout"><b>같은 시리즈</b><a href="/posts/2026-12-31-bp-02-gradient-boosting.html">사례 ② 그래디언트 부스팅</a> · <a href="/posts/2026-12-31-bp-03-ensemble.html">사례 ③ 앙상블과 블랙-리터만 연결</a> · 코드와 엑셀: <a href="/downloads/gafrc-best-practice-2026-12.zip">gafrc-best-practice-2026-12.zip</a> (비밀번호 보호)</div>
+
+<div class="disclosure">본 자료는 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER(GAFRC)의 연구·교육 목적 사례 분석이며 특정 금융상품의 매매를 권유하지 않습니다. 과거 자료로 계산한 결과는 미래 성과를 보장하지 않습니다.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>글로벌 AIQUANTUM 금융연구센터</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">리서치 센터장</span> Ph.D. 이홍재 · Ph.D. Lee Hong Jae (Charles)</p><p><span class="muted">상호</span> 글로벌에이아이퀀텀연구소 (GLOBAL AIQUANTUM RESEARCH)</p>
+      <p><span class="muted">소재지</span> 서울특별시 강남구 테헤란로70길 12, 402-C65호 (대치동, H타워)</p>
+      <p><span class="muted">업태·종목</span> 전문, 과학 및 기술서비스업 · 경영 컨설팅업</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">010-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 본 사이트의 연구 자료는 정보 제공 목적이며 투자 권유가 아닙니다.<br>© 2026 Lee Hong Jae. 무단 복제·변형·배포 금지</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

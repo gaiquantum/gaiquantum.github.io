@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Analyse de cas de bonnes pratiques mondiales ⑥ Risque de taux — mesurer la sensibilité EVE et NII du portefeuille bancaire avec l’IRRBB de Bâle (chocs recalibrés 2026) et concevoir une couverture par swap qui passe le test des valeurs aberrantes | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:title" content="Analyse de cas de bonnes pratiques mondiales ⑥ Risque de taux — mesurer la sensibilité EVE et NII du portefeuille bancaire avec l’IRRBB de Bâle (chocs recalibrés 2026) et concevoir une couverture par swap qui passe le test des valeurs aberrantes | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/fr/posts/2026-12-31-bp-06-irrbb">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/fr/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Accueil">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choisir la langue"><a href="/posts/2026-12-31-bp-06-irrbb.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-bp-06-irrbb.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-31-bp-06-irrbb.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-31-bp-06-irrbb.html" hreflang="fr" lang="fr" title="Français" aria-current="true">FR</a></nav>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Menu principal">
+  <button class="fmenu__close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/greeting.html">Le Centre</a></h2>
+      
+      <ul><li><a data-i="0" href="/fr/greeting.html">Mot du directeur</a></li><li><a data-i="1" href="/fr/about.html">Histoire & organisation</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/research.html">Nos recherches</a></h2>
+      
+      <ul><li><a data-i="2" href="/fr/research.html">Domaines de recherche</a></li><li><a data-i="3" href="/fr/methodology.html">Méthodologie</a></li><li><a data-i="4" href="/fr/systems.html">Outils & systèmes</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/weekly.html">Nos publications</a></h2>
+      
+      <ul><li><a data-i="6" href="/fr/weekly.html">Rapports hebdo</a></li><li><a data-i="7" href="/fr/practice.html" aria-current="page">Bonnes pratiques</a></li><li><a data-i="5" href="/fr/board.html">Actualités</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/library.html">Fichiers et médias</a></h2>
+      
+      <ul><li><a data-i="8" href="/fr/library.html">Documents</a></li><li><a data-i="9" href="/fr/media.html">Médias</a></li><li><a href="/fr/app.html">Application</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Analyse de cas de bonnes pratiques mondiales ⑥ Risque de taux — mesurer la sensibilité EVE et NII du portefeuille bancaire avec l’IRRBB de Bâle (chocs recalibrés 2026) et concevoir une couverture par swap qui passe le test des valeurs aberrantes">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Analyse de cas de bonnes pratiques mondiales ⑥ Risque de taux — mesurer la sensibilité EVE et NII du portefeuille bancaire avec l’IRRBB de Bâle (chocs recalibrés 2026) et concevoir une couverture par swap qui passe le test des valeurs aberrantes</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="Nos publications"><div><a data-i="6" href="/fr/weekly.html">Rapports hebdo</a><a data-i="7" href="/fr/practice.html" aria-current="page">Bonnes pratiques</a><a data-i="5" href="/fr/board.html">Actualités</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Analyse de cas de bonnes pratiques mondiales ⑥ Risque de taux — mesurer la sensibilité EVE et NII du portefeuille bancaire avec l’IRRBB de Bâle (chocs recalibrés 2026) et concevoir une couverture par swap qui passe le test des valeurs aberrantes","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Analyse de cas de bonnes pratiques mondiales ⑥ Risque de taux — mesurer la sensibilité EVE et NII du portefeuille bancaire avec l’IRRBB de Bâle (chocs recalibrés 2026) et concevoir une couverture par swap qui passe le test des valeurs aberrantes","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Analyse de cas de bonnes pratiques mondiales ⑥ Risque de taux — mesurer la sensibilité EVE et NII du portefeuille bancaire avec l’IRRBB de Bâle (chocs recalibrés 2026) et concevoir une couverture par swap qui passe le test des valeurs aberrantes","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Analyse de cas de bonnes pratiques mondiales ⑥ Risque de taux — mesurer la sensibilité EVE et NII du portefeuille bancaire avec l’IRRBB de Bâle (chocs recalibrés 2026) et concevoir une couverture par swap qui passe le test des valeurs aberrantes","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/fr/practice.html">← Bonnes pratiques liste</a>
+    <span>2026.12.31</span>
+    <span>Centre de recherche (GAFRC ALM)</span>
+    <span class="badge">Analyse de cas</span>
+    <a class="orig" href="/posts/2026-12-31-bp-06-irrbb.html" lang="ko">original coréen</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC Bonnes pratiques mondiales</span><span class="rn__type">Analyse de cas de bonnes pratiques mondiales (Global Best Practice Case Analysis)</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>Auteurs: Centre de recherche (GAFRC ALM)</span><span>N° de document: GAFRC-BP-2026-12-06</span><span>Version 1.0 (2026-12-31)</span></div><p class="rn__call">Sous le choc de hausse parallèle (+200 pb), la valeur économique de la banque baisse de 20,0 M$ (21,1 % du Tier 1), au-delà du seuil prudentiel de valeur aberrante (15 %). Pourtant la marge d’intérêt à 12 mois ne bouge presque pas (+0,002 M$) : un cas d’école de « divergence EVE–NII » où les deux mesures disent l’inverse. Un swap payeur à 5 ans de 97,5 M$ ramène la perte maximale à 13,2 % du Tier 1 et augmente même la NII de 1,76 M$ si les taux montent.</p><div class="rn__stats"><div class="tn-h"><b>−21,1 %</b><span>Pire ΔEVE (hausse parallèle) / Tier 1</span></div><div class="tn-n"><b>≈ 0</b><span>ΔNII à 12 mois (±200 pb)</span></div><div class="tn-b"><b>97,5 M$</b><span>Couverture : swap payeur 5 ans</span></div><div class="tn-g"><b>50×</b><span>Réduction de variance MC de l’EaR 99 %</span></div></div><div class="rn__kp">
+      <h2>Points clés</h2>
+      <ul><li><strong>Problème :</strong> l’équipe ALM d’une banque doit mesurer la sensibilité de la valeur économique (EVE) et de la marge d’intérêt (NII) du portefeuille bancaire aux six chocs standard de la norme prudentielle (SRP31) et présenter au conseil une couverture selon le résultat du test des valeurs aberrantes (pire ΔEVE &gt; 15 % du Tier 1).</li><li><strong>Solution :</strong> bootstrapper une courbe zéro à partir des taux du Trésor et répartir chaque flux (dépôts sans échéance scindés en part stable et non stable, prêts immobiliers avec remboursements anticipés) dans 19 tranches. Appliquer les chocs USD (parallèle 200, court 300, long 225 pb ; recalibrage 2024), calculer ΔEVE = Σ CF·(DF choqué − DF de base), et résoudre en forme fermée le notionnel de couverture à partir du ΔEVE par dollar de swap.</li><li><strong>Résultat :</strong> ΔEVE hausse parallèle −20,0 M$ (−21,1 %), pentification −17,1 M$ (−18,0 %), baisse parallèle +25,8 M$. La perte vient des prêts immobiliers (−20,0 M$), des titres du Trésor et des prêts à taux fixe, en partie compensée par la part stable des dépôts à vue et d’épargne (+21,9 M$). Après couverture, la pire perte est −12,6 M$ (pentification, −13,2 %). L’EVE-at-Risk 99 % à un an est de 19,1 M$.</li><li><strong>À retenir :</strong> une banque « neutre aux taux » en NII peut être aberrante en EVE : c’est pourquoi les superviseurs exigent les deux. Un swap payeur réduit la perte d’EVE et accroît la NII quand les taux montent, mais la réduit quand ils baissent ; sa taille doit équilibrer les deux mesures.</li></ul>
+    </div></header><div class="prose">
+  <p><strong>En une ligne.</strong> Le risque de taux du portefeuille bancaire (IRRBB) se lit à travers deux prismes : « de combien la valeur des actifs et passifs actuels varie-t-elle sous un choc de taux (EVE) » et « de combien la marge d’intérêt de l’année à venir varie-t-elle (NII) ». Ce cas applique les chocs standard de Bâle à une vraie courbe du Trésor et à un bilan bancaire fictif, montre pourquoi les deux prismes donnent des réponses différentes, et résout à la main une couverture qui respecte le seuil prudentiel.</p>
+
+<div class="callout"><b>Aperçu du cas</b>Modèles : sensibilité EVE et NII aux chocs standard, répartition des flux en tranches (gap de refixation), EVE-at-Risk en composantes principales · Normes prudentielles : cadre de Bâle SRP31 (IRRBB ; chocs recalibrés en juillet 2024, en vigueur en janvier 2026), test des valeurs aberrantes (ΔEVE &gt; 15 % du Tier 1), gestion du risque de modèle SR 11-7 · Données : taux du Trésor FRED (1 mois à 30 ans, 2026-12-29), taux du Trésor de fin de mois (2000–2026) · Livrables : Python <code>irrbb.py</code>, Excel à formules de 9 feuilles</div>
+
+<h2 id="1-le-problème-métier">1. Le problème métier</h2>
+
+<p>Prenons une banque régionale américaine fictive avec 1,1 Md$ d’actifs, 100 M$ de fonds propres et 95 M$ de Tier 1. Son bilan sensible aux taux est le suivant (hors 90 M$ d’actifs non rémunérés).</p>
+
+<p class="tcap">Tableau 1 : bilan sensible aux taux (M$)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Actifs</th>
+      <th>Montant</th>
+      <th>Passifs</th>
+      <th>Montant</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Trésorerie et réserves (jour le jour)</td>
+      <td>60</td>
+      <td>Dépôts à vue transactionnels (70 % stables)</td>
+      <td>350</td>
+    </tr>
+    <tr>
+      <td>Prêts aux entreprises à taux variable (refixation 3 mois)</td>
+      <td>400</td>
+      <td>Dépôts d’épargne (60 % stables)</td>
+      <td>250</td>
+    </tr>
+    <tr>
+      <td>Prêts aux entreprises à taux fixe 3 ans 5,6 %</td>
+      <td>150</td>
+      <td>Dépôts à terme 1 an 4,6 % (échéances mensuelles égales)</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>Prêts immobiliers 30 ans 5,75 % (CPR 8 %)</td>
+      <td>170</td>
+      <td>Dépôts à terme 2 ans 4,7 %</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td>Bons du Trésor 2, 5 et 10 ans (4,9, 4,9, 5,0 %)</td>
+      <td>100, 90, 40</td>
+      <td>Financement de gros 3 mois variable</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td><strong>Total</strong></td>
+      <td><strong>1 010</strong></td>
+      <td><strong>Total</strong></td>
+      <td><strong>1 000</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : hypothèses GAFRC. La part stable des dépôts à vue est répartie également sur 10 tranches de 0,375 à 8,5 ans (moyenne 4,2 ans, sous le plafond SRP31 de 5 ans pour les dépôts de détail transactionnels) ; celle de l’épargne sur 8 tranches (moyenne 3,2 ans, sous le plafond de 4,5 ans).</p>
+
+<p>L’équipe ALM a trois tâches.</p>
+
+<ol>
+  <li><strong>Chocs standard :</strong> calculer ΔEVE sous les six chocs SRP31 (hausse et baisse parallèles, pentification, aplatissement, hausse et baisse courtes) et ΔNII à 12 mois sous ±200 pb parallèles.</li>
+  <li><strong>Test des valeurs aberrantes et couverture :</strong> si la pire perte d’EVE dépasse 15 % du Tier 1, la banque est une valeur aberrante prudentielle ; dimensionner une couverture qui lève ce statut.</li>
+  <li><strong>Mesure interne :</strong> au-delà des chocs réglementaires, calculer l’EVE-at-Risk 99 % à un an à partir des variations historiques de taux et la comparer à l’appétit pour le risque.</li>
+</ol>
+
+<h2 id="2-cadre-théorique">2. Cadre théorique</h2>
+
+<h3 id="21-eve-et-nii">2.1 EVE et NII</h3>
+
+<p>La valeur économique (EVE) est la valeur actuelle des actifs sensibles aux taux moins celle des passifs. Les flux \(CF_k\) sont placés au milieu \(t_k\) de la tranche \(k\) et actualisés au taux zéro sans risque \(R(t)\).</p>
+
+\[EVE=\sum_{k=1}^{19}CF_k\,e^{-R(t_k)\,t_k},\qquad \Delta EVE_i=\sum_{k}CF_k\left(e^{-(R(t_k)+\Delta R_i(t_k))\,t_k}-e^{-R(t_k)\,t_k}\right)\]
+
+<p>La NII capte les montants qui arrivent à échéance ou se refixent dans l’année aux nouveaux taux. À bilan constant</p>
+
+\[\Delta NII=\sum_{j}\pm\,N_j\,\beta_j\,\Delta r\,(1-t_j)\]
+
+<p>où \(t_j\) est la date de refixation et \(\beta_j\) le taux de transmission (bêta des dépôts).</p>
+
+<h3 id="22-chocs-standard-srp31-recalibrés-en-vigueur-en-2026">2.2 Chocs standard SRP31 (recalibrés, en vigueur en 2026)</h3>
+
+<p>En juillet 2024, le Comité de Bâle a recalibré les chocs par devise (fenêtre étendue à décembre 2015–décembre 2023, chocs locaux par devise, 99,9e centile, arrondi à 25 pb). Pour l’USD, le choc parallèle est de 200 pb, le court de 300 pb et le long de 225 pb (contre 150 pb auparavant). À la maturité \(t\)</p>
+
+\[\Delta R_{short}(t)=\pm R_{short}\,e^{-t/4},\qquad \Delta R_{long}(t)=\pm R_{long}\left(1-e^{-t/4}\right)\]
+
+\[\Delta R_{steep}(t)=-0.65\,|\Delta R_{short}(t)|+0.9\,|\Delta R_{long}(t)|,\qquad \Delta R_{flat}(t)=0.8\,|\Delta R_{short}(t)|-0.6\,|\Delta R_{long}(t)|\]
+
+<p>Le plancher post-choc relève de la discrétion du superviseur (zéro ou moins). Ce cas retient 0 %, non contraignant aux niveaux de taux actuels.</p>
+
+<h3 id="23-test-des-valeurs-aberrantes-et-dépôts-sans-échéance">2.3 Test des valeurs aberrantes et dépôts sans échéance</h3>
+
+<p>Les superviseurs considèrent comme aberrante une banque dont la pire perte d’EVE sur les six chocs dépasse <strong>15 % du Tier 1</strong>, et peuvent prendre des mesures (SRP31). Les dépôts sans échéance (NMD) sont scindés en parts stable et non stable avant répartition, avec des plafonds sur la part stable et la maturité moyenne (détail transactionnel 90 % et 5 ans, détail non transactionnel 70 % et 4,5 ans, gros 50 % et 4 ans).</p>
+
+<h3 id="24-couverture-par-swap-en-forme-fermée">2.4 Couverture par swap en forme fermée</h3>
+
+<p>Si \(\delta_i\) est le ΔEVE d’un dollar de swap payeur sous le choc i, le résultat couvert pour un notionnel \(N\) est linéaire :</p>
+
+\[\Delta EVE_i(N)=\Delta EVE_i+N\,\delta_i\quad\Rightarrow\quad N^{*}=\frac{\text{cible}-\Delta EVE_{up}}{\delta_{up}}\]
+
+<h2 id="3-données-et-protocole-empirique">3. Données et protocole empirique</h2>
+
+<ul>
+  <li><strong>Courbe :</strong> taux du Trésor FRED (1, 3, 6 mois ; 1, 2, 3, 5, 7, 10, 20, 30 ans ; 2026-12-29). Au-delà d’un an, traités comme taux de rendement au pair semestriels, interpolés sur une grille de 0,5 an et bootstrappés ; les taux des bons à 1 et 3 mois convertis en taux continus.</li>
+  <li><strong>Flux :</strong> flux contractuels (capital et intérêts, marges commerciales incluses) actualisés au taux zéro sans risque. Les prêts immobiliers paient mensuellement avec 8 % de CPR ; les dépôts à terme d’un an échoient pour 1/12 chaque mois.</li>
+  <li><strong>NII :</strong> ±200 pb parallèles, 12 mois, bilan constant. Bêtas : trésorerie, prêts variables, financement de gros et dépôts à terme échus 1 ; dépôts transactionnels 0,3 ; épargne 0,5. Refixation : 0,125 an en moyenne pour les refixations à 3 mois ; 0,5 an pour les dépôts à terme d’un an.</li>
+  <li><strong>EVE-at-Risk :</strong> covariance de 312 variations sur 12 mois des taux du Trésor de fin de mois (2000–2026), trois composantes principales (niveau, pente, courbure) générant des scénarios normaux multivariés avec réévaluation complète.</li>
+</ul>
+
+<h2 id="4-résolution-analytique">4. Résolution analytique</h2>
+
+<h3 id="étape-1--courbes-de-choc-tranche-t--25-ans">Étape 1 : courbes de choc (tranche t = 2,5 ans)</h3>
+
+\[\Delta R_{short}=3.00\,e^{-0.625}=1.606\%,\qquad \Delta R_{long}=2.25\,(1-e^{-0.625})=1.046\%\]
+
+\[\Delta R_{steep}=-0.65\times1.606+0.9\times1.046=-0.103\%,\qquad \Delta R_{flat}=0.8\times1.606-0.6\times1.046=+0.657\%\]
+
+<figure class="exhibit"><figcaption>Graphique 1 : les six chocs USD de SRP31 — la pentification change de signe vers 2,6 ans</figcaption><img src="/assets/img/reports/2026-12-31/fr/bp-irrbb-shocks.svg" alt="Six courbes de choc de taux standard par maturité" /><p class="exhibit__src">Source : BCBS SRP31 (en vigueur en janvier 2026), calculs GAFRC.</p></figure>
+
+<h3 id="étape-2--δeve-dune-tranche-1015-ans-hausse-parallèle">Étape 2 : ΔEVE d’une tranche (10–15 ans, hausse parallèle)</h3>
+
+<p>Le flux net de cette tranche est de +82,03 M$ (surtout le Trésor 10 ans et la fin des prêts immobiliers), et le taux zéro au milieu de 12,5 ans est de 5,168 %.</p>
+
+\[82.03\times\left(e^{-0.07168\times12.5}-e^{-0.05168\times12.5}\right)=82.03\times(0.4082-0.5242)=-9.51\]
+
+<p>Une seule tranche produit près de la moitié de la perte en hausse parallèle. À l’inverse, les +369,45 M$ de la tranche 1–3 mois (prêts variables) donnent \(369.45\times(0.9894-0.9927)=-1.22\), un effet faible. <strong>Plus la maturité est longue, plus l’effet de valeur d’un même choc est grand</strong> : c’est l’intuition de la duration.</p>
+
+<figure class="exhibit"><figcaption>Graphique 2 : flux nets par tranche — excédent d’actifs à 1–3 mois (prêts variables), à 3 et 5 ans et au-delà de 10 ans ; excédent de passifs au jour le jour et de 3 à 12 mois</figcaption><img src="/assets/img/reports/2026-12-31/fr/bp-irrbb-gap.svg" alt="Barres des flux nets sur 19 tranches de temps" /><p class="exhibit__src">Source : calculs GAFRC. Tranche jour le jour −145 M$ = 60 M$ de trésorerie − 205 M$ de dépôts non stables.</p></figure>
+
+<h3 id="étape-3--six-chocs-et-test-des-valeurs-aberrantes">Étape 3 : six chocs et test des valeurs aberrantes</h3>
+
+<p class="tcap">Tableau 2 : ΔEVE par choc (M$) et en part du Tier 1</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Choc</th>
+      <th>ΔEVE</th>
+      <th>/ Tier 1</th>
+      <th>ΔEVE après couverture</th>
+      <th>Après couverture / Tier 1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Hausse parallèle</td>
+      <td><strong>−20.01</strong></td>
+      <td><strong>−21,1 %</strong></td>
+      <td>−11.40</td>
+      <td>−12,0 %</td>
+    </tr>
+    <tr>
+      <td>Baisse parallèle</td>
+      <td>+25.84</td>
+      <td>+27,2 %</td>
+      <td>+16.24</td>
+      <td>+17,1 %</td>
+    </tr>
+    <tr>
+      <td>Pentification</td>
+      <td>−17.13</td>
+      <td>−18,0 %</td>
+      <td><strong>−12.57</strong></td>
+      <td><strong>−13,2 %</strong></td>
+    </tr>
+    <tr>
+      <td>Aplatissement</td>
+      <td>+12.95</td>
+      <td>+13,6 %</td>
+      <td>+11.06</td>
+      <td>+11,6 %</td>
+    </tr>
+    <tr>
+      <td>Hausse courte</td>
+      <td>−2.65</td>
+      <td>−2,8 %</td>
+      <td>+0.69</td>
+      <td>+0,7 %</td>
+    </tr>
+    <tr>
+      <td>Baisse courte</td>
+      <td>+2.81</td>
+      <td>+3,0 %</td>
+      <td>−0.68</td>
+      <td>−0,7 %</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. EVE de base 69,17 M$. Pire perte −21,1 % &gt; 15 % → valeur aberrante. Couverture = swap payeur 5 ans de 97,49 M$ (fixe 4,89 %).</p>
+
+<figure class="exhibit"><figcaption>Graphique 3 : avant couverture, la hausse parallèle et la pentification franchissent le seuil ; après, tous les chocs restent dans la limite</figcaption><img src="/assets/img/reports/2026-12-31/fr/bp-irrbb-eve.svg" alt="ΔEVE avant et après couverture pour six chocs avec la ligne du seuil de valeur aberrante" /><p class="exhibit__src">Source : calculs GAFRC.</p></figure>
+
+<h3 id="étape-4--sources-de-la-perte-hausse-parallèle">Étape 4 : sources de la perte (hausse parallèle)</h3>
+
+<p class="tcap">Tableau 3 : contributions au ΔEVE en hausse parallèle (M$)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Poste</th>
+      <th>Contribution</th>
+      <th>Poste</th>
+      <th>Contribution</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Prêts immobiliers 30 ans</td>
+      <td>−19.96</td>
+      <td>Dépôts à vue transactionnels</td>
+      <td>+14.52</td>
+    </tr>
+    <tr>
+      <td>Prêts à taux fixe 3 ans</td>
+      <td>−9.45</td>
+      <td>Dépôts d’épargne</td>
+      <td>+7.39</td>
+    </tr>
+    <tr>
+      <td>Trésor 5 ans</td>
+      <td>−8.25</td>
+      <td>Dépôts à terme 2 ans</td>
+      <td>+4.64</td>
+    </tr>
+    <tr>
+      <td>Trésor 10 ans</td>
+      <td>−6.11</td>
+      <td>Dépôts à terme 1 an</td>
+      <td>+2.41</td>
+    </tr>
+    <tr>
+      <td>Trésor 2 ans</td>
+      <td>−4.60</td>
+      <td>Financement de gros</td>
+      <td>+0.73</td>
+    </tr>
+    <tr>
+      <td>Prêts variables et trésorerie</td>
+      <td>−1.32</td>
+      <td><strong>Total</strong></td>
+      <td><strong>−20.01</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. Actifs −49,69, passifs +29,68.</p>
+
+<h3 id="étape-5--nii">Étape 5 : NII</h3>
+
+<p class="tcap">Tableau 4 : ΔNII à 12 mois, +200 pb parallèles (M$)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Poste</th>
+      <th>ΔNII</th>
+      <th>Calcul</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Trésorerie et réserves</td>
+      <td>+1.20</td>
+      <td>60 × 1,0 × 2 % × (1 − 0)</td>
+    </tr>
+    <tr>
+      <td>Prêts variables</td>
+      <td>+7.00</td>
+      <td>400 × 1,0 × 2 % × (1 − 0,125)</td>
+    </tr>
+    <tr>
+      <td>Capital immobilier remboursé réinvesti</td>
+      <td>+0.15</td>
+      <td>15,19 × 2 % × 0,5</td>
+    </tr>
+    <tr>
+      <td>Dépôts transactionnels</td>
+      <td>−2.10</td>
+      <td>350 × 0,3 × 2 %</td>
+    </tr>
+    <tr>
+      <td>Dépôts d’épargne</td>
+      <td>−2.50</td>
+      <td>250 × 0,5 × 2 %</td>
+    </tr>
+    <tr>
+      <td>Dépôts à terme 1 an</td>
+      <td>−2.00</td>
+      <td>200 × 2 % × (1 − 0,5)</td>
+    </tr>
+    <tr>
+      <td>Financement de gros</td>
+      <td>−1.75</td>
+      <td>100 × 2 % × (1 − 0,125)</td>
+    </tr>
+    <tr>
+      <td><strong>Total</strong></td>
+      <td><strong>+0.002</strong></td>
+      <td>0,0 % de la NII de base de 29,54 M$</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Les refixations côté actif (+8,35 M$) et côté passif (−8,35 M$) s’annulent presque exactement. <strong>Neutre aux taux en NII, mais aberrante en EVE.</strong></p>
+
+<h3 id="étape-6--taille-de-la-couverture">Étape 6 : taille de la couverture</h3>
+
+<p>Un dollar de swap payeur à 5 ans (payer 4,89 % fixe, recevoir le variable 3 mois) a un ΔEVE en hausse parallèle de \(\delta_{up}=+0.0883\). Avec une cible de −12 % du Tier 1 (−11,40 M$),</p>
+
+\[N^{*}=\frac{-11.40-(-20.01)}{0.0883}=97.5\text{ M\$}\]
+
+<p>Après couverture, la pire perte est de −12,57 M$ en pentification (−13,2 %), sous le seuil de 15 %. Comme le swap reçoit le variable, la NII augmente de 1,76 M$ (97,5 × 2 % × 0,9) si les taux montent et baisse d’autant s’ils baissent.</p>
+
+<h2 id="5-résultats-empiriques--monte-carlo-de-leve-at-risk-à-un-an">5. Résultats empiriques — Monte-Carlo de l’EVE-at-Risk à un an</h2>
+
+<p>Les composantes principales des variations sur 12 mois des taux du Trésor expliquent 86,4 % (niveau), 11,0 % (pente) et 2,3 % (courbure). On tire les trois facteurs selon des lois normales et on réévalue entièrement le bilan.</p>
+
+<p class="tcap">Tableau 5 : EVE-at-Risk 99 % à un an (M$, avant couverture)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Méthode</th>
+      <th>EaR 99 %</th>
+      <th>Écart-type sur 20 tirages</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Approximation linéaire (sensibilités par point de courbe, analytique)</td>
+      <td>21.24</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>MC simple (200 000 trajectoires, réévaluation complète)</td>
+      <td>19.08</td>
+      <td>0.0495</td>
+    </tr>
+    <tr>
+      <td>Échantillonnage préférentiel + antithétiques</td>
+      <td><strong>19.09</strong></td>
+      <td><strong>0.0070</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : taux du Trésor de fin de mois FRED (2000-01 à 2026-12), calculs GAFRC. Facteur de réduction de variance 50. L’échantillonnage préférentiel décale la moyenne des facteurs de 2,33 écarts-types dans la direction de perte linéaire, avec pondération par rapport de vraisemblance, combiné à des paires antithétiques.</p>
+
+<p>La perte à 99 % sur un an issue de la volatilité historique (19,09 M$, 20,1 % du Tier 1) est proche du choc réglementaire de hausse parallèle (20,01 M$). L’approximation linéaire surestime la perte de 11 % à cause de la convexité des actifs.</p>
+
+<h2 id="6-modèle-de-recherche-et-discussion-des-résultats">6. Modèle de recherche et discussion des résultats</h2>
+
+<p><strong>① EVE et NII regardent des horizons différents.</strong> La NII ne compte que les montants refixés dans l’année : 400 M$ de prêts variables équilibrés par des passifs courts apparaissent neutres. L’EVE voit la perte de valeur des actifs qui restent fixes au-delà d’un an, comme les prêts immobiliers à 30 ans et les titres à 5 et 10 ans. Que les deux mesures pointent en sens opposé n’est pas une erreur, mais le portrait classique d’une banque qui finance des actifs longs à taux fixe par des passifs courts et sans échéance (la leçon des turbulences des banques régionales américaines en 2023).</p>
+
+<p><strong>② Les hypothèses sur les dépôts déterminent le résultat.</strong> Les dépôts stables étant répartis sur 4,2 ans en moyenne, ils produisent un gain de valeur de 21,9 M$ qui compense la perte. Réduire la part stable ou sa maturité (hypothèse de fuite des dépôts) accroîtrait la perte d’EVE. C’est pourquoi les superviseurs plafonnent parts stables et maturités et demandent des justificatifs.</p>
+
+<p><strong>③ Le recalibrage de 2024 a changé le résultat.</strong> Le choc long USD passant de 150 à 225 pb, les pertes en pentification augmentent pour les banques riches en actifs longs. Dans ce bilan aussi, le pire scénario après couverture est la pentification, et non la hausse parallèle. La couverture doit être vérifiée sur les six chocs, pas seulement sur la « hausse parallèle ».</p>
+
+<p><strong>④ Une couverture équilibre les deux mesures.</strong> Un swap payeur réduit la perte d’EVE et accroît la NII quand les taux montent, mais réduit la NII de 1,76 M$ (6 % de la NII de base) quand ils baissent. Les superviseurs (par exemple le test NII de l’ABE) et l’appétit pour le risque du conseil fixent des limites sur les deux.</p>
+
+<p><strong>⑤ Conclusion pratique.</strong> (1) Lever le statut de valeur aberrante avec un swap payeur à 5 ans d’environ 100 M$. (2) Valider régulièrement le modèle de comportement des dépôts (part stable, maturité, bêta) et publier les sensibilités. (3) Suivre l’EaR interne (19,09 M$) comme indicateur d’appétit pour le risque à côté des chocs réglementaires.</p>
+
+<h2 id="7-mise-en-œuvre-excel-et-python">7. Mise en œuvre Excel et Python</h2>
+
+<p class="tcap">Tableau 6 : feuilles Excel (cellules jaunes = entrées, autres = formules)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Feuille</th>
+      <th>Contenu</th>
+      <th>Formules clés</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>검증 (validation)</td>
+      <td>21 contrôles Excel = Python</td>
+      <td>écart max 1,6×10⁻¹²</td>
+    </tr>
+    <tr>
+      <td>입력 (entrées)</td>
+      <td>taux du Trésor, tailles des chocs, Tier 1, postes du bilan, hypothèses sur les dépôts</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>금리곡선 (courbe)</td>
+      <td>interpolation des taux au pair, facteurs d’actualisation bootstrappés, taux zéro</td>
+      <td>interpolation <code>INDEX</code>/<code>MATCH</code>, récursion des DF</td>
+    </tr>
+    <tr>
+      <td>현금흐름 (flux)</td>
+      <td>liste des flux par poste avec numéro de tranche</td>
+      <td><code>MATCH</code></td>
+    </tr>
+    <tr>
+      <td>주택담보대출 (prêts immobiliers)</td>
+      <td>360 mois d’échéances et de remboursements anticipés</td>
+      <td>SMM = 1 − (1 − CPR)^(1/12)</td>
+    </tr>
+    <tr>
+      <td>버킷 (tranches)</td>
+      <td>matrice postes × 19 tranches, contributions en hausse parallèle</td>
+      <td><code>SUMIFS</code>, <code>SUMPRODUCT</code></td>
+    </tr>
+    <tr>
+      <td>EVE</td>
+      <td>taux zéro, six chocs, facteurs choqués, ΔEVE, indicateur de valeur aberrante, notionnel de couverture</td>
+      <td><code>EXP</code>, <code>MIN</code>, <code>IF</code></td>
+    </tr>
+    <tr>
+      <td>NII</td>
+      <td>NII de base, ΔNII ±200 pb, effet de la couverture</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>MC결과 (résultats MC)</td>
+      <td>poids des composantes principales, résultats Monte-Carlo de l’EaR</td>
+      <td>valeurs Python</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">R0 = np.interp(MID, t_zero, z_zero)                       # taux zéro aux milieux des 19 tranches
+CF = np.array([side * slot(cf) for _, side, cf, _ in BOOK])  # postes × tranches
+net = CF.sum(0); EVE0 = net @ np.exp(-R0 * MID)
+for name, dR in shocks().items():                        # SRP31 : combinaisons parallèle, court (e^{-t/4}), long (1−e^{-t/4})
+    dEVE[name] = net @ np.exp(-np.maximum(R0 + dR / 100, 0) * MID) - EVE0
+N_hedge = (-0.12 * TIER1 - dEVE['hausse parallèle']) / swap_dEVE_per_unit['hausse parallèle']
+</code></pre>
+
+<h2 id="8-liste-de-contrôle-des-bonnes-pratiques-norme-prudentielle">8. Liste de contrôle des bonnes pratiques (norme prudentielle)</h2>
+
+<ol>
+  <li><strong>Utiliser les chocs en vigueur</strong> : appliquer les chocs par devise recalibrés en 2024 (en vigueur en janvier 2026) et documenter l’écart avec les précédents.</li>
+  <li><strong>Cohérence courbe sans risque–flux</strong> : décider de façon cohérente si les marges commerciales restent dans les flux et quelle courbe d’actualisation s’applique, et le publier.</li>
+  <li><strong>Justifier le comportement des dépôts sans échéance</strong> : estimer parts stables, maturités moyennes et bêtas sur historique, et les présenter avec les plafonds prudentiels et les sensibilités.</li>
+  <li><strong>Remboursements anticipés et optionalité</strong> : intégrer par scénario les options comportementales comme le remboursement anticipé des prêts immobiliers (CPR) et le retrait anticipé des dépôts à terme.</li>
+  <li><strong>Piloter ensemble EVE et NII</strong> : fixer des limites sur les deux dans l’appétit pour le risque et montrer l’effet d’une couverture sur les deux.</li>
+  <li><strong>Vérifier la couverture sur les six chocs</strong> : confirmer les résultats couverts en pentification et en aplatissement, pas seulement sous les chocs parallèles.</li>
+  <li><strong>Mesure interne et validation</strong> : calculer l’EaR à partir des mouvements historiques de courbe par Monte-Carlo à variance réduite et valider l’écart entre approximation linéaire et réévaluation complète (SR 11-7).</li>
+</ol>
+
+<h2 id="références">Références</h2>
+
+<ol>
+  <li>Basel Committee on Banking Supervision. <em>The Basel Framework</em>, SRP31 Interest rate risk in the banking book (version en vigueur au 1er janvier 2026).</li>
+  <li>Basel Committee on Banking Supervision (2024). <em>Recalibration of shocks for interest rate risk in the banking book</em>, juillet 2024.</li>
+  <li>Basel Committee on Banking Supervision (2016). <em>Standards — Interest rate risk in the banking book</em>, avril 2016.</li>
+  <li>Autorité bancaire européenne (2022). <em>Guidelines on IRRBB and CSRBB</em> (EBA/GL/2022/14) ; règlement délégué (UE) 2024/856 sur les tests prudentiels de valeurs aberrantes.</li>
+  <li>Board of Governors of the Federal Reserve System &amp; OCC (2011). <em>Supervisory Guidance on Model Risk Management</em> (SR 11-7).</li>
+  <li>Litterman, R., &amp; Scheinkman, J. (1991). Common Factors Affecting Bond Returns. <em>Journal of Fixed Income</em>, 1(1), 54–61.</li>
+  <li>Hull, J. C. (2023). <em>Risk Management and Financial Institutions</em>, 6e éd. Wiley (chapitres ALM, duration et EVE).</li>
+  <li>Fabozzi, F. J. (2016). <em>Bond Markets, Analysis, and Strategies</em>, 9e éd. Pearson (bootstrap et remboursements anticipés).</li>
+  <li>Glasserman, P., Heidelberger, P., &amp; Shahabuddin, P. (2000). Variance Reduction Techniques for Estimating Value-at-Risk. <em>Management Science</em>, 46(10), 1349–1364.</li>
+  <li>Données : Federal Reserve Bank of St. Louis, FRED (DGS1MO–DGS30).</li>
+</ol>
+
+<div class="callout"><b>Dans cette série</b><a href="/fr/posts/2026-12-31-bp-04-credit-economic-capital.html">Cas ④ Risque de crédit</a> · <a href="/fr/posts/2026-12-31-bp-05-market-risk-frtb.html">Cas ⑤ Risque de marché</a> · <a href="/fr/posts/2026-12-31-bp-07-model-validation.html">Cas ⑦ Validation de modèle</a> · <a href="/fr/posts/2026-12-31-bp-08-structural-breaks.html">Cas ⑧ Ruptures structurelles</a> · Code et Excel : <a href="/downloads/gafrc-best-practice-irrbb-2026-12.zip">gafrc-best-practice-irrbb-2026-12.zip</a> (protégé par mot de passe)</div>
+
+<div class="disclosure">Ce document est une analyse de cas à visée de recherche et d’enseignement du GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER (GAFRC) et ne recommande l’achat ou la vente d’aucun produit financier. Le bilan bancaire et les hypothèses de comportement sont fictifs ; les données de taux sont publiées par FRED.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Centre de recherche financière GLOBAL AIQUANTUM</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Directeur du centre de recherche</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Raison sociale</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Adresse</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Activité</span> Services professionnels, scientifiques et techniques · conseil en gestion</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Les documents de recherche de ce site sont fournis à titre d’information et ne constituent pas un conseil en investissement.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

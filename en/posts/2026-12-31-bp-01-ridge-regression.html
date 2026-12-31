@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Global Best Practice Case Analysis ① Ridge regression — forecasting the equity risk premium from valuation and credit spreads, and choosing the penalty λ in closed form | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:title" content="Global Best Practice Case Analysis ① Ridge regression — forecasting the equity risk premium from valuation and credit spreads, and choosing the penalty λ in closed form | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/en/posts/2026-12-31-bp-01-ridge-regression">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/en/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Home">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choose language"><a href="/posts/2026-12-31-bp-01-ridge-regression.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-bp-01-ridge-regression.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/posts/2026-12-31-bp-01-ridge-regression.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-31-bp-01-ridge-regression.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Main menu">
+  <button class="fmenu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/greeting.html">About the Center</a></h2>
+      
+      <ul><li><a data-i="0" href="/en/greeting.html">Director's Greeting</a></li><li><a data-i="1" href="/en/about.html">History & Organization</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/research.html">What we study</a></h2>
+      
+      <ul><li><a data-i="2" href="/en/research.html">Research Areas</a></li><li><a data-i="3" href="/en/methodology.html">Methodology</a></li><li><a data-i="4" href="/en/systems.html">Packages & Systems</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/weekly.html">What we publish</a></h2>
+      
+      <ul><li><a data-i="6" href="/en/weekly.html">Weekly Reports</a></li><li><a data-i="7" href="/en/practice.html" aria-current="page">Best Practice</a></li><li><a data-i="5" href="/en/board.html">Board</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/library.html">Files and media</a></h2>
+      
+      <ul><li><a data-i="8" href="/en/library.html">Library</a></li><li><a data-i="9" href="/en/media.html">Media</a></li><li><a href="/en/app.html">Get the app</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Global Best Practice Case Analysis ① Ridge regression — forecasting the equity risk premium from valuation and credit spreads, and choosing the penalty λ in closed form">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Global Best Practice Case Analysis ① Ridge regression — forecasting the equity risk premium from valuation and credit spreads, and choosing the penalty λ in closed form</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="What we publish"><div><a data-i="6" href="/en/weekly.html">Weekly Reports</a><a data-i="7" href="/en/practice.html" aria-current="page">Best Practice</a><a data-i="5" href="/en/board.html">Board</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Global Best Practice Case Analysis ① Ridge regression — forecasting the equity risk premium from valuation and credit spreads, and choosing the penalty λ in closed form","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Global Best Practice Case Analysis ① Ridge regression — forecasting the equity risk premium from valuation and credit spreads, and choosing the penalty λ in closed form","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Global Best Practice Case Analysis ① Ridge regression — forecasting the equity risk premium from valuation and credit spreads, and choosing the penalty λ in closed form","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Global Best Practice Case Analysis ① Ridge regression — forecasting the equity risk premium from valuation and credit spreads, and choosing the penalty λ in closed form","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/en/practice.html">← Best Practice list</a>
+    <span>2026.12.31</span>
+    <span>Research Center (GAFRC Quant Asset Allocation)</span>
+    <span class="badge">Case Analysis</span>
+    <a class="orig" href="/posts/2026-12-31-bp-01-ridge-regression.html" lang="ko">Korean original</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC Global Best Practice</span><span class="rn__type">Global Best Practice Case Analysis</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>Authors: Research Center (GAFRC Quant Asset Allocation)</span><span>Document no.: GAFRC-BP-2026-12-01</span><span>Version 1.0 (2026-12-31)</span></div><p class="rn__call">Ridge regression with penalty λ=5 cut the out-of-sample error by 17% against the historical mean, and on end-2026 data it points to a next-12-month excess return of −6.2%. The credit-spread coefficient has the opposite sign to theory, so in practice we also report a sign-constrained fit.</p><div class="rn__stats"><div class="tn-h"><b>16.9%</b><span>Out-of-sample R² (LOOCV)</span></div><div class="tn-n"><b>5</b><span>Chosen penalty λ</span></div><div class="tn-b"><b>−6.2%</b><span>End-2026 forecast (12 months)</span></div><div class="tn-g"><b>0</b><span>Max Excel−Python difference</span></div></div><div class="rn__kp">
+      <h2>Key points</h2>
+      <ul><li><strong>Problem:</strong> A pension fund’s asset allocation committee wants a number for how much US equities will beat Treasuries next year. There are only 25 year-end observations, and the two predictors are correlated at 0.59.</li><li><strong>Solution:</strong> With both predictors standardised, compute the ridge closed form β=(Z′Z+λI)⁻¹Z′(y−ȳ) through a 2×2 inverse. Choose λ with the LOOCV formula based on hᵢᵢ (the hat-matrix diagonal); no need to refit 25 times.</li><li><strong>Result:</strong> At λ=5 the LOOCV error is 270.4, below OLS (277.2) and the historical mean (325.3). β = (7.73, −1.17); end-2026 forecast −6.2% (−6.3% with the sign constraint).</li><li><strong>Takeaway:</strong> The penalty shrinks most the direction in which the two predictors disagree (eigenvalue 10.3). The credit spread’s ‘wrong sign’ lives in that direction, and it flips at λ≈15.</li></ul>
+    </div></header><div class="prose">
+  <p><strong>In one line.</strong> In practical forecasting with few observations and correlated predictors, ridge regression is the ‘close-to-right fundamental’. This case solves ridge regression, the first building block of the AI forecasting model in chapter 1 of the monthly, by hand from start to finish on real US data, and reproduces the same calculation in live Excel formulas and in Python.</p>
+
+<div class="callout"><b>Case overview</b>Model: ridge regression (Hoerl &amp; Kennard 1970) · Use: equity risk premium (ERP) forecasting and asset allocation views · Data: Shiller S&amp;P 500 and CAPE, FRED BAA10Y and DGS10, 25 year-ends 2000–2024 · Outputs: Python `bp_models.py`, Excel sheets <code>1_릿지</code> (ridge) and <code>1b_λ격자</code> (λ grid)</div>
+
+<h2 id="1-the-business-problem">1. The business problem</h2>
+
+<p>Each December a pension fund’s strategic asset allocation committee sets next year’s equity weight. It needs a number to enter as the ‘view’ in its Black-Litterman model: <strong>the US equity excess return over the next 12 months (over short-term Treasury rates)</strong>. The committee sets three conditions.</p>
+
+<ol>
+  <li>The basis must make economic sense (valuation, credit risk).</li>
+  <li>It must beat the historical mean <strong>out of sample</strong>.</li>
+  <li>An auditor must be able to redo the calculation in Excel.</li>
+</ol>
+
+<p>There are two predictors. The <strong>CAPE yield gap</strong> (the cyclically adjusted earnings yield 1/CAPE minus the 10-year yield) measures how cheap equities are against bonds. The <strong>credit spread</strong> (BAA corporate minus 10-year) is the economy-wide price of risk. In theory both should raise expected returns when they are larger.</p>
+
+<h2 id="2-theoretical-background">2. Theoretical background</h2>
+
+<h3 id="21-the-problem-with-ols-small-samples-and-collinearity">2.1 The problem with OLS: small samples and collinearity</h3>
+
+<p>For the linear forecast \(y_i=\alpha+x_i^{\top}\beta+\varepsilon_i\), OLS gives \(\hat\beta_{OLS}=(X^{\top}X)^{-1}X^{\top}y\). Its variance is \(\sigma^2(X^{\top}X)^{-1}\), so the smaller an eigenvalue \(d_j\) of \(X^{\top}X\), the larger the variance \(\sigma^2/d_j\) in that direction. When predictors are highly correlated, the eigenvalue of the ‘difference between the two’ direction becomes small, and the coefficients swing widely and even flip sign.</p>
+
+<h3 id="22-definition-and-closed-form-of-ridge-regression">2.2 Definition and closed form of ridge regression</h3>
+
+<p>Ridge adds a penalty on coefficient size to the sum of squared errors.</p>
+
+\[\hat\beta_{R}(\lambda)=\arg\min_{\beta}\;\lVert y-\bar y\mathbf 1-Z\beta\rVert^2+\lambda\lVert\beta\rVert^2\]
+
+<p>Here \(Z\) holds the standardised features (mean 0, standard deviation 1). Standardising makes the penalty fall evenly on every variable, and the intercept, left unpenalised, is \(\bar y\). Setting the derivative to zero gives the first-order condition \(-2Z^{\top}(y-\bar y\mathbf 1-Z\beta)+2\lambda\beta=0\) and the closed form</p>
+
+\[\hat\beta_{R}(\lambda)=(Z^{\top}Z+\lambda I)^{-1}Z^{\top}(y-\bar y\mathbf 1)\]
+
+<p>For \(\lambda&gt;0\), \(Z^{\top}Z+\lambda I\) is always invertible. That is ridge’s first remedy for collinearity.</p>
+
+<h3 id="23-eigen-decomposition-what-ridge-shrinks">2.3 Eigen-decomposition: what ridge shrinks</h3>
+
+<p>With \(Z^{\top}Z=VDV^{\top}\), the ridge estimator is OLS shrunk at a different rate along each eigenvector.</p>
+
+\[\hat\beta_{R}=V\,\mathrm{diag}\!\left(\frac{d_j}{d_j+\lambda}\right)V^{\top}\hat\beta_{OLS}\]
+
+<p>Directions with large eigenvalues (the common information in which both predictors move together) are barely shrunk; small ones (the noisy difference information) are shrunk a lot. It trades a little bias for a large cut in variance, and there exists a \(\lambda\) that minimises \(\mathrm{MSE}=\text{bias}^2+\text{variance}\) (Hoerl &amp; Kennard 1970). In Bayesian terms it is the posterior mode under the prior \(\beta\sim N(0,\sigma^2/\lambda\,I)\).</p>
+
+<h3 id="24-choosing-λ-the-closed-form-loocv">2.4 Choosing λ: the closed-form LOOCV</h3>
+
+<p>The ridge forecast is a linear smoother \(\hat y=Hy\); with the intercept included the hat matrix is</p>
+
+\[H=\tfrac1n\mathbf 1\mathbf 1^{\top}+Z(Z^{\top}Z+\lambda I)^{-1}Z^{\top},\qquad h_{ii}=\tfrac1n+z_i^{\top}(Z^{\top}Z+\lambda I)^{-1}z_i\]
+
+<p>For a linear smoother, the forecast error after dropping observation i and refitting is <strong>exactly</strong> (a consequence of the Sherman–Morrison formula)</p>
+
+\[e_{(-i)}=\frac{y_i-\hat y_i}{1-h_{ii}},\qquad \mathrm{CV}(\lambda)=\frac1n\sum_{i=1}^{n}e_{(-i)}^2\]
+
+<p>One fit gives the cross-validation error without refitting n times. That is why Excel can evaluate a whole λ grid with cell formulas alone (the standardisation mean and standard deviation are held at their full-sample values).</p>
+
+<h3 id="25-out-of-sample-metric">2.5 Out-of-sample metric</h3>
+
+<p>Forecasting power is measured by the out-of-sample R² against the historical mean (the mean with the observation left out) (Campbell &amp; Thompson 2008).</p>
+
+\[R^2_{OS}=1-\frac{\sum_i e_{(-i)}^2}{\sum_i\big(y_i-\bar y_{(-i)}\big)^2}\]
+
+<p>A positive value means it beats the historical mean. In equity return forecasting even a few percent is economically large.</p>
+
+<h2 id="3-data-and-empirical-design">3. Data and empirical design</h2>
+
+<p class="tcap">Table 1: Variable definitions and descriptive statistics (year-ends 2000–2024, n = 25)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Variable</th>
+      <th>Definition</th>
+      <th>Mean</th>
+      <th>Std. dev.</th>
+      <th>Source</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>y (target)</td>
+      <td>Next-12-month S&amp;P 500 excess return (%)</td>
+      <td>7.48</td>
+      <td>17.31</td>
+      <td>Shiller, FRED</td>
+    </tr>
+    <tr>
+      <td>x₁ CGAP</td>
+      <td>100/CAPE − 10-year yield (pp)</td>
+      <td>0.554</td>
+      <td>1.585</td>
+      <td>Shiller, FRED DGS10</td>
+    </tr>
+    <tr>
+      <td>x₂ CS</td>
+      <td>BAA − 10-year, December daily mean (pp)</td>
+      <td>2.521</td>
+      <td>0.893</td>
+      <td>FRED BAA10Y</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: Shiller online data (CAPE), FRED. Population standard deviations (divided by n). Correlation of x₁ and x₂: 0.589.</p>
+
+<ul>
+  <li>The training sample is the 25 year-ends 2000–2024; end-2025 is kept for an ex-post check and end-2026 for the current forecast.</li>
+  <li>Why only one point per year: using monthly data with overlapping 12-month returns makes the observations dependent and inflates cross-validation. The non-overlapping annual sample is small but honest.</li>
+</ul>
+
+<h2 id="4-analytic-solution--step-by-step">4. Analytic solution — step by step</h2>
+
+<h3 id="step-1-standardisation-and-cross-products">Step 1: Standardisation and cross-products</h3>
+
+<p>After standardising \(z_{ij}=(x_{ij}-\bar x_j)/s_j\), the diagonal of \(Z^{\top}Z\) is n and the off-diagonal is n × the correlation.</p>
+
+\[Z^{\top}Z=\begin{pmatrix}25 &amp; 14.734\\ 14.734 &amp; 25\end{pmatrix},\qquad Z^{\top}(y-\bar y)=\begin{pmatrix}214.762\\ 78.934\end{pmatrix}\]
+
+<h3 id="step-2-the-inverse-at-λ--5">Step 2: The inverse at λ = 5</h3>
+
+\[A=Z^{\top}Z+5I=\begin{pmatrix}30 &amp; 14.734\\ 14.734 &amp; 30\end{pmatrix},\quad \det A=30^2-14.734^2=682.896\]
+
+\[A^{-1}=\frac{1}{682.896}\begin{pmatrix}30 &amp; -14.734\\ -14.734 &amp; 30\end{pmatrix}=\begin{pmatrix}0.043931 &amp; -0.021576\\ -0.021576 &amp; 0.043931\end{pmatrix}\]
+
+<h3 id="step-3-coefficients">Step 3: Coefficients</h3>
+
+\[\hat\beta_1=0.043931\times214.762-0.021576\times78.934=9.4347-1.7031=7.7315\]
+
+\[\hat\beta_2=-0.021576\times214.762+0.043931\times78.934=-4.6338+3.4676=-1.1662\]
+
+<p>With λ = 0 the same formula gives OLS \(\hat\beta_{OLS}=(10.311,\,-2.920)\). In original units (\(\beta_j/s_j\)): +4.88pp per 1pp of CAPE yield gap and −1.31pp per 1pp of credit spread.</p>
+
+<h3 id="step-4-eigenvalues-and-shrinkage-rates">Step 4: Eigenvalues and shrinkage rates</h3>
+
+<p>A 2×2 matrix with equal diagonals has eigenvalues \(25\pm14.734\): \(d_1=39.73\) (the sum direction) and \(d_2=10.27\) (the difference direction). The shrinkage rates are \(39.73/44.73=0.888\) and \(10.27/15.27=0.672\). <strong>The difference direction is cut by 33%, the sum direction by only 11%.</strong> The credit spread’s negative coefficient comes from exactly that difference direction. As the penalty grows, \(\beta_2\) crosses zero and turns positive when \(25+\lambda=14.734\times214.762/78.934\), that is <strong>at λ ≈ 15.1</strong>.</p>
+
+<h3 id="step-5-choosing-λ-by-loocv">Step 5: Choosing λ by LOOCV</h3>
+
+<p class="tcap">Table 2: LOOCV mean squared error by penalty λ (closed form)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>λ</th>
+      <th>0 (OLS)</th>
+      <th>1</th>
+      <th>2</th>
+      <th>3</th>
+      <th><strong>5</strong></th>
+      <th>8</th>
+      <th>10</th>
+      <th>15</th>
+      <th>20</th>
+      <th>30</th>
+      <th>50</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>CV(λ)</td>
+      <td>277.18</td>
+      <td>273.48</td>
+      <td>271.54</td>
+      <td>270.63</td>
+      <td><strong>270.42</strong></td>
+      <td>271.84</td>
+      <td>273.18</td>
+      <td>276.79</td>
+      <td>280.19</td>
+      <td>285.92</td>
+      <td>294.01</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. LOO mean squared error of the historical mean: 325.26. The Excel sheet <code>1b_λ격자</code> computes all 11 λ values with cell formulas.</p>
+
+<p>The minimum is at λ = 5, and \(R^2_{OS}=1-270.42/325.26=16.9\%\). Leverage \(h_{ii}\) ranges from 0.043 to 0.561; the largest is 2008 (an extreme CAPE yield gap of 4.39pp). That year’s LOO error is inflated to \(1/(1-0.561)\approx2.3\) times its residual.</p>
+
+<h3 id="step-6-forecast">Step 6: Forecast</h3>
+
+<p>Standardising the end-2026 values CGAP = −2.503pp and CS = 1.578pp gives \(z=(-1.929,\,-1.056)\).</p>
+
+\[\hat y_{2026}=7.480+(-1.929)(7.7315)+(-1.056)(-1.1662)=7.480-14.910+1.232=-6.20\%\]
+
+<p>With a sign constraint (\(\beta_2\ge0\)) the constraint binds, so \(\beta_2=0\) and \(\beta_1=214.762/(25+5)=7.159\), giving −6.33%. The two forecasts differ by just 0.13pp. The conclusion is the same: <strong>valuation is pressing hard on expected returns.</strong></p>
+
+<h2 id="5-empirical-results">5. Empirical results</h2>
+
+<figure class="exhibit"><figcaption>Exhibit 1: The LOOCV error is lowest at λ = 5, and the credit-spread coefficient changes sign at λ ≈ 15</figcaption><img src="/assets/img/reports/2026-12-31/en/bp-ridge.svg" alt="LOOCV mean squared error by penalty λ and the paths of the two standardised coefficients" /><p class="exhibit__src">Source: GAFRC calculations. Left dashed line: LOO error of the historical mean (325.3); right dotted line: the chosen λ = 5.</p></figure>
+
+<p class="tcap">Table 3: Estimation summary</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>OLS (λ = 0)</th>
+      <th>Ridge (λ = 5)</th>
+      <th>Ridge + sign constraint</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>β₁ CAPE yield gap (standardised)</td>
+      <td>10.311</td>
+      <td><strong>7.732</strong></td>
+      <td>7.159</td>
+    </tr>
+    <tr>
+      <td>β₂ credit spread (standardised)</td>
+      <td>−2.920</td>
+      <td><strong>−1.166</strong></td>
+      <td>0 (constrained)</td>
+    </tr>
+    <tr>
+      <td>LOOCV MSE</td>
+      <td>277.18</td>
+      <td><strong>270.42</strong></td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>Out-of-sample R²</td>
+      <td>14.8%</td>
+      <td><strong>16.9%</strong></td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>End-2025 forecast → realised</td>
+      <td>–</td>
+      <td>−2.27% → +5.54%</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>End-2026 forecast</td>
+      <td>–</td>
+      <td><strong>−6.20%</strong></td>
+      <td>−6.33%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. In the Excel sheet <code>검증</code> (validation) the maximum absolute difference between Excel formulas and Python is 0 (LibreOffice recalculation).</p>
+
+<h2 id="6-the-model-and-results-explained">6. The model and results explained</h2>
+
+<p><strong>① The penalty works where the sign is unstable.</strong> The OLS credit-spread coefficient of −2.92 contradicts theory (wider spreads should mean higher expected returns). The two predictors are correlated at 0.59, so there are almost no years with ‘wide spreads but expensive valuations’. Ridge cut that difference direction by 33%, pulled the coefficient to −1.17, and lowered the cross-validation error. The penalty removed noise created by collinearity.</p>
+
+<p><strong>② It beats the historical mean, but not by much.</strong> An R²_OS of 16.9% looks high, but unlike the 0.5–1% commonly reported for monthly forecasts (Campbell &amp; Thompson 2008) it comes from an annual, non-overlapping sample, so the two are not directly comparable. The standard error is also large: with 25 observations, one or two years (2008, the dot-com bust) drive the result.</p>
+
+<p><strong>③ The current signal is strongly negative.</strong> With CAPE at 38.3, the earnings yield of 2.57% is 2.5pp below the 10-year yield of 5.07%. Only one year in the sample was this low, 2000 (−2.61pp), and its next-12-month excess return was −15.9%. At end-2025 the model also forecast −2.3%, but the outcome was +5.5%. A valuation signal tells you the <strong>slope of the expected value</strong>, not the timing.</p>
+
+<p><strong>④ Practical conclusion.</strong> This forecast is not a reason on its own to change weights much; it belongs in Black-Litterman as a <strong>view with low confidence</strong>. We make that link in <a href="/en/posts/2026-12-31-bp-03-ensemble.html">Case ③ Ensemble</a>.</p>
+
+<h2 id="7-excel-and-python-implementation">7. Excel and Python implementation</h2>
+
+<p class="tcap">Table 4: Excel workbook layout (yellow cells = inputs, everything else = cell formulas)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Sheet</th>
+      <th>Contents</th>
+      <th>Key formulas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>자료 (data)</td>
+      <td>25 year-ends + 2025 and 2026</td>
+      <td>raw inputs</td>
+    </tr>
+    <tr>
+      <td>1_릿지 (ridge)</td>
+      <td>standardisation, Z′Z, 2×2 inverse, β, hᵢᵢ, e₍₋ᵢ₎, forecasts</td>
+      <td><code>SUMPRODUCT</code>, <code>STDEV.P</code>, inverse (1/det)·[[d, −b], [−b, a]]</td>
+    </tr>
+    <tr>
+      <td>1b_λ격자 (λ grid)</td>
+      <td>LOOCV error for 11 λ values, minimum flag, chart</td>
+      <td>e₍₋ᵢ₎ = e/(1 − hᵢᵢ) in cell formulas</td>
+    </tr>
+    <tr>
+      <td>검증 (validation)</td>
+      <td>Excel = Python check</td>
+      <td>difference column, maximum absolute difference</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">def ridge_fit(Z, y, lam):
+    yb = y.mean(); A = Z.T @ Z + lam * np.eye(Z.shape[1])
+    beta = np.linalg.solve(A, Z.T @ (y - yb))          # (Z'Z+λI)^-1 Z'(y-ȳ)
+    return yb, beta, A
+
+def ridge_loocv(Z, y, lam):
+    n = len(y); yb, beta, A = ridge_fit(Z, y, lam)
+    H = np.full((n, n), 1/n) + Z @ np.linalg.solve(A, Z.T)
+    e = y - (yb + Z @ beta); h = np.diag(H)
+    return np.mean((e / (1 - h))**2)                    # exact LOOCV from one fit
+</code></pre>
+
+<h2 id="8-best-practice-checklist">8. Best-practice checklist</h2>
+
+<ol>
+  <li><strong>Standardise, then penalise</strong>: never put the same penalty on variables in different units. Leave the intercept out of the penalty.</li>
+  <li><strong>Validate on non-overlapping samples</strong>: overlapping monthly 12-month targets make cross-validation look optimistic.</li>
+  <li><strong>Choose λ by closed-form LOOCV or time-series cross-validation</strong>: no arbitrary values; keep the evidence. With a long sample, check expanding-window (walk-forward) validation too.</li>
+  <li><strong>Check coefficient signs against economic theory</strong>: if a sign is wrong, find the cause with the eigen-decomposition and report a sign-constrained fit as an alternative.</li>
+  <li><strong>Check leverage</strong>: verify that results hold without high-hᵢᵢ observations (here, 2008).</li>
+  <li><strong>Compare with a benchmark</strong>: always report R²_OS against the historical mean, and when the forecast enters the allocation use a confidence that matches its size.</li>
+  <li><strong>Reproducibility</strong>: check every time that the Excel formulas and Python give the same numbers (maximum difference 0 in this case).</li>
+</ol>
+
+<h2 id="references">References</h2>
+
+<ol>
+  <li>Hoerl, A. E., &amp; Kennard, R. W. (1970). Ridge Regression: Biased Estimation for Nonorthogonal Problems. <em>Technometrics</em>, 12(1), 55–67.</li>
+  <li>Hastie, T., Tibshirani, R., &amp; Friedman, J. (2009). <em>The Elements of Statistical Learning</em> (2nd ed.), Ch. 3.4 Shrinkage Methods, Ch. 7.10 Cross-Validation. Springer.</li>
+  <li>Golub, G. H., Heath, M., &amp; Wahba, G. (1979). Generalized Cross-Validation as a Method for Choosing a Good Ridge Parameter. <em>Technometrics</em>, 21(2), 215–223.</li>
+  <li>Campbell, J. Y., &amp; Shiller, R. J. (1988). Stock Prices, Earnings, and Expected Dividends. <em>Journal of Finance</em>, 43(3), 661–676.</li>
+  <li>Campbell, J. Y., &amp; Thompson, S. B. (2008). Predicting Excess Stock Returns Out of Sample: Can Anything Beat the Historical Average? <em>Review of Financial Studies</em>, 21(4), 1509–1531.</li>
+  <li>Welch, I., &amp; Goyal, A. (2008). A Comprehensive Look at the Empirical Performance of Equity Premium Prediction. <em>Review of Financial Studies</em>, 21(4), 1455–1508.</li>
+  <li>Gu, S., Kelly, B., &amp; Xiu, D. (2020). Empirical Asset Pricing via Machine Learning. <em>Review of Financial Studies</em>, 33(5), 2223–2273.</li>
+  <li>Fama, E. F., &amp; French, K. R. (1989). Business Conditions and Expected Returns on Stocks and Bonds. <em>Journal of Financial Economics</em>, 25(1), 23–49.</li>
+  <li>Data: Shiller, R. J., Online Data (S&amp;P 500, CAPE); Federal Reserve Bank of St. Louis, FRED (BAA10Y, DGS10).</li>
+</ol>
+
+<div class="callout"><b>In this series</b><a href="/en/posts/2026-12-31-bp-02-gradient-boosting.html">Case ② Gradient boosting</a> · <a href="/en/posts/2026-12-31-bp-03-ensemble.html">Case ③ Ensemble and the Black-Litterman link</a> · Code and Excel: <a href="/downloads/gafrc-best-practice-2026-12.zip">gafrc-best-practice-2026-12.zip</a> (password protected)</div>
+
+<div class="disclosure">This is a research and teaching case analysis by the GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER (GAFRC) and does not recommend buying or selling any financial product. Results computed on past data do not guarantee future performance.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Global AIQUANTUM Financial Research Center</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Director, Research Center</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Business name</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Address</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Business type</span> Professional, scientific and technical services · management consulting</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Research materials on this site are for information only and do not constitute investment advice.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

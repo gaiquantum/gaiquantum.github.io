@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[지식·학술] 배당락일에 주가는 얼마나 빠질까 — 배당락 이론, 세금 고객효과, 배당차익거래 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:title" content="[지식·학술] 배당락일에 주가는 얼마나 빠질까 — 배당락 이론, 세금 고객효과, 배당차익거래 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/posts/2026-12-29-ex-dividend-drop.html">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER 홈">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="언어 선택"><a href="/posts/2026-12-29-ex-dividend-drop.html" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/en/posts/2026-12-29-ex-dividend-drop.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-29-ex-dividend-drop.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-29-ex-dividend-drop.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="주 메뉴">
+  <button class="fmenu__close" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/greeting.html">연구센터</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/greeting.html">센터장 인사말</a></li><li><a data-i="1" href="/about.html">연혁 및 조직</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/research.html">연구</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/research.html">주요 연구분야</a></li><li><a data-i="3" href="/methodology.html">분석방법론</a></li><li><a data-i="4" href="/systems.html">패키지 & 시스템</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/weekly.html">인사이트</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/weekly.html">주간 리포팅</a></li><li><a data-i="7" href="/practice.html">베스트 프랙티스</a></li><li><a data-i="5" href="/board.html" aria-current="page">게시판</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/library.html">자료·미디어</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/library.html">자료실</a></li><li><a data-i="9" href="/media.html">음악·영상</a></li><li><a href="/app.html">앱 설치</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[지식·학술] 배당락일에 주가는 얼마나 빠질까 — 배당락 이론, 세금 고객효과, 배당차익거래">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[지식·학술] 배당락일에 주가는 얼마나 빠질까 — 배당락 이론, 세금 고객효과, 배당차익거래</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="인사이트"><div><a data-i="6" href="/weekly.html">주간 리포팅</a><a data-i="7" href="/practice.html">베스트 프랙티스</a><a data-i="5" href="/board.html" aria-current="page">게시판</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[지식·학술] 배당락일에 주가는 얼마나 빠질까 — 배당락 이론, 세금 고객효과, 배당차익거래","back":"게시판 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[Knowledge & Research] How far should a stock fall on the ex-dividend date? — ex-dividend theory, tax clienteles and dividend arbitrage","back":"Board list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[知識・学術] 配当落ち日に株価はどれだけ下がるか — 配当落ちの理論、税の顧客効果、配当裁定取引","back":"掲示板 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[Savoir & recherche] De combien une action doit-elle baisser le jour du détachement ? — théorie du détachement, clientèles fiscales et arbitrage de dividendes","back":"Actualités liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/board.html">← 게시판 목록</a>
+    <span>2026.12.29</span>
+    <span>리서치 센터</span>
+    <span class="badge">지식·학술</span>
+    
+  </div><div class="prose">
+  <p>오늘(12월 29일)은 국내 증시의 배당락일입니다. 어제까지 주식을 산 투자자는 12월 31일 기준 배당을 받고, 오늘 산 투자자는 받지 못합니다. 그렇다면 오늘 주가는 이론적으로 얼마나 내려야 할까요?</p>
+
+<h2 id="1-기본-원리-배당만큼-빠진다">1. 기본 원리: 배당만큼 빠진다</h2>
+
+<p>세금과 거래비용이 없고 시장이 효율적이라면, 배당락 직전 주가 \(P_{\mathrm{cum}}\)와 직후 주가 \(P_{\mathrm{ex}}\)의 차이는 주당 배당금 \(D\)와 같아야 합니다.</p>
+
+\[P_{\mathrm{cum}}-P_{\mathrm{ex}}=D\]
+
+<p>배당을 받는 사람과 받지 않는 사람의 부(富)가 같아지는 무차익 조건입니다. 차이가 \(D\)보다 작으면 어제 사서 배당을 받고 오늘 파는 거래로 이익을 낼 수 있고, 크면 반대 거래로 이익을 낼 수 있습니다.</p>
+
+<p>따라서 배당락일의 하락은 <strong>기업가치가 줄어든 것이 아니라 현금이 주주에게 넘어간 것</strong>입니다. 배당까지 합한 총수익률로 보면 배당락은 중립입니다.</p>
+
+<h2 id="2-세금이-있으면-엘튼-그루버의-고객효과">2. 세금이 있으면: 엘튼-그루버의 고객효과</h2>
+
+<p>현실에서는 배당소득세율 \(t_d\)와 양도소득세율 \(t_g\)가 다릅니다. 한계 투자자가 ‘배당 전에 팔기’와 ‘배당 받고 팔기’를 무차별하게 여기려면 다음이 성립해야 합니다(Elton and Gruber, 1970).</p>
+
+\[P_{\mathrm{cum}}-t_g\,(P_{\mathrm{cum}}-P_0)=P_{\mathrm{ex}}-t_g\,(P_{\mathrm{ex}}-P_0)+D\,(1-t_d)\]
+
+<p>여기서 \(P_0\)는 취득가입니다. 정리하면 <strong>배당락 하락 비율</strong>은 다음과 같습니다.</p>
+
+\[\frac{P_{\mathrm{cum}}-P_{\mathrm{ex}}}{D}=\frac{1-t_d}{1-t_g}\]
+
+<ul>
+  <li>배당소득세가 양도세보다 무거우면(\(t_d&gt;t_g\)) 비율이 1보다 작아, 주가는 배당보다 <strong>덜</strong> 빠집니다.</li>
+  <li>엘튼과 그루버는 미국 자료에서 이 비율이 평균 약 0.78로 1보다 작다는 것을 보였고, 배당수익률이 높은 종목일수록 비율이 높다는 점에서 세율이 낮은 투자자가 고배당주를 선호하는 <strong>세금 고객효과(tax clientele)</strong>를 주장했습니다.</li>
+</ul>
+
+<p><strong>예시 (가정)</strong>: 주가 50,000원, 주당 배당 1,500원(배당수익률 3%)인 종목을 생각해 봅시다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>가정</th>
+      <th>\((1-t_d)/(1-t_g)\)</th>
+      <th>이론적 하락 폭</th>
+      <th>배당락 이론가</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>세금 없음</td>
+      <td>1.00</td>
+      <td>1,500원</td>
+      <td>48,500원</td>
+    </tr>
+    <tr>
+      <td>\(t_d=15\%,\ t_g=0\)</td>
+      <td>0.85</td>
+      <td>1,275원</td>
+      <td>48,725원</td>
+    </tr>
+    <tr>
+      <td>\(t_d=t_g=15\%\)</td>
+      <td>1.00</td>
+      <td>1,500원</td>
+      <td>48,500원</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>세율은 원리를 보여 주기 위한 가정이며, 실제 세율은 투자자 유형과 제도에 따라 다릅니다.</p>
+
+<h2 id="3-비율이-1과-다른-다른-이유">3. 비율이 1과 다른 다른 이유</h2>
+
+<p>세금 외에도 배당락 하락 비율이 1에서 벗어나는 이유가 있습니다.</p>
+
+<ul>
+  <li><strong>호가 단위와 거래비용</strong>: 배당이 작으면 호가 단위나 수수료 때문에 차익거래가 이익이 나지 않아, 가격이 이론값에서 벗어나도 교정되지 않습니다.</li>
+  <li><strong>단기 차익거래자</strong>: 배당 전후로 매매하는 기관이나 세금이 없는 투자자가 많을수록 비율은 1에 가까워집니다.</li>
+  <li><strong>정보 효과</strong>: 배당 결정 자체가 실적 전망에 대한 신호를 주면, 배당락일 가격에는 배당 외의 정보가 섞입니다.</li>
+</ul>
+
+<h2 id="4-배당차익거래와-선물">4. 배당차익거래와 선물</h2>
+
+<p>기관은 흔히 배당기준일 전에 현물 주식을 사고 지수선물을 팔아 배당을 받은 뒤, 배당락 이후 두 포지션을 함께 정리합니다. 선물의 이론가는 보유비용 모형으로 계산합니다.</p>
+
+\[F_0=S_0\,e^{(r-q)T}\]
+
+<p>\(r\)은 무위험이자율, \(q\)는 만기까지의 배당수익률, \(T\)는 만기입니다. 배당은 선물 이론가를 낮추므로, 시장이 예상 배당을 낮게 반영하면 ‘현물 매수 + 선물 매도’가 유리해집니다. 이 포지션은 배당락 이후 청산되며, 연말에는 이 물량이 지수에 일시적인 매도 압력을 줄 수 있습니다(이번 주 대신증권 이경민 연구원도 같은 점을 지적했습니다).</p>
+
+<h2 id="5-지수-차원의-배당락">5. 지수 차원의 배당락</h2>
+
+<p>지수의 이론적 배당락 하락률은 구성 종목 배당수익률의 가중평균입니다.</p>
+
+\[\frac{\Delta I}{I}\approx-\sum_{i} w_i\,\frac{D_i}{P_i}\]
+
+<p>\(w_i\)는 시가총액 비중입니다. 따라서 배당락일 지수 하락은 ‘시장이 약해졌다’는 신호와 구분해서 봐야 합니다. 배당락 전후 수익률을 비교할 때는 배당을 재투자한 <strong>총수익지수</strong>를 쓰는 것이 정확합니다.</p>
+
+<h2 id="6-국내-제도-변화와-투자-시사점">6. 국내 제도 변화와 투자 시사점</h2>
+
+<ul>
+  <li>최근 일부 대형 상장사는 배당기준일을 연말이 아닌 이듬해 3~4월(배당액 확정 후)로 바꿨습니다. 이런 기업은 12월 배당락이 없으므로, 연말 배당락 영향이 종목마다 다릅니다(이투데이).</li>
+  <li><strong>실천 포인트</strong>: ① 배당락일 하락은 추세 신호가 아닙니다. ② 배당만 노린 단기 매수는 세금과 거래비용, 배당락 하락을 감안하면 기대만큼의 이익이 나지 않을 수 있습니다. ③ 장기 투자자는 배당수익률보다 배당의 지속성과 성장(배당성장률)을 보는 편이 낫습니다. 고든 성장모형 \(P=D_1/(k-g)\)이 보여 주듯, 가치는 배당 수준뿐 아니라 성장률 \(g\)에도 크게 좌우됩니다.</li>
+</ul>
+
+<p><strong>참고문헌·출처:</strong> Elton, E. J. and Gruber, M. J. (1970), “Marginal Stockholder Tax Rates and the Clientele Effect,” <em>Review of Economics and Statistics</em> 52(1), 68–74 (<a href="https://www.jstor.org/stable/1926359">JSTOR</a>); <a href="https://www.etoday.co.kr/news/view/2665956">이투데이 (배당락·배당기준일 변경, 배당차익 청산)</a>, <a href="https://www.etoday.co.kr/news/view/2665252">이투데이 주간증시전망</a></p>
+
+<blockquote>
+  <p>본 자료는 연구 목적의 정보 제공 자료이며 투자 권유가 아닙니다.</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>글로벌 AIQUANTUM 금융연구센터</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">리서치 센터장</span> Ph.D. 이홍재 · Ph.D. Lee Hong Jae (Charles)</p><p><span class="muted">상호</span> 글로벌에이아이퀀텀연구소 (GLOBAL AIQUANTUM RESEARCH)</p>
+      <p><span class="muted">소재지</span> 서울특별시 강남구 테헤란로70길 12, 402-C65호 (대치동, H타워)</p>
+      <p><span class="muted">업태·종목</span> 전문, 과학 및 기술서비스업 · 경영 컨설팅업</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">010-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 본 사이트의 연구 자료는 정보 제공 목적이며 투자 권유가 아닙니다.<br>© 2026 Lee Hong Jae. 무단 복제·변형·배포 금지</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

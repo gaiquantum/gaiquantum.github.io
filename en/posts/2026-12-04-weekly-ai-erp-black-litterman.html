@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[Weekly Report] Forecasting the equity risk premium with AI and using it as a Black-Litterman view — a worked example | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:title" content="[Weekly Report] Forecasting the equity risk premium with AI and using it as a Black-Litterman view — a worked example | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/en/posts/2026-12-04-weekly-ai-erp-black-litterman">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/en/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Home">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choose language"><a href="/posts/2026-12-04-weekly-ai-erp-black-litterman.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-04-weekly-ai-erp-black-litterman.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/posts/2026-12-04-weekly-ai-erp-black-litterman.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-04-weekly-ai-erp-black-litterman.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Main menu">
+  <button class="fmenu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/greeting.html">About the Center</a></h2>
+      
+      <ul><li><a data-i="0" href="/en/greeting.html">Director's Greeting</a></li><li><a data-i="1" href="/en/about.html">History & Organization</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/research.html">What we study</a></h2>
+      
+      <ul><li><a data-i="2" href="/en/research.html">Research Areas</a></li><li><a data-i="3" href="/en/methodology.html">Methodology</a></li><li><a data-i="4" href="/en/systems.html">Packages & Systems</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/weekly.html">What we publish</a></h2>
+      
+      <ul><li><a data-i="6" href="/en/weekly.html" aria-current="page">Weekly Reports</a></li><li><a data-i="7" href="/en/practice.html">Best Practice</a></li><li><a data-i="5" href="/en/board.html">Board</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/library.html">Files and media</a></h2>
+      
+      <ul><li><a data-i="8" href="/en/library.html">Library</a></li><li><a data-i="9" href="/en/media.html">Media</a></li><li><a href="/en/app.html">Get the app</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[Weekly Report] Forecasting the equity risk premium with AI and using it as a Black-Litterman view — a worked example">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[Weekly Report] Forecasting the equity risk premium with AI and using it as a Black-Litterman view — a worked example</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="What we publish"><div><a data-i="6" href="/en/weekly.html" aria-current="page">Weekly Reports</a><a data-i="7" href="/en/practice.html">Best Practice</a><a data-i="5" href="/en/board.html">Board</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[Weekly Report] Forecasting the equity risk premium with AI and using it as a Black-Litterman view — a worked example","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[Weekly Report] Forecasting the equity risk premium with AI and using it as a Black-Litterman view — a worked example","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[Weekly Report] Forecasting the equity risk premium with AI and using it as a Black-Litterman view — a worked example","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[Weekly Report] Forecasting the equity risk premium with AI and using it as a Black-Litterman view — a worked example","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/en/weekly.html">← Weekly Reports list</a>
+    <span>2026.12.04</span>
+    <span>Research Center</span>
+    <span class="badge">Weekly Report</span>
+    <a class="orig" href="/posts/2026-12-04-weekly-ai-erp-black-litterman.html" lang="ko">Korean original</a>
+  </div><div class="prose">
+  <p>In our <a href="/en/posts/2026-12-03-equity-risk-premium.html">December 3 research note</a> we said we “forecast the ERP with AI and use it as the AI view in Black-Litterman”. This weekly report works through that process <strong>from start to finish on example data</strong>.</p>
+
+<blockquote>
+  <p>⚠️ The data in this post are <strong>simulated data</strong> built to explain the method. They are not a real market forecast or investment opinion. The Excel workbook (with cell formulas) and the Python code are available in the <a href="#download">supporting files</a> at the end of this post.</p>
+</blockquote>
+
+<h2 id="results-at-a-glance">Results at a glance</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Step</th>
+      <th>Output</th>
+      <th>Example value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>① AI forecast</td>
+      <td>US equity 12-month excess return \(Q_{\text{AI}}\)</td>
+      <td><strong>−1.15%</strong></td>
+    </tr>
+    <tr>
+      <td>② Model validation</td>
+      <td>Out-of-sample \(R^2_{OS}\) / forecast error \(\hat\sigma_e\)</td>
+      <td><strong>22.5% / 11.48%</strong></td>
+    </tr>
+    <tr>
+      <td>③ Uncertainty</td>
+      <td>View variance \(\Omega=\tau\hat\sigma_e^2\)</td>
+      <td><strong>0.00066</strong></td>
+    </tr>
+    <tr>
+      <td>④ Black-Litterman</td>
+      <td>US equity expected excess return (equilibrium → posterior)</td>
+      <td><strong>4.71% → 0.81%</strong></td>
+    </tr>
+    <tr>
+      <td>⑤ Allocation</td>
+      <td>US equity weight (market → BL with ±15%p limit)</td>
+      <td><strong>60% → 45%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>With high rates pushing the yield gap negative (−1.08%p), the AI model expects low excess returns from US equities. Black-Litterman blends this view in only to the extent the model is accurate, tilting the portfolio away from equities and toward bonds.</p>
+
+<hr />
+
+<h2 id="step-1-what-we-forecast--defining-the-target">Step 1. What we forecast — defining the target</h2>
+
+<p>The target is the <strong>cumulative equity excess return over the next 12 months</strong> (equity return minus the risk-free rate) as of the end of month \(t\).</p>
+
+\[y_t=R^{e}_{t\rightarrow t+12}=\sum_{k=1}^{12} r^{e}_{t+k}\]
+
+<p>Its expected value is the <strong>ex-ante ERP</strong>. The Gordon model and the yield gap estimate the ERP with a single formula; an AI model estimates it by learning several indicators and their nonlinear relationships together.</p>
+
+<h2 id="step-2-designing-the-features-inputs">Step 2. Designing the features (inputs)</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Meaning</th>
+      <th>Current input (example)</th>
+      <th>Expected effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Yield gap \(E/P-y^{(10)}\)</td>
+      <td>Equity earnings yield − 10-year yield</td>
+      <td>4.00% − 5.08% = <strong>−1.08%p</strong></td>
+      <td>Higher favors equities</td>
+    </tr>
+    <tr>
+      <td>Curve slope \(S^{10-2}\)</td>
+      <td>10-year − 2-year</td>
+      <td><strong>+0.22%p</strong></td>
+      <td>Steeper means expansion</td>
+    </tr>
+    <tr>
+      <td>Credit spread \(\mathrm{CS}\)</td>
+      <td>Corporate − government yield</td>
+      <td><strong>0.90%p</strong></td>
+      <td>Wider means more risk compensation</td>
+    </tr>
+    <tr>
+      <td>Volatility index \(\mathrm{VIX}\)</td>
+      <td>Level of market fear</td>
+      <td><strong>17.0</strong></td>
+      <td>Rebounds after extreme highs</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The example data follow an AR(1) process for each feature over 60 years (720 months), and actual returns are generated from the following “true model” plus noise. The rebound effect in fear regimes (VIX above 26) is a <strong>nonlinear</strong> term that a linear model struggles to capture.</p>
+
+\[\mu_t=2.5+3.5\,\mathrm{GAP}_t+3.0\,S^{10-2}_t+6.0\,(\mathrm{CS}_t-1)+1.2\,\max(\mathrm{VIX}_t-26,\,0)\]
+
+\[r^{e}_{t+1}=\frac{\mu_t}{12}+\varepsilon_{t+1},\qquad \varepsilon_{t+1}\sim\mathcal N(0,\;2.6\%^2)\]
+
+<p>In real research \(\mu_t\) is unknown; learning it from data is the AI model’s job.</p>
+
+<h2 id="step-3-training--a-linear--tree-ensemble">Step 3. Training — a linear + tree ensemble</h2>
+
+<p>We train two models and average them.</p>
+
+<ul>
+  <li><strong>Ridge regression</strong>: an easy-to-interpret linear baseline
+\(\hat\beta=\arg\min_\beta\sum_t\big(y_t-x_t^{\top}\beta\big)^2+\lambda\lVert\beta\rVert^2\)</li>
+  <li><strong>Gradient boosting (GBM)</strong>: adds shallow trees (depth 2) one after another to capture nonlinearity and interactions
+\(F_m(x)=F_{m-1}(x)+\nu\,h_m(x),\qquad h_m=\arg\min_h\sum_t\big(y_t-F_{m-1}(x_t)-h(x_t)\big)^2\)</li>
+  <li><strong>Ensemble</strong>: \(\hat y_t=\tfrac12\hat y^{\text{Ridge}}_t+\tfrac12\hat y^{\text{GBM}}_t\)</li>
+</ul>
+
+<h2 id="step-4-validation--walk-forward-without-peeking-at-the-future">Step 4. Validation — walk-forward without peeking at the future</h2>
+
+<p>Because 12-month returns overlap month to month, shuffling the data for validation leaks future information (look-ahead bias). We therefore followed these rules.</p>
+
+<ol>
+  <li><strong>Expanding-window walk-forward</strong>: train on the first 20 years, then forecast one month at a time. The models are retrained every year.</li>
+  <li><strong>12-month purge</strong>: the forecast for month \(t\) uses only targets <strong>already realized</strong> by month \(t\) (those starting before month \(t-12\)).</li>
+  <li><strong>Compare against a benchmark</strong>: we check, with the Campbell–Thompson out-of-sample \(R^2\), whether the model beats a naive forecast that simply uses the historical mean.</li>
+</ol>
+
+\[R^2_{OS}=1-\frac{\sum_t\big(y_t-\hat y_t\big)^2}{\sum_t\big(y_t-\bar y_t^{\text{hist}}\big)^2}\]
+
+<p><strong>Out-of-sample performance (468 months)</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Model</th>
+      <th>RMSE</th>
+      <th>\(R^2_{OS}\)</th>
+      <th>Forecast–actual correlation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Historical mean (benchmark)</td>
+      <td>13.04%</td>
+      <td>0.0%</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>Ridge</td>
+      <td>11.39%</td>
+      <td>23.7%</td>
+      <td>0.49</td>
+    </tr>
+    <tr>
+      <td>GBM</td>
+      <td>11.80%</td>
+      <td>18.2%</td>
+      <td>0.40</td>
+    </tr>
+    <tr>
+      <td><strong>Ensemble</strong></td>
+      <td><strong>11.48%</strong></td>
+      <td><strong>22.5%</strong></td>
+      <td><strong>0.47</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The ensemble’s directional hit rate (up or down) was 72.6%, and the <strong>standard deviation of its forecast error is \(\hat\sigma_e=11.48\%\)</strong>. This number becomes the Black-Litterman uncertainty \(\Omega\) in Step 6.</p>
+
+<blockquote>
+  <p>Robustness check: generating the data six times with the same settings but different random seeds scatters the ensemble’s \(R^2<em>{OS}\) widely, from <strong>−7.5% to +22.5%</strong> (seeds 1, 2, 3, 4, 5, 2026: 22.5%, 9.4%, −7.3%, −3.2%, −7.5%, 13.5%; this post uses seed 1). Return forecasting has far more noise than signal, so even a good model’s performance varies with the sample. That is why we need Black-Litterman, which does not take the AI forecast at face value but <strong>discounts it by its forecast error</strong>. (In real markets, the \(R^2</em>{OS}\) of 12-month ERP forecasts is usually much lower, in the single digits.)</p>
+</blockquote>
+
+<h2 id="step-5-todays-forecast-and-its-drivers">Step 5. Today’s forecast and its drivers</h2>
+
+<p>Feeding the current inputs into the final model (retrained on the full sample) gives the following.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Model</th>
+      <th>12-month excess return forecast</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ridge</td>
+      <td>−0.62%</td>
+    </tr>
+    <tr>
+      <td>GBM</td>
+      <td>−1.68%</td>
+    </tr>
+    <tr>
+      <td><strong>Ensemble \(Q_{\text{AI}}\)</strong></td>
+      <td><strong>−1.15%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Because the data are simulated we know the true value: the true model gives −1.22%, close to the forecast.</p>
+
+<p><strong>Why so low — Ridge contribution breakdown</strong> (coefficient × (current value − mean))</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Current − mean</th>
+      <th>Contribution</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Yield gap</td>
+      <td>−1.08 − (−0.04)</td>
+      <td><strong>−2.26%p</strong></td>
+    </tr>
+    <tr>
+      <td>Curve slope</td>
+      <td>0.22 − 1.18</td>
+      <td><strong>−2.33%p</strong></td>
+    </tr>
+    <tr>
+      <td>Credit spread</td>
+      <td>0.90 − 1.00</td>
+      <td>−0.58%p</td>
+    </tr>
+    <tr>
+      <td>VIX</td>
+      <td>17.0 − 20.35</td>
+      <td>−1.89%p</td>
+    </tr>
+    <tr>
+      <td>Baseline (forecast at average conditions)</td>
+      <td> </td>
+      <td>+6.45%</td>
+    </tr>
+    <tr>
+      <td><strong>Total (Ridge forecast)</strong></td>
+      <td> </td>
+      <td><strong>−0.62%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Under average conditions we would expect 6.45%, but expected returns are cut sharply because <strong>bond yields exceed the earnings yield (negative yield gap), the curve is flat, and risk compensation (spreads, VIX) is small</strong>. For the GBM model the same breakdown is done with Shapley values (SHAP) (see <a href="/en/methodology.html#stock">Methodology 01</a>).</p>
+
+<hr />
+
+<h2 id="step-6-feeding-the-ai-view-into-black-litterman">Step 6. Feeding the AI view into Black-Litterman</h2>
+
+<h3 id="6-1-starting-point-market-equilibrium-returns">6-1. Starting point: market equilibrium returns</h3>
+
+<p>We use three assets (US equities, Korean equities, US 10-year Treasuries). The inputs below are also examples.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Asset</th>
+      <th>Annual volatility</th>
+      <th>Market weight \(w_{\text{mkt}}\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>US equities</td>
+      <td>16%</td>
+      <td>60%</td>
+    </tr>
+    <tr>
+      <td>Korean equities</td>
+      <td>22%</td>
+      <td>15%</td>
+    </tr>
+    <tr>
+      <td>US 10-year Treasuries</td>
+      <td>8%</td>
+      <td>25%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Correlations: US–Korean equities 0.6, US equities–Treasuries 0.1, Korean equities–Treasuries 0.0. Risk aversion \(\delta=2.5\), uncertainty scale \(\tau=0.05\).</p>
+
+<p>Assuming the weights held by all market participants are optimal and solving backward gives the equilibrium excess returns.</p>
+
+\[\Pi=\delta\,\Sigma\,w_{\text{mkt}}=\begin{bmatrix}4.71\%\\4.98\%\\0.59\%\end{bmatrix}\]
+
+<h3 id="6-2-writing-the-ai-views-as-matrices-p-q-ω">6-2. Writing the AI views as matrices: P, Q, Ω</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>View</th>
+      <th>Content</th>
+      <th>\(P\) row</th>
+      <th>\(Q\)</th>
+      <th>Forecast error \(\hat\sigma_e\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>① Absolute view (AI ERP model)</td>
+      <td>US equity excess return = −1.15%</td>
+      <td>[1, 0, 0]</td>
+      <td>−1.15%</td>
+      <td>11.48% (validated in Step 4)</td>
+    </tr>
+    <tr>
+      <td>② Relative view (AI country model, assumed)</td>
+      <td>Korean equities beat US equities by 2.0%p</td>
+      <td>[−1, 1, 0]</td>
+      <td>+2.00%</td>
+      <td>10.00% (assumed)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>The key is \(\Omega\).</strong> The uncertainty of each view is set not by “gut feeling” but by <strong>the forecast error measured in walk-forward validation</strong>. We multiply by \(\tau\) to keep the same scale as the prior uncertainty \(\tau\Sigma\).</p>
+
+\[\Omega_{\text{AI}}=\tau\cdot\operatorname{diag}\big(\hat\sigma_{e,1}^2,\;\hat\sigma_{e,2}^2\big)=\operatorname{diag}(0.00066,\;0.00050)\]
+
+<p>The more accurate the model, the smaller \(\hat\sigma_e\), and the more weight its view receives.</p>
+
+<h3 id="6-3-posterior-expected-returns">6-3. Posterior expected returns</h3>
+
+\[\mu_{\text{BL}}=\Big[(\tau\Sigma)^{-1}+P^{\top}\Omega_{\text{AI}}^{-1}P\Big]^{-1}\Big[(\tau\Sigma)^{-1}\Pi+P^{\top}\Omega_{\text{AI}}^{-1}Q_{\text{AI}}\Big]\]
+
+<table>
+  <thead>
+    <tr>
+      <th>Asset</th>
+      <th>Equilibrium \(\Pi\)</th>
+      <th>AI view</th>
+      <th>Posterior \(\mu_{\text{BL}}\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>US equities</td>
+      <td>4.71%</td>
+      <td>−1.15%</td>
+      <td><strong>0.81%</strong></td>
+    </tr>
+    <tr>
+      <td>Korean equities</td>
+      <td>4.98%</td>
+      <td>(+2.0%p vs US)</td>
+      <td><strong>2.55%</strong></td>
+    </tr>
+    <tr>
+      <td>US 10-year Treasuries</td>
+      <td>0.59%</td>
+      <td>–</td>
+      <td><strong>0.37%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The expected return on US equities moved <strong>about 67%</strong> of the way from the 4.71% equilibrium toward the −1.15% AI view, ending at 0.81%. Korean equities also fell because of their 0.6 correlation with US equities, but the relative view keeps them 1.74%p above the US.</p>
+
+<h3 id="6-4-asset-allocation">6-4. Asset allocation</h3>
+
+\[w^\ast=\arg\max_w\;w^{\top}\mu_{\text{BL}}-\frac{\delta}{2}\,w^{\top}\Sigma w\quad\text{s.t.}\quad \mathbf 1^{\top}w=1,\;\;w\ge0,\;\;|w-w_{\text{mkt}}|\le 15\%\text{p}\]
+
+<table>
+  <thead>
+    <tr>
+      <th>Asset</th>
+      <th>Market weight</th>
+      <th>BL (long-only, no limit)</th>
+      <th><strong>BL (market weight ±15%p)</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>US equities</td>
+      <td>60%</td>
+      <td>0%</td>
+      <td><strong>45%</strong></td>
+    </tr>
+    <tr>
+      <td>Korean equities</td>
+      <td>15%</td>
+      <td>27.6%</td>
+      <td><strong>15%</strong></td>
+    </tr>
+    <tr>
+      <td>US 10-year Treasuries</td>
+      <td>25%</td>
+      <td>72.4%</td>
+      <td><strong>40%</strong></td>
+    </tr>
+    <tr>
+      <td>Expected excess return / volatility</td>
+      <td>0.96% / 12.20%</td>
+      <td>0.97% / 8.39%</td>
+      <td>0.89% / 10.30%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Without limits, mean-variance optimization produces the extreme solution of cutting US equities to 0%. In practice we set <strong>tilt limits relative to market weights (e.g. ±15%p) or a tracking-error limit</strong> to cap losses if the AI view turns out wrong.</p>
+
+<h3 id="6-5-sensitivity-to-model-accuracy">6-5. Sensitivity to model accuracy</h3>
+
+<p>The same view is reflected to a different degree depending on how accurate the model is (\(\hat\sigma_e\)).</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Forecast error \(\hat\sigma_e\)</th>
+      <th>Posterior US equity \(\mu_{\text{BL}}\)</th>
+      <th>Unconstrained weights (US / Korea / Treasuries)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>5% (very accurate)</td>
+      <td>−0.63%</td>
+      <td>−29.9% / 22.7% / 25%</td>
+    </tr>
+    <tr>
+      <td><strong>11.48% (this model)</strong></td>
+      <td><strong>0.81%</strong></td>
+      <td>−9.5% / 25.2% / 25%</td>
+    </tr>
+    <tr>
+      <td>25% (inaccurate)</td>
+      <td>2.90%</td>
+      <td>20.3% / 28.8% / 25%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The less accurate the model, the more the posterior returns to the equilibrium value (4.71%). As a rule, a model with \(R^2_{OS}\le0\) in validation should not be used as a view at all.</p>
+
+<hr />
+
+<h2 id="practical-checklist">Practical checklist</h2>
+
+<ol>
+  <li><strong>Align the timing of targets and features</strong> — enter indicators with publication lags (earnings, macro data) as of their actual release dates.</li>
+  <li><strong>Validate overlapping returns with purging and embargoes</strong> — use a forecast as a view only when its out-of-sample \(R^2\) beats the historical mean.</li>
+  <li><strong>Set \(\Omega\) from validation error</strong> — using a rolling 36–60-month forecast error automatically shrinks the view’s weight when the model’s performance deteriorates.</li>
+  <li><strong>Beware of inputs outside the training range</strong> — tree models (GBM) extrapolate poorly to levels never seen before (e.g. a very low yield gap). Ensembling with a linear model compensates.</li>
+  <li><strong>Set tilt limits</strong> — Black-Litterman is still mean-variance optimization, so weight limits or tracking-error constraints are needed.</li>
+</ol>
+
+<h2 id="download">Supporting files</h2>
+
+<p><a href="/downloads/erp-bl-example-2026-12-04.zip">📦 Download the ERP_BL_example files (zip, about 100KB)</a></p>
+
+<ul>
+  <li><strong>ERP_BlackLitterman_Example.xlsx</strong> — six sheets: Summary, Data, OOS validation, Ridge, BL and Sensitivity. Every calculation is a cell formula (including MMULT and MINVERSE array formulas), so changing an input recalculates everything.</li>
+  <li><strong>erp_bl_example.py</strong> — the full Python code, from data generation to walk-forward validation, Black-Litterman and constrained optimization</li>
+  <li><strong>build_excel.py</strong> — runs the analysis and rebuilds the workbook above</li>
+  <li><strong>README.txt</strong>, <strong>requirements.txt</strong></li>
+</ul>
+
+<p>🔒 The zip is AES-256 encrypted. Please contact the Research Center for the password. Windows’ built-in extractor does not support AES encryption, so open it with <strong>7-Zip</strong> or <strong>Bandizip</strong> (<strong>Keka</strong> on Mac). The workbook is in Korean.</p>
+
+<h2 id="coming-next-week">Coming next week</h2>
+
+<p>We plan to apply the same procedure to real US data (Shiller CAPE earnings yield, US Treasuries, corporate bond spreads, VIX) and present a dynamic Black-Litterman backtest using a rolling \(\Omega\).</p>
+
+<p><strong>References:</strong> Black &amp; Litterman (1992), <em>Global Portfolio Optimization</em>; He &amp; Litterman (1999), <em>The Intuition Behind Black-Litterman Model Portfolios</em>; Campbell &amp; Thompson (2008), <em>Predicting Excess Stock Returns Out of Sample</em>; Gu, Kelly &amp; Xiu (2020), <em>Empirical Asset Pricing via Machine Learning</em>.</p>
+
+<blockquote>
+  <p>This report is provided for research and information purposes only and does not recommend buying or selling any financial product. All figures in the example are computed from simulated data.</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Global AIQUANTUM Financial Research Center</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Director, Research Center</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Business name</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Address</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Business type</span> Professional, scientific and technical services · management consulting</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Research materials on this site are for information only and do not constitute investment advice.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

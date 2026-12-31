@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Research Model: Pricing a Step-Down ELS | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:title" content="Research Model: Pricing a Step-Down ELS | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/en/models/structured-els">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="alternate" hreflang="ko" href="https://gaiquantum.github.io/models/structured-els.html">
+<link rel="alternate" hreflang="en" href="https://gaiquantum.github.io/en/models/structured-els.html">
+<link rel="alternate" hreflang="ja" href="https://gaiquantum.github.io/ja/models/structured-els.html">
+<link rel="alternate" hreflang="fr" href="https://gaiquantum.github.io/fr/models/structured-els.html">
+<link rel="alternate" hreflang="x-default" href="https://gaiquantum.github.io/models/structured-els.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/en/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Home">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choose language"><a href="/models/structured-els.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/models/structured-els.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/models/structured-els.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/models/structured-els.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Main menu">
+  <button class="fmenu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/greeting.html">About the Center</a></h2>
+      
+      <ul><li><a data-i="0" href="/en/greeting.html">Director's Greeting</a></li><li><a data-i="1" href="/en/about.html">History & Organization</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/research.html">What we study</a></h2>
+      
+      <ul><li><a data-i="2" href="/en/research.html">Research Areas</a></li><li><a data-i="3" href="/en/methodology.html">Methodology</a></li><li><a data-i="4" href="/en/systems.html">Packages & Systems</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/weekly.html">What we publish</a></h2>
+      
+      <ul><li><a data-i="6" href="/en/weekly.html">Weekly Reports</a></li><li><a data-i="7" href="/en/practice.html">Best Practice</a></li><li><a data-i="5" href="/en/board.html">Board</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/library.html">Files and media</a></h2>
+      
+      <ul><li><a data-i="8" href="/en/library.html">Library</a></li><li><a data-i="9" href="/en/media.html">Media</a></li><li><a href="/en/app.html">Get the app</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" data-deck data-scene="1" data-photos='[{"src":"/assets/img/pixabay/px-911619-1600.jpg"},{"src":"/assets/img/pixabay/px-5475664-1600.jpg"},{"src":"/assets/img/pixabay/px-4937349-1600.jpg"},{"src":"/assets/img/pixabay/px-767776-1600.jpg"},{"src":"/assets/img/pixabay/px-6525084-1600.jpg"},{"src":"/assets/img/pixabay/px-1905225-1600.jpg"},{"src":"/assets/img/pixabay/px-544956-1600.jpg"},{"src":"/assets/img/pixabay/px-4937349-1600.jpg"},{"src":"/assets/img/pixabay/px-767776-1600.jpg"},{"src":"/assets/img/pixabay/px-1853262-1600.jpg"},{"src":"/assets/img/pixabay/px-5475664-1600.jpg"},{"src":"/assets/img/pixabay/px-1853262-1600.jpg"},{"src":"/assets/img/pixabay/px-767776-1600.jpg"},{"src":"/assets/img/pixabay/px-767776-1600.jpg"}]' aria-label="Research Model: Pricing a Step-Down ELS">
+  <div class="deck__bg" data-bg><canvas class="stage__gl" aria-hidden="true"></canvas><img class="stage__poster" src="/assets/img/emblem.svg" alt="" width="124" height="120"></div>
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Research Model: Pricing a Step-Down ELS</h1>
+    <p class="pb__lead">An 11-step worked solution, from product terms to Monte Carlo, the Heston extension, Greeks, a neural surrogate and the investor's loss probability</p>
+  </div>
+  <a class="stage__scroll" href="#main" aria-label="Scroll down"><i></i></a>
+</section>
+
+
+<main id="main">
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/en/research.html#structured">← Research Areas</a>
+    <a class="post__back" href="/en/methodology.html#structured">Methodology & formulas →</a>
+  </div>
+  <div class="prose">
+<blockquote>This page works through the research model of area <b>05 Structured Products Analytics</b> end to end with real numbers. The product terms and market inputs are <b>hypothetical values</b> chosen for illustration; they are not the price of any actual product or an investment recommendation. All figures were computed with a Python Monte Carlo (100,000 paths, daily time steps, with antithetic and control-variate variance reduction).</blockquote>
+
+<h2>Step 1. Product terms</h2>
+<p>We use the most common Korean structure: a <b>3-year step-down ELS on the KOSPI200 index</b>. The index is checked every six months; if it is above the redemption level the note is called early, and that level (the barrier) steps down over time, hence "step-down".</p>
+<table>
+<tr><th>Item</th><th>Term</th></tr>
+<tr><td>Underlying</td><td>KOSPI200 (closing level on issue date = initial level \(S_0\) = 100)</td></tr>
+<tr><td>Maturity / observation</td><td>3 years / every 6 months (6 dates)</td></tr>
+<tr><td>Redemption barriers \(B_k\)</td><td>90 – 90 – 85 – 85 – 80 – 75 (%)</td></tr>
+<tr><td>Coupon</td><td>2.25% per 6 months (4.5% p.a.), accrued until redemption</td></tr>
+<tr><td>Knock-in barrier</td><td>50% (checked on every daily close until maturity)</td></tr>
+<tr><td>At maturity, no knock-in</td><td>Principal + 13.5% (dummy coupon = all three years of coupons)</td></tr>
+<tr><td>Knock-in and final level below 75%</td><td>Principal × \(S_T/S_0\) (loss equal to the index decline)</td></tr>
+</table>
+
+<h2>Step 2. Write the payoff as formulas</h2>
+<p>On the \(k\)-th observation date \(t_k=0.5k\) years, if the note is still alive and the index is at or above the barrier, the investor receives principal plus accrued coupons and the note ends.</p>
+<div class="eq">$$\text{CF}_{t_k}=N\,(1+0.0225\,k)\quad\text{if}\quad \frac{S_{t_k}}{S_0}\ge B_k\ \text{and not redeemed before}$$</div>
+<p>If the note survives to the sixth date (maturity), the knock-in decides the outcome. \(m_T=\min_{0\le t\le T}S_t/S_0\) is the lowest level over the three years.</p>
+<div class="eq">$$\text{CF}_{T}=\begin{cases}N\,(1+0.135), & m_T\ge 0.5\ \text{(no knock-in)}\\[4pt] N\,\dfrac{S_T}{S_0}, & m_T\lt 0.5\ \text{(knock-in)}\end{cases}$$</div>
+
+<h3>Check with scenarios (principal KRW 100 million)</h3>
+<p>The four paths below were actually drawn from the same model. Numbers are index levels (%) on each observation date.</p>
+<table>
+<tr><th>Path</th><th>6M</th><th>1Y</th><th>1.5Y</th><th>2Y</th><th>2.5Y</th><th>3Y</th><th>Low</th><th>Outcome</th></tr>
+<tr><td>A</td><td><b>106.2</b></td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>Called at 6M: KRW 102.25m</td></tr>
+<tr><td>B</td><td>88.4</td><td>67.3</td><td><b>86.4</b></td><td>–</td><td>–</td><td>–</td><td>–</td><td>Called at 1.5Y (≥85): KRW 106.75m</td></tr>
+<tr><td>C</td><td>86.3</td><td>89.1</td><td>81.7</td><td>79.2</td><td>68.9</td><td>60.6</td><td>57.2</td><td>All barriers missed, no knock-in: KRW 113.5m</td></tr>
+<tr><td>D</td><td>77.0</td><td>67.6</td><td>66.8</td><td>53.2</td><td>44.4</td><td>47.2</td><td>43.3</td><td>Knocked in, final 47.2%: KRW 47.2m (52.8% loss)</td></tr>
+</table>
+<p>Paths C and D both finished below 75%, but whether the index ever fell below 50% during the three years is the difference between KRW 113.5m and KRW 47.2m. The price therefore depends on <b>the whole path, not just the final level</b>, which is why Monte Carlo is needed.</p>
+
+<h2>Step 3. Set up the pricing model</h2>
+<p>The price is the discounted expected cash flow under the risk-neutral measure \(\mathbb Q\). We first solve it with the simplest model, geometric Brownian motion (GBM), and extend it to Heston stochastic volatility in Step 8.</p>
+<div class="eq">$$dS_t=(r-q)\,S_t\,dt+\sigma S_t\,dW_t,\qquad V_0=\mathbb E^{\mathbb Q}\Big[\sum_k e^{-rt_k}\,\text{CF}_{t_k}\Big]$$</div>
+<table>
+<tr><th>Input</th><th>Value</th><th>Meaning</th></tr>
+<tr><td>\(r\)</td><td>2.75%</td><td>KRW risk-free rate (continuous compounding)</td></tr>
+<tr><td>\(q\)</td><td>1.80%</td><td>KOSPI200 dividend yield</td></tr>
+<tr><td>\(\sigma\)</td><td>22%</td><td>Implied volatility</td></tr>
+<tr><td>\(\Delta t\)</td><td>1/252</td><td>One day (knock-in is monitored daily)</td></tr>
+</table>
+<p>The daily discretization uses the exact solution, so it adds no error.</p>
+<div class="eq">$$\ln S_{t+\Delta t}=\ln S_t+\Big(r-q-\tfrac12\sigma^2\Big)\Delta t+\sigma\sqrt{\Delta t}\,Z,\qquad Z\sim N(0,1)$$</div>
+<p>Discount factors \(e^{-rt_k}\): 0.98634 (6M), 0.97287 (1Y), 0.95959 (1.5Y), 0.94649 (2Y), 0.93356 (2.5Y), 0.92081 (3Y).</p>
+
+<h2>Step 4. Hand check: probability of a 6-month call</h2>
+<p>The first date depends only on whether \(S_{0.5}\ge 90\), not on the path, so it has a closed form. This is the benchmark for checking that the simulation is coded correctly.</p>
+<div class="eq">$$P\big(S_{0.5}\ge 0.9S_0\big)=N(d_2),\qquad d_2=\frac{\ln(1/0.9)+\big(r-q-\tfrac12\sigma^2\big)\cdot0.5}{\sigma\sqrt{0.5}}$$</div>
+<ol>
+<li>\(\ln(1/0.9)=0.10536\)</li>
+<li>\(r-q-\tfrac12\sigma^2=0.0275-0.018-0.0242=-0.0147\); times 0.5 gives \(-0.00735\)</li>
+<li>Numerator \(=0.10536-0.00735=0.09801\); denominator \(=0.22\times0.70711=0.15556\)</li>
+<li>\(d_2=0.09801/0.15556=0.6300\), \(N(0.6300)=\mathbf{73.57\%}\)</li>
+</ol>
+<p>Before the control-variate correction, the Monte Carlo frequency is <b>73.58%</b>, which agrees within the standard error (about 0.11%p). This digital is one of the control variates in Step 5, so after the correction the Step 6 probability equals the closed form exactly. The 1-year to 2.5-year call probabilities also have closed forms, because the index levels on the observation dates are jointly normal in logs (see the 해석검산 sheet in the workbook), and they are used as controls too.</p>
+
+<h2>Step 5. The Monte Carlo algorithm and variance reduction</h2>
+<p>Plain Monte Carlo error shrinks only like \(1/\sqrt M\): doubling the precision takes four times as many paths. So instead of adding paths, we combine two <b>variance reduction</b> techniques.</p>
+<ol>
+<li>Generate \(M=100{,}000\) paths. The first half use random numbers \(Z\); the second half use the same numbers with the sign flipped, \(-Z\) (<b>antithetic variates</b>).</li>
+<li>Step forward one day at a time for 756 days, updating the index and flagging a knock-in when a live path falls below 50%. Record the control-variate values (table below) on the same path.</li>
+<li>On days 126, 252, …, 756 (observation dates), redeem every path at or above the barrier and record its cash flow times the discount factor.</li>
+<li>Paths still alive at maturity receive the dummy coupon or \(S_T/S_0\) according to the knock-in flag.</li>
+<li>Treat the pair averages \(\bar Y_i=\tfrac12\big(\text{PV}(Z_i)+\text{PV}(-Z_i)\big)\) as \(M/2\) independent samples. Their average after the <b>control-variate</b> correction is \(V_0\); the standard deviation of the corrected values divided by \(\sqrt{M/2}\) is the standard error.</li>
+</ol>
+<div class="eq">$$\hat V_0=\frac{2}{M}\sum_{i=1}^{M/2}\Big(\bar Y_i-\sum_{j}\beta_j\big(\bar C_{ij}-\mathbb E[C_j]\big)\Big),\qquad \beta=\text{regression coefficients of}\ \bar Y\ \text{on}\ \bar C$$</div>
+<p>A control variate \(C_j\) is computed on the same paths and has an <b>exactly known expectation</b>. If the simulation happened to draw \(C_j\) above its expectation, the ELS value is likely skewed the same way, so we subtract the gap times \(\beta_j\). This example uses 18 of them.</p>
+<table>
+<tr><th>Control variate</th><th>Count</th><th>Exact expectation</th></tr>
+<tr><td>Observation-date digitals \(\mathbf 1\{S_{t_k}\ge B_k\}\)</td><td>6</td><td>\(N(d_{2,k})\) (same formula as Step 4)</td></tr>
+<tr><td>First-call indicators (1Y, 1.5Y, 2Y, 2.5Y)</td><td>4</td><td>Multivariate normal probabilities of the log levels \((\ln S_{t_1},\dots,\ln S_{t_6})\) (Genz integration)</td></tr>
+<tr><td>European puts (strikes 75%, 50%) and the final level \(S_T\)</td><td>3</td><td>Black-Scholes formula, \(S_0e^{(r-q)T}\)</td></tr>
+<tr><td>Continuously monitored knock-in flag, down-and-in puts and "knock-in & \(S_T\lt K\)" (K = 75%, 100%)</td><td>5</td><td>Reflection-principle closed forms; a barrier crossing between two days is flagged with the Brownian-bridge probability \(e^{-2ab/(\sigma^2\Delta t)}\)</td></tr>
+</table>
+<p>Standard errors by method, on the same 100,000 paths:</p>
+<table>
+<tr><th>Method</th><th>Fair value</th><th>Standard error</th><th>Variance reduction factor</th><th>Plain MC paths for the same precision</th></tr>
+<tr><td>Plain Monte Carlo</td><td>98.93%</td><td>0.037%p</td><td>1.00</td><td>100,000</td></tr>
+<tr><td>Antithetic only</td><td>98.92%</td><td>0.036%p</td><td>1.03</td><td>103,000</td></tr>
+<tr><td>Control variates only</td><td>98.91%</td><td>0.022%p</td><td>2.79</td><td>279,000</td></tr>
+<tr><td><b>Antithetic + control variates (used)</b></td><td><b>98.93%</b></td><td><b>0.022%p</b></td><td><b>2.77</b></td><td><b>277,000</b></td></tr>
+</table>
+<ul>
+<li><b>Antithetic variates alone do almost nothing here (1.03×).</b> The payout is a digital/barrier structure, decided by whether a barrier is crossed or not, so the outcomes of the \(Z\) and \(-Z\) paths are only weakly opposed. Antithetics work well when the payout is smooth and monotone in the random numbers.</li>
+<li><b>Most of the reduction comes from the control variates.</b> They pin down the skeleton of the ELS payout, the call date and the knock-in, with quantities whose expectations are known. The variance of the loss and knock-in probabilities also falls by about 3×.</li>
+<li>The upshot: <b>100,000 paths give the precision of about 280,000 plain Monte Carlo paths</b>. That is roughly the precision of the previous version (400,000 plain paths, s.e. about 0.018%p) with a quarter of the paths.</li>
+</ul>
+
+<h2>Step 6. Results: redemption probabilities and fair value</h2>
+<table>
+<tr><th>Redemption</th><th>Payout</th><th>Probability (\(\mathbb Q\))</th><th>Discounted contribution (% of principal)</th></tr>
+<tr><td>6M call</td><td>102.25%</td><td>73.57%</td><td>74.19%</td></tr>
+<tr><td>1Y</td><td>104.50%</td><td>7.45%</td><td>7.57%</td></tr>
+<tr><td>1.5Y</td><td>106.75%</td><td>4.93%</td><td>5.06%</td></tr>
+<tr><td>2Y</td><td>109.00%</td><td>2.06%</td><td>2.13%</td></tr>
+<tr><td>2.5Y</td><td>111.25%</td><td>2.05%</td><td>2.13%</td></tr>
+<tr><td>3Y at maturity (≥75)</td><td>113.50%</td><td>1.72%</td><td>1.79%</td></tr>
+<tr><td>3Y no knock-in (dummy coupon)</td><td>113.50%</td><td>3.94%</td><td>4.12%</td></tr>
+<tr><td>3Y knock-in loss</td><td>49.0% on average</td><td>4.28%</td><td>1.93%</td></tr>
+<tr><th>Total</th><th></th><th>100%</th><th>98.93% (s.e. 0.022%p)</th></tr>
+</table>
+<ul>
+<li><b>The fair value is 98.93% of principal.</b> The investor pays 100 for something worth 98.93 in theory, so about 1.07% covers the issuer's margin, hedging costs and credit risk.</li>
+<li>The expected holding period is <b>0.91 years</b>. 81% of notes are called within a year, so this "3-year product" usually ends early.</li>
+<li>The knock-in probability is 4.40% and the probability of a capital loss is 4.28%. When a loss occurs the investor loses about half the principal (about 51%) on average: a <b>"small probability × large loss"</b> profile.</li>
+</ul>
+
+<h2>Step 7. Greeks: sensitivities needed for hedging</h2>
+<p>Computed by central differences with common random numbers (CRN), moving the initial level by ±2% and volatility by ±1%p. Using <b>the same control-variate coefficients β</b> in all three runs keeps the CRN effect intact and keeps gamma noise low.</p>
+<div class="eq">$$\Delta\approx\frac{V(1.02S_0)-V(0.98S_0)}{0.04S_0},\qquad \Gamma\approx\frac{V(1.02S_0)-2V(S_0)+V(0.98S_0)}{(0.02S_0)^2},\qquad \mathcal V\approx\frac{V(\sigma+1\%p)-V(\sigma-1\%p)}{2}$$</div>
+<table>
+<tr><th>Greek</th><th>Value</th><th>Interpretation (KRW 10bn issue)</th></tr>
+<tr><td>Delta \(\Delta\)</td><td>0.193</td><td>A 1% index rise lifts the note's value by about 0.19%. The issuer hedges by holding about KRW 1.93bn of KOSPI200</td></tr>
+<tr><td>Gamma \(\Gamma\)</td><td>−1.57</td><td>Negative: the larger the index moves, the more often the hedge must be rebalanced</td></tr>
+<tr><td>Vega \(\mathcal V\)</td><td>−0.44%p per 1%p vol</td><td>Higher volatility lowers the note's value (the investor is short volatility)</td></tr>
+</table>
+<p>The negative vega is the key point. An ELS investor has effectively <b>sold a put option</b>, so rising volatility in a nervous market hurts. The high coupon is the reward for carrying that risk.</p>
+
+<h2>Step 8. Extend to Heston stochastic volatility</h2>
+<p>Real markets are asymmetric: volatility rises when prices fall (negative correlation). GBM cannot capture this, so it understates knock-in risk.</p>
+<div class="eq">$$dS_t=(r-q)S_t\,dt+\sqrt{v_t}\,S_t\,dW^1_t,\qquad dv_t=\kappa(\theta-v_t)\,dt+\xi\sqrt{v_t}\,dW^2_t,\qquad d\langle W^1,W^2\rangle_t=\rho\,dt$$</div>
+<p>Inputs: \(v_0=0.0484\) (22% vol), \(\kappa=2.0\), \(\theta=0.05\), \(\xi=0.5\), \(\rho=-0.65\). A full-truncation Euler scheme keeps the variance from going negative.</p>
+<table>
+<tr><th>Item</th><th>GBM</th><th>Heston</th><th>Difference</th></tr>
+<tr><td>Fair value</td><td>98.93%</td><td>97.97%</td><td>−0.96%p</td></tr>
+<tr><td>6M call probability</td><td>73.6%</td><td>77.9%</td><td>+4.3%p</td></tr>
+<tr><td>Knock-in probability</td><td>4.40%</td><td>6.11%</td><td>+1.72%p</td></tr>
+<tr><td>Capital-loss probability</td><td>4.28%</td><td>5.52%</td><td>+1.25%p</td></tr>
+</table>
+<p>Under Heston, early calls become more likely, but volatility jumps in sell-offs and tail losses grow too. The net effect is a value 0.96%p lower. For the same product, <b>the choice of model alone can nearly double the estimated margin</b> (1.07% → 2.03%).</p>
+
+<h2>Step 9. Knock-in barrier sensitivity</h2>
+<table>
+<tr><th>Knock-in barrier</th><th>Fair value</th><th>Knock-in probability</th><th>Capital-loss probability</th></tr>
+<tr><td>45%</td><td>99.78%</td><td>2.68%</td><td>2.65%</td></tr>
+<tr><td><b>50% (base)</b></td><td><b>98.86%</b></td><td><b>4.54%</b></td><td><b>4.40%</b></td></tr>
+<tr><td>55%</td><td>98.01%</td><td>6.70%</td><td>6.14%</td></tr>
+<tr><td>60%</td><td>97.40%</td><td>9.12%</td><td>7.52%</td></tr>
+</table>
+<p>Lowering the knock-in barrier by 5%p raises the value by about 0.8%p. To keep the same margin the issuer must cut the coupon, so the investor's choice is between "low knock-in + low coupon" and "high knock-in + high coupon".</p>
+<p class="small">(Step 9 uses different random numbers (100,000 paths, antithetic + control variates), so it can differ slightly from Step 6 in the second decimal. The four barriers share the same random numbers, so the differences between them are accurate.)</p>
+
+<h2>Step 10. Real-time pricing with a neural surrogate</h2>
+<p>One Monte Carlo run (100,000 paths with variance reduction) takes about 3.8 seconds. That is too slow for revaluing thousands of notes every day or for designing terms interactively, so we approximate the price with a neural network trained on Monte Carlo results.</p>
+<ol>
+<li><b>Input space</b>: \(\vartheta=(\sigma,r,q,\mathrm{KI},c)\) with \(\sigma\in[15\%,35\%]\), \(r\in[1\%,4\%]\), \(q\in[0.5\%,3\%]\), \(\mathrm{KI}\in[40\%,60\%]\), \(c\in[1.5\%,3.5\%]\)</li>
+<li><b>Training data</b>: 1,200 random combinations, each priced with an 8,000-path Monte Carlo with antithetic and control variates (about 4 minutes to generate); 1,000 for training, 200 for validation.</li>
+<li><b>Model</b>: a multilayer network with hidden layers 64-64 and tanh activation, trained on mean squared error.</li>
+</ol>
+<div class="eq">$$\min_\eta\ \frac1n\sum_{i=1}^{n}\Big(\mathcal N_\eta(\vartheta_i)-\hat V_0(\vartheta_i)\Big)^2$$</div>
+<table>
+<tr><th>Item</th><th>Result</th></tr>
+<tr><td>Evaluation time</td><td>0.2 ms (about 16,000× faster than the 3.8 s Monte Carlo)</td></tr>
+<tr><td>Price at base inputs</td><td>Network 98.71% vs Monte Carlo 98.93%</td></tr>
+<tr><td>Validation RMSE</td><td>0.38%p (Monte Carlo noise in the training labels is about 0.10%p)</td></tr>
+<tr><td>Validation maximum error</td><td>1.6%p (at the edge of the input range)</td></tr>
+<tr><td>Vega (network derivative)</td><td>−0.46%p per 1%p vol (close to the Monte Carlo −0.44%p)</td></tr>
+</table>
+<p>The network is a smooth function, so Greeks come straight from its derivatives without noise. The error in this example (RMSE 0.38%p) is, however, larger than what practice usually tolerates (around 0.1%p). In production we would use tens of thousands of training samples and keep a safeguard that re-checks with Monte Carlo near the edges of the range.</p>
+
+<h2>Step 11. The investor's view: loss probability under real-world odds</h2>
+<p>Prices are computed under the risk-neutral measure \(\mathbb Q\), but the investor's question, "how likely am I to actually lose money?", belongs to the real-world measure \(\mathbb P\). We re-ran the simulation with an expected return \(\mu=6.5\%\) (risk-free rate plus a risk premium of about 3.75%p).</p>
+<div class="eq">$$\mathrm{PL}=\mathbb P\big(m_T\lt\mathrm{KI},\ \text{not called before maturity}\big),\qquad \mathrm{CL}=\mathbb E^{\mathbb P}\Big[1-\tfrac{S_T}{S_0}\,\Big|\,\text{loss}\Big]$$</div>
+<table>
+<tr><th>Item</th><th>GBM</th><th>Heston</th></tr>
+<tr><td>Probability of a call within 1 year</td><td>84.8%</td><td>87.0%</td></tr>
+<tr><td>Capital-loss probability PL</td><td>2.45%</td><td>3.95%</td></tr>
+<tr><td>Average loss given a loss CL</td><td>49.5%</td><td>52.3%</td></tr>
+<tr><td>Expected holding period</td><td>0.82 years</td><td>–</td></tr>
+</table>
+<p>It is tempting to tell investors only "a 2–4% chance of loss". A sound suitability assessment also needs to say that a loss means losing <b>roughly half the principal</b>, and that the probability can nearly double depending on the model.</p>
+
+<h2>Step 12. Advanced model analysis</h2>
+<p>Beyond GBM and Heston, we revalue the same note under four more models used in practice. The aim is to see how much price and risk move when the assumptions change (<b>model risk</b>). For a fair comparison every model is set to the same total variance, a 22% annual volatility level (the diffusion volatility is lowered by the variance the jumps add).</p>
+<ul>
+<li><b>Merton jump diffusion</b>: on average one jump every four years (λ = 0.25), a sell-off of about −7.7% on average (log mean −8%, standard deviation 10%). Diffusion volatility 21.0%.</li>
+<li><b>Bates</b>: Heston stochastic volatility plus Merton jumps.</li>
+<li><b>Local volatility</b>: volatility set by the index level. The skew, higher volatility as the index falls, is simplified to \(\sigma(S)=22\%\times(S/S_0)^{-0.7}\) (27% at a 75% level, 36% at 50%).</li>
+<li><b>Stochastic rates</b>: GBM plus a Hull-White short rate (a = 0.10, rate volatility 1.0%p, equity-rate correlation 0.2), fitted to a flat 2.75% curve.</li>
+</ul>
+<div class="eq">$$\text{Merton: }\ d\ln S_t=\Big(r-q-\lambda\kappa_J-\tfrac12\sigma^2\Big)dt+\sigma\,dW_t+dJ_t,\qquad J\sim N(\mu_J,\delta^2),\ \ \kappa_J=e^{\mu_J+\delta^2/2}-1$$</div>
+<div class="eq">$$\text{Local vol: }\ \sigma(S)=\sigma_0\,(S/S_0)^{\beta-1},\qquad \text{Hull-White: }\ dr_t=a\big(\theta(t)-r_t\big)dt+\sigma_r\,dW^r_t$$</div>
+<p>Every model uses antithetic variates and <b>martingale control variates</b> (discounted index on each observation date \(D(t_k)S_{t_k}\), expectation \(S_0e^{-qt_k}\)), with 100,000 paths per model. Standard errors are 0.03–0.04%p.</p>
+<table>
+<tr><th>Model</th><th>Fair value</th><th>Issuer share</th><th>6M call</th><th>Knock-in</th><th>Capital loss (Q)</th><th>Delta</th><th>Real-world loss</th></tr>
+<tr><td>GBM</td><td>98.91%</td><td>1.09%</td><td>73.6%</td><td>4.41%</td><td>4.29%</td><td>0.19</td><td>2.48%</td></tr>
+<tr><td>Merton</td><td>98.96%</td><td>1.04%</td><td>74.1%</td><td>4.33%</td><td>4.19%</td><td>0.18</td><td>2.47%</td></tr>
+<tr><td>Heston</td><td>97.99%</td><td>2.01%</td><td>78.1%</td><td>6.04%</td><td>5.49%</td><td>0.18</td><td>3.99%</td></tr>
+<tr><td>Bates</td><td>98.09%</td><td>1.91%</td><td>77.9%</td><td>5.80%</td><td>5.32%</td><td>0.18</td><td>3.89%</td></tr>
+<tr><td>Local vol</td><td>97.57%</td><td>2.43%</td><td>74.5%</td><td>6.90%</td><td>6.08%</td><td>0.32</td><td>4.10%</td></tr>
+<tr><td>Stochastic rates</td><td>98.89%</td><td>1.11%</td><td>73.7%</td><td>4.56%</td><td>4.46%</td><td>0.20</td><td>2.46%</td></tr>
+</table>
+<ul>
+<li><b>Model risk is 1.39%p.</b> For the same note, the issuer's share ranges from 1.04% to 2.43% and the probability of a capital loss from 4.2% to 6.1%, depending on the model.</li>
+<li><b>Skew is what matters.</b> Models where volatility rises as the index falls (Heston, Bates, local vol) give a 6–7% knock-in probability and values 0.8–1.3%p lower. Merton with jumps alone is almost identical to GBM once total variance is matched: reaching a 50% knock-in depends more on a long decline than on rare jumps.</li>
+<li><b>Stochastic rates barely matter</b> (−0.02%p, about one standard error). Most notes are called within a year, and with rate volatility of about 1%p the discounting hardly changes.</li>
+<li><b>Local-vol delta is 0.32, far above the other models (0.18–0.20).</b> When the index rises, volatility falls too, and because the investor is short volatility the value rises a second time. The model choice changes the <b>hedge amount</b>, not just the price.</li>
+<li>The control variates give 1.2–2.1×, less than the 18 GBM-specific controls (2.8×): jump and stochastic-volatility models have no closed-form digitals, so only the martingale quantities have exact expectations.</li>
+</ul>
+<h3>Advanced Monte Carlo ① Sobol quasi-random numbers (QMC) + Brownian bridge</h3>
+<p>Instead of random numbers we use a scrambled Sobol sequence, which fills space evenly, and build paths with a Brownian bridge so that the most important directions (the final value, then midpoints) sit in the first dimensions. The problem has 756 dimensions. The error is measured as the standard deviation of 64 independent repetitions of a 4,096-path run (GBM).</p>
+<table>
+<tr><th>Method</th><th>Standard error</th><th>Variance reduction factor</th></tr>
+<tr><td>Random numbers</td><td>0.0228%p</td><td>1.0</td></tr>
+<tr><td>Sobol QMC + Brownian bridge</td><td>0.0109%p</td><td>4.4</td></tr>
+<tr><td>Random numbers + 18 control variates</td><td>0.0120%p</td><td>3.6</td></tr>
+<tr><td><b>QMC + 18 control variates</b></td><td><b>0.0091%p</b></td><td><b>6.3</b></td></tr>
+</table>
+<p>Because the payout is discontinuous, QMC gains less than its theoretical best, but combined with control variates the same precision needs about one sixth of the paths. (The factors are themselves sample estimates, with roughly ±25% uncertainty.)</p>
+<h3>Advanced Monte Carlo ② Importance sampling for the capital-loss probability</h3>
+<p>In the real world a capital loss is a rare event (about 2.5%), so in a plain simulation most paths are useless for the estimate. We draw paths under a measure whose drift is lowered by θ, which produces more loss paths, and undo the change with the likelihood ratio.</p>
+<div class="eq">$$\hat p=\frac1M\sum_{m}\mathbf 1\{\text{loss}\}^{(m)}\,L^{(m)},\qquad L=\exp\Big(\theta\sqrt{\Delta t}\sum_i Z_i+\tfrac12\theta^2T\Big)$$</div>
+<table>
+<tr><th>θ</th><th>Share of loss paths</th><th>Loss probability</th><th>Standard error</th><th>Variance reduction factor</th></tr>
+<tr><td>0 (plain)</td><td>2.4%</td><td>2.39%</td><td>0.076%p</td><td>1.0</td></tr>
+<tr><td>0.4</td><td>8.4%</td><td>2.45%</td><td>0.043%p</td><td>3.1</td></tr>
+<tr><td><b>0.8</b></td><td><b>20.6%</b></td><td><b>2.48%</b></td><td><b>0.033%p</b></td><td><b>5.4</b></td></tr>
+<tr><td>1.2</td><td>38.2%</td><td>2.50%</td><td>0.035%p</td><td>4.7</td></tr>
+<tr><td>1.6</td><td>56.4%</td><td>2.45%</td><td>0.045%p</td><td>2.8</td></tr>
+</table>
+<p>At θ = 0.8 the share of loss paths rises from 2.4% to 20.6% and the variance falls 5.4× (7.3× for the expected loss). Pushing θ further spreads the likelihood ratios and makes things worse again, so choosing θ well is the key.</p>
+<p class="small">(The model parameters are illustrative. In practice Heston and Bates are calibrated to the KOSPI200 implied-volatility surface, and local volatility is derived from the same surface with Dupire's formula. The Step 12 GBM value (98.91%) uses different random numbers and only the martingale controls, so it differs from Step 6 (98.93%) within the standard error.)</p>
+
+<h2 id="download">Download the workbook and code</h2>
+<p><a class="btn btn--gold" href="/downloads/els-research-model-2026-12-04.zip">📦 Download Excel and Python files (zip, about 0.2 MB)</a></p><ul><li><b>ELS_StepDown_Research_Model.xlsx</b> — standard version (12 sheets, about 28 KB). Every calculation (variance reduction comparison, hand check, scenarios, value decomposition, Greeks and more) is a cell formula; it also opens in mobile/web Excel and Google Sheets.</li><li><b>ELS_StepDown_Research_Model_with_ExcelMC.xlsx</b> — full version with the <b>엑셀MC</b> sheet, which runs a 500-path Monte Carlo (250 antithetic pairs) inside Excel and corrects it with control variates (about 24,000 formulas, about 0.3 MB).</li><li><b>els_example.py · surrogate.py · build_excel.py · advanced.py</b> — the Python code behind every number on this page</li></ul><p>🔒 The zip is AES-256 encrypted. Please contact the Research Center for the password. Windows' built-in extractor cannot open it; use <b>7-Zip</b> or <b>Bandizip</b> (<b>Keka</b> on Mac). The workbook is in Korean.</p>
+
+<h2>Summary</h2>
+<ol>
+<li><b>Structure</b>: a step-down ELS combines "digital calls (early redemption) + a short knock-in put".</li>
+<li><b>Verification</b>: the first-date probability is checked against the closed form \(N(d_2)\) to catch simulation errors.</li>
+<li><b>Efficiency</b>: antithetic variates plus 18 control variates cut the variance by about 2.8×, so 100,000 paths match the precision of 280,000 plain Monte Carlo paths.</li>
+<li><b>Price</b>: fair value 98.93%, about 1.1% for the issuer; 97.97% under Heston.</li>
+<li><b>Risk</b>: a short-volatility product with negative vega, and its tail risk is model-sensitive.</li>
+<li><b>AI</b>: a neural surrogate speeds pricing up by orders of magnitude, paired with error validation and Monte Carlo re-checks.</li>
+<li><b>Investor protection</b>: report the loss probability and the size of the loss together, under real-world odds.</li>
+<li><b>Model risk</b>: across six models the value ranges from 97.57% to 98.96% (1.39%p), driven mainly by volatility skew. QMC and importance sampling cut the computation by another 4–6×.</li>
+</ol>
+
+
+  </div>
+</article>
+
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Global AIQUANTUM Financial Research Center</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Director, Research Center</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Business name</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Address</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Business type</span> Professional, scientific and technical services · management consulting</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Research materials on this site are for information only and do not constitute investment advice.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+<script type="module" src="/assets/js/intro.js?v=1798735477"></script>
+
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>グローバルAIクオンタム・ベストプラクティス実証分析週報 第1号 — 規制基準は下限にすぎない：8つの事例が共に語ること | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="グローバルAIクオンタム・ベストプラクティス実証分析週報 第1号 — 規制基準は下限にすぎない：8つの事例が共に語ること | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2026-12-31-bp-weekly-2026-12-31">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2026-12-31-bp-weekly-2026-12-31.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-bp-weekly-2026-12-31.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-31-bp-weekly-2026-12-31.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2026-12-31-bp-weekly-2026-12-31.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html" aria-current="page">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="グローバルAIクオンタム・ベストプラクティス実証分析週報 第1号 — 規制基準は下限にすぎない：8つの事例が共に語ること">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">グローバルAIクオンタム・ベストプラクティス実証分析週報 第1号 — 規制基準は下限にすぎない：8つの事例が共に語ること</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html">週間レポート</a><a data-i="7" href="/ja/practice.html" aria-current="page">ベストプラクティス</a><a data-i="5" href="/ja/board.html">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"グローバルAIクオンタム・ベストプラクティス実証分析週報 第1号 — 規制基準は下限にすぎない：8つの事例が共に語ること","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"グローバルAIクオンタム・ベストプラクティス実証分析週報 第1号 — 規制基準は下限にすぎない：8つの事例が共に語ること","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"グローバルAIクオンタム・ベストプラクティス実証分析週報 第1号 — 規制基準は下限にすぎない：8つの事例が共に語ること","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"グローバルAIクオンタム・ベストプラクティス実証分析週報 第1号 — 規制基準は下限にすぎない：8つの事例が共に語ること","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--bpweekly">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/practice.html">← ベストプラクティス 一覧</a>
+    <span>2026.12.31</span>
+    <span>リサーチセンター（GAFRCリスク・モデル検証チーム）</span>
+    <span class="badge">実証分析週報</span>
+    <a class="orig" href="/posts/2026-12-31-bp-weekly-2026-12-31.html" lang="ko">韓国語原文</a>
+  </div><header class="rn rn--bpweekly">
+    <div class="rn__bar"><span class="rn__series">GAFRC グローバル・ベストプラクティス</span><span class="rn__type">グローバルAIクオンタム・ベストプラクティス実証分析週報</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>執筆: リサーチセンター（GAFRCリスク・モデル検証チーム）</span><span>文書番号: GAFRC-BPW-2026-W53</span><span>版 第1号（2026-12-31）</span></div><p class="rn__call">規制基準を満たしたというのは「最低限」を満たしたというだけである。8つの事例すべてで、実際のリスクと不確実性は単純・規制基準が示すより大きく（1.4〜4.3倍）、予測モデルの成果は標本をリアルタイムに変えると消えた。センターは今週の結果に従い、AI予測を資産配分のビューに使わず（60/15/25維持）、すべての統計的判断を有限標本基準に切り替える。</p><div class="rn__stats"><div class="tn-h"><b>1.4〜4.3×</b><span>単純・規制基準に対する実際のリスク倍率</span></div><div class="tn-b"><b>+16.9% → −1.5%</b><span>予測R²_OS：年末25 → リアルタイム312</span></div><div class="tn-n"><b>1.1〜50×</b><span>モンテカルロ分散削減倍率（事例③〜⑧）</span></div><div class="tn-g"><b>60/15/25</b><span>配分（米国・韓国・国債）</span></div></div><div class="rn__kp">
+      <h2>要点</h2>
+      <ul><li><strong>リスクは基準より大きい。</strong> CreditMetrics経済資本はIRB規制資本の1.93倍（単一名集中）、ストレスESは現在のESの2.10倍、銀行勘定ΔEVEはアウトライヤー基準の1.41倍でした。規制上の数値は「十分な資本」ではなく「最低資本」です。</li><li><strong>推論も基準より不確実である。</strong> 12か月リターンを重ねて使うと、漸近p値は半分に（0.024 vs 有限標本0.047）、構造変化の臨界値は4分の1に（11.79 vs 約51）誇張されます。同じデータで「有意」と「有意でない」が分かれます。</li><li><strong>良く見える予測は設計の産物でありうる。</strong> リッジのLOOCV R²_OS +16.9%は年末25標本と事後選択の結果であり、リアルタイム月次312予測ではすべてのモデルが過去平均より悪化しました（V0 −40.4%、最良の縮小S4 −1.5%）。</li><li><strong>運用結論：</strong> ブラック・リッターマンのビューなし、市場ウェイト60/15/25を維持。1月2日の週間レポートから、構造変化・有意性の判断は有限標本臨界値で、縮小係数は予測包含推定値（κ≈0.14）で行います。</li></ul>
+    </div></header><div class="prose">
+  <p><strong>今週の一行。</strong> センターは12月31日の一日で、監督当局の基準（バーゼルIRB・FRTB・IRRBB、米FRBのSR 11-7、英PRAのSS1/23）に沿ったグローバル・ベストプラクティス事例8本を公開しました。本週報は8本を一つずつ要約するだけでなく、<strong>同じ問い ——「基準が示すリスクと実際のリスクはどれほど違うか」—— をすべての事例に投げかけ</strong>、その答えを一枚の表と二つの図表にまとめます。</p>
+
+<div class="callout"><b>週報の概要</b>発行：毎週（週間レポートと同じ金曜日）、今回の第1号のみ12月31日（木） · 範囲：その週に公開した事例分析全体の横断的実証 · データ：各事例の結果ファイル（Python結果JSON・セル数式Excelの検証シート） · 月次合本：<a href="/ja/posts/2026-12-31-bp-monthly-2026-12.html">ベストプラクティス実証分析月報 2026年12月号</a></div>
+
+<h2 id="1-今週の8事例を一覧で">1. 今週の8事例を一覧で</h2>
+
+<p class="tcap">図表1：8事例の規制上の根拠、主要数値、判定</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>事例</th>
+      <th>規制・実務の根拠</th>
+      <th>主要数値</th>
+      <th>判定</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="/ja/posts/2026-12-31-bp-01-ridge-regression.html">① リッジ回帰</a></td>
+      <td>予測モデルの正則化（Hoerl–Kennard）</td>
+      <td>LOOCV R²_OS +16.9%、λ = 5、2026年末予測 −6.2%</td>
+      <td>信用スプレッドの符号が理論と逆 → 符号制約を併用</td>
+    </tr>
+    <tr>
+      <td><a href="/ja/posts/2026-12-31-bp-02-gradient-boosting.html">② GBM</a></td>
+      <td>非線形モデルの過学習管理</td>
+      <td>閾値 −1.78・−0.22・+1.82%p、実戦R²_OS −3.8%</td>
+      <td>単独使用不可、結合の材料としてのみ</td>
+    </tr>
+    <tr>
+      <td><a href="/ja/posts/2026-12-31-bp-03-ensemble.html">③ アンサンブル</a></td>
+      <td>予測結合（Bates–Granger）→ ブラック・リッターマン</td>
+      <td>誤差相関0.98、制約なしw* = 2.56 → w = 0.75</td>
+      <td>ビューを入れると株式60% → 45%（信頼度12.7%）</td>
+    </tr>
+    <tr>
+      <td><a href="/ja/posts/2026-12-31-bp-04-credit-economic-capital.html">④ 信用リスク</a></td>
+      <td>CreditMetrics（MSCI）、バーゼルIRB、第2の柱</td>
+      <td>経済資本 $96.2m vs IRB $49.9m</td>
+      <td>単一名集中 +$59m → ICAAPで追加資本</td>
+    </tr>
+    <tr>
+      <td><a href="/ja/posts/2026-12-31-bp-05-market-risk-frtb.html">⑤ 市場リスク</a></td>
+      <td>バーゼルFRTB内部モデル（MAR32・MAR33）</td>
+      <td>99% VaR例外 HS 5・正規 6・FHS 3</td>
+      <td>HS・正規はイエローゾーン（乗数1.70〜1.76）、FHSはグリーン</td>
+    </tr>
+    <tr>
+      <td><a href="/ja/posts/2026-12-31-bp-06-irrbb.html">⑥ IRRBB</a></td>
+      <td>バーゼルSRP31（2024年再較正、2026年施行）</td>
+      <td>ΔEVE Tier 1の−21.1%、ΔNII ≈ 0</td>
+      <td>アウトライヤー → 5年払い固定スワップ$97.5mで−13.2%</td>
+    </tr>
+    <tr>
+      <td><a href="/ja/posts/2026-12-31-bp-07-model-validation.html">⑦ モデル検証</a></td>
+      <td>SR 11-7、PRA SS1/23</td>
+      <td>V0 R²_OS −40.4%、DM有限標本p 0.047</td>
+      <td>ビュー使用禁止、観察モデルとして維持</td>
+    </tr>
+    <tr>
+      <td><a href="/ja/posts/2026-12-31-bp-08-structural-breaks.html">⑧ 構造変化</a></td>
+      <td>SR 11-7継続的モニタリング</td>
+      <td>漸近5%臨界値の誤警報 約70%</td>
+      <td>信用スプレッド2002-07のみ有意（p 0.031）</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC事例分析①〜⑧（2026-12-31）。すべての数値は各事例のPython結果とセル数式Excelが一致することを確認した値（最大差10⁻¹²以下）。</p>
+
+<h2 id="2-共通の発見--単純規制基準はリスクを小さく見る">2. 共通の発見① — 単純・規制基準はリスクを小さく見る</h2>
+
+<p>5つの規制事例について、<strong>「単純な、あるいは規制が定めた基準」と「ベストプラクティスが求める測定値」の比率</strong>を同じ方法で計算しました。比率が1なら基準が実態を正確に捉えており、1より大きければ基準はリスク・不確実性をその分だけ小さく見ています。</p>
+
+\[\text{倍率} = \frac{\text{ベストプラクティスの測定値}}{\text{単純または規制基準}}\]
+
+<figure class="exhibit"><figcaption>図表2：5事例すべてで、基準は実際のリスク・不確実性を1.4〜4.3倍小さく見ていた</figcaption><img src="/assets/img/reports/2026-12-31/ja/bpw-multiples.svg" alt="事例別の補正倍率の横棒グラフ" /><p class="exhibit__src">出所：GAFRC計算。④ 96.2/49.9、⑤ 2020-06-11終了のストレス窓のHS ES ÷ 現在のHS ES、⑥ 21.1%/15%、⑦ 0.047/0.024、⑧ 3変数の有限標本5%臨界値の平均51.15 ÷ 11.79。赤い点線 = 1。</p></figure>
+
+<ul>
+  <li><strong>信用（④、1.93倍）：</strong> IRB式は「無限に細分化されたポートフォリオ」を仮定します（ASRFモデル）。20銘柄のうち1発行体に1億5千万ドルを置く帳簿ではこの仮定が崩れ、その差（約5,900万ドル）がそのまま経済資本に加わります。バーゼル第2の柱が集中リスクをICAAPで別途扱うよう求める理由です。</li>
+  <li><strong>市場（⑤、2.10倍）：</strong> 直近250日窓のESは平穏な時期を反映します。FRTBがストレス期間のESを求めるのは、まさにこの2倍の差のためです。</li>
+  <li><strong>金利（⑥、1.41倍）：</strong> 15%は監督当局が「アウトライヤー」とみなす閾値にすぎず、安全線ではありません。この銀行は閾値を41%上回り、NIIはほとんど変わらないため、収益指標だけではリスクが見えませんでした。</li>
+  <li><strong>検証（⑦、1.96倍）・構造変化（⑧、4.34倍）：</strong> リスクの数値だけでなく、<strong>統計的判断の不確実性</strong>も同じ方向に過小評価されます。12か月リターンを毎月重ねて使うと、独立な情報は432個ではなく約36個程度であり、漸近分布が当てはまりません。</li>
+</ul>
+
+<p><strong>含意。</strong> 規制基準は比較可能性のための共通の下限です。実際の資本・限度・モデル承認は、その上に<strong>集中、ストレス、重なり（自己相関）</strong>の3つを別途測定して加える必要があります。</p>
+
+<h2 id="3-共通の発見--予測力は標本設計によって消える">3. 共通の発見② — 予測力は標本設計によって消える</h2>
+
+<p>事例①〜③は年末25観測（2000〜2024年）で、事例⑦は2000年1月〜2025年12月の<strong>リアルタイム</strong>月次予測312個で標本外R²を測りました。同じ変数（CAPE利回りギャップ、信用スプレッド）を使っても結果は正反対です。</p>
+
+<figure class="exhibit"><figcaption>図表3：年末25標本で正だったR²_OSが、リアルタイム月次予測ではすべて負である</figcaption><img src="/assets/img/reports/2026-12-31/ja/bpw-r2.svg" alt="モデル別標本外R²の棒グラフ" /><p class="exhibit__src">出所：GAFRC事例①・②・③・⑦。緑 = 年末25標本（LOOCV・結合）、紺 = リアルタイム月次312予測、金 = 最良のリアルタイム予測（縮小S4）。</p></figure>
+
+<p>差が生じる理由は3つです。</p>
+
+<ol>
+  <li><strong>事後選択：</strong> LOOCVは1年を除き、残り24年（未来を含む）で学習します。罰則λも全標本を見て選びました。リアルタイム予測はその時点までのデータのみを使います。</li>
+  <li><strong>標本の大きさ：</strong> 25観測のR²_OSの標準誤差はおおよそ\(\sqrt{2/25}\approx 0.28\)で、+16.9%と0は統計的に区別できません。</li>
+  <li><strong>構造変化：</strong> 事例⑧が示したように、信用スプレッドとリターンの関係は2002年頃に変わりました。拡張窓で学習したリアルタイムモデルは変化した関係に遅れて追随します。</li>
+</ol>
+
+<p class="tcap">図表4：同じ問い、異なる設計 — 予測力の判断が変わる箇所</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>設計要素</th>
+      <th>事例①〜③（年末標本）</th>
+      <th>事例⑦（リアルタイム検証）</th>
+      <th>ベストプラクティス</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>学習データ</td>
+      <td>当該年を除く残り全体</td>
+      <td>その時点までのデータのみ</td>
+      <td>リアルタイム（拡張・ローリング窓）</td>
+    </tr>
+    <tr>
+      <td>観測数</td>
+      <td>25（年1回）</td>
+      <td>312（月1回、12か月の重なり）</td>
+      <td>重なりを反映したHAC・有限標本</td>
+    </tr>
+    <tr>
+      <td>ハイパーパラメータ</td>
+      <td>全標本で選択</td>
+      <td>事前に固定（κ = 0.5）</td>
+      <td>事前登録または入れ子交差検証</td>
+    </tr>
+    <tr>
+      <td>最良R²_OS</td>
+      <td>+16.9%</td>
+      <td>−1.5%</td>
+      <td>0を超えCW p &lt; 0.10のときのみビュー</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC。CW = Clark–West検定。</p>
+
+<h2 id="4-共通の発見--モンテカルロの精度は問題ごとに異なる">4. 共通の発見③ — モンテカルロの精度は問題ごとに異なる</h2>
+
+<p>センターの原則に従い、すべてのモンテカルロに分散削減を適用し倍率を報告しました。結果は、<strong>手法よりも問題の構造が倍率を決める</strong>ということです。</p>
+
+<p class="tcap">図表5：事例別の分散削減手法と倍率</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>事例</th>
+      <th>推定対象</th>
+      <th>手法</th>
+      <th>分散削減倍率</th>
+      <th>なぜその程度か</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>③ アンサンブル</td>
+      <td>P(超過リターン &lt; 0)</td>
+      <td>対称変量 + 制御変量</td>
+      <td>2.6×</td>
+      <td>指示関数は滑らかでなく制御変量の相関が限られる</td>
+    </tr>
+    <tr>
+      <td>④ 信用</td>
+      <td>99.9%裾確率</td>
+      <td>システマティック因子の重点サンプリング</td>
+      <td>2.0×</td>
+      <td>裾が個別デフォルト（固有リスク）から生じ、因子の移動だけでは不十分</td>
+    </tr>
+    <tr>
+      <td>⑤ 市場</td>
+      <td>t分布ES</td>
+      <td>条件付きMC + 対称一様乱数 + 制御変量</td>
+      <td>4.8×</td>
+      <td>カイ二乗のみ抽出し残りは閉じた式</td>
+    </tr>
+    <tr>
+      <td>⑥ IRRBB</td>
+      <td>EaR 99%</td>
+      <td>PCA因子の重点サンプリング + 対称変量</td>
+      <td>50×</td>
+      <td>損失が因子のほぼ線形関数</td>
+    </tr>
+    <tr>
+      <td>⑦ 検証</td>
+      <td>DM・CWの有限標本p</td>
+      <td>重点サンプリング + 制御変量</td>
+      <td>14〜19×</td>
+      <td>検定統計量の分子が解析的に扱いやすい</td>
+    </tr>
+    <tr>
+      <td>⑧ 構造変化</td>
+      <td>sup-Wald臨界値</td>
+      <td>期待値が既知の制御変量（クロスフィッティング）</td>
+      <td>1.1〜1.4×</td>
+      <td>ノイズがHAC分母と最大値演算にある</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC事例③〜⑧。倍率 = 単純MCの分散 ÷ 分散削減MCの分散（同じパス数）。</p>
+
+<p><strong>含意。</strong> 分散削減倍率が小さいことも結果です。事例⑧のように倍率が1に近ければパス数を増やす必要があり、その事実をモデル文書に記載しなければなりません（SR 11-7の「限界と仮定の文書化」）。</p>
+
+<h2 id="5-運用リスク管理への示唆">5. 運用・リスク管理への示唆</h2>
+
+<ol>
+  <li><strong>資産配分：</strong> AI予測はブラック・リッターマンのビューに使いません。市場ウェイト<strong>60/15/25（米国株・韓国株・米国債）</strong>を維持します。事例③の計算ではビューを入れると株式比率が45%に下がりますが、事例⑦がそのビューの根拠（R²_OS &gt; 0）を棄却しました。</li>
+  <li><strong>週間レポートの修正：</strong> 12/25週間レポートの「CAPEギャップ・信用スプレッドともに1%有意な構造変化」は、<strong>信用スプレッドのみ5%有意</strong>に改めます。縮小係数は事前に定めたκ = 0.5に加え、予測包含推定値κ ≈ 0.14を観察モデルで併せて報告します。</li>
+  <li><strong>資本・限度：</strong> 経済資本はIRB比1.9倍、ストレスESは現在のES比2.1倍という数値を内部限度設定の出発点とします。IRRBBはアウトライヤー基準を超えたらヘッジ（事例⑥の5年払い固定スワップ）をまず設計し、NIIへの効果も併せて報告します。</li>
+</ol>
+
+<h2 id="6-来週の計画">6. 来週の計画</h2>
+
+<ul>
+  <li><strong>1月2日（金）の週間レポート</strong>に上記の修正を反映し、12月確定値でリアルタイム検証（事例⑦の方式）を更新します。</li>
+  <li>来週の事例分析候補：<strong>流動性リスク（LCR・NSFRストレス）</strong>、<strong>カウンターパーティ信用リスク（SA-CCRとCVA）</strong>、<strong>ESG・気候ストレステスト（NGFSシナリオ）</strong>。週報第2号はその週の新しい事例と今週の結論の更新を併せて扱います。</li>
+  <li>月報：毎月第1営業日に前月の事例と週報をまとめて発行します。12月号は<a href="/ja/posts/2026-12-31-bp-monthly-2026-12.html">こちら</a>からダウンロードできます。</li>
+</ul>
+
+<h2 id="参考文献">参考文献</h2>
+
+<ul>
+  <li>Basel Committee on Banking Supervision, <em>Minimum capital requirements for market risk</em> (MAR32–33); <em>Calculation of RWA for credit risk</em> (CRE31); <em>Interest rate risk in the banking book</em> (SRP31; shocks recalibrated July 2024, effective January 2026).</li>
+  <li>Board of Governors of the Federal Reserve System &amp; OCC (2011), <em>SR 11-7: Guidance on Model Risk Management</em>.</li>
+  <li>Prudential Regulation Authority (2023), <em>SS1/23 Model risk management principles for banks</em>.</li>
+  <li>J.P. Morgan / RiskMetrics Group (1997), <em>CreditMetrics — Technical Document</em>（現MSCI）.</li>
+  <li>Andrews, D. W. K. (1993), “Tests for Parameter Instability and Structural Change with Unknown Change Point”, <em>Econometrica</em> 61(4).</li>
+  <li>Clark, T. E. &amp; West, K. D. (2007), “Approximately Normal Tests for Equal Predictive Accuracy in Nested Models”, <em>Journal of Econometrics</em> 138(1).</li>
+  <li>Diebold, F. X. &amp; Mariano, R. S. (1995), “Comparing Predictive Accuracy”, <em>Journal of Business &amp; Economic Statistics</em> 13(3); Harvey, Leybourne &amp; Newbold (1997) 小標本補正.</li>
+  <li>Goyal, A. &amp; Welch, I. (2008), “A Comprehensive Look at the Empirical Performance of Equity Premium Prediction”, <em>Review of Financial Studies</em> 21(4).</li>
+  <li>Rapach, D. E., Strauss, J. K. &amp; Zhou, G. (2010), “Out-of-Sample Equity Premium Prediction: Combination Forecasts and Links to the Real Economy”, <em>Review of Financial Studies</em> 23(2).</li>
+  <li>Glasserman, P. (2004), <em>Monte Carlo Methods in Financial Engineering</em>, Springer.</li>
+</ul>
+
+<div class="disclosure">本週報はGAFRCが公開した事例分析を横断的に分析した研究目的の情報提供資料であり、特定の金融商品の売買を勧誘するものではありません。事例④〜⑥の帳簿と銀行は実在の機関ではなく架空の例であり、過去データで計算した結果は将来の成果を保証しません。</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

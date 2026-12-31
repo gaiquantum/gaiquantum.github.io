@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[학술] 주가는 실적이 아니라 기대의 변화에 반응한다 — 어닝 서프라이즈(SUE)와 성장률 수정의 가격 효과 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:title" content="[학술] 주가는 실적이 아니라 기대의 변화에 반응한다 — 어닝 서프라이즈(SUE)와 성장률 수정의 가격 효과 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/posts/2026-12-21-earnings-expectations.html">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER 홈">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="언어 선택"><a href="/posts/2026-12-21-earnings-expectations.html" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/en/posts/2026-12-21-earnings-expectations.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-21-earnings-expectations.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-21-earnings-expectations.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="주 메뉴">
+  <button class="fmenu__close" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/greeting.html">연구센터</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/greeting.html">센터장 인사말</a></li><li><a data-i="1" href="/about.html">연혁 및 조직</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/research.html">연구</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/research.html">주요 연구분야</a></li><li><a data-i="3" href="/methodology.html">분석방법론</a></li><li><a data-i="4" href="/systems.html">패키지 & 시스템</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/weekly.html">인사이트</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/weekly.html">주간 리포팅</a></li><li><a data-i="7" href="/practice.html">베스트 프랙티스</a></li><li><a data-i="5" href="/board.html" aria-current="page">게시판</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/library.html">자료·미디어</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/library.html">자료실</a></li><li><a data-i="9" href="/media.html">음악·영상</a></li><li><a href="/app.html">앱 설치</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[학술] 주가는 실적이 아니라 기대의 변화에 반응한다 — 어닝 서프라이즈(SUE)와 성장률 수정의 가격 효과">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[학술] 주가는 실적이 아니라 기대의 변화에 반응한다 — 어닝 서프라이즈(SUE)와 성장률 수정의 가격 효과</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="인사이트"><div><a data-i="6" href="/weekly.html">주간 리포팅</a><a data-i="7" href="/practice.html">베스트 프랙티스</a><a data-i="5" href="/board.html" aria-current="page">게시판</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[학술] 주가는 실적이 아니라 기대의 변화에 반응한다 — 어닝 서프라이즈(SUE)와 성장률 수정의 가격 효과","back":"게시판 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[Research] Prices react to changes in expectations, not to earnings — earnings surprises (SUE) and the price effect of growth revisions","back":"Board list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[学術] 株価は業績ではなく期待の変化に反応する — 決算サプライズ（SUE）と成長率修正の価格効果","back":"掲示板 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[Recherche] Les cours réagissent aux changements d’anticipations, pas aux résultats — surprises de résultats (SUE) et effet prix des révisions de croissance","back":"Actualités liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/board.html">← 게시판 목록</a>
+    <span>2026.12.21</span>
+    <span>리서치 센터</span>
+    <span class="badge">지식·학술</span>
+    
+  </div><div class="prose">
+  <p>지난 금요일 마이크론은 <strong>사상 최대 분기 매출(636.1억 달러)</strong>을 발표하고도 주가가 <strong>6.2%</strong> 내렸습니다. 다음 분기 매출 가이던스 680억 달러는 중간값 기준 성장률이 6.9%로, 직전 분기의 17.3%보다 크게 낮았기 때문입니다(The Company Chronicle). 좋은 실적에 주가가 떨어지는 현상을 두 가지 도구로 설명합니다.</p>
+
+<h2 id="1-표준화-예상외이익sue">1. 표준화 예상외이익(SUE)</h2>
+
+<p>시장이 반응하는 것은 실적의 <strong>수준</strong>이 아니라 <strong>예상과의 차이</strong>입니다. 이를 표준화한 지표가 SUE(Standardized Unexpected Earnings)입니다.</p>
+
+\[\text{SUE}_{i,t}=\frac{E_{i,t}-\mathbb{E}_{t-1}\!\left[E_{i,t}\right]}{\sigma_i}\]
+
+<p>여기서 \(E_{i,t}\)는 기업 \(i\)의 \(t\)분기 실제 이익, \(\mathbb{E}_{t-1}[E_{i,t}]\)는 발표 직전의 컨센서스, \(\sigma_i\)는 과거 예상외이익의 표준편차입니다. 사상 최대 실적이라도 컨센서스가 더 높았다면 SUE는 음수가 됩니다.</p>
+
+<p>Bernard와 Thomas(1989)는 SUE 상위 종목이 발표 후에도 수개월 동안 초과수익을 내고, 하위 종목은 반대로 움직이는 <strong>실적 발표 후 표류(PEAD)</strong> 현상을 보고했습니다. 시장이 새 정보를 한 번에 반영하지 못한다는 뜻입니다.</p>
+
+<h2 id="2-성장률-수정이-가격에-미치는-효과">2. 성장률 수정이 가격에 미치는 효과</h2>
+
+<p>마이크론의 경우 이번 분기 실적보다 <strong>다음 분기 성장률</strong>이 문제였습니다. 고든 성장모형으로 그 민감도를 볼 수 있습니다.</p>
+
+\[P_0=\frac{D_1}{r-g}\]
+
+<p>\(r\)은 요구수익률, \(g\)는 장기 성장률입니다. \(D_1\)이 그대로일 때 성장률이 \(g_0\)에서 \(g_1\)으로 수정되면</p>
+
+\[\frac{P_1}{P_0}=\frac{r-g_0}{r-g_1},\qquad \frac{\partial \ln P_0}{\partial g}=\frac{1}{r-g}\]
+
+<p>입니다. \(1/(r-g)\)는 주식의 <strong>듀레이션</strong>과 같은 역할을 합니다. \(r-g\)가 작을수록, 즉 성장 기대가 높은 주식일수록 같은 크기의 성장률 수정에도 주가가 크게 움직입니다.</p>
+
+<h2 id="3-가상-예시">3. 가상 예시</h2>
+
+<p>요구수익률 \(r=10\%\)를 가정하고 성장률을 0.5%포인트 낮추면 다음과 같습니다. 아래 수치는 개념 설명을 위한 가상 예시이며 특정 기업의 추정치가 아닙니다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>성장 기대</th>
+      <th>\(g_0\)</th>
+      <th>\(g_1\)</th>
+      <th>\(r-g_0\)</th>
+      <th>\(r-g_1\)</th>
+      <th>주가 변화</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>저성장</td>
+      <td>3.0%</td>
+      <td>2.5%</td>
+      <td>7.0%</td>
+      <td>7.5%</td>
+      <td>−6.7%</td>
+    </tr>
+    <tr>
+      <td>중간</td>
+      <td>6.0%</td>
+      <td>5.5%</td>
+      <td>4.0%</td>
+      <td>4.5%</td>
+      <td>−11.1%</td>
+    </tr>
+    <tr>
+      <td>고성장</td>
+      <td>8.0%</td>
+      <td>7.5%</td>
+      <td>2.0%</td>
+      <td>2.5%</td>
+      <td>−20.0%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>같은 0.5%포인트 하향이라도 고성장 기대 주식은 저성장 주식보다 세 배 가까이 크게 하락합니다. 기대가 높은 AI·반도체 종목이 가이던스에 민감한 이유입니다.</p>
+
+<h2 id="4-실무-포인트">4. 실무 포인트</h2>
+
+<ul>
+  <li><strong>실적 발표는 컨센서스 대비로 읽어야 합니다.</strong> 사상 최대 실적이라는 표현만으로는 주가 방향을 알 수 없습니다.</li>
+  <li><strong>가이던스와 성장률 수정이 이번 분기 숫자보다 중요할 때가 많습니다.</strong> 특히 \(r-g\)가 작은 고평가 성장주에서 그렇습니다.</li>
+  <li><strong>금리도 같은 식에 들어갑니다.</strong> 요구수익률 \(r\)이 오르면 \(r-g\)가 커져 주가가 내립니다. 지난주 미 2년물 금리 급등이 성장주에 부담이 되는 경로입니다.</li>
+  <li>꼬리 위험은 <a href="/posts/2026-12-07-var-expected-shortfall.html">VaR·ES 글</a>을, 누적 손실은 <a href="/posts/2026-12-15-drawdown-recovery.html">낙폭 글</a>을 참고하세요.</li>
+</ul>
+
+<p><strong>출처·자료:</strong> 마이크론 실적·가이던스·주가는 <a href="https://thecompanychronicle.com/story/stocks-close-nasdaq-up-1-9-percent-sp500-3-3-percent-week-micron-falls-6-2-percent-december-18-2026">The Company Chronicle</a>을 따랐습니다. SUE와 PEAD는 Bernard, V. L. and J. K. Thomas (1989), “Post-Earnings-Announcement Drift: Delayed Price Response or Risk Premium?”, <em>Journal of Accounting Research</em> 27, 고든 성장모형은 Gordon, M. J. (1959), “Dividends, Earnings, and Stock Prices”, <em>Review of Economics and Statistics</em> 41을 참고했습니다. 표의 수치는 연구센터가 위 공식으로 계산한 가상 예시입니다.</p>
+
+<blockquote>
+  <p>본 자료는 연구 목적의 정보 제공 자료이며 투자 권유가 아닙니다.</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>글로벌 AIQUANTUM 금융연구센터</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">리서치 센터장</span> Ph.D. 이홍재 · Ph.D. Lee Hong Jae (Charles)</p><p><span class="muted">상호</span> 글로벌에이아이퀀텀연구소 (GLOBAL AIQUANTUM RESEARCH)</p>
+      <p><span class="muted">소재지</span> 서울특별시 강남구 테헤란로70길 12, 402-C65호 (대치동, H타워)</p>
+      <p><span class="muted">업태·종목</span> 전문, 과학 및 기술서비스업 · 경영 컨설팅업</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">010-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 본 사이트의 연구 자료는 정보 제공 목적이며 투자 권유가 아닙니다.<br>© 2026 Lee Hong Jae. 무단 복제·변형·배포 금지</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

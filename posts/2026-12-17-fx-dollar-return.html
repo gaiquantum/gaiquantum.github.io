@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[학술] 외국인은 코스피를 달러로 본다 — 주가와 환율이 함께 움직일 때의 수익률·변동성 분해 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:title" content="[학술] 외국인은 코스피를 달러로 본다 — 주가와 환율이 함께 움직일 때의 수익률·변동성 분해 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/posts/2026-12-17-fx-dollar-return.html">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER 홈">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="언어 선택"><a href="/posts/2026-12-17-fx-dollar-return.html" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/en/posts/2026-12-17-fx-dollar-return.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-17-fx-dollar-return.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-17-fx-dollar-return.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="주 메뉴">
+  <button class="fmenu__close" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/greeting.html">연구센터</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/greeting.html">센터장 인사말</a></li><li><a data-i="1" href="/about.html">연혁 및 조직</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/research.html">연구</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/research.html">주요 연구분야</a></li><li><a data-i="3" href="/methodology.html">분석방법론</a></li><li><a data-i="4" href="/systems.html">패키지 & 시스템</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/weekly.html">인사이트</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/weekly.html">주간 리포팅</a></li><li><a data-i="7" href="/practice.html">베스트 프랙티스</a></li><li><a data-i="5" href="/board.html" aria-current="page">게시판</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/library.html">자료·미디어</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/library.html">자료실</a></li><li><a data-i="9" href="/media.html">음악·영상</a></li><li><a href="/app.html">앱 설치</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[학술] 외국인은 코스피를 달러로 본다 — 주가와 환율이 함께 움직일 때의 수익률·변동성 분해">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[학술] 외국인은 코스피를 달러로 본다 — 주가와 환율이 함께 움직일 때의 수익률·변동성 분해</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="인사이트"><div><a data-i="6" href="/weekly.html">주간 리포팅</a><a data-i="7" href="/practice.html">베스트 프랙티스</a><a data-i="5" href="/board.html" aria-current="page">게시판</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[학술] 외국인은 코스피를 달러로 본다 — 주가와 환율이 함께 움직일 때의 수익률·변동성 분해","back":"게시판 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[Research] Foreign investors see the KOSPI in dollars — decomposing return and volatility when stocks and the currency move together","back":"Board list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[学術] 外国人はKOSPIをドルで見る — 株価と為替が連動するときのリターンとボラティリティの分解","back":"掲示板 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[Recherche] Les investisseurs étrangers voient le KOSPI en dollars — décomposer rendement et volatilité quand actions et devise évoluent ensemble","back":"Actualités liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/board.html">← 게시판 목록</a>
+    <span>2026.12.17</span>
+    <span>리서치 센터</span>
+    <span class="badge">지식·학술</span>
+    
+  </div><div class="prose">
+  <p>외국인 투자자는 코스피 9거래일 연속 순매도를 이어 가고 있고, 원/달러 환율은 1,350원까지 올랐습니다. 달러로 투자하는 외국인에게는 주가 하락과 원화 약세가 <strong>겹쳐서</strong> 손실로 잡힙니다. 그 구조를 수식으로 정리합니다.</p>
+
+<h2 id="1-달러-기준-수익률">1. 달러 기준 수익률</h2>
+
+<p>원/달러 환율을 \(S_t\)(1달러당 원), 코스피를 \(P_t\)라고 하면 달러로 환산한 지수는 \(P_t/S_t\)입니다. 따라서 달러 기준 수익률은</p>
+
+\[1+r^{\$}=\frac{P_1/S_1}{P_0/S_0}=(1+r^{\text{KRW}})\cdot\frac{S_0}{S_1}\]
+
+<p>입니다. 로그수익률로 쓰면 깔끔하게 더하기·빼기로 나뉩니다.</p>
+
+\[\ln\frac{P_1/S_1}{P_0/S_0}=\underbrace{\ln\frac{P_1}{P_0}}_{\text{주가}}-\underbrace{\ln\frac{S_1}{S_0}}_{\text{환율 상승}=\text{원화 약세}}\]
+
+<h2 id="2-최근-4거래일-사례">2. 최근 4거래일 사례</h2>
+
+<p>12월 10일 종가에서 12월 16일 종가까지 계산하면 다음과 같습니다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>항목</th>
+      <th>12월 10일</th>
+      <th>12월 16일</th>
+      <th>변화</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>코스피</td>
+      <td>5,351.09</td>
+      <td>5,039.69</td>
+      <td>−5.82%</td>
+    </tr>
+    <tr>
+      <td>원/달러</td>
+      <td>1,321.2원</td>
+      <td>1,350.0원</td>
+      <td>+2.18% (원화 가치 −2.13%)</td>
+    </tr>
+    <tr>
+      <td>코스피 (달러 환산)</td>
+      <td> </td>
+      <td> </td>
+      <td><strong>−7.83%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>원화 기준으로는 5.8% 손실이지만 달러 기준으로는 7.8% 손실입니다. 환율 변동이 손실을 약 2%포인트 키웠습니다.</p>
+
+<h2 id="3-변동성-분해--상관관계가-핵심">3. 변동성 분해 — 상관관계가 핵심</h2>
+
+<p>로그수익률 \(r^{\$}=r_P-r_S\)의 분산은</p>
+
+\[\sigma_{\$}^2=\sigma_P^2+\sigma_S^2-2\rho\,\sigma_P\sigma_S\]
+
+<p>입니다. 여기서 \(\rho\)는 주가 수익률과 환율 변화율의 상관계수입니다. 한국처럼 <strong>주가가 떨어질 때 환율이 오르는</strong>(원화 약세) 경향이 있으면 \(\rho&lt;0\)이 되고, 마지막 항이 양수가 되어 달러 기준 변동성이 원화 기준보다 커집니다. 이번 주처럼 외국인 매도가 주가 하락과 원화 약세를 함께 부르면 이 효과가 그대로 나타납니다.</p>
+
+<p>예를 들어 \(\sigma_P=20\%\), \(\sigma_S=8\%\), \(\rho=-0.4\)라고 가정하면</p>
+
+\[\sigma_{\$}=\sqrt{0.20^2+0.08^2+2(0.4)(0.20)(0.08)}=\sqrt{0.0592}\approx24.3\%\]
+
+<p>로, 원화 기준 20%보다 약 4%포인트 높아집니다. (수치는 설명을 위한 가정입니다.)</p>
+
+<h2 id="4-환헤지와-그-비용">4. 환헤지와 그 비용</h2>
+
+<p>외국인은 선물환으로 환율 위험을 없앨 수 있습니다. 커버드 금리평가(CIP)에 따르면 \(\tau\)년 선물환율은</p>
+
+\[F=S_0\cdot\frac{1+i_{\text{KRW}}\tau}{1+i_{\text{USD}}\tau}\]
+
+<p>입니다. 헤지하면 수익률은 대략 \(r^{\text{KRW}}+(i_{\text{USD}}-i_{\text{KRW}})\)가 됩니다. 원화 금리가 달러 금리보다 낮으면 \(F&lt;S_0\)이어서 헤지한 외국인은 금리차만큼 <strong>헤지 이익</strong>을 얻고, 높으면 <strong>헤지 비용</strong>을 치르게 됩니다. 미국 단기금리가 4%대(재무부 고시 3개월물 4.39%)인 지금은 이 금리차가 외국인의 헤지 여부와 수익률에 중요한 변수입니다.</p>
+
+<h2 id="5-실무-포인트">5. 실무 포인트</h2>
+
+<ul>
+  <li><strong>외국인 수급은 달러 기준 성과로 판단해야 합니다.</strong> 원화 기준으로 작은 조정도 달러 기준으로는 큰 손실일 수 있습니다.</li>
+  <li><strong>환율과 주가의 상관관계는 위기 때 더 강해지는 경향</strong>이 있어, 평소 추정한 \(\rho\)로 계산한 위험은 과소평가될 수 있습니다. 꼬리 위험은 <a href="/posts/2026-12-07-var-expected-shortfall.html">VaR·ES 글</a>을, 누적 손실은 <a href="/posts/2026-12-15-drawdown-recovery.html">낙폭 글</a>을 참고하세요.</li>
+</ul>
+
+<p><strong>출처·자료:</strong> 12월 10일 코스피·환율은 <a href="https://www.newspim.com/news/view/20261210001022">뉴스핌</a>, 12월 16일 수치는 <a href="https://www.businesskorea.co.kr/news/articleView.html?idxno=283936">비즈니스코리아</a>, 미국 3개월물 금리는 <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve">미 재무부</a>를 따랐습니다. 수익률과 변동성은 연구센터가 위 공식으로 계산했습니다.</p>
+
+<blockquote>
+  <p>본 자료는 연구 목적의 정보 제공 자료이며 투자 권유가 아닙니다.</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>글로벌 AIQUANTUM 금융연구센터</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">리서치 센터장</span> Ph.D. 이홍재 · Ph.D. Lee Hong Jae (Charles)</p><p><span class="muted">상호</span> 글로벌에이아이퀀텀연구소 (GLOBAL AIQUANTUM RESEARCH)</p>
+      <p><span class="muted">소재지</span> 서울특별시 강남구 테헤란로70길 12, 402-C65호 (대치동, H타워)</p>
+      <p><span class="muted">업태·종목</span> 전문, 과학 및 기술서비스업 · 경영 컨설팅업</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">010-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 본 사이트의 연구 자료는 정보 제공 목적이며 투자 권유가 아닙니다.<br>© 2026 Lee Hong Jae. 무단 복제·변형·배포 금지</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

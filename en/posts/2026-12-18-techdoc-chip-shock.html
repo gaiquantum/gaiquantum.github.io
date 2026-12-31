@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Technology Document GAFRC-TD-2026-12-CHP — Chip volatility clustering (EWMA), beta, Kupiec VaR backtest and tail-risk Monte Carlo: data, formulas, Python and Excel specification (v1.0) | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:title" content="Technology Document GAFRC-TD-2026-12-CHP — Chip volatility clustering (EWMA), beta, Kupiec VaR backtest and tail-risk Monte Carlo: data, formulas, Python and Excel specification (v1.0) | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/en/posts/2026-12-18-techdoc-chip-shock">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/en/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Home">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choose language"><a href="/posts/2026-12-18-techdoc-chip-shock.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-18-techdoc-chip-shock.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/posts/2026-12-18-techdoc-chip-shock.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-18-techdoc-chip-shock.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Main menu">
+  <button class="fmenu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/greeting.html">About the Center</a></h2>
+      
+      <ul><li><a data-i="0" href="/en/greeting.html">Director's Greeting</a></li><li><a data-i="1" href="/en/about.html">History & Organization</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/research.html">What we study</a></h2>
+      
+      <ul><li><a data-i="2" href="/en/research.html">Research Areas</a></li><li><a data-i="3" href="/en/methodology.html">Methodology</a></li><li><a data-i="4" href="/en/systems.html">Packages & Systems</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/weekly.html">What we publish</a></h2>
+      
+      <ul><li><a data-i="6" href="/en/weekly.html" aria-current="page">Weekly Reports</a></li><li><a data-i="7" href="/en/practice.html">Best Practice</a></li><li><a data-i="5" href="/en/board.html">Board</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/library.html">Files and media</a></h2>
+      
+      <ul><li><a data-i="8" href="/en/library.html">Library</a></li><li><a data-i="9" href="/en/media.html">Media</a></li><li><a href="/en/app.html">Get the app</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Technology Document GAFRC-TD-2026-12-CHP — Chip volatility clustering (EWMA), beta, Kupiec VaR backtest and tail-risk Monte Carlo: data, formulas, Python and Excel specification (v1.0)">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Technology Document GAFRC-TD-2026-12-CHP — Chip volatility clustering (EWMA), beta, Kupiec VaR backtest and tail-risk Monte Carlo: data, formulas, Python and Excel specification (v1.0)</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="What we publish"><div><a data-i="6" href="/en/weekly.html" aria-current="page">Weekly Reports</a><a data-i="7" href="/en/practice.html">Best Practice</a><a data-i="5" href="/en/board.html">Board</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Technology Document GAFRC-TD-2026-12-CHP — Chip volatility clustering (EWMA), beta, Kupiec VaR backtest and tail-risk Monte Carlo: data, formulas, Python and Excel specification (v1.0)","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Technology Document GAFRC-TD-2026-12-CHP — Chip volatility clustering (EWMA), beta, Kupiec VaR backtest and tail-risk Monte Carlo: data, formulas, Python and Excel specification (v1.0)","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Technology Document GAFRC-TD-2026-12-CHP — Chip volatility clustering (EWMA), beta, Kupiec VaR backtest and tail-risk Monte Carlo: data, formulas, Python and Excel specification (v1.0)","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Technology Document GAFRC-TD-2026-12-CHP — Chip volatility clustering (EWMA), beta, Kupiec VaR backtest and tail-risk Monte Carlo: data, formulas, Python and Excel specification (v1.0)","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--techdoc">
+  <div class="post__meta">
+    <a class="post__back" href="/en/weekly.html">← Weekly Reports list</a>
+    <span>2026.12.18</span>
+    <span>Research Center (GAFRC Risk Analytics)</span>
+    <span class="badge">Technology Document</span>
+    <a class="orig" href="/posts/2026-12-18-techdoc-chip-shock.html" lang="ko">Korean original</a>
+  </div><header class="rn rn--techdoc">
+    <div class="rn__bar"><span class="rn__series">GAFRC Global Macro & Asset Allocation Research</span><span class="rn__type">Technology Document</span></div>
+    <div class="rn__meta">
+      <span>2026-12-18</span>
+      <span>Authors: Research Center (GAFRC Risk Analytics)</span><span>Document no.: GAFRC-TD-2026-12-CHP</span><span>Version 1.0 (2026-12-18, documented 2026-12-28)</span></div><p class="rn__call">The normal EWMA VaR understated the chip tail (Kupiec p=0.0097). Tail risk is re-measured with a Monte Carlo whose volatility updates along each path.</p><div class="rn__stats"><div class="tn-b"><b>0.0097</b><span>Kupiec p-value (SOXX)</span></div><div class="tn-n"><b>63.3%</b><span>SOXX annual vol.</span></div><div class="tn-n"><b>0.244</b><span>Chip beta (SPY)</span></div><div class="tn-g"><b>3.5–7.8×</b><span>MC variance reduction</span></div></div><div class="rn__kp">
+      <h2>Key points</h2>
+      <ul><li><strong>Scope:</strong> volatility clustering in the chip ETF (SOXX) and the S&amp;P 500 ETF (SPY), chip beta, backtesting of the normal EWMA VaR, and 20-day tail risk.</li><li><strong>Data:</strong> Alpha Vantage daily closes for 100 days (2026-07-29 to 12-17, 99 returns), adjusted for the SOXX 3:1 split (2026-11-05). The KOSPI weekly table uses our board news articles.</li><li><strong>Key formulas:</strong> the EWMA variance recursion (σ²ₜ = λσ²ₜ₋₁ + (1−λ)r²ₜ₋₁), the Kupiec likelihood ratio (χ², 1 d.f.), and an MC whose volatility updates along each path, with the fixed-volatility path as the control variate.</li><li><strong>Validation:</strong> Excel EWMA cell formulas = Python (difference 0), error cells 0. MC variance reduction 3.5–7.8×.</li></ul>
+    </div><a class="rn__comp" href="/en/posts/2026-12-18-weekly-issue-chip-shock.html">📘 The research note this document supports →</a></header><div class="prose">
+  <p class="tcap">Table 0: Document information</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Detail</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Document no. / version</td>
+      <td>GAFRC-TD-2026-12-CHP / v1.0 (analysis 2026-12-18, documented 2026-12-28)</td>
+    </tr>
+    <tr>
+      <td>Research note supported</td>
+      <td><a href="/en/posts/2026-12-18-weekly-issue-chip-shock.html">The AI chip whipsaw and the KOSPI shock</a></td>
+    </tr>
+    <tr>
+      <td>Package</td>
+      <td><code>weekly-issue-chip-shock-2026-12-18.zip</code> (AES-256, 8 files)</td>
+    </tr>
+    <tr>
+      <td>Environment</td>
+      <td>Python 3.10+, numpy · pandas · scipy · openpyxl</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="data-specification">Data specification</h2>
+
+<p class="tcap">Table 1: Inputs</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>File</th>
+      <th>Content</th>
+      <th>Source</th>
+      <th>Processing</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>data/soxx_spy_daily.csv</td>
+      <td>SOXX and SPY daily closes</td>
+      <td>Alpha Vantage TIME_SERIES_DAILY (compact, 100 days)</td>
+      <td>SOXX prices before 2026-11-05 ÷ 3 (3:1 split); returns \(r_t=100(P_t/P_{t-1}-1)\)</td>
+    </tr>
+    <tr>
+      <td>data/kospi_week.csv</td>
+      <td>KOSPI close, foreign net buying (KRW bn), KRW/USD</td>
+      <td>Original articles in the Center’s hot-news board</td>
+      <td>Dollar-converted returns</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The (paid) adjusted-close series was not used. EWY was excluded because of a suspected distribution in the window.</p>
+
+<h2 id="methodology">Methodology</h2>
+
+<ul>
+  <li><strong>EWMA (RiskMetrics, λ=0.94):</strong> \(\sigma^2<em>t=\lambda\sigma^2</em>{t-1}+(1-\lambda)r_{t-1}^2\), covariance by the same recursion. Initialised with the mean of squares (products) over the first 20 days. The value for day t uses information to t−1 only. Correlation \(\rho_t=\sigma_{sm,t}/(\sigma_{s,t}\sigma_{m,t})\), beta \(\sigma_{sm,t}/\sigma^2_{s,t}\), standardised return \(z_t=r_t/\sigma_t\).</li>
+  <li><strong>OLS beta:</strong> \(r^{SPY}=a+\beta\,r^{SOXX}+e\) → β=0.244, R²=0.675.</li>
+  <li><strong>99% VaR backtest (Kupiec 1995):</strong> exception \(r_t&lt;-z_{0.99}\sigma_t\), \(LR=-2[\ln((1-p)^{N-k}p^k)-\ln((1-\hat p)^{N-k}\hat p^k)]\sim\chi^2_1\). SOXX: N=79, k=4, LR=6.69, p=0.0097 (rejected).</li>
+  <li><strong>20-day MC:</strong> on each path \(r_k=\sigma_kZ_k\), \(\sigma^2_{k+1}=\lambda\sigma^2_k+(1-\lambda)r_k^2\) (volatility clustering). Antithetic \(\pm Z\). Control variate \(X=\mathbf 1{\sigma_0\sum Z_k&lt;\ln(1+c)}\) (the fixed-volatility path from the same draws, exactly normal) → \(E[X]=\Phi(\ln(1+c)/(\sigma_0\sqrt{20}))\). 40,000 paths.</li>
+</ul>
+
+<h2 id="python-and-excel-implementation">Python and Excel implementation</h2>
+
+<p class="tcap">Table 2: Code and sheets</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Content</th>
+      <th>Typical functions and formulas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>chip_shock.py <code>ewma()</code></td>
+      <td>EWMA variance and covariance recursion</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td><code>kupiec()</code></td>
+      <td>Exception count, LR, p-value</td>
+      <td><code>scipy.stats.chi2</code></td>
+    </tr>
+    <tr>
+      <td><code>mc()</code></td>
+      <td>20-day loss probability, VaR and ES</td>
+      <td><code>norm.cdf</code></td>
+    </tr>
+    <tr>
+      <td>Excel 데이터 (Data)</td>
+      <td>Split adjustment, returns</td>
+      <td>Cell formulas</td>
+    </tr>
+    <tr>
+      <td>Excel EWMA</td>
+      <td>Variance, covariance, volatility, correlation, beta, z, VaR, exceptions</td>
+      <td>λ input cell (B2), <code>SUMSQ</code>, <code>SQRT</code>, <code>NORM.S.INV</code></td>
+    </tr>
+    <tr>
+      <td>Excel 반도체베타 (Chip beta)</td>
+      <td>Regression, shock scenarios</td>
+      <td><code>SLOPE</code>, <code>INTERCEPT</code>, <code>RSQ</code>, <code>CORREL</code>, <code>STDEV.S</code></td>
+    </tr>
+    <tr>
+      <td>Excel VaR검증 (VaR backtest)</td>
+      <td>Kupiec</td>
+      <td><code>COUNTIF</code>, <code>CHISQ.DIST.RT</code></td>
+    </tr>
+    <tr>
+      <td>Excel 몬테카를로 (Monte Carlo)</td>
+      <td>Variance-reduction factors, exact control-variate probability</td>
+      <td><code>NORM.S.DIST</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code>python chip_shock.py     # ~5 s → results.json, ewma_daily.csv
+python build_excel.py    # → Chip_Shock_Weekly_Issue_2026-12-18.xlsx
+</code></pre>
+
+<h2 id="validation">Validation</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>EWMA volatility (Excel vs Python)</td>
+      <td>Difference 0</td>
+    </tr>
+    <tr>
+      <td>Error cells</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>MC variance reduction</td>
+      <td>SOXX 3.5–7.2×, SPY 4.8–7.8×</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Known issue (found while documenting, 2026-12-28):</strong> the plain MC used for comparison computed its point estimate on half the paths (20,000) while its standard error was shown for 40,000. The control-variate estimates and the definition of the variance-reduction factor (same number of paths) are unaffected, but the plain MC point estimate itself is √2 times noisier than its displayed standard error. From the 12/25 edition on, comparisons use 40,000 independent paths.</p>
+
+<h2 id="limitations">Limitations</h2>
+
+<ul>
+  <li>The sample is short (99 days) and SOXX closes are not adjusted for dividends.</li>
+  <li>In this sample, the normal EWMA VaR understated the chip tail (Kupiec rejection).</li>
+  <li>The six KOSPI observations are for reference only.</li>
+</ul>
+
+<h2 id="download">Download</h2>
+
+<p><a href="/downloads/weekly-issue-chip-shock-2026-12-18.zip">📦 weekly-issue-chip-shock-2026-12-18.zip</a> — 🔒 AES-256 encrypted; please contact the Research Center for the password.</p>
+
+<div class="disclosure">This document is a methodology record of GAFRC research and not an investment recommendation.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Global AIQUANTUM Financial Research Center</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Director, Research Center</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Business name</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Address</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Business type</span> Professional, scientific and technical services · management consulting</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Research materials on this site are for information only and do not constitute investment advice.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

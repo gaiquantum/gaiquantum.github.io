@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Analyse de cas de bonnes pratiques mondiales ④ Risque de crédit — calculer la VaR crédit et le capital économique d’un portefeuille obligataire avec la méthodologie CreditMetrics (MSCI), et la comparer au capital réglementaire Bâle IRB | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:title" content="Analyse de cas de bonnes pratiques mondiales ④ Risque de crédit — calculer la VaR crédit et le capital économique d’un portefeuille obligataire avec la méthodologie CreditMetrics (MSCI), et la comparer au capital réglementaire Bâle IRB | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/fr/posts/2026-12-31-bp-04-credit-economic-capital">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/fr/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Accueil">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choisir la langue"><a href="/posts/2026-12-31-bp-04-credit-economic-capital.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-31-bp-04-credit-economic-capital.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-31-bp-04-credit-economic-capital.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2026-12-31-bp-04-credit-economic-capital.html" hreflang="fr" lang="fr" title="Français" aria-current="true">FR</a></nav>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Menu principal">
+  <button class="fmenu__close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/greeting.html">Le Centre</a></h2>
+      
+      <ul><li><a data-i="0" href="/fr/greeting.html">Mot du directeur</a></li><li><a data-i="1" href="/fr/about.html">Histoire & organisation</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/research.html">Nos recherches</a></h2>
+      
+      <ul><li><a data-i="2" href="/fr/research.html">Domaines de recherche</a></li><li><a data-i="3" href="/fr/methodology.html">Méthodologie</a></li><li><a data-i="4" href="/fr/systems.html">Outils & systèmes</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/weekly.html">Nos publications</a></h2>
+      
+      <ul><li><a data-i="6" href="/fr/weekly.html">Rapports hebdo</a></li><li><a data-i="7" href="/fr/practice.html" aria-current="page">Bonnes pratiques</a></li><li><a data-i="5" href="/fr/board.html">Actualités</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/library.html">Fichiers et médias</a></h2>
+      
+      <ul><li><a data-i="8" href="/fr/library.html">Documents</a></li><li><a data-i="9" href="/fr/media.html">Médias</a></li><li><a href="/fr/app.html">Application</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Analyse de cas de bonnes pratiques mondiales ④ Risque de crédit — calculer la VaR crédit et le capital économique d’un portefeuille obligataire avec la méthodologie CreditMetrics (MSCI), et la comparer au capital réglementaire Bâle IRB">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Analyse de cas de bonnes pratiques mondiales ④ Risque de crédit — calculer la VaR crédit et le capital économique d’un portefeuille obligataire avec la méthodologie CreditMetrics (MSCI), et la comparer au capital réglementaire Bâle IRB</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="Nos publications"><div><a data-i="6" href="/fr/weekly.html">Rapports hebdo</a><a data-i="7" href="/fr/practice.html" aria-current="page">Bonnes pratiques</a><a data-i="5" href="/fr/board.html">Actualités</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Analyse de cas de bonnes pratiques mondiales ④ Risque de crédit — calculer la VaR crédit et le capital économique d’un portefeuille obligataire avec la méthodologie CreditMetrics (MSCI), et la comparer au capital réglementaire Bâle IRB","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Analyse de cas de bonnes pratiques mondiales ④ Risque de crédit — calculer la VaR crédit et le capital économique d’un portefeuille obligataire avec la méthodologie CreditMetrics (MSCI), et la comparer au capital réglementaire Bâle IRB","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Analyse de cas de bonnes pratiques mondiales ④ Risque de crédit — calculer la VaR crédit et le capital économique d’un portefeuille obligataire avec la méthodologie CreditMetrics (MSCI), et la comparer au capital réglementaire Bâle IRB","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Analyse de cas de bonnes pratiques mondiales ④ Risque de crédit — calculer la VaR crédit et le capital économique d’un portefeuille obligataire avec la méthodologie CreditMetrics (MSCI), et la comparer au capital réglementaire Bâle IRB","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/fr/practice.html">← Bonnes pratiques liste</a>
+    <span>2026.12.31</span>
+    <span>Centre de recherche (GAFRC Risque de crédit)</span>
+    <span class="badge">Analyse de cas</span>
+    <a class="orig" href="/posts/2026-12-31-bp-04-credit-economic-capital.html" lang="ko">original coréen</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC Bonnes pratiques mondiales</span><span class="rn__type">Analyse de cas de bonnes pratiques mondiales (Global Best Practice Case Analysis)</span></div>
+    <div class="rn__meta">
+      <span>2026-12-31</span>
+      <span>Auteurs: Centre de recherche (GAFRC Risque de crédit)</span><span>N° de document: GAFRC-BP-2026-12-04</span><span>Version 1.0 (2026-12-31)</span></div><p class="rn__call">Pour un portefeuille de 20 obligations d’entreprises de 990 M$ de nominal, le capital économique CreditMetrics à 99,9 % est de 96,2 M$, soit 1,9 fois le capital réglementaire Bâle IRB de 49,9 M$. L’essentiel de l’écart (environ 59 M$) vient de la concentration sur un seul nom, 150 M$ sur un émetteur, un risque que l’IRB ne saisit pas et qui relève du Pilier 2 (ICAAP).</p><div class="rn__stats"><div class="tn-h"><b>96,2 M$</b><span>Capital économique 99,9 %</span></div><div class="tn-n"><b>49,9 M$</b><span>Capital réglementaire Bâle IRB</span></div><div class="tn-b"><b>+59 M$</b><span>Capital ajouté par la concentration</span></div><div class="tn-g"><b>1×10⁻¹²</b><span>Écart max Excel − Python</span></div></div><div class="rn__kp">
+      <h2>Points clés</h2>
+      <ul><li><strong>Problème :</strong> l’équipe ALM et risques d’une banque doit calculer la VaR crédit à un an et le capital économique à 99,9 % d’un portefeuille obligataire (20 émetteurs, 990 M$ de nominal) et expliquer l’écart au capital réglementaire (Bâle IRB) au comité des risques du conseil.</li><li><strong>Solution :</strong> CreditMetrics — une matrice de transition donne la distribution des notations à un an, les taux souverains à terme plus les spreads par notation donnent la valeur dans chaque notation, et des seuils de rendement d’actifs avec une corrélation modélisent la migration jointe. Deux obligations sont résolues exactement avec 64 probabilités normales bivariées ; les 20 émetteurs par Monte-Carlo avec échantillonnage préférentiel, variables antithétiques et variable de contrôle (1 million de trajectoires).</li><li><strong>Résultat :</strong> valeur espérée 1 045,35 M$, écart-type 10,17 M$, VaR crédit 99 % 40,58 M$, capital économique 99,9 % 96,18 M$ (erreur type environ 1,1 M$). Décomposition : ASRF défaut seul 25,06 M$ → IRB (ajustement de maturité) 49,94 M$ → 20 noms défaut seul 83,96 M$ → avec migration 96,18 M$.</li><li><strong>À retenir :</strong> un seul nom BBB de 150 M$ a une probabilité de défaut (0,148 %) supérieure à la tolérance de 99,9 % (0,1 %), donc ce nom fixe le capital. Le scinder en cinq noms de 30 M$ réduit le capital de 20 %, à 76,67 M$. Limites et majoration de concentration au titre du Pilier 2 sont la réponse pratique.</li></ul>
+    </div></header><div class="prose">
+  <p><strong>En une ligne.</strong> Le capital réglementaire (Bâle IRB) suppose un « portefeuille hypothétique infiniment granulaire » ; la concentration et les pertes de dégradation du portefeuille réel doivent donc être mesurées par la banque elle-même sous forme de capital économique. Ce cas résout de bout en bout la méthode de référence, CreditMetrics, avec une vraie matrice de transition et des taux de marché, et la présente dans le format de validation attendu par les superviseurs.</p>
+
+<div class="callout"><b>Aperçu du cas</b>Modèle : VaR crédit fondée sur la migration CreditMetrics (J.P. Morgan 1997, aujourd’hui MSCI) · Normes prudentielles : cadre de Bâle CRE31 (fonctions de pondération IRB) et CRE32 (plancher de PD), Pilier 2 ICAAP et risque de concentration, gestion du risque de modèle SR 11-7 · Données : étude de transition S&amp;P Global 2024 (moyenne 1981–2024), taux souverains FRED et OAS par notation ICE BofA (2026-12-29) · Livrables : Python <code>creditmetrics.py</code>, Excel de 8 feuilles</div>
+
+<h2 id="1-le-problème-métier">1. Le problème métier</h2>
+
+<p>Prenons le portefeuille d’obligations d’entreprises en devises d’une banque : 20 émetteurs (AA 2, A 5, BBB 6, BB 4, B 2, CCC 1), 990 M$ de nominal au total, la plus grande exposition unitaire étant 150 M$ sur l’émetteur BBB O08. L’équipe risques a trois tâches.</p>
+
+<ol>
+  <li><strong>VaR crédit et capital économique (CE) :</strong> calculer la perte inattendue à 99,9 % à partir de la distribution de la valeur du portefeuille à un an (évaluation interne de l’adéquation des fonds propres du Pilier 2, ICAAP).</li>
+  <li><strong>Comparaison au capital réglementaire :</strong> calculer le capital Bâle IRB (Pilier 1) du même portefeuille et expliquer l’écart.</li>
+  <li><strong>Auditabilité :</strong> reproduire chaque étape clé en formules de cellules Excel et documenter la précision du Monte-Carlo (exigence de validation de SR 11-7).</li>
+</ol>
+
+<p>Le portefeuille est fictif et pédagogique, mais probabilités de transition, taux, spreads et taux de recouvrement sont tous des données publiées.</p>
+
+<h2 id="2-cadre-théorique">2. Cadre théorique</h2>
+
+<h3 id="21-les-trois-briques-de-creditmetrics">2.1 Les trois briques de CreditMetrics</h3>
+
+<p>CreditMetrics (Gupton, Finger &amp; Bhatia 1997) mesure le risque de crédit comme <strong>la variation de valeur due aux changements de notation, et pas seulement au défaut</strong>. Sur un horizon d’un an, il combine trois éléments.</p>
+
+<p>① <strong>Matrice de transition</strong> \(P=[p_{rs}]\) : probabilité qu’un émetteur noté r aujourd’hui soit noté s dans un an.</p>
+
+<p>② <strong>Réévaluation par notation :</strong> si la notation à un an est s, les flux restants sont actualisés au « taux sans risque à terme démarrant dans un an + spread de la notation s ».</p>
+
+\[V_s=c+\sum_{k=1}^{T-1}\frac{CF_k}{\big(1+f(1,1+k)+s_s\big)^{k}},\qquad V_D=\bar R\times\text{nominal}\]
+
+<p>③ <strong>Corrélation :</strong> la notation change lorsque le rendement d’actifs normalisé \(A_i\) de l’émetteur i franchit des seuils (modèle structurel de Merton 1974). L’intervalle de la notation s est le quantile normal des probabilités cumulées depuis le défaut.</p>
+
+\[Z_D=\Phi^{-1}(p_{rD}),\quad Z_{CCC}=\Phi^{-1}(p_{rD}+p_{r,CCC}),\ \ldots,\qquad A_i\in(Z_{s}^{\text{bas}},Z_{s}^{\text{haut}}]\Rightarrow\text{notation } s\]
+
+<p>Avec une corrélation d’actifs ρ entre deux émetteurs, la probabilité de migration jointe est une probabilité de rectangle de la loi normale bivariée.</p>
+
+\[\Pr(s_1,s_2)=\Phi_2(b_1,b_2;\rho)-\Phi_2(a_1,b_2;\rho)-\Phi_2(b_1,a_2;\rho)+\Phi_2(a_1,a_2;\rho)\]
+
+<h3 id="22-var-crédit-et-capital-économique">2.2 VaR crédit et capital économique</h3>
+
+<p>À partir de la distribution de la valeur \(V\), avec la valeur espérée \(\mu=E[V]\) et le quantile \(q_\alpha\) :</p>
+
+\[\text{VaR crédit}_{\alpha}=\mu-q_{1-\alpha}(V),\qquad CE_{99,9\%}=\mu-q_{0,001}(V)\]
+
+<p>La perte attendue (EL) est couverte par la tarification et les provisions ; le capital économique couvre la <strong>perte inattendue</strong>. Le niveau de 99,9 % est celui de Bâle IRB, ce qui permet une comparaison directe.</p>
+
+<h3 id="23-monte-carlo-et-modèle-à-un-facteur">2.3 Monte-Carlo et modèle à un facteur</h3>
+
+<p>Avec beaucoup d’émetteurs, les probabilités jointes ne peuvent être énumérées : on simule. Dans le modèle à un facteur</p>
+
+\[A_i=\sqrt{\rho_i}\,Z+\sqrt{1-\rho_i}\,\varepsilon_i,\qquad Z,\varepsilon_i\overset{iid}{\sim}N(0,1)\]
+
+<p>et \(\rho_i\) est la corrélation prudentielle Bâle IRB \(R(PD_i)\) (pour isoler les causes de l’écart sous la même corrélation). Le recouvrement en cas de défaut est tiré d’une loi bêta de moyenne 51,13 % et d’écart-type 25,45 %.</p>
+
+<p><strong>Réduction de variance (règle du centre).</strong> ① Échantillonnage préférentiel qui tire le facteur systématique Z avec une moyenne de −2,0 et applique le poids \(w=\varphi(Z)/\varphi(Z+2)=e^{2Z+2}\) (Glasserman &amp; Li 2005) ; ② paires antithétiques \((\varepsilon,-\varepsilon)\) pour les chocs idiosyncratiques ; ③ pour la valeur espérée, la valeur espérée conditionnelle \(E[V\mid Z]\) (forme fermée, moyenne connue) comme variable de contrôle.</p>
+
+<h3 id="24-capital-réglementaire-bâle-irb-cre315316">2.4 Capital réglementaire Bâle IRB (CRE31.5–31.6)</h3>
+
+<p>L’IRB est une formule fermée issue du modèle à un facteur d’un portefeuille infiniment granulaire (ASRF ; Gordy 2003 ; Vasicek 2002).</p>
+
+\[R=0.12\,\frac{1-e^{-50PD}}{1-e^{-50}}+0.24\left(1-\frac{1-e^{-50PD}}{1-e^{-50}}\right),\qquad b=(0.11852-0.05478\ln PD)^2\]
+
+\[K=\left[LGD\cdot\Phi\!\left(\frac{\Phi^{-1}(PD)+\sqrt R\,\Phi^{-1}(0.999)}{\sqrt{1-R}}\right)-PD\cdot LGD\right]\frac{1+(M-2.5)\,b}{1-1.5\,b},\qquad RWA=12.5\,K\cdot EAD\]
+
+<p>Le plancher de PD entreprises est de 0,05 % (CRE32.3). Le dernier facteur est l’ajustement de maturité (MA), qui approxime dans la formule le <strong>risque de dégradation</strong>, et non le défaut. Le capital IRB est la somme simple des capitaux par exposition (invariance de portefeuille) : il <strong>ne reflète pas le risque de concentration</strong>. Le Comité de Bâle exige qu’il soit traité au Pilier 2 (BCBS 2006, études sur le risque de concentration).</p>
+
+<h2 id="3-données-et-protocole-empirique">3. Données et protocole empirique</h2>
+
+<p class="tcap">Tableau 1 : taux de transition moyens à un an des entreprises, S&amp;P monde (1981–2024, après redistribution des NR, %)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>De \ À</th>
+      <th>AAA</th>
+      <th>AA</th>
+      <th>A</th>
+      <th>BBB</th>
+      <th>BB</th>
+      <th>B</th>
+      <th>CCC</th>
+      <th>D</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>AAA</td>
+      <td>90.05</td>
+      <td>9.20</td>
+      <td>0.53</td>
+      <td>0.03</td>
+      <td>0.10</td>
+      <td>0.03</td>
+      <td>0.05</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>AA</td>
+      <td>0.47</td>
+      <td>91.13</td>
+      <td>7.79</td>
+      <td>0.46</td>
+      <td>0.05</td>
+      <td>0.06</td>
+      <td>0.02</td>
+      <td>0.02</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>0.02</td>
+      <td>1.54</td>
+      <td>93.19</td>
+      <td>4.84</td>
+      <td>0.24</td>
+      <td>0.10</td>
+      <td>0.01</td>
+      <td>0.05</td>
+    </tr>
+    <tr>
+      <td>BBB</td>
+      <td>0.00</td>
+      <td>0.07</td>
+      <td>3.23</td>
+      <td><strong>92.62</strong></td>
+      <td>3.40</td>
+      <td>0.42</td>
+      <td>0.10</td>
+      <td>0.15</td>
+    </tr>
+    <tr>
+      <td>BB</td>
+      <td>0.01</td>
+      <td>0.02</td>
+      <td>0.11</td>
+      <td>4.89</td>
+      <td>86.91</td>
+      <td>6.89</td>
+      <td>0.55</td>
+      <td>0.62</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>0.00</td>
+      <td>0.02</td>
+      <td>0.07</td>
+      <td>0.16</td>
+      <td>5.10</td>
+      <td>85.83</td>
+      <td>5.47</td>
+      <td>3.35</td>
+    </tr>
+    <tr>
+      <td>CCC</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.08</td>
+      <td>0.15</td>
+      <td>0.47</td>
+      <td>15.51</td>
+      <td>53.04</td>
+      <td>30.74</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : S&amp;P Global Ratings, 2024 Annual Global Corporate Default And Rating Transition Study (2025-03-27). Notations retirées (NR) redistribuées proportionnellement par ligne (ex. BBB→D = 0,14/(100 − 5,71) = 0,148 %).</p>
+
+<ul>
+  <li><strong>Taux :</strong> Treasury CMT FRED (1, 2, 3, 5, 7, 10 ans, 2026-12-29 : 4,75–5,07 %) interpolés annuellement puis bootstrappés ; taux à terme démarrant dans un an f(1,2) = 4,955 %, f(1,5) = 4,930 %.</li>
+  <li><strong>Spreads :</strong> OAS par notation ICE BofA (même jour) : AAA 0,46, AA 0,67, A 0,79, BBB 1,21, BB 2,04, B 3,91, CCC 13,35 pts, supposés constants selon la maturité.</li>
+  <li><strong>Recouvrement :</strong> senior non garanti, moyenne 51,13 %, écart-type 25,45 % (CreditMetrics Technical Document, tableau 7.4). La comparaison IRB utilise la même LGD de 48,87 % (la LGD prudentielle F-IRB des entreprises non financières senior non garanties est de 40 %).</li>
+</ul>
+
+<h2 id="4-résolution-analytique--deux-obligations">4. Résolution analytique — deux obligations</h2>
+
+<p>Obligation 1 : BBB, maturité 5 ans, coupon 6,1 %. Obligation 2 : A, maturité 3 ans, coupon 5,6 %. Corrélation d’actifs ρ = 0,30.</p>
+
+<h3 id="étape-1--réévaluation-par-notation">Étape 1 : réévaluation par notation</h3>
+
+<p>Si l’obligation 1 est toujours BBB dans un an, le taux d’actualisation est f(1,1+k) + 1,21 pt.</p>
+
+\[V_{BBB}=6.1+\frac{6.1}{1.06165}+\frac{6.1}{1.06128^2}+\frac{6.1}{1.06130^3}+\frac{106.1}{1.06140^4}=105.96\]
+
+<p class="tcap">Tableau 2 : valeur de l’obligation à un an selon la notation (nominal 100)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Notation à 1 an</th>
+      <th>AAA</th>
+      <th>AA</th>
+      <th>A</th>
+      <th>BBB</th>
+      <th>BB</th>
+      <th>B</th>
+      <th>CCC</th>
+      <th>D</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Obligation 1 (BBB, 5 ans)</td>
+      <td>108.60</td>
+      <td>107.85</td>
+      <td>107.43</td>
+      <td><strong>105.96</strong></td>
+      <td>103.15</td>
+      <td>97.19</td>
+      <td>73.51</td>
+      <td>51.13</td>
+    </tr>
+    <tr>
+      <td>Obligation 2 (A, 3 ans)</td>
+      <td>106.01</td>
+      <td>105.62</td>
+      <td><strong>105.40</strong></td>
+      <td>104.63</td>
+      <td>103.14</td>
+      <td>99.91</td>
+      <td>85.83</td>
+      <td>51.13</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. La feuille Excel <code>재평가</code> (réévaluation) calcule chaque valeur par formules d’actualisation.</p>
+
+<h3 id="étape-2--distribution-dune-obligation">Étape 2 : distribution d’une obligation</h3>
+
+<p>La valeur espérée et la variance de l’obligation 1 sont</p>
+
+\[\mu_1=\sum_s p_{BBB,s}V_s=105.77,\qquad \sigma_1^2=\sum_s p_sV_s^2+p_D\,\sigma_{R}^2-\mu_1^2\;\Rightarrow\;\sigma_1=2.66\]
+
+<p>(\(\sigma_R=25.45\) est l’incertitude du recouvrement). Le centile 1 % est la valeur BB 103,15, où la probabilité cumulée dépasse d’abord 1 %, donc <strong>VaR crédit 99 % = 105,77 − 103,15 = 2,61</strong> pour 100 de nominal. Obligation 2 : μ = 105,32, σ = 1,41.</p>
+
+<h3 id="étape-3--seuils-de-rendement-dactifs">Étape 3 : seuils de rendement d’actifs</h3>
+
+<p>Les seuils de l’obligation 1 (BBB) sont les quantiles normaux des probabilités cumulées depuis le défaut.</p>
+
+\[Z_D=\Phi^{-1}(0.00148)=-2.971,\quad Z_{CCC}=\Phi^{-1}(0.00243)=-2.816,\quad Z_{B}=\Phi^{-1}(0.00667)=-2.475,\quad Z_{BB}=\Phi^{-1}(0.04071)=-1.743\]
+
+<p>Un rendement d’actifs entre −1,743 et +1,837 maintient la notation BBB.</p>
+
+<h3 id="étape-4--probabilités-de-migration-jointe">Étape 4 : probabilités de migration jointe</h3>
+
+<p>Les probabilités des 64 états sont des probabilités de rectangle normales bivariées. Par exemple, la probabilité que les deux obligations gardent leur notation est de <strong>86,68 %</strong>, et que les deux fassent défaut de <strong>0,0012 %</strong>. En cas d’indépendance, ce serait 0,148 % × 0,052 % = 0,000077 % : une corrélation de 0,30 rend le défaut joint environ 16 fois plus probable. La feuille Excel <code>결합전이</code> (migration jointe) calcule \(\Phi_2\) directement en cellules par quadrature de Gauss–Legendre à 48 points ; l’écart avec Python (SciPy) est inférieur à \(10^{-12}\).</p>
+
+<h3 id="étape-5--le-portefeuille-de-deux-obligations">Étape 5 : le portefeuille de deux obligations</h3>
+
+\[\mu=\sum_{s_1,s_2}\Pr(s_1,s_2)\,(V_{1,s_1}+V_{2,s_2})=211.09,\qquad \sigma=3.04\ (\text{3,01 si indépendantes}),\qquad q_{0.01}=207.78\]
+
+<p>La VaR crédit 99 % est 211,09 − 207,78 = 3,31. Pour deux obligations de bonne qualité, la corrélation augmente à peine l’écart-type mais épaissit fortement la queue (défaut joint). <strong>C’est pourquoi le capital doit se mesurer par un quantile et non par un écart-type.</strong></p>
+
+<h2 id="5-résultats-empiriques--le-portefeuille-de-20-noms">5. Résultats empiriques — le portefeuille de 20 noms</h2>
+
+<h3 id="51-capital-bâle-irb--o08-à-la-main">5.1 Capital Bâle IRB : O08 à la main</h3>
+
+<p>O08 (BBB, EAD 150, M = 5) : PD = 0,148 %, \(R=0.2314\), \(b=0.2259\).</p>
+
+\[\frac{\Phi^{-1}(0.00148)+\sqrt{0.2314}\times3.090}{\sqrt{0.7686}}=\frac{-2.971+1.487}{0.8767}=-1.693,\qquad \Phi(-1.693)=0.0452\]
+
+\[K=(0.4887\times0.0452-0.00148\times0.4887)\times\frac{1+2.5\times0.2259}{1-1.5\times0.2259}=0.02136\times2.367=5.06\%\]
+
+<p>Capital O08 = 150 × 5,06 % = 7,59 M$. Le total des 20 noms est de <strong>49,94 M$</strong> (RWA 624 M$).</p>
+
+<h3 id="52-résultats-monte-carlo">5.2 Résultats Monte-Carlo</h3>
+
+<figure class="exhibit"><figcaption>Graphique 1 : la distribution des pertes a une longue queue droite — la VaR 99 % (40,6 M$) est loin du capital à 99,9 % (96,2 M$)</figcaption><img src="/assets/img/reports/2026-12-31/fr/bp-credit-loss.svg" alt="Histogramme en échelle log de la perte à un an d’un portefeuille de 20 obligations, avec VaR 99 % et capital économique 99,9 %" /><p class="exhibit__src">Source : calculs GAFRC. Perte = valeur espérée − valeur à un an. Histogramme de 600 000 trajectoires pondérées par l’échantillonnage préférentiel.</p></figure>
+
+<p class="tcap">Tableau 3 : mesures du risque de crédit du portefeuille (M$)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Élément</th>
+      <th>Valeur</th>
+      <th>Remarque</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Nominal total</td>
+      <td>990.0</td>
+      <td>20 émetteurs</td>
+    </tr>
+    <tr>
+      <td>Valeur espérée (analytique)</td>
+      <td>1,045.35</td>
+      <td>somme par émetteur de Σ p·V</td>
+    </tr>
+    <tr>
+      <td>Valeur sans migration</td>
+      <td>1,050.51</td>
+      <td>chaque émetteur garde sa notation</td>
+    </tr>
+    <tr>
+      <td>Perte attendue : en valeur / PD·LGD</td>
+      <td>5.16 / 2.91</td>
+      <td>écart = perte attendue de dégradation</td>
+    </tr>
+    <tr>
+      <td>Écart-type de la valeur</td>
+      <td>10.17</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>VaR crédit 95 % / 99 %</td>
+      <td>17.21 / 40.58</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><strong>Capital économique 99,9 %</strong></td>
+      <td><strong>96.18</strong></td>
+      <td>erreur type environ 1,1</td>
+    </tr>
+    <tr>
+      <td>Capital Bâle IRB (Pilier 1)</td>
+      <td>49.94</td>
+      <td>avec ajustement de maturité</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. 1 million de trajectoires. Réduction de variance : variance de la probabilité de queue divisée par 2,0, de la valeur espérée par 1,9 ; sur 10 répétitions indépendantes (60 000 trajectoires chacune), l’écart-type du CE passe de 4,99 à 4,61.</p>
+
+<h3 id="53-décomposer-lécart">5.3 Décomposer l’écart</h3>
+
+<figure class="exhibit"><figcaption>Graphique 2 : l’essentiel de l’écart entre capital économique et réglementaire vient de la concentration sur un seul nom</figcaption><img src="/assets/img/reports/2026-12-31/fr/bp-credit-ec.svg" alt="Barres du capital à 99,9 % : ASRF, Bâle IRB, MC défaut seul, CreditMetrics et portefeuille moins concentré" /><p class="exhibit__src">Source : calculs GAFRC. Toutes les barres utilisent les mêmes PD, LGD et corrélation (Bâle R(PD)).</p></figure>
+
+<p class="tcap">Tableau 4 : décomposition pas à pas du capital à 99,9 % (M$)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Étape</th>
+      <th>Capital</th>
+      <th>Incrément</th>
+      <th>Ce qui est ajouté</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>① ASRF : défaut seul, infiniment granulaire, sans ajustement de maturité</td>
+      <td>25.06</td>
+      <td>–</td>
+      <td>cœur de la formule IRB (EL conditionnelle − EL)</td>
+    </tr>
+    <tr>
+      <td>② Bâle IRB (avec ajustement de maturité)</td>
+      <td>49.94</td>
+      <td>+24.9</td>
+      <td>risque de dégradation approximé par le MA</td>
+    </tr>
+    <tr>
+      <td>③ Portefeuille de 20 noms, défaut seul (MC)</td>
+      <td>83.96</td>
+      <td>+58.9 (vs ①)</td>
+      <td><strong>concentration sur un seul nom</strong> (portefeuille fini)</td>
+    </tr>
+    <tr>
+      <td>④ CreditMetrics, avec migration</td>
+      <td>96.18</td>
+      <td>+12.2</td>
+      <td>perte de dégradation mesurée aux spreads réels</td>
+    </tr>
+    <tr>
+      <td>Pour mémoire : O08 scindé en 5 × 30</td>
+      <td>76.67</td>
+      <td>−19.5</td>
+      <td>effet d’une moindre concentration</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. Sensibilité à la corrélation (même ρ pour tous) : 0,10 → 82,0, 0,20 → 96,1, 0,30 → 110,1, 0,40 → 131,3.</p>
+
+<h2 id="6-modèle-de-recherche-et-discussion-des-résultats">6. Modèle de recherche et discussion des résultats</h2>
+
+<p><strong>① Le capital à 99,9 % est fixé par « un seul nom ».</strong> La probabilité de défaut d’O08, 0,148 %, dépasse les 0,1 % tolérés au niveau de 99,9 %. Le scénario de perte millénaire contient donc presque toujours le défaut d’O08 (une perte d’environ 82 M$ par rapport à la valeur espérée). L’écart de 58,9 M$ entre l’ASRF infiniment granulaire (25,06 M$) et le MC défaut seul sur 20 noms (83,96 M$) est exactement le coût de la concentration. Scinder O08 en cinq noms de 30 M$ réduit le capital de 19,5 M$ (20 %).</p>
+
+<p><strong>② L’ajustement de maturité IRB reflète la migration « en moyenne ».</strong> Il a doublé le capital ASRF (25,06 → 49,94 M$). Dans CreditMetrics, la migration a ajouté 12,2 M$. L’ajustement IRB est une hypothèse moyenne calibrée sur des modèles de type KMV, alors que CreditMetrics mesure directement les pertes de dégradation aux spreads du jour (ex. BBB 1,21 pt, B 3,91 pts, CCC 13,35 pts). Cette part grossit quand les spreads s’écartent.</p>
+
+<p><strong>③ L’hypothèse de corrélation fait beaucoup bouger le capital.</strong> Avec la même corrélation pour tous, le capital augmente de 60 %, de 82,0 à 131,3 M$, quand ρ passe de 0,10 à 0,40. La corrélation n’étant pas observée, les superviseurs exigent la justification de son estimation et une analyse de sensibilité dans la documentation du modèle.</p>
+
+<p><strong>④ La limite de la réduction de variance est aussi un résultat.</strong> Le décalage du facteur systématique (IS) a divisé par deux la variance de la probabilité de queue, mais la queue étant dominée par de <strong>gros défauts idiosyncratiques</strong> plutôt que par des chocs systématiques, le gain reste limité. La norme pratique est l’échantillonnage préférentiel en deux étapes (décalage du facteur + torsion exponentielle des probabilités de défaut conditionnelles, Glasserman &amp; Li 2005), particulièrement recommandé pour des portefeuilles concentrés comme celui-ci.</p>
+
+<p><strong>⑤ Conclusion pratique.</strong> Avec 49,9 M$ de capital réglementaire seulement, le portefeuille paraît bien capitalisé, mais le capital économique interne est de 96,2 M$. Le rapport au conseil doit présenter (1) une limite par exposition unitaire (p. ex. en part des fonds propres), (2) une majoration de concentration au Pilier 2, et (3) l’économie de capital obtenue en cédant une partie de l’exposition O08 ou en la couvrant par CDS (jusqu’à environ 19,5 M$).</p>
+
+<h2 id="7-mise-en-œuvre-excel-et-python">7. Mise en œuvre Excel et Python</h2>
+
+<p class="tcap">Tableau 5 : feuilles Excel (cellules jaunes = entrées, autres = formules)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Feuille</th>
+      <th>Contenu</th>
+      <th>Formules clés</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>입력 (entrées)</td>
+      <td>matrice S&amp;P brute, matrice NR redistribuée, taux et spreads FRED, recouvrement</td>
+      <td>p / Σp (hors NR)</td>
+    </tr>
+    <tr>
+      <td>금리곡선 (courbe)</td>
+      <td>interpolation, facteurs d’actualisation bootstrappés, taux zéro, taux à terme</td>
+      <td>DF_t = (1 − c·ΣDF)/(1 + c)</td>
+    </tr>
+    <tr>
+      <td>재평가 (réévaluation)</td>
+      <td>valeur des deux obligations à un an par notation</td>
+      <td>formules d’actualisation</td>
+    </tr>
+    <tr>
+      <td>단일채권 (obligation seule)</td>
+      <td>moyenne, écart-type (avec variance du recouvrement), seuils</td>
+      <td><code>NORM.S.INV</code></td>
+    </tr>
+    <tr>
+      <td>결합전이 (migration jointe)</td>
+      <td>grille Φ₂ de 81 points (Gauss–Legendre 48 points), 64 probabilités jointes, moyenne des deux obligations</td>
+      <td><code>SUMPRODUCT</code>, <code>NORM.S.DIST</code></td>
+    </tr>
+    <tr>
+      <td>바젤IRB (Bâle IRB)</td>
+      <td>R, b, K, capital, RWA et ASRF pour 20 émetteurs</td>
+      <td>formules CRE31 telles quelles</td>
+    </tr>
+    <tr>
+      <td>MC결과 (résultats MC)</td>
+      <td>résultats Monte-Carlo Python, décomposition, sensibilité, graphique</td>
+      <td>entrées</td>
+    </tr>
+    <tr>
+      <td>검증 (validation)</td>
+      <td>12 contrôles Excel = Python</td>
+      <td>écart max 1,3×10⁻¹²</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-python">def simulate(rows, n, shift):                          # un facteur + échantillonnage préférentiel + antithétiques
+    Z = rng.standard_normal(n//2) - shift; Z = np.concatenate([Z, Z])
+    w = np.exp(shift*Z + 0.5*shift**2)                 # φ(Z)/φ(Z+shift)
+    eps = rng.standard_normal((n//2, k)); eps = np.vstack([eps, -eps])
+    A = np.sqrt(rho)*Z[:, None] + np.sqrt(1-rho)*eps
+    for j, r in enumerate(rows):                       # seuils → notation à 1 an → valeur par notation
+        state = 7 - np.searchsorted(r['thr'], A[:, j])
+        V += r['v'][state]                             # défaut : recouvrement bêta × nominal
+    return V, w
+
+EC = exact_mean - weighted_quantile(V, w, 0.001)       # capital économique à 99,9 %
+</code></pre>
+
+<h2 id="8-liste-de-contrôle-des-bonnes-pratiques-norme-prudentielle">8. Liste de contrôle des bonnes pratiques (norme prudentielle)</h2>
+
+<ol>
+  <li><strong>Documenter sources et périodes des données</strong> : utiliser la moyenne longue d’une étude publiée (1981–2024) pour la matrice et préciser le traitement des NR. Mener en parallèle des tests de résistance avec une matrice de récession.</li>
+  <li><strong>Figer les données de marché à la date d’évaluation</strong> : aligner courbe souveraine et spreads par notation sur la même date et garder la construction de courbe (interpolation, bootstrap) reproductible.</li>
+  <li><strong>Valider le Monte-Carlo par des résultats analytiques</strong> : contrôler le code avec les probabilités jointes de deux obligations, la valeur espérée analytique et la limite infiniment granulaire (ASRF).</li>
+  <li><strong>Publier la précision des quantiles</strong> : donner le quantile à 99,9 % avec son erreur type et documenter les techniques de réduction de variance et leurs facteurs.</li>
+  <li><strong>Réconcilier avec le capital réglementaire</strong> : décomposer l’écart IRB–CE sous mêmes PD, LGD et corrélation, étape par étape (concentration, migration, maturité), et l’expliquer au conseil et aux superviseurs.</li>
+  <li><strong>Gérer la concentration au Pilier 2</strong> : mesurer la concentration par nom et par secteur et la relier à des limites et à des majorations de capital (BCBS 2006 ; ICAAP).</li>
+  <li><strong>Sensibilité des paramètres et limites du modèle</strong> : présenter la sensibilité à la corrélation, au recouvrement et à la structure par terme des spreads, et énoncer les limites de l’hypothèse à un facteur et des spreads constants (SR 11-7).</li>
+</ol>
+
+<h2 id="références">Références</h2>
+
+<ol>
+  <li>Gupton, G. M., Finger, C. C., &amp; Bhatia, M. (1997). <em>CreditMetrics — Technical Document</em>. J.P. Morgan (aujourd’hui fourni par MSCI).</li>
+  <li>Basel Committee on Banking Supervision. <em>The Basel Framework</em>, CRE31 IRB approach: risk weight functions ; CRE32 IRB approach: risk components (en vigueur depuis 2023).</li>
+  <li>Basel Committee on Banking Supervision (2005). <em>An Explanatory Note on the Basel II IRB Risk Weight Functions</em>.</li>
+  <li>Basel Committee on Banking Supervision (2006). <em>Studies on Credit Risk Concentration</em>, Working Paper No. 15.</li>
+  <li>Board of Governors of the Federal Reserve System &amp; OCC (2011). <em>Supervisory Guidance on Model Risk Management</em> (SR 11-7 / OCC 2011-12).</li>
+  <li>European Central Bank (2018). <em>ECB Guide to the Internal Capital Adequacy Assessment Process (ICAAP)</em>.</li>
+  <li>Merton, R. C. (1974). On the Pricing of Corporate Debt: The Risk Structure of Interest Rates. <em>Journal of Finance</em>, 29(2), 449–470.</li>
+  <li>Vasicek, O. (2002). The Distribution of Loan Portfolio Value. <em>Risk</em>, 15(12), 160–162.</li>
+  <li>Gordy, M. B. (2003). A Risk-Factor Model Foundation for Ratings-Based Bank Capital Rules. <em>Journal of Financial Intermediation</em>, 12(3), 199–232.</li>
+  <li>Glasserman, P., &amp; Li, J. (2005). Importance Sampling for Portfolio Credit Risk. <em>Management Science</em>, 51(11), 1643–1656.</li>
+  <li>Carty, L. V., &amp; Lieberman, D. (1996). <em>Defaulted Bank Loan Recoveries</em>. Moody’s Investors Service.</li>
+  <li>Données : S&amp;P Global Ratings (2025). <em>Default, Transition, and Recovery: 2024 Annual Global Corporate Default And Rating Transition Study</em> ; FRED (DGS1–DGS10, OAS par notation ICE BofA).</li>
+</ol>
+
+<div class="callout"><b>Dans cette série</b><a href="/fr/posts/2026-12-31-bp-01-ridge-regression.html">Cas ① Régression ridge</a> · <a href="/fr/posts/2026-12-31-bp-02-gradient-boosting.html">Cas ② Gradient boosting</a> · <a href="/fr/posts/2026-12-31-bp-03-ensemble.html">Cas ③ Ensemble</a> · <a href="/fr/posts/2026-12-31-bp-05-market-risk-frtb.html">Cas ⑤ Risque de marché</a> · <a href="/fr/posts/2026-12-31-bp-07-model-validation.html">Cas ⑦ Validation de modèle</a> · <a href="/fr/posts/2026-12-31-bp-08-structural-breaks.html">Cas ⑧ Ruptures structurelles</a> · Code et Excel : <a href="/downloads/gafrc-best-practice-credit-2026-12.zip">gafrc-best-practice-credit-2026-12.zip</a> (protégé par mot de passe)</div>
+
+<div class="disclosure">Ce document est une analyse de cas à visée de recherche et d’enseignement du GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER (GAFRC) et ne recommande l’achat ou la vente d’aucun produit financier. Le portefeuille est fictif ; les données de marché et les statistiques de transition sont publiées. CreditMetrics est une marque de MSCI Inc. ; ce cas est une mise en œuvre indépendante de la méthodologie publiée, sans lien avec MSCI.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Centre de recherche financière GLOBAL AIQUANTUM</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Directeur du centre de recherche</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Raison sociale</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Adresse</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Activité</span> Services professionnels, scientifiques et techniques · conseil en gestion</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Les documents de recherche de ce site sont fournis à titre d’information et ne constituent pas un conseil en investissement.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[週間イシュー] AI半導体の急騰落とKOSPIショック — 1日±8%が「普通」になったボラティリティ局面で、テールリスクをどう測るか | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="[週間イシュー] AI半導体の急騰落とKOSPIショック — 1日±8%が「普通」になったボラティリティ局面で、テールリスクをどう測るか | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2026-12-18-weekly-issue-chip-shock">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798735477">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798735477">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2026-12-18-weekly-issue-chip-shock.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2026-12-18-weekly-issue-chip-shock.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2026-12-18-weekly-issue-chip-shock.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2026-12-18-weekly-issue-chip-shock.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html" aria-current="page">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[週間イシュー] AI半導体の急騰落とKOSPIショック — 1日±8%が「普通」になったボラティリティ局面で、テールリスクをどう測るか">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[週間イシュー] AI半導体の急騰落とKOSPIショック — 1日±8%が「普通」になったボラティリティ局面で、テールリスクをどう測るか</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html" aria-current="page">週間レポート</a><a data-i="7" href="/ja/practice.html">ベストプラクティス</a><a data-i="5" href="/ja/board.html">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[週間イシュー] AI半導体の急騰落とKOSPIショック — 1日±8%が「普通」になったボラティリティ局面で、テールリスクをどう測るか","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[週間イシュー] AI半導体の急騰落とKOSPIショック — 1日±8%が「普通」になったボラティリティ局面で、テールリスクをどう測るか","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[週間イシュー] AI半導体の急騰落とKOSPIショック — 1日±8%が「普通」になったボラティリティ局面で、テールリスクをどう測るか","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[週間イシュー] AI半導体の急騰落とKOSPIショック — 1日±8%が「普通」になったボラティリティ局面で、テールリスクをどう測るか","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/weekly.html">← 週間レポート 一覧</a>
+    <span>2026.12.18</span>
+    <span>リサーチセンター</span>
+    <span class="badge">週間レポート</span>
+    <a class="orig" href="/posts/2026-12-18-weekly-issue-chip-shock.html" lang="ko">韓国語原文</a>
+  </div><div class="prose">
+  <p>今週からセンターの週間レポートは、定例の<a href="/ja/posts/2026-12-18-weekly-erp-bl-model-improvements.html">AI ERP・ブラック・リターマンレポート</a>とあわせて、<strong>1週間の証券・金融市場で最大のイシューを1つ（必要なら2つ）</strong>選んで分析し、例題（Pythonコード＋セル数式入りExcel）を付ける<strong>週間イシューレポート</strong>を発行します。最初のテーマは<strong>AI半導体の急騰落とKOSPIショック</strong>です。</p>
+
+<blockquote>
+  <p>結論から：半導体ETF（SOXX）の日次ボラティリティは現在<strong>年率約83%</strong>（1日5.2%）で、S&amp;P 500の3倍を超えています。この水準では今週の半導体+8.7%も<strong>1.8σ</strong>にすぎません。高いボラティリティが続くこと（ボラティリティ・クラスタリング）が今週の本質です。S&amp;P 500の日々の変動の約<strong>3分の2が半導体と連動</strong>し、正規分布の99% VaRは半導体の損失に<strong>想定の5倍の頻度</strong>で超えられ、統計的に棄却されました。ボラティリティが毎日更新されるモデルで見ると、今後20営業日に半導体が<strong>20%以上下落する確率は19.2%</strong>で、ボラティリティ一定とみる場合（16.9%）より高くなります。</p>
+</blockquote>
+
+<h2 id="今週のまとめ">今週のまとめ</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>日付（ソウル）</th>
+      <th>KOSPI</th>
+      <th>外国人純買い</th>
+      <th>ウォン/ドル</th>
+      <th>直前の米国取引日 SOXX／SPY</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>12/10（木）</td>
+      <td>5,351.09（+1.71%）</td>
+      <td>–</td>
+      <td>1,321.2</td>
+      <td>+3.51%／+0.05%</td>
+    </tr>
+    <tr>
+      <td>12/11（金）</td>
+      <td><strong>5,064.32（−5.36%）</strong></td>
+      <td><strong>−2兆6,918億ウォン</strong></td>
+      <td>1,327.7</td>
+      <td><strong>−5.02%</strong>／−2.93%</td>
+    </tr>
+    <tr>
+      <td>12/14（月）</td>
+      <td>5,131.24（+1.32%）</td>
+      <td>−9,643億ウォン</td>
+      <td>1,322.3</td>
+      <td>+3.89%／+0.25%</td>
+    </tr>
+    <tr>
+      <td>12/15（火）</td>
+      <td>5,010.04（−2.36%）</td>
+      <td><strong>−2兆8,029億ウォン</strong></td>
+      <td>1,344.4</td>
+      <td>−3.28%／−1.11%</td>
+    </tr>
+    <tr>
+      <td>12/16（水）</td>
+      <td>5,039.69（+0.59%）</td>
+      <td>−9,413億ウォン</td>
+      <td>1,350.0</td>
+      <td>−0.74%／−1.27%</td>
+    </tr>
+    <tr>
+      <td>12/17（木）</td>
+      <td>5,153.66（+2.26%）</td>
+      <td>−4,830億ウォン</td>
+      <td>1,344.8</td>
+      <td><strong>+6.57%</strong>／+1.10%</td>
+    </tr>
+    <tr>
+      <td>（参考）12/17 米国</td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td><strong>+8.73%／+3.30%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>12月10日に米国半導体が−4.7%（フィラデルフィア半導体指数）下落した翌日、KOSPIは<strong>5.36%急落</strong>しました。SKハイニックス−8.12%、サムスン電子−5.89%で、上昇118銘柄・下落765銘柄でした。ソウル新聞は、米国の物価負担によるFRBの引き締め長期化懸念、AIデータセンターの資金調達負担、外国人の半導体売り、年末の流動性低下を要因に挙げました。</li>
+  <li>外国人は12月17日まで<strong>10営業日連続</strong>でKOSPIを売り越し、12月11〜17日の5営業日だけで純売りは<strong>7兆8,833億ウォン</strong>に達しました。</li>
+  <li>12/10→12/17にKOSPIは−3.69%、ウォンは1.79%下落したため、<strong>ドル建てKOSPIは−5.38%</strong>でした（<a href="/ja/posts/2026-12-17-fx-dollar-return.html">為替分解の記事</a>参照）。</li>
+  <li>米国ではS&amp;P 500が高値から−10.7%の調整局面に入った後（12/14）、半導体が2日間で+6.6%・+8.7%反発し7,196まで回復しました。</li>
+  <li>観測は6日だけですが、「前日の米国半導体リターン」と「翌日のKOSPIリターン」の相関は<strong>0.92</strong>でした。KOSPIは事実上、米国半導体の翌日版として動きました。</li>
+</ul>
+
+<hr />
+
+<h2 id="1-何を計算したか">1. 何を計算したか</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>問い</th>
+      <th>方法</th>
+      <th>データ</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>半導体のボラティリティは今どの水準か</td>
+      <td>RiskMetrics EWMA（\(\lambda=0.94\)）</td>
+      <td>SOXX・SPY日次終値 2026.07.29〜12.17（リターン99個）</td>
+    </tr>
+    <tr>
+      <td>S&amp;P 500は半導体にどれだけ縛られているか</td>
+      <td>OLSベータ、EWMA相関・ベータ</td>
+      <td>同上</td>
+    </tr>
+    <tr>
+      <td>よく使われるVaRは今回の急変動に耐えたか</td>
+      <td>正規EWMA 99% VaR、Kupiec検定</td>
+      <td>直近79営業日</td>
+    </tr>
+    <tr>
+      <td>今後20営業日のテールリスクは</td>
+      <td>ボラティリティ更新モンテカルロ＋分散減少</td>
+      <td>12/18時点のボラティリティ</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>半導体ETFのSOXXは2026年11月5日に3対1で分割したため、それ以前の価格を3で割ってつなげました（分割前日の450.41ドル → 150.14ドル）。</p>
+
+<p><strong>EWMAボラティリティ。</strong> 昨日のショックが今日の分散を大きくし、その効果が \(\lambda\) の速さで消えていくモデルです。</p>
+
+\[\sigma_t^2=\lambda\,\sigma_{t-1}^2+(1-\lambda)\,r_{t-1}^2,\qquad \sigma_{12,t}=\lambda\,\sigma_{12,t-1}+(1-\lambda)\,r_{1,t-1}r_{2,t-1},\qquad \rho_t=\frac{\sigma_{12,t}}{\sigma_{1,t}\sigma_{2,t}}\]
+
+<p>\(\lambda=0.94\) ならショックの半減期は約11営業日です。初期値は最初の20日の二乗リターンの平均で、\(t\) 日の値は前日までの情報だけを使います（予測値）。</p>
+
+<h2 id="2-ボラティリティ--今週の急騰は18σだった">2. ボラティリティ — 今週の「急騰」は1.8σだった</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>指標</th>
+      <th>SOXX（半導体）</th>
+      <th>SPY（S&amp;P 500）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>全期間の年率ボラティリティ</td>
+      <td><strong>63.3%</strong></td>
+      <td>18.8%</td>
+    </tr>
+    <tr>
+      <td>12/18のEWMA日次σ（年率）</td>
+      <td><strong>5.21%（82.8%）</strong></td>
+      <td>1.65%（26.2%）</td>
+    </tr>
+    <tr>
+      <td>期間中のEWMA σ 最低／最高</td>
+      <td>2.20%（10/14）／5.87%（11/25）</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>\(\lvert r\rvert\ge5\%\) の日数／\(\ge8\%\) の日数（99日中）</td>
+      <td><strong>17日／7日</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>12/17のリターンと標準化値 \(z=r/\sigma\)</td>
+      <td>+8.73% → <strong>z = 1.78</strong></td>
+      <td>+3.30% → z = 2.22</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>標準化リターンが最も大きかった日（z基準）</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>日付</th>
+      <th>SOXX</th>
+      <th>SPY</th>
+      <th>その日の予測σ</th>
+      <th>z</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>11/05</td>
+      <td><strong>−12.15%</strong></td>
+      <td>−4.41%</td>
+      <td>3.31%</td>
+      <td><strong>−3.67</strong></td>
+    </tr>
+    <tr>
+      <td>10/30</td>
+      <td>−8.24%</td>
+      <td>−1.77%</td>
+      <td>2.74%</td>
+      <td>−3.01</td>
+    </tr>
+    <tr>
+      <td>10/22</td>
+      <td>−6.79%</td>
+      <td>−1.18%</td>
+      <td>2.35%</td>
+      <td>−2.89</td>
+    </tr>
+    <tr>
+      <td>11/23</td>
+      <td>+13.63%</td>
+      <td>+4.71%</td>
+      <td>4.74%</td>
+      <td>+2.87</td>
+    </tr>
+    <tr>
+      <td>11/20</td>
+      <td>−10.55%</td>
+      <td>−3.64%</td>
+      <td>4.10%</td>
+      <td>−2.57</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>半導体のボラティリティは10月中旬の日次2.2%から11月末の5.9%へ<strong>2.7倍</strong>に跳ね上がり、その後ほとんど下がっていません。本当の「事件」は10月末〜11月の急落で、今週の−5.0%・+6.6%・+8.7%は<strong>高まったボラティリティの中ではごく普通の大きさ</strong>でした。</li>
+  <li>これが<strong>ボラティリティ・クラスタリング</strong>です。大きな値動きの後に大きな値動きが続くため、1日の反発（+8.7%）をリスクの終わりのサインと読んではいけません。同じσの下では−8.7%も同じように起こり得ます。</li>
+</ul>
+
+<h2 id="3-sp-500の半導体ベータ">3. S&amp;P 500の半導体ベータ</h2>
+
+\[r_{\text{SPY},t}=\alpha+\beta\,r_{\text{SOXX},t}+\varepsilon_t\]
+
+<table>
+  <thead>
+    <tr>
+      <th>項目</th>
+      <th>値</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>\(\beta\)（OLS、99日）</td>
+      <td><strong>0.244</strong></td>
+    </tr>
+    <tr>
+      <td>\(R^2\)</td>
+      <td><strong>67.5%</strong></td>
+    </tr>
+    <tr>
+      <td>相関（全期間／12/18のEWMA）</td>
+      <td>0.82／<strong>0.87</strong>（期間中0.52〜0.92）</td>
+    </tr>
+    <tr>
+      <td>EWMAベータ（12/18）</td>
+      <td>0.275</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>半導体ショック → S&amp;P 500の予想変化</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>SOXXの1日ショック</th>
+      <th>−12%</th>
+      <th>−8%</th>
+      <th>−5%</th>
+      <th>+5%</th>
+      <th>+8%</th>
+      <th>+12%</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SPY（OLS β）</td>
+      <td>−2.95%</td>
+      <td>−1.97%</td>
+      <td>−1.24%</td>
+      <td>+1.20%</td>
+      <td>+1.94%</td>
+      <td>+2.91%</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>半導体はS&amp;P 500の時価総額の一部にすぎませんが、<strong>S&amp;P 500の日々の変動の約3分の2が半導体と連動</strong>しました。AIインフラ投資がビッグテック・電力・データセンターへと広がり、指数全体が半導体という1つの要因に縛られています。</li>
+  <li>12月17日の半導体+8.73%にベータを掛けるとSPY+2.1%ですが、実際は+3.30%でした。半導体以外の要因（堅調な失業保険申請件数など）が1.2%pt上乗せしました。</li>
+  <li>KOSPIは半導体大型株の比重が米国よりはるかに大きく、同じショックにより強く反応します。12月11日のKOSPI−5.36%は前日のSOXX−5.02%とほぼ同じ大きさでした。</li>
+</ul>
+
+<h2 id="4-よく使われるvarは耐えたか--kupiec検定">4. よく使われるVaRは耐えたか — Kupiec検定</h2>
+
+<p>正規分布を仮定したEWMA 99% VaRは \(\text{VaR}_{99,t}=2.326\,\sigma_t\) です。79営業日の間に実際の損失がこれを超えた回数を数えました。</p>
+
+\[LR=-2\Big[(N-k)\ln(0.99)+k\ln(0.01)-(N-k)\ln\big(1-\tfrac kN\big)-k\ln\tfrac kN\Big]\sim\chi^2_1\]
+
+<table>
+  <thead>
+    <tr>
+      <th>項目</th>
+      <th>SOXX</th>
+      <th>SPY</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>評価日数 \(N\)</td>
+      <td>79</td>
+      <td>79</td>
+    </tr>
+    <tr>
+      <td>超過回数 \(k\)（期待0.79回）</td>
+      <td><strong>4</strong>（10/22、10/30、11/05、11/20）</td>
+      <td>3（10/30、11/05、11/20）</td>
+    </tr>
+    <tr>
+      <td>超過率</td>
+      <td><strong>5.1%</strong></td>
+      <td>3.8%</td>
+    </tr>
+    <tr>
+      <td>LR／p値</td>
+      <td>6.69／<strong>0.010</strong></td>
+      <td>3.65／0.056</td>
+    </tr>
+    <tr>
+      <td>判定（5%）</td>
+      <td><strong>棄却 — テールを過小評価</strong></td>
+      <td>境界線で維持</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>半導体は1%であるべき超過が5%となり、<strong>正規VaRがテールを過小評価</strong>しました。ボラティリティが急上昇する局面の最初のショック（10/22、10/30、11/05）は、EWMAが追いつく前に起きたためです。</li>
+  <li>実務的な示唆：半導体の比重が大きいポートフォリオ（KOSPIを含む）は、①裾の厚い分布（スチューデントtなど）、②ストレスシナリオ（1日−12%）、③以下のようなボラティリティ更新シミュレーションをあわせて見るべきです。</li>
+</ul>
+
+<h2 id="5-今後20営業日のテールリスク--分散減少モンテカルロ">5. 今後20営業日のテールリスク — 分散減少モンテカルロ</h2>
+
+<p>12/18時点のボラティリティ（SOXX 5.21%、SPY 1.65%）から20営業日の経路を4万本生成しました。経路ごとにボラティリティがEWMAの式で毎日更新されるため、損失が出ると翌日のボラティリティが大きくなります。</p>
+
+<p><strong>分散減少の方法</strong>（センターの原則：すべてのモンテカルロで分散減少法を使います）</p>
+
+<ol>
+  <li><strong>対称変量</strong>：\(Z\) と \(-Z\) をペアで使用</li>
+  <li><strong>制御変量</strong>：同じ乱数で作った「ボラティリティ一定」経路の対数リターン \(L=\sigma_0\sum_{k=1}^{20}Z_k\) は正確に正規分布なので、損失確率が解析的に分かります。</li>
+</ol>
+
+\[\hat p_{CV}=\frac1n\sum_{i}\Big[Y_i-\hat\beta\Big(X_i-\Phi\Big(\frac{\ln(1+c)}{\sigma_0\sqrt{20}}\Big)\Big)\Big],\quad Y_i=\mathbf 1\{R_{20,i}&lt;c\},\ X_i=\mathbf 1\{L_i&lt;\ln(1+c)\}\]
+
+<table>
+  <thead>
+    <tr>
+      <th>資産</th>
+      <th>20日の損失基準</th>
+      <th>単純MC（標準誤差）</th>
+      <th>対称＋制御変量（標準誤差）</th>
+      <th>分散減少倍率</th>
+      <th>同等の単純経路数</th>
+      <th>ボラティリティ一定の厳密値</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SOXX</td>
+      <td>−10%以下</td>
+      <td>35.58%（0.239%pt）</td>
+      <td><strong>35.80%</strong>（0.089%pt）</td>
+      <td><strong>7.2倍</strong></td>
+      <td>約29万本</td>
+      <td>32.57%</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>−20%以下</td>
+      <td>19.01%（0.196%pt）</td>
+      <td><strong>19.16%</strong>（0.089%pt）</td>
+      <td>4.8倍</td>
+      <td>約19万本</td>
+      <td>16.93%</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>−30%以下</td>
+      <td>7.84%（0.134%pt）</td>
+      <td><strong>7.81%</strong>（0.072%pt）</td>
+      <td>3.5倍</td>
+      <td>約14万本</td>
+      <td>6.31%</td>
+    </tr>
+    <tr>
+      <td>SPY</td>
+      <td>−5%以下</td>
+      <td>24.91%（0.216%pt）</td>
+      <td><strong>24.53%</strong>（0.077%pt）</td>
+      <td>7.8倍</td>
+      <td>約31万本</td>
+      <td>24.39%</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>−10%以下</td>
+      <td>8.00%（0.136%pt）</td>
+      <td><strong>7.96%</strong>（0.062%pt）</td>
+      <td>4.8倍</td>
+      <td>約19万本</td>
+      <td>7.71%</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>資産</th>
+      <th>20日VaR 95%</th>
+      <th>VaR 99%</th>
+      <th>ES 95%</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SOXX</td>
+      <td>34.1%</td>
+      <td>45.8%</td>
+      <td>41.2%</td>
+    </tr>
+    <tr>
+      <td>SPY</td>
+      <td>11.7%</td>
+      <td>16.8%</td>
+      <td>14.9%</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>ボラティリティが更新されるとテールが厚くなります。</strong> 半導体が20日以内に30%以上下落する確率は、ボラティリティ一定なら6.3%ですが、更新モデルでは7.8%と約1.2倍です。裾に行くほど差は大きくなります。</li>
+  <li>分散減少倍率は3.5〜7.8倍でした。制御変量の確率が厳密に分かるため、4万本の経路で14万〜31万本の単純経路と同じ精度が得られました。裾に行くほど2つの指示関数が食い違う経路が増え、倍率は小さくなります。</li>
+  <li>これらの数字は予測ではなく、<strong>現在のボラティリティがそのまま続いた場合のリスクの大きさ</strong>です。正規ショックを仮定しているため、4節の結果のように実際のテールはさらに厚い可能性があります。</li>
+</ul>
+
+<h2 id="6-まとめ--今週のイシューが与える教訓">6. まとめ — 今週のイシューが与える教訓</h2>
+
+<ol>
+  <li><strong>今週は「新しいショック」ではなく「高いボラティリティの持続」です。</strong> 半導体の日次ボラティリティ5%台（年率80%台）では±8%は1〜2σです。1日の反発でリスクが終わったとは言えません。</li>
+  <li><strong>S&amp;P 500もKOSPIも半導体という1つの要因に縛られています。</strong> S&amp;P 500の変動の3分の2が半導体と連動し、KOSPIは前日の米国半導体をほぼそのまま追いました。分散投資の効果が普段より小さいということです。</li>
+  <li><strong>正規VaRは半導体のテールを過小評価しました</strong>（Kupiec棄却）。半導体・KOSPIの比重が大きいポートフォリオは、ストレスシナリオとボラティリティ更新シミュレーションをあわせて見るべきです。</li>
+  <li>外国人の10営業日連続売り越しとウォン安が重なり、ドル建てのKOSPIの損失はウォン建てより1.7%pt大きくなりました。外国人の需給が転換するには、半導体のボラティリティ低下と為替の安定がともに必要とみられます。</li>
+  <li>同日に掲載した<a href="/ja/posts/2026-12-18-weekly-erp-bl-model-improvements.html">ERP・ブラック・リターマンレポート</a>の結論（見通しを入れず市場ウェイト維持）とも一致します。ボラティリティがこれほど高いときは、予測力が検証されていない見通しでウェイトを大きく変えない方がよいでしょう。</li>
+</ol>
+
+<h2 id="download">付属資料のダウンロード</h2>
+
+<p><a href="/downloads/weekly-issue-chip-shock-2026-12-18.zip">📦 週間イシューの例題をダウンロード（zip、約0.05MB）</a></p>
+
+<ul>
+  <li><strong>Chip_Shock_Weekly_Issue_2026-12-18.xlsx</strong> — データ（分割補正・リターンの数式）、<strong>EWMA</strong>（分散・共分散の漸化式。ボラティリティ・相関・ベータ・z・99% VaR・超過フラグはすべてセルの数式で、λを変えると再計算）、<strong>半導体ベータ</strong>（SLOPE・RSQ、ショックシナリオ）、<strong>VaR検証</strong>（Kupiec LR・CHISQ.DIST.RT）、<strong>KOSPI週間</strong>（ドル建てリターン）、<strong>モンテカルロ</strong>（単純MCと対称＋制御変量、分散減少倍率、厳密確率はNORM.S.DISTの数式）。LibreOfficeで再計算した結果はPythonと一致（EWMAの差0）</li>
+  <li><strong>chip_shock.py</strong>（分析全体）、<strong>build_excel.py</strong>、<strong>data/</strong>（SOXX・SPY日次終値、KOSPI週間表）、<strong>README.txt</strong></li>
+</ul>
+
+<p>🔒 AES-256で暗号化された圧縮ファイルです。パスワードは研究センターにお問い合わせください。Windows標準の展開機能はAES暗号に対応していないため、<strong>7-Zip</strong>、<strong>Bandizip</strong>（Macは<strong>Keka</strong>）で開いてください。</p>
+
+<p><strong>データ出所：</strong> SOXX・SPY日次終値 — Alpha Vantage TIME_SERIES_DAILY。KOSPI・外国人純買い・為替 — センター掲示板のホットニュース（<a href="/ja/posts/2026-12-14-hot-news.html">12/14</a>、<a href="/ja/posts/2026-12-15-hot-news.html">12/15</a>、<a href="/ja/posts/2026-12-16-hot-news.html">12/16</a>、<a href="/ja/posts/2026-12-17-hot-news.html">12/17</a>、<a href="/ja/posts/2026-12-18-hot-news.html">12/18</a>）で引用した原記事（ソウル新聞、マーケットタイムズ、アジア経済など）。SOXXの3対1分割：<a href="https://pluang.com/en/news-feed/soxx-split-3-untuk-1-apa-yang-berubah-dan-tetap">Pluang</a>。</p>
+
+<p><strong>参考文献：</strong> J.P. Morgan/Reuters (1996), <em>RiskMetrics — Technical Document</em>; Kupiec (1995), <em>Techniques for Verifying the Accuracy of Risk Measurement Models</em>; Engle (1982), Bollerslev (1986) — ARCH/GARCH; Glasserman (2003), <em>Monte Carlo Methods in Financial Engineering</em>.</p>
+
+<blockquote>
+  <p>本レポートは研究目的の情報提供資料であり、特定の金融商品の売買を推奨するものではありません。過去のデータで計算した結果とシミュレーションは将来の成果を保証しません。</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798735477"></script>
+<script defer src="/assets/js/dl-return.js?v=1798735477"></script>
+
+
+
+</body>
+</html>
