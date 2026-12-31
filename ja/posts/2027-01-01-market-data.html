@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[マーケットデータ] 1月1日 — 2026年総括：S&P500 +6.1%・米10年物＋103bp・ブレント原油＋48%、最終日の10年物15bp急騰はどれほど珍しいか（GARCH分析） | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="[マーケットデータ] 1月1日 — 2026年総括：S&P500 +6.1%・米10年物＋103bp・ブレント原油＋48%、最終日の10年物15bp急騰はどれほど珍しいか（GARCH分析） | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2027-01-01-market-data">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798757434">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798757434">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2027-01-01-market-data.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2027-01-01-market-data.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2027-01-01-market-data.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2027-01-01-market-data.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html" aria-current="page">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[マーケットデータ] 1月1日 — 2026年総括：S&amp;P500 +6.1%・米10年物＋103bp・ブレント原油＋48%、最終日の10年物15bp急騰はどれほど珍しいか（GARCH分析）">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[マーケットデータ] 1月1日 — 2026年総括：S&P500 +6.1%・米10年物＋103bp・ブレント原油＋48%、最終日の10年物15bp急騰はどれほど珍しいか（GARCH分析）</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html">週間レポート</a><a data-i="7" href="/ja/practice.html">ベストプラクティス</a><a data-i="5" href="/ja/board.html" aria-current="page">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[マーケットデータ] 1月1日 — 2026年総括：S&P500 +6.1%・米10年物＋103bp・ブレント原油＋48%、最終日の10年物15bp急騰はどれほど珍しいか（GARCH分析）","back":"게시판 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[マーケットデータ] 1月1日 — 2026年総括：S&P500 +6.1%・米10年物＋103bp・ブレント原油＋48%、最終日の10年物15bp急騰はどれほど珍しいか（GARCH分析）","back":"Board list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[マーケットデータ] 1月1日 — 2026年総括：S&P500 +6.1%・米10年物＋103bp・ブレント原油＋48%、最終日の10年物15bp急騰はどれほど珍しいか（GARCH分析）","back":"掲示板 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[マーケットデータ] 1月1日 — 2026年総括：S&P500 +6.1%・米10年物＋103bp・ブレント原油＋48%、最終日の10年物15bp急騰はどれほど珍しいか（GARCH分析）","back":"Actualités liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/board.html">← 掲示板 一覧</a>
+    <span>2027.01.01</span>
+    <span>リサーチセンター</span>
+    <span class="badge">マーケットデータ</span>
+    <a class="orig" href="/posts/2027-01-01-market-data.html" lang="ko">韓国語原文</a>
+  </div><div class="prose">
+  <h2 id="2026年の主要資産の成績">2026年の主要資産の成績</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>資産</th>
+      <th>2026年末</th>
+      <th>2026年の変化</th>
+      <th>12月31日</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>S&amp;P500</td>
+      <td>7,265.61</td>
+      <td><strong>+6.14%</strong></td>
+      <td>−0.90%</td>
+    </tr>
+    <tr>
+      <td>ダウ平均</td>
+      <td>49,520.78</td>
+      <td>+3.03%</td>
+      <td>−0.88%</td>
+    </tr>
+    <tr>
+      <td>ナスダック総合</td>
+      <td>24,493.17</td>
+      <td>+5.38%</td>
+      <td>−0.96%</td>
+    </tr>
+    <tr>
+      <td>ラッセル2000</td>
+      <td>2,621.44</td>
+      <td>+5.6%</td>
+      <td>−0.90%</td>
+    </tr>
+    <tr>
+      <td>KOSPI（12月30日）</td>
+      <td>5,177.80</td>
+      <td><strong>+22.9%</strong></td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>KOSDAQ（12月30日）</td>
+      <td>779.11</td>
+      <td>−15.8%</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>米10年物</td>
+      <td>5.21%</td>
+      <td><strong>+103bp</strong></td>
+      <td>+15bp</td>
+    </tr>
+    <tr>
+      <td>米2年物</td>
+      <td>4.98%</td>
+      <td>+151bp</td>
+      <td>+15bp</td>
+    </tr>
+    <tr>
+      <td>ブレント原油（3月物）</td>
+      <td>90.33ドル</td>
+      <td><strong>+48%</strong></td>
+      <td>+7.13%</td>
+    </tr>
+    <tr>
+      <td>WTI（2月物）</td>
+      <td>80.87ドル</td>
+      <td>約+41%</td>
+      <td>+5.91%</td>
+    </tr>
+    <tr>
+      <td>金先物</td>
+      <td>3,596.7ドル</td>
+      <td>—</td>
+      <td>+1.79%</td>
+    </tr>
+    <tr>
+      <td>ビットコイン</td>
+      <td>約4万9,000ドル</td>
+      <td>約−43%</td>
+      <td>—</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="米国債イールドカーブ財務省公表">米国債イールドカーブ（財務省公表、%）</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>年限</th>
+      <th>1カ月</th>
+      <th>3カ月</th>
+      <th>6カ月</th>
+      <th>1年</th>
+      <th>2年</th>
+      <th>5年</th>
+      <th>10年</th>
+      <th>30年</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2025-12-31</td>
+      <td>3.74</td>
+      <td>3.67</td>
+      <td>3.59</td>
+      <td>3.48</td>
+      <td>3.47</td>
+      <td>3.73</td>
+      <td>4.18</td>
+      <td>4.84</td>
+    </tr>
+    <tr>
+      <td>2026-12-30</td>
+      <td>4.33</td>
+      <td>4.46</td>
+      <td>4.62</td>
+      <td>4.74</td>
+      <td>4.83</td>
+      <td>4.87</td>
+      <td>5.06</td>
+      <td>5.47</td>
+    </tr>
+    <tr>
+      <td>2026-12-31</td>
+      <td>4.37</td>
+      <td>4.46</td>
+      <td>4.66</td>
+      <td>4.82</td>
+      <td>4.98</td>
+      <td>5.04</td>
+      <td>5.21</td>
+      <td>5.59</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="解説">解説</h2>
+
+<ul>
+  <li><strong>株式は「1桁」の上昇</strong>：S&amp;P500は6.1%上昇しましたが、9月以降4カ月連続で月間下落となりました。サイバーセキュリティ株（平均約+143%）とメモリー・ストレージ株（約+140%）が大きく上昇した一方、エヌビディアは時価総額順位4位に後退するなど、AI大型株の中でも明暗が分かれました（Yahoo Finance）。</li>
+  <li><strong>金利と原油が主役の1年</strong>：2年物が151bp、10年物が103bp上昇して「利下げ期待」が「利上げ」に変わり、中東戦争の余波でブレント原油は48%上昇しました。最終日にもイラン追加攻撃検討の報道（原油+7%）と銅関税（銅+10%）が金利を15bp押し上げました。</li>
+  <li><strong>韓国は極端な1年</strong>：KOSPIは年間+22.9%でしたが、上半期+101.1%、下半期−38.9%と動き、KOSDAQは15.8%下落しました（ファイナンシャルニュース）。</li>
+</ul>
+
+<h2 id="モデル分析--10年物の1日15bpはどれほど珍しいかgarch11">モデル分析 — 10年物の1日+15bpはどれほど珍しいか（GARCH(1,1)）</h2>
+
+<h3 id="-単純な頻度">① 単純な頻度</h3>
+
+<p>FREDの日次10年物（2000年1月〜2026年12月31日、日次変化n=6,751）で、1日に15bp以上上昇した日は<strong>0.96%</strong>（約104取引日に1回）、2016年以降に絞ると0.51%でした。直前の例は2026年9月23日です。</p>
+
+<h3 id="-garch11で見たその日の驚き">② GARCH(1,1)で見た「その日の驚き」</h3>
+
+<p>ボラティリティは時期によって異なるため、日次の金利変化\(\Delta y_t\)（bp）にGARCH(1,1)を最尤推定しました。</p>
+
+\[\Delta y_t=\sqrt{h_t}\,z_t,\qquad h_t=\omega+\alpha\,\Delta y_{t-1}^2+\beta\,h_{t-1},\qquad z_t\sim N(0,1)\]
+
+<table>
+  <thead>
+    <tr>
+      <th>パラメータ</th>
+      <th>値</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>\(\omega\)</td>
+      <td>0.196</td>
+    </tr>
+    <tr>
+      <td>\(\alpha\)</td>
+      <td>0.040</td>
+    </tr>
+    <tr>
+      <td>\(\beta\)</td>
+      <td>0.954</td>
+    </tr>
+    <tr>
+      <td>持続性 \(\alpha+\beta\)</td>
+      <td>0.994</td>
+    </tr>
+    <tr>
+      <td>長期の日次標準偏差 \(\sqrt{\omega/(1-\alpha-\beta)}\)</td>
+      <td>5.83bp</td>
+    </tr>
+    <tr>
+      <td>12月31日直前の条件付き標準偏差</td>
+      <td>5.04bp</td>
+    </tr>
+    <tr>
+      <td>1月最初の取引日の条件付き標準偏差（予測）</td>
+      <td><strong>5.79bp</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>12月31日の+15bpは、直前の条件付きボラティリティ基準で<strong>約3.0標準偏差</strong>のショックでした。正規分布なら両側0.3%の確率ですが、実際の頻度（約2%の日が±15bp以上）はこれよりはるかに高く、金利変化の裾が厚いことを示しています。このショックで翌日の予想ボラティリティは5.04bpから5.79bpへ15%高まり、持続性0.994はその影響が数カ月かけてゆっくり消えることを意味します。</p>
+
+<h3 id="-3カ月63取引日シナリオ--モンテカルロ">③ 3カ月（63取引日）シナリオ — モンテカルロ</h3>
+
+<p>上のGARCHモデルで10万経路を生成しました（平均変化ゼロを仮定、開始値5.21%）。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>63取引日以内</th>
+      <th>モデル確率</th>
+      <th>実際の頻度*</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>一度でも5.50%以上（+29bp）</td>
+      <td><strong>46.9%</strong>（VR 2.68）</td>
+      <td>43.8%</td>
+    </tr>
+    <tr>
+      <td>一度でも4.90%以下（−31bp）</td>
+      <td><strong>44.1%</strong>（VR 2.65）</td>
+      <td>50.0%</td>
+    </tr>
+    <tr>
+      <td>63日後の90%区間</td>
+      <td>4.46〜5.96%</td>
+      <td>—</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>*2000年以降に1日で15bp以上上昇した日（n=64）を起点に、その後63取引日以内に29bp以上上昇、または31bp以上低下した割合です。</p>
+
+<p>分散削減：対称変量（antithetic）と制御変量を併用しました。制御変量は、同じ乱数で作った「固定ボラティリティ（5.79bp）のランダムウォークが63日後に基準線を超えるか」という指標で、その確率は正規分布で正確にわかります。分散は2.65〜2.68倍削減されました（単純MC約26万〜27万経路に相当、標準誤差0.1%ポイント）。</p>
+
+<p><strong>解釈と限界</strong>：急騰直後の3カ月は、上下それぞれに30bp前後動く確率が40〜50%に達するほどボラティリティの高い局面です。過去の急騰日後の実際の頻度（43.8%、50.0%）もモデルと近く、急騰がそのままトレンドを意味したわけではありませんでした（むしろ反落の方がやや多くみられました）。このモデルは平均変化をゼロとし正規ショックを使うため方向を予測せず、原油や政策といった具体的な要因も反映しません。結果は仮定の下でのシナリオです。</p>
+
+<h2 id="投資インサイト">投資インサイト</h2>
+
+<ul>
+  <li><strong>債券</strong>：10年物5.2%台は年初の買い場として魅力のある水準ですが、GARCHベースでボラティリティが高まった局面であるため、一度に買うより分けて買う方が賢明です。急騰後に反落がやや多かった過去の頻度は分割買いを裏付けます。</li>
+  <li><strong>株式・業種</strong>：原油急騰の恩恵（エネルギー）と打撃（航空・クルーズ）がはっきりし、銅関税で米国の銅生産株が急騰しました。商品ショックが続けば、この二極化が続く可能性があります。半導体は輸出規制法の発効（1日）と金利上昇が重なった状態で新年を迎えます。</li>
+  <li><strong>商品</strong>：ブレント原油90ドルは地政学ニュースに大きく左右されます。イラン関連の報道が事実と確認されなければ、反落の可能性も念頭に置くべきです。</li>
+  <li><strong>韓国</strong>：韓国の12月物価が2.9%（コア3.0%）に高まり、米金利が再び上昇したことで、韓国銀行の政策余地は狭まりました。新年最初の取引日には米国の金利・原油急騰と半導体規制を同時に消化する必要があるため、外国人の需給とウォン/ドル相場（12月30日 1,333.0ウォン）を併せて見る必要があります。</li>
+</ul>
+
+<p><strong>出典：</strong> <a href="https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html">AP via Yahoo Finance（指数終値・年間成績）</a>、<a href="https://www.stocktitan.net/articles/stock-market-today-live-december-31-2026">StockTitan（原油・銅・金利・年間成績）</a>、<a href="https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html">Yahoo Finance（業種・ビットコインの年間成績）</a>、<a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve">米財務省 国債利回り</a>（FMPデータ）、<a href="https://fred.stlouisfed.org/series/DGS10">FRED DGS10</a>、<a href="https://www.fnnews.com/news/202612301607582735">ファイナンシャルニュース（KOSPI年間、韓国語）</a>、<a href="https://view.asiae.co.kr/article/2026123109433622584">アジア経済（12月物価、韓国語）</a>、FMP（SPY・金相場）</p>
+
+<blockquote>
+  <p>本資料は研究目的の情報提供資料であり、投資勧誘ではありません。</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798757434"></script>
+<script defer src="/assets/js/dl-return.js?v=1798757434"></script>
+
+
+
+</body>
+</html>

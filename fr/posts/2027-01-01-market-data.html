@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>[Données de marché] 1er janvier — Bilan 2026 : S&P 500 +6,1 %, 10 ans américain +103 pb, Brent +48 % ; à quel point le bond de 15 pb du 10 ans le dernier jour est-il rare ? (analyse GARCH) | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:title" content="[Données de marché] 1er janvier — Bilan 2026 : S&P 500 +6,1 %, 10 ans américain +103 pb, Brent +48 % ; à quel point le bond de 15 pb du 10 ans le dernier jour est-il rare ? (analyse GARCH) | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/fr/posts/2027-01-01-market-data">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798757434">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798757434">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/fr/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Accueil">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choisir la langue"><a href="/posts/2027-01-01-market-data.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2027-01-01-market-data.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2027-01-01-market-data.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2027-01-01-market-data.html" hreflang="fr" lang="fr" title="Français" aria-current="true">FR</a></nav>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Menu principal">
+  <button class="fmenu__close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/greeting.html">Le Centre</a></h2>
+      
+      <ul><li><a data-i="0" href="/fr/greeting.html">Mot du directeur</a></li><li><a data-i="1" href="/fr/about.html">Histoire & organisation</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/research.html">Nos recherches</a></h2>
+      
+      <ul><li><a data-i="2" href="/fr/research.html">Domaines de recherche</a></li><li><a data-i="3" href="/fr/methodology.html">Méthodologie</a></li><li><a data-i="4" href="/fr/systems.html">Outils & systèmes</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/weekly.html">Nos publications</a></h2>
+      
+      <ul><li><a data-i="6" href="/fr/weekly.html">Rapports hebdo</a></li><li><a data-i="7" href="/fr/practice.html">Bonnes pratiques</a></li><li><a data-i="5" href="/fr/board.html" aria-current="page">Actualités</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/library.html">Fichiers et médias</a></h2>
+      
+      <ul><li><a data-i="8" href="/fr/library.html">Documents</a></li><li><a data-i="9" href="/fr/media.html">Médias</a></li><li><a href="/fr/app.html">Application</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="[Données de marché] 1er janvier — Bilan 2026 : S&amp;P 500 +6,1 %, 10 ans américain +103 pb, Brent +48 % ; à quel point le bond de 15 pb du 10 ans le dernier jour est-il rare ? (analyse GARCH)">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">[Données de marché] 1er janvier — Bilan 2026 : S&P 500 +6,1 %, 10 ans américain +103 pb, Brent +48 % ; à quel point le bond de 15 pb du 10 ans le dernier jour est-il rare ? (analyse GARCH)</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="Nos publications"><div><a data-i="6" href="/fr/weekly.html">Rapports hebdo</a><a data-i="7" href="/fr/practice.html">Bonnes pratiques</a><a data-i="5" href="/fr/board.html" aria-current="page">Actualités</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"[Données de marché] 1er janvier — Bilan 2026 : S&P 500 +6,1 %, 10 ans américain +103 pb, Brent +48 % ; à quel point le bond de 15 pb du 10 ans le dernier jour est-il rare ? (analyse GARCH)","back":"게시판 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"[Données de marché] 1er janvier — Bilan 2026 : S&P 500 +6,1 %, 10 ans américain +103 pb, Brent +48 % ; à quel point le bond de 15 pb du 10 ans le dernier jour est-il rare ? (analyse GARCH)","back":"Board list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"[Données de marché] 1er janvier — Bilan 2026 : S&P 500 +6,1 %, 10 ans américain +103 pb, Brent +48 % ; à quel point le bond de 15 pb du 10 ans le dernier jour est-il rare ? (analyse GARCH)","back":"掲示板 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"[Données de marché] 1er janvier — Bilan 2026 : S&P 500 +6,1 %, 10 ans américain +103 pb, Brent +48 % ; à quel point le bond de 15 pb du 10 ans le dernier jour est-il rare ? (analyse GARCH)","back":"Actualités liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post">
+  <div class="post__meta">
+    <a class="post__back" href="/fr/board.html">← Actualités liste</a>
+    <span>2027.01.01</span>
+    <span>Centre de recherche</span>
+    <span class="badge">Données de marché</span>
+    <a class="orig" href="/posts/2027-01-01-market-data.html" lang="ko">original coréen</a>
+  </div><div class="prose">
+  <h2 id="performances-des-principaux-actifs-en-2026">Performances des principaux actifs en 2026</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Actif</th>
+      <th>Fin 2026</th>
+      <th>Variation 2026</th>
+      <th>31 déc.</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>S&amp;P 500</td>
+      <td>7 265,61</td>
+      <td><strong>+6,14 %</strong></td>
+      <td>−0,90 %</td>
+    </tr>
+    <tr>
+      <td>Dow Jones</td>
+      <td>49 520,78</td>
+      <td>+3,03 %</td>
+      <td>−0,88 %</td>
+    </tr>
+    <tr>
+      <td>Nasdaq Composite</td>
+      <td>24 493,17</td>
+      <td>+5,38 %</td>
+      <td>−0,96 %</td>
+    </tr>
+    <tr>
+      <td>Russell 2000</td>
+      <td>2 621,44</td>
+      <td>+5,6 %</td>
+      <td>−0,90 %</td>
+    </tr>
+    <tr>
+      <td>KOSPI (30 déc.)</td>
+      <td>5 177,80</td>
+      <td><strong>+22,9 %</strong></td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>KOSDAQ (30 déc.)</td>
+      <td>779,11</td>
+      <td>−15,8 %</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>10 ans américain</td>
+      <td>5,21 %</td>
+      <td><strong>+103 pb</strong></td>
+      <td>+15 pb</td>
+    </tr>
+    <tr>
+      <td>2 ans américain</td>
+      <td>4,98 %</td>
+      <td>+151 pb</td>
+      <td>+15 pb</td>
+    </tr>
+    <tr>
+      <td>Brent (mars)</td>
+      <td>90,33 $</td>
+      <td><strong>+48 %</strong></td>
+      <td>+7,13 %</td>
+    </tr>
+    <tr>
+      <td>WTI (février)</td>
+      <td>80,87 $</td>
+      <td>environ +41 %</td>
+      <td>+5,91 %</td>
+    </tr>
+    <tr>
+      <td>Or (contrat à terme)</td>
+      <td>3 596,7 $</td>
+      <td>—</td>
+      <td>+1,79 %</td>
+    </tr>
+    <tr>
+      <td>Bitcoin</td>
+      <td>environ 49 000 $</td>
+      <td>environ −43 %</td>
+      <td>—</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="courbe-des-taux-du-trésor-américain-trésor-">Courbe des taux du Trésor américain (Trésor, %)</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Échéance</th>
+      <th>1 M</th>
+      <th>3 M</th>
+      <th>6 M</th>
+      <th>1 A</th>
+      <th>2 A</th>
+      <th>5 A</th>
+      <th>10 A</th>
+      <th>30 A</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>31/12/2025</td>
+      <td>3,74</td>
+      <td>3,67</td>
+      <td>3,59</td>
+      <td>3,48</td>
+      <td>3,47</td>
+      <td>3,73</td>
+      <td>4,18</td>
+      <td>4,84</td>
+    </tr>
+    <tr>
+      <td>30/12/2026</td>
+      <td>4,33</td>
+      <td>4,46</td>
+      <td>4,62</td>
+      <td>4,74</td>
+      <td>4,83</td>
+      <td>4,87</td>
+      <td>5,06</td>
+      <td>5,47</td>
+    </tr>
+    <tr>
+      <td>31/12/2026</td>
+      <td>4,37</td>
+      <td>4,46</td>
+      <td>4,66</td>
+      <td>4,82</td>
+      <td>4,98</td>
+      <td>5,04</td>
+      <td>5,21</td>
+      <td>5,59</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="commentaire">Commentaire</h2>
+
+<ul>
+  <li><strong>Des actions en hausse « à un chiffre »</strong> : le S&amp;P 500 a gagné 6,1 % mais a reculé chacun des quatre mois depuis septembre. La cybersécurité (environ +143 % en moyenne) et la mémoire et le stockage (environ +140 %) se sont envolés, tandis que Nvidia est retombé au quatrième rang des capitalisations : même parmi les grandes valeurs de l’IA, les fortunes ont divergé (Yahoo Finance).</li>
+  <li><strong>Une année dominée par les taux et le pétrole</strong> : le 2 ans a pris 151 pb et le 10 ans 103 pb, les « anticipations de baisse » s’étant muées en « hausses », et le Brent a bondi de 48 % dans le sillage de la guerre au Moyen-Orient. Le dernier jour encore, les informations sur de possibles frappes contre l’Iran (pétrole +7 %) et la taxe sur le cuivre (cuivre +10 %) ont fait monter les taux de 15 pb.</li>
+  <li><strong>Une année extrême pour la Corée</strong> : le KOSPI a gagné 22,9 % sur l’année, avec +101,1 % au premier semestre et −38,9 % au second, tandis que le KOSDAQ a perdu 15,8 % (Financial News).</li>
+</ul>
+
+<h2 id="analyse-par-modèle--à-quel-point-une-hausse-de-15-pb-du-10-ans-en-une-séance-est-elle-rare--garch11">Analyse par modèle — À quel point une hausse de 15 pb du 10 ans en une séance est-elle rare ? (GARCH(1,1))</h2>
+
+<h3 id="-fréquence-simple">① Fréquence simple</h3>
+
+<p>Dans les données quotidiennes FRED du 10 ans (janvier 2000 au 31 décembre 2026, n = 6 751 variations), les séances de hausse d’au moins 15 pb représentent <strong>0,96 %</strong> (environ une toutes les 104 séances), et 0,51 % depuis 2016. Le cas précédent remonte au 23 septembre 2026.</p>
+
+<h3 id="-à-quel-point-la-séance-a-t-elle-surpris--léclairage-dun-garch11">② À quel point la séance a-t-elle surpris ? L’éclairage d’un GARCH(1,1)</h3>
+
+<p>La volatilité variant dans le temps, nous avons estimé par maximum de vraisemblance un GARCH(1,1) sur les variations quotidiennes du taux \(\Delta y_t\) (pb).</p>
+
+\[\Delta y_t=\sqrt{h_t}\,z_t,\qquad h_t=\omega+\alpha\,\Delta y_{t-1}^2+\beta\,h_{t-1},\qquad z_t\sim N(0,1)\]
+
+<table>
+  <thead>
+    <tr>
+      <th>Paramètre</th>
+      <th>Valeur</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>\(\omega\)</td>
+      <td>0,196</td>
+    </tr>
+    <tr>
+      <td>\(\alpha\)</td>
+      <td>0,040</td>
+    </tr>
+    <tr>
+      <td>\(\beta\)</td>
+      <td>0,954</td>
+    </tr>
+    <tr>
+      <td>Persistance \(\alpha+\beta\)</td>
+      <td>0,994</td>
+    </tr>
+    <tr>
+      <td>Écart type quotidien de long terme \(\sqrt{\omega/(1-\alpha-\beta)}\)</td>
+      <td>5,83 pb</td>
+    </tr>
+    <tr>
+      <td>Écart type conditionnel juste avant le 31 déc.</td>
+      <td>5,04 pb</td>
+    </tr>
+    <tr>
+      <td>Écart type conditionnel pour la première séance de janvier (prévision)</td>
+      <td><strong>5,79 pb</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>La hausse de 15 pb du 31 décembre représentait un choc d’<strong>environ 3,0 écarts types</strong> par rapport à la volatilité conditionnelle juste avant. Sous une loi normale, la probabilité bilatérale serait de 0,3 %, mais la fréquence observée (environ 2 % des séances varient de ±15 pb ou plus) est bien supérieure, ce qui montre que les variations de taux ont des queues épaisses. Le choc a relevé de 15 % la volatilité attendue pour la séance suivante, de 5,04 à 5,79 pb, et la persistance de 0,994 signifie que son effet ne se dissipe que lentement, sur plusieurs mois.</p>
+
+<h3 id="-scénarios-à-trois-mois-63-séances--monte-carlo">③ Scénarios à trois mois (63 séances) — Monte-Carlo</h3>
+
+<p>Nous avons généré 100 000 trajectoires à partir du modèle GARCH ci-dessus (variation moyenne supposée nulle, départ à 5,21 %).</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Dans les 63 séances</th>
+      <th>Probabilité modélisée</th>
+      <th>Fréquence observée*</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Au moins une fois à 5,50 % ou plus (+29 pb)</td>
+      <td><strong>46,9 %</strong> (VR 2,68)</td>
+      <td>43,8 %</td>
+    </tr>
+    <tr>
+      <td>Au moins une fois à 4,90 % ou moins (−31 pb)</td>
+      <td><strong>44,1 %</strong> (VR 2,65)</td>
+      <td>50,0 %</td>
+    </tr>
+    <tr>
+      <td>Intervalle à 90 % après 63 jours</td>
+      <td>4,46 à 5,96 %</td>
+      <td>—</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>*À partir des séances depuis 2000 où le taux a monté d’au moins 15 pb (n = 64), part des cas où il a ensuite augmenté d’au moins 29 pb, ou baissé d’au moins 31 pb, dans les 63 séances suivantes.</p>
+
+<p>Réduction de variance : nous avons combiné variables antithétiques et variable de contrôle. Le contrôle est l’indicateur qu’une marche aléatoire à volatilité constante (5,79 pb), construite avec les mêmes tirages, termine au-delà du seuil après 63 jours ; sa probabilité est connue exactement par la loi normale. La variance a été divisée par 2,65 à 2,68 (soit l’équivalent d’environ 260 000 à 270 000 trajectoires MC simples ; erreur type de 0,1 point de pourcentage).</p>
+
+<p><strong>Lecture et limites</strong> : les trois mois qui suivent un bond sont assez volatils pour que des mouvements d’environ 30 pb dans un sens comme dans l’autre aient chacun 40 à 50 % de chances. Les fréquences observées après les bonds passés (43,8 % et 50,0 %) sont proches du modèle : un bond n’a donc pas en soi signalé une tendance (les replis ont même été un peu plus fréquents). Le modèle suppose une variation moyenne nulle et des chocs normaux ; il ne prédit pas de direction et n’intègre pas de facteurs précis comme le pétrole ou la politique monétaire. Les résultats sont des scénarios sous hypothèses.</p>
+
+<h2 id="pistes-dinvestissement">Pistes d’investissement</h2>
+
+<ul>
+  <li><strong>Obligations</strong> : un 10 ans à 5,2 % est un niveau d’achat attrayant en début d’année, mais la volatilité GARCH étant élevée, mieux vaut acheter par étapes qu’en une fois. La tendance historique à des replis un peu plus fréquents après les bonds plaide pour des achats échelonnés.</li>
+  <li><strong>Actions et secteurs</strong> : la flambée du pétrole a fait des gagnants (énergie) et des perdants (compagnies aériennes et croisiéristes) nets, et la taxe sur le cuivre a fait bondir les producteurs américains. Si le choc sur les matières premières dure, cette divergence pourrait se poursuivre. Les puces abordent la nouvelle année face à la loi sur les exportations (en vigueur le 1er) et à la hausse des taux.</li>
+  <li><strong>Matières premières</strong> : un Brent à 90 $ est très sensible aux nouvelles géopolitiques. Si les informations sur l’Iran ne se confirment pas, un repli est aussi à envisager.</li>
+  <li><strong>Corée</strong> : avec une inflation coréenne de 2,9 % en décembre (sous-jacente 3,0 %) et des taux américains de nouveau en hausse, la Banque de Corée a moins de marge. Lors de la première séance de l’année, le marché devra digérer à la fois la flambée des taux et du pétrole américains et les restrictions sur les puces : les flux étrangers et le USD/KRW (1 333,0 le 30 décembre) sont à suivre ensemble.</li>
+</ul>
+
+<p><strong>Sources :</strong> <a href="https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html">AP via Yahoo Finance (clôtures des indices, performances annuelles)</a>, <a href="https://www.stocktitan.net/articles/stock-market-today-live-december-31-2026">StockTitan (pétrole, cuivre, taux, performances annuelles)</a>, <a href="https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html">Yahoo Finance (performances annuelles des secteurs et du bitcoin)</a>, <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve">Taux du Trésor américain</a> (données FMP), <a href="https://fred.stlouisfed.org/series/DGS10">FRED DGS10</a>, <a href="https://www.fnnews.com/news/202612301607582735">Financial News (KOSPI annuel, en coréen)</a>, <a href="https://view.asiae.co.kr/article/2026123109433622584">Asia Economy (inflation de décembre, en coréen)</a>, FMP (cours du SPY et de l’or)</p>
+
+<blockquote>
+  <p>Ce document est fourni à des fins de recherche et d’information et ne constitue pas un conseil en investissement.</p>
+</blockquote>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Centre de recherche financière GLOBAL AIQUANTUM</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Directeur du centre de recherche</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Raison sociale</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Adresse</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Activité</span> Services professionnels, scientifiques et techniques · conseil en gestion</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Les documents de recherche de ce site sont fournis à titre d’information et ne constituent pas un conseil en investissement.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798757434"></script>
+<script defer src="/assets/js/dl-return.js?v=1798757434"></script>
+
+
+
+</body>
+</html>
