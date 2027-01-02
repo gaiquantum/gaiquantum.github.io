@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798875437">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798875437">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798876042">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798876042">
 
 </head>
 <body class=" has-deck">
@@ -110,13 +110,13 @@
       <h2>핵심 요약</h2>
       <ul><li><strong>과제:</strong> 독립 모형검증팀이 주간 리포트의 AI 주식위험프리미엄 예측모형(V0 공식, V1·V4·S4 도전 모형)을 SR 11-7의 세 요소(개념적 타당성, 지속 모니터링, 성과분석) 중 성과분석 중심으로 검증하고, 블랙-리터만 뷰로 써도 되는지 결정한다.</li><li><strong>해법:</strong> 실시간 표본외 예측 312개(2000-01~2025-12)로 과거평균 대비 R²_OS를 구하고, 겹치는 12개월 수익률 때문에 Newey–West(시차 11) 장기분산으로 Diebold–Mariano·Clark–West t를 계산한다. 소표본 왜곡은 HLN 보정과 분산감소 몬테카를로로 점검하고, 예측 포괄 λ와 Mincer–Zarnowitz로 ‘어떻게 틀리는가’를 진단한다.</li><li><strong>결과:</strong> V0 R²_OS −40.4%, DM t −2.26(유한표본 양측 p 0.047), CW p 0.84, MZ 기울기 −0.40(Wald p &lt; 0.001). V4 −9.8%(CW p 0.38), S4 −1.5%. 포괄 검정의 최적 결합 가중은 V4가 0.14로, 주간 리포트의 축소 계수 κ = 0.5보다 훨씬 작다. 네 모형 모두 KPI 종합 신호 적색.</li><li><strong>시사점:</strong> 겹치는 수익률에서는 단순 t가 세 배 과장되고, HAC t도 유한표본에서 꼬리가 두꺼워 p값을 약 두 배로 봐야 한다. 모형이 ‘쓸 만한가’는 정확도 하나가 아니라 편향·기울기·안정성까지 함께 보는 신호등으로 판단하고, 판단 결과(사용 제한)를 문서로 남기는 것이 감독기관이 기대하는 모습이다.</li></ul>
     </div></header><div class="prose">
-  <p><strong>한 줄 요약.</strong> 모형검증은 ‘이 모형이 정말로 단순한 대안보다 나은가, 아니라면 어디까지 써도 되는가’를 독립적으로 묻는 일입니다. 이 사례는 GAFRC가 매주 발표하는 AI 주식위험프리미엄 예측을 감독기관 지침의 성과분석 절차로 검증하고, 결론(사용 범위 제한)까지 손으로 풀어 냅니다.</p>
+  <p><strong>한 줄 요약.</strong> 모형검증은 ‘이 모형이 정말로 단순한 대안보다 나은가, 아니라면 어디까지 써도 되는가’를 독립적으로 묻는 일입니다. 이 사례는 GAFRC가 매주 발표하는 AI 주식위험프리미엄(Equity Risk Premium, ERP) 예측을 감독기관 지침의 성과분석 절차로 검증하고, 결론(사용 범위 제한)까지 손으로 풀어 냅니다.</p>
 
 <div class="callout"><b>사례 개요</b>대상 모형: GAFRC 주간 리포트의 Ridge + GBM 앙상블 12개월 S&amp;P 500 초과수익 예측(V0 공식, V1 CAPE 갭, V4 결합, S4 축소) · 규제 기준: 연준·OCC SR 11-7(2011) 모형리스크 관리 지침, 영국 PRA SS1/23(2024년 5월 17일 시행) 모형리스크 관리 원칙, OCC 감독 핸드북 「Model Risk Management」(2021) · 자료: GAFRC 주간 리포트 2026-12-25의 실시간 표본외 예측(2000-01~2025-12, 312개월; Shiller S&amp;P 500, FRED 금리·신용스프레드, CBOE VIX) · 산출물: 파이썬 <code>validation.py</code>, 셀 수식 엑셀 8개 시트</div>
 
 <h2 id="1-실무-과제">1. 실무 과제</h2>
 
-<p>GAFRC 주간 리포트는 매주 ‘AI 예측 → 블랙-리터만 자산배분’을 발표합니다. 예측이 블랙-리터만의 뷰(view)로 들어가면 포트폴리오 비중이 바뀌므로, 이 예측모형은 감독기관이 말하는 <strong>‘의사결정에 쓰이는 모형’</strong>입니다. 독립 검증팀이 받은 과제는 다음과 같습니다.</p>
+<p>GAFRC 주간 리포트는 매주 ‘AI 예측 → 블랙-리터만(Black-Litterman) 자산배분(Asset Allocation)’을 발표합니다. 예측이 블랙-리터만의 뷰(view)로 들어가면 포트폴리오 비중이 바뀌므로, 이 예측모형은 감독기관이 말하는 <strong>‘의사결정에 쓰이는 모형’</strong>입니다. 독립 검증팀이 받은 과제는 다음과 같습니다.</p>
 
 <p class="tcap">표 1: 검증 대상 모형</p>
 
@@ -168,7 +168,7 @@
 <ol>
   <li><strong>성과분석:</strong> 312개월의 예측을 실현값과 비교해 기준(과거평균)보다 정확한지, 그 차이가 통계적으로 유의한지 판정한다.</li>
   <li><strong>진단:</strong> 틀린다면 어떻게 틀리는지(편향, 기울기, 시기별 안정성)와 기준과 섞으면 나아지는지 확인한다.</li>
-  <li><strong>결정:</strong> KPI 신호등으로 사용 범위(정식 사용 / 조건부 / 사용 제한)를 정하고 지속 모니터링 기준을 만든다.</li>
+  <li><strong>결정:</strong> KPI 신호등(Traffic Light)으로 사용 범위(정식 사용 / 조건부 / 사용 제한)를 정하고 지속 모니터링(Ongoing Monitoring) 기준을 만든다.</li>
 </ol>
 
 <h2 id="2-이론적-배경">2. 이론적 배경</h2>
@@ -179,7 +179,7 @@
 
 <h3 id="22-표본외-r와-손실차">2.2 표본외 R²와 손실차</h3>
 
-<p>예측 시점 \(t\)의 실현 12개월 초과수익을 \(y_t\), 기준(과거평균) 예측을 \(\hat y_{0,t}\), 모형 예측을 \(\hat y_{1,t}\)라 하면 오차는 \(e_{0,t}=y_t-\hat y_{0,t}\), \(e_{1,t}=y_t-\hat y_{1,t}\)입니다.</p>
+<p>예측 시점 \(t\)의 실현 12개월 초과수익(Excess Return)을 \(y_t\), 기준(과거평균) 예측을 \(\hat y_{0,t}\), 모형 예측을 \(\hat y_{1,t}\)라 하면 오차는 \(e_{0,t}=y_t-\hat y_{0,t}\), \(e_{1,t}=y_t-\hat y_{1,t}\)입니다.</p>
 
 \[R^2_{OS}=1-\frac{\sum_t e_{1,t}^2}{\sum_t e_{0,t}^2},\qquad d_t=e_{0,t}^2-e_{1,t}^2\]
 
@@ -187,7 +187,7 @@
 
 <h3 id="23-겹치는-예측과-neweywest-장기분산">2.3 겹치는 예측과 Newey–West 장기분산</h3>
 
-<p>12개월 수익률을 매달 예측하면 인접한 실현값이 11개월을 공유합니다. \(d_t\)는 시차 11까지 자기상관을 가지므로 평균의 분산은 단순분산 \(\gamma_0/n\)이 아니라 장기분산으로 계산합니다.</p>
+<p>12개월 수익률을 매달 예측하면 인접한 실현값이 11개월을 공유합니다. \(d_t\)는 시차 11까지 자기상관(Autocorrelation)을 가지므로 평균의 분산은 단순분산 \(\gamma_0/n\)이 아니라 장기분산으로 계산합니다.</p>
 
 \[\hat\sigma^2_{LR}=\hat\gamma_0+2\sum_{l=1}^{11}\left(1-\frac{l}{12}\right)\hat\gamma_l,\qquad \hat\gamma_l=\frac1n\sum_{t=l+1}^{n}(d_t-\bar d)(d_{t-l}-\bar d)\]
 
@@ -199,13 +199,13 @@
 
 <h3 id="25-clarkwest-내포-모형의-공정한-비교">2.5 Clark–West: 내포 모형의 공정한 비교</h3>
 
-<p>과거평균은 ‘예측변수 계수가 0인’ 모형이므로 AI 모형에 내포(nested)됩니다. 귀무가설이 맞아도 큰 모형은 쓸데없는 계수를 추정하느라 오차가 커지므로 DM은 큰 모형에 불리합니다. Clark–West(2007)는 그 잡음을 더해 줍니다.</p>
+<p>과거평균은 ‘예측변수(Predictor) 계수가 0인’ 모형이므로 AI 모형에 내포(nested)됩니다. 귀무가설(Null Hypothesis)이 맞아도 큰 모형은 쓸데없는 계수를 추정하느라 오차가 커지므로 DM은 큰 모형에 불리합니다. Clark–West(2007)는 그 잡음을 더해 줍니다.</p>
 
 \[f_t=e_{0,t}^2-\left[e_{1,t}^2-(\hat y_{0,t}-\hat y_{1,t})^2\right],\qquad CW=\frac{\bar f}{\sqrt{\hat\sigma^2_{LR,f}/n}}\ \ (\text{단측, }N(0,1))\]
 
 <h3 id="26-예측-포괄encompassing과-mincerzarnowitz">2.6 예측 포괄(encompassing)과 Mincer–Zarnowitz</h3>
 
-<p>결합 예측 \(\hat y_0+\lambda(\hat y_1-\hat y_0)\)의 오차를 최소화하는 가중은 회귀 \(e_{0,t}=\lambda(e_{0,t}-e_{1,t})+u_t\)의 계수입니다(Harvey–Leybourne–Newbold, 1998).</p>
+<p>결합 예측(Combined Forecast) \(\hat y_0+\lambda(\hat y_1-\hat y_0)\)의 오차를 최소화하는 가중은 회귀 \(e_{0,t}=\lambda(e_{0,t}-e_{1,t})+u_t\)의 계수입니다(Harvey–Leybourne–Newbold, 1998).</p>
 
 \[\hat\lambda=\frac{\sum_t e_{0,t}x_t}{\sum_t x_t^2},\quad x_t=e_{0,t}-e_{1,t}\]
 
@@ -216,8 +216,8 @@
 <p>\(n=312\)에 시차 11인 HAC 분산은 실제보다 작게 추정되는 경향이 있어 t 분포의 꼬리가 두꺼워집니다. 귀무가설(\(E[d_t]=0\))에서 \(d\)를 관측 자기공분산을 가진 가우스 과정으로 생성해 HAC t의 실제 분포를 구합니다. 꼬리확률 추정에는 두 가지 분산감소를 씁니다.</p>
 
 <ul>
-  <li><strong>중요도 표본추출:</strong> 모든 \(d_t\)의 평균을 \(\delta=c\,\sigma_{\bar d}\)만큼 옮겨 관측 꼬리 근처를 집중적으로 뽑고 우도비 \(w=\exp\!\left(-\delta\,\mathbf 1'\Gamma^{-1}d+\tfrac12\delta^2\,\mathbf 1'\Gamma^{-1}\mathbf 1\right)\)로 보정합니다.</li>
-  <li><strong>대조변수:</strong> 참 표준편차로 표준화한 평균 \(\bar d/\sigma_{\bar d}\)는 정확히 \(N(0,1)\)이므로 그 꼬리 지시함수의 기댓값 \(\Phi(c)\)를 압니다. HAC t의 지시함수와 상관이 높아 분산을 크게 줄입니다.</li>
+  <li><strong>중요도 표본추출(Importance Sampling):</strong> 모든 \(d_t\)의 평균을 \(\delta=c\,\sigma_{\bar d}\)만큼 옮겨 관측 꼬리 근처를 집중적으로 뽑고 우도비 \(w=\exp\!\left(-\delta\,\mathbf 1'\Gamma^{-1}d+\tfrac12\delta^2\,\mathbf 1'\Gamma^{-1}\mathbf 1\right)\)로 보정합니다.</li>
+  <li><strong>대조변수(Control Variate):</strong> 참 표준편차(Standard Deviation)로 표준화한 평균 \(\bar d/\sigma_{\bar d}\)는 정확히 \(N(0,1)\)이므로 그 꼬리 지시함수의 기댓값 \(\Phi(c)\)를 압니다. HAC t의 지시함수와 상관이 높아 분산을 크게 줄입니다.</li>
 </ul>
 
 <h2 id="3-자료와-실증-설계">3. 자료와 실증 설계</h2>
@@ -226,7 +226,7 @@
   <li><strong>표본:</strong> 예측 시점 2000-01~2025-12(312개월). 2026년 예측은 12개월 실현값이 아직 없어 제외했습니다.</li>
   <li><strong>목표:</strong> S&amp;P 500의 향후 12개월 초과수익(%, Shiller 자료로 계산). 예측과 기준은 주간 리포트 2026-12-25의 워크포워드 산출물을 그대로 씁니다(검증팀은 개발팀 코드를 재실행해 숫자를 재현했습니다: V0 −40.4%, V4 −9.8%, S4 −1.5%).</li>
   <li><strong>검정:</strong> R²_OS, DM·HLN(양측), CW(단측), 포괄 λ(단측), MZ Wald, 시기별 R²_OS, 60개월 이동 R²_OS, 누적 SSE 차.</li>
-  <li><strong>몬테카를로:</strong> V0와 S4의 DM·CW 통계량, 경로 2만 개 × 20회 반복, 중요도 표본추출 + 대조변수.</li>
+  <li><strong>몬테카를로(Monte Carlo):</strong> V0와 S4의 DM·CW 통계량(Statistic), 경로 2만 개 × 20회 반복, 중요도 표본추출 + 대조변수.</li>
 </ul>
 
 <h2 id="4-해석적-풀이">4. 해석적 풀이</h2>
@@ -249,7 +249,7 @@
 
 \[\hat\sigma^2_{LR}=178{,}050+2\left(\tfrac{11}{12}144{,}136+\tfrac{10}{12}118{,}391+\cdots+\tfrac{1}{12}(-30{,}237)\right)=178{,}050+2\times357{,}575=893{,}200\]
 
-<p>장기분산이 단순분산의 5.0배입니다. 겹침을 무시하면 표준오차가 \(\sqrt{5.0}=2.24\)배 작게 계산됩니다.</p>
+<p>장기분산이 단순분산의 5.0배입니다. 겹침을 무시하면 표준오차(Standard Error)가 \(\sqrt{5.0}=2.24\)배 작게 계산됩니다.</p>
 
 <h3 id="3단계-dm과-hln">3단계: DM과 HLN</h3>
 
@@ -271,7 +271,7 @@
 
 \[f_t=e_0^2-\left[(e_0-\kappa\Delta)^2-\kappa^2\Delta^2\right]=2\kappa\,e_{0,t}\Delta_t\]
 
-<p>CW t는 \(\kappa\)가 분자·분모에서 약분되어 <strong>축소 계수와 무관</strong>합니다(V4와 S4 모두 0.303). 축소는 MSE(R²_OS)를 개선하지만 ‘모형에 정보가 있는가’라는 질문의 답은 바꾸지 못합니다.</p>
+<p>CW t는 \(\kappa\)가 분자·분모에서 약분되어 <strong>축소 계수(Shrinkage Coefficient)와 무관</strong>합니다(V4와 S4 모두 0.303). 축소는 MSE(R²_OS)를 개선하지만 ‘모형에 정보가 있는가’라는 질문의 답은 바꾸지 못합니다.</p>
 
 <h3 id="6단계-최적-결합-가중">6단계: 최적 결합 가중</h3>
 
@@ -521,19 +521,19 @@
 
 <p class="exhibit__src">자료: GAFRC 계산. 종합 = 가장 나쁜 신호. 기준값은 예시이며 각 기관의 모형위험 성향에 맞춰 정합니다.</p>
 
-<p><strong>검증 결론:</strong> 네 모형 모두 ‘자산배분 뷰 사용 금지(사용 제한)’. V0는 기준보다 유의하게 나쁘므로 공식 예측의 지위를 재검토하고, S4는 관찰 모형으로 유지하되 최근 60개월 R²_OS가 −10%를 회복할 때까지 뷰 투입을 보류합니다. 주간 리포트가 블랙-리터만에 뷰를 넣지 않고 균형 비중(60/15/25)을 유지해 온 판단은 이 검증으로 뒷받침됩니다.</p>
+<p><strong>검증 결론:</strong> 네 모형 모두 ‘자산배분 뷰 사용 금지(사용 제한)’. V0는 기준보다 유의하게 나쁘므로 공식 예측의 지위를 재검토하고, S4는 관찰 모형(Observation Model)으로 유지하되 최근 60개월 R²_OS가 −10%를 회복할 때까지 뷰 투입을 보류합니다. 주간 리포트가 블랙-리터만에 뷰를 넣지 않고 균형 비중(60/15/25)을 유지해 온 판단은 이 검증으로 뒷받침됩니다.</p>
 
 <h2 id="6-연구모형과-분석결과-해설">6. 연구모형과 분석결과 해설</h2>
 
-<p><strong>① 정확도 열세는 운이 아니다.</strong> V0의 DM t −2.26은 유한표본 분포에서도 양측 4.7% 수준에서 유의합니다. 26년의 실시간 기록이 과거평균보다 나쁘다는 것은 ‘아직 운이 없었다’가 아니라 설계 문제(일드 갭의 구조변화, 확장창 학습)로 봐야 합니다. 사례 ⑧이 그 구조변화를 다룹니다.</p>
+<p><strong>① 정확도 열세는 운이 아니다.</strong> V0의 DM t −2.26은 유한표본(Finite Sample) 분포에서도 양측(Two-Sided) 4.7% 수준에서 유의합니다. 26년의 실시간 기록이 과거평균보다 나쁘다는 것은 ‘아직 운이 없었다’가 아니라 설계 문제(일드 갭의 구조변화, 확장창 학습)로 봐야 합니다. 사례 ⑧이 그 구조변화(Structural Break)를 다룹니다.</p>
 
 <p><strong>② 겹치는 수익률에서 t 통계량은 쉽게 과장된다.</strong> 단순 t(−5.07)는 HAC t(−2.26)의 두 배가 넘고, HAC t조차 유한표본에서 꼬리가 두꺼워 p값이 0.024에서 0.047로 두 배가 됩니다. ‘유의하다’는 개발팀의 주장도 같은 방식으로 부풀려질 수 있으므로, 검증팀은 HLN 보정과 시뮬레이션 p값을 함께 요구해야 합니다.</p>
 
 <p><strong>③ 축소는 손실을 줄이지만 정보를 만들지 않는다.</strong> S4의 R²_OS는 −1.5%로 거의 기준 수준이지만 CW t는 V4와 똑같습니다. 축소는 ‘모형을 덜 믿는’ 위험관리 장치이지 예측력을 만드는 장치가 아닙니다. 자료가 말하는 최적 비중(14%)도 0과 구분되지 않습니다.</p>
 
-<p><strong>④ 어떻게 틀리는지가 처방을 정한다.</strong> MZ 기울기가 음수라는 것은 ‘방향이 거꾸로’라는 뜻으로, 편향 보정(절편 조정)만으로는 고칠 수 없습니다. 2013~2019년의 대규모 손실(V0 −104.8%)은 낮은 금리에서 일드 갭이 ‘주식이 싸다’는 신호를 계속 내는 동안 실제 초과수익이 예측과 반대로 움직였기 때문입니다.</p>
+<p><strong>④ 어떻게 틀리는지가 처방을 정한다.</strong> MZ 기울기가 음수라는 것은 ‘방향이 거꾸로’라는 뜻으로, 편향 보정(절편 조정)만으로는 고칠 수 없습니다. 2013~2019년의 대규모 손실(V0 −104.8%)은 낮은 금리에서 일드 갭(Yield Gap)이 ‘주식이 싸다’는 신호를 계속 내는 동안 실제 초과수익이 예측과 반대로 움직였기 때문입니다.</p>
 
-<p><strong>⑤ 실무 결론.</strong> (1) V0·V1·V4·S4 모두 블랙-리터만 뷰 투입 금지, 사용 제한을 모형 목록(model inventory)에 기록한다. (2) 지속 모니터링 KPI(60개월 R²_OS &gt; −10%, CW p &lt; 50%)를 매월 계산해 회복 시 재검증한다. (3) 개발팀에는 구조변화 탐지와 학습창 재설정(사례 ⑧)을 개선 과제로 부과한다.</p>
+<p><strong>⑤ 실무 결론.</strong> (1) V0·V1·V4·S4 모두 블랙-리터만 뷰 투입 금지, 사용 제한을 모형 목록(model inventory)에 기록한다. (2) 지속 모니터링 KPI(60개월 R²_OS &gt; −10%, CW p &lt; 50%)를 매월 계산해 회복 시 재검증한다. (3) 개발팀에는 구조변화 탐지와 학습창(Training Window) 재설정(사례 ⑧)을 개선 과제로 부과한다.</p>
 
 <h2 id="7-엑셀파이썬-구현">7. 엑셀·파이썬 구현</h2>
 
@@ -605,9 +605,9 @@ lam = (e0 @ (e0 - e1)) / ((e0 - e1) @ (e0 - e1))     # 예측 포괄: 최적 결
 
 <ol>
   <li><strong>독립성</strong>: 검증은 개발과 분리된 조직이 수행하고, 개발팀 숫자를 독립 재현한 뒤 시작한다(SR 11-7, SS1/23 원칙 4).</li>
-  <li><strong>실시간 표본외 평가</strong>: 예측 시점에 알 수 있던 자료와 재학습 일정만 쓴 예측으로 평가한다. 표본 내 적합도는 성과분석이 아니다.</li>
+  <li><strong>실시간 표본외(Out-of-Sample, OOS) 평가</strong>: 예측 시점에 알 수 있던 자료와 재학습 일정만 쓴 예측으로 평가한다. 표본 내 적합도는 성과분석이 아니다.</li>
   <li><strong>적절한 벤치마크</strong>: 단순하지만 이기기 어려운 기준(과거평균)과 비교하고, 내포 관계면 CW, 정확도 비교면 DM·HLN을 쓴다.</li>
-  <li><strong>겹침과 소표본 보정</strong>: 다기간 예측에는 HAC(시차 h − 1)를 쓰고, 유한표본 p값을 시뮬레이션으로 확인한다. 몬테카를로에는 분산감소를 적용하고 배수를 보고한다.</li>
+  <li><strong>겹침과 소표본 보정</strong>: 다기간 예측에는 HAC(시차 h − 1)를 쓰고, 유한표본 p값을 시뮬레이션으로 확인한다. 몬테카를로에는 분산감소(Variance Reduction)를 적용하고 배수를 보고한다.</li>
   <li><strong>정확도 너머의 진단</strong>: 편향·기울기(MZ), 결합 가중(포괄), 시기별 안정성을 함께 본다.</li>
   <li><strong>사전에 정한 KPI와 신호등</strong>: 기준값을 검증 전에 정책으로 정하고, 결과에 따라 사용 범위를 기록한다(모형 목록, 사용 제한, 보정).</li>
   <li><strong>지속 모니터링과 재검증 조건</strong>: 이동 성과 지표를 매월 계산하고, 경계 이탈·회복 시 재검증 절차를 자동으로 시작한다.</li>
@@ -675,8 +675,8 @@ lam = (e0 @ (e0 - e1)) / ((e0 - e1) @ (e0 - e1))     # 예측 포괄: 최적 결
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798875437"></script>
-<script defer src="/assets/js/dl-return.js?v=1798875437"></script>
+<script defer src="/assets/js/main.js?v=1798876042"></script>
+<script defer src="/assets/js/dl-return.js?v=1798876042"></script>
 
 
 

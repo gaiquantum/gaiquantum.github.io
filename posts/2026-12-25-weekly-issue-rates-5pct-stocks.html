@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798875437">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798875437">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798876042">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798876042">
 
 </head>
 <body class=" has-deck">
@@ -110,7 +110,7 @@
       <h2>핵심 요약</h2>
       <ul><li><strong>지금은 ‘금리↑·주가↑’ 국면.</strong> 최근 63거래일 S&amp;P 500 일간 수익과 10년물 금리 변화의 상관은 <strong>+0.37</strong>(EWMA +0.49). 실질금리 상승조차 주가와 같은 방향이었습니다(+50bp당 S&amp;P <strong>+4.6%</strong>, t=2.6).</li><li><strong>그러나 짧고 불안정하다.</strong> 2026년 전체 상관은 −0.08이고, 63일 롤링 상관이 양(+)이었던 날은 22%뿐이며 6월에는 −0.71이었습니다. 2023~2025년에는 실질금리 상승이 주가를 유의하게 눌렀습니다(+50bp당 −1.1%, t=−3.4).</li><li><strong>갈림길은 금리 상승의 ‘원인’.</strong> 성장(실질금리)이 끌어올리면 주가에 괜찮고, 인플레이션·긴축이 끌어올리면 주가를 누릅니다. 이번 주 근원 PCE 3.4%, 5년 TIPS 2.712%(2008년 이후 최고), GDPNow 0.8%는 후자의 위험을 키웠습니다.</li><li><strong>60/40 투자자에게는 상관이 핵심.</strong> 기대수익(7.1%)이 같아도 주식-채권 상관이 2022년 수준이 되면 12개월 −10% 손실확률이 <strong>2.3% → 4.5%</strong>, ES 95%가 10.5% → 13.1%로 나빠집니다.</li></ul>
     </div><a class="rn__comp" href="/posts/2026-12-25-techdoc-rates-equity.html">📘 이 노트의 방법론·코드: 기술 문서 →</a></header><div class="prose">
-  <p><strong>금리가 오르면 주가는 내린다 — 이번 주 시장은 이 통념과 반대로 움직였습니다.</strong> 미 10년물 금리는 12월 21일 5.02%로 12월 8일 이후 처음 5% 위에서 마감했고(<a href="/posts/2026-12-22-hot-news.html">12/22 핫뉴스</a>), 12월 23일 근원 PCE는 전년 대비 3.4%로 3년 만에 최고였습니다(<a href="/posts/2026-12-24-macro.html">12/24 거시경제</a>). 그런데 같은 날 다우지수는 50,106.46으로 처음 50,000선 위에서 마감했습니다(<a href="/posts/2026-12-24-hot-news.html">12/24 핫뉴스</a>). 이 ‘좋은 금리 상승’이 얼마나 갈지, 그리고 끝났을 때 자산배분에 무엇이 달라지는지를 FRED 일별 자료(2017~2026, 2,488거래일)로 따져 봤습니다.</p>
+  <p><strong>금리가 오르면 주가는 내린다 — 이번 주 시장은 이 통념과 반대로 움직였습니다.</strong> 미 10년물 금리는 12월 21일 5.02%로 12월 8일 이후 처음 5% 위에서 마감했고(<a href="/posts/2026-12-22-hot-news.html">12/22 핫뉴스</a>), 12월 23일 근원 PCE는 전년 대비 3.4%로 3년 만에 최고였습니다(<a href="/posts/2026-12-24-macro.html">12/24 거시경제</a>). 그런데 같은 날 다우지수는 50,106.46으로 처음 50,000선 위에서 마감했습니다(<a href="/posts/2026-12-24-hot-news.html">12/24 핫뉴스</a>). 이 ‘좋은 금리 상승’이 얼마나 갈지, 그리고 끝났을 때 자산배분(Asset Allocation)에 무엇이 달라지는지를 FRED 일별 자료(2017~2026, 2,488거래일)로 따져 봤습니다.</p>
 
 <h2 id="1-지금은-금리주가-국면--하지만-최근에야-시작됐다">1. 지금은 ‘금리↑·주가↑’ 국면 — 하지만 최근에야 시작됐다</h2>
 
@@ -200,7 +200,7 @@
 <p class="exhibit__src">자료: FRED(SP500, DGS10, DFII10, T10YIE). BEI = 10년 기대인플레이션. 12/23 종가는 S&amp;P 500 7,378.44, 10년물 5.03%.</p>
 
 <ul>
-  <li>금리가 내린 주에 주가가 크게 빠지고(11/20 주 −23bp, −8.6%) 금리가 오른 주에 주가가 올랐습니다(12/18 주 +10bp, +3.3%). 금리 상승의 대부분은 <strong>실질금리</strong>였습니다(11/13 주 29bp 중 28bp).</li>
+  <li>금리가 내린 주에 주가가 크게 빠지고(11/20 주 −23bp, −8.6%) 금리가 오른 주에 주가가 올랐습니다(12/18 주 +10bp, +3.3%). 금리 상승의 대부분은 <strong>실질금리(Real Interest Rate)</strong>였습니다(11/13 주 29bp 중 28bp).</li>
   <li>2017~2021년은 이 국면(상관 +0.37~+0.39)이 기본이었지만, 2022년에 뒤집혔고(−0.18) 2023~2025년과 2026년은 0 근처였습니다. 2026년 날짜 중 롤링 상관이 양(+)이었던 날은 <strong>22%</strong>뿐입니다.</li>
 </ul>
 
@@ -277,7 +277,7 @@
 
 <p class="exhibit__src">자료: FRED, GAFRC 계산. 63일 상관의 표준오차는 약 0.13.</p>
 
-<p><strong>이번 주 지표는 ‘나쁜 금리 상승’의 위험을 키웠습니다.</strong> 근원 PCE 3.4%는 인플레이션 쪽 신호이고, 5년 TIPS 입찰 실질금리 2.712%는 2008년 이후 최고, 애틀랜타 연준 GDPNow 4분기 추정치는 1.5% → 0.8%로 낮아졌습니다(<a href="/posts/2026-12-24-macro.html">12/24 거시경제</a>). 성장이 둔화되는데 실질금리가 높게 유지되면 2023~2025년형으로 돌아갈 수 있습니다.</p>
+<p><strong>이번 주 지표는 ‘나쁜 금리 상승’의 위험을 키웠습니다.</strong> 근원 PCE 3.4%는 인플레이션 쪽 신호이고, 5년 TIPS 입찰 실질금리 2.712%는 2008년 이후 최고, 애틀랜타 연준(Federal Reserve, Fed) GDPNow 4분기 추정치는 1.5% → 0.8%로 낮아졌습니다(<a href="/posts/2026-12-24-macro.html">12/24 거시경제</a>). 성장이 둔화되는데 실질금리가 높게 유지되면 2023~2025년형으로 돌아갈 수 있습니다.</p>
 
 <p><strong>밸류에이션 여유도 얇습니다.</strong> S&amp;P 500 이익수익률(Shiller E/P, 12월 잠정) 3.99%는 10년물 명목금리 5.02%보다 1.03%p 낮고, 실질금리 2.86%보다는 1.13%p 높을 뿐입니다. 같은 주 <a href="/posts/2026-12-25-weekly-erp-bl-forecast-combination.html">ERP 리서치 노트</a>의 결합 예측(+7.3%)이 과거 평균(+8.6%)보다 낮은 것도 같은 이유입니다.</p>
 
@@ -286,16 +286,16 @@
 <figure class="exhibit"><figcaption>도표 5: 기대수익이 같아도 상관이 2022년 수준이면 −10% 손실확률은 두 배</figcaption><img src="/assets/img/reports/2026-12-25/ko/issue-ex3-loss.svg" alt="주식-채권 상관 국면별 60/40 손실확률" /><p class="exhibit__src">자료: GAFRC 계산. 60% S&amp;P 500 + 40% 10년물 1년 보유, 주식 변동성 15.8%, 금리 변동성 75bp(최근 252일), 주식 기대수익 = 10년물 + 3%p. 경로 40,000개, 대칭변수 + 대조변수(분산감소 4~67배).</p></figure>
 
 <ol>
-  <li><strong>채권이 보험이라는 가정은 매주 확인해야 합니다.</strong> 지금은 채권이 주식 위험을 상쇄하는 국면(주식-채권 상관 −0.37)이라 60/40의 12개월 −10% 손실확률은 2.3%입니다. 2022년 수준(+0.18)이면 4.5%로 두 배, ES 95%는 2.6%p 나빠집니다.</li>
-  <li><strong>위 결과는 하한입니다.</strong> 국면만 바꾸고 변동성은 같게 뒀습니다. 2022년에는 주식 변동성(24%)과 금리 변동성(124bp)도 함께 커졌습니다.</li>
-  <li><strong>신호를 정해 둡니다.</strong> 금리 상승일에 주가가 빠지기 시작해 63일 롤링 상관이 0 아래로 내려가면 국면 전환 신호로 보고, 듀레이션·주식 비중을 함께 점검합니다. 센터는 이 상관을 매주 추적합니다.</li>
+  <li><strong>채권이 보험이라는 가정은 매주 확인해야 합니다.</strong> 지금은 채권이 주식 위험을 상쇄하는 국면(주식-채권 상관 −0.37)이라 60/40의 12개월 −10% 손실확률(Loss Probability)은 2.3%입니다. 2022년 수준(+0.18)이면 4.5%로 두 배, ES 95%는 2.6%p 나빠집니다.</li>
+  <li><strong>위 결과는 하한입니다.</strong> 국면만 바꾸고 변동성(Volatility)은 같게 뒀습니다. 2022년에는 주식 변동성(24%)과 금리 변동성(124bp)도 함께 커졌습니다.</li>
+  <li><strong>신호를 정해 둡니다.</strong> 금리 상승일에 주가가 빠지기 시작해 63일 롤링 상관이 0 아래로 내려가면 국면 전환 신호로 보고, 듀레이션(Duration)·주식 비중을 함께 점검합니다. 센터는 이 상관을 매주 추적합니다.</li>
 </ol>
 
 <h2 id="4-리스크와-한계">4. 리스크와 한계</h2>
 
 <ul>
-  <li>63일 상관은 표준오차가 약 0.13인 추정치로, 몇 주 만에 크게 바뀔 수 있습니다.</li>
-  <li>몬테카를로는 정규 금리 변화와 고정 변동성을 가정했습니다. 꼬리위험은 실제보다 작게 나올 수 있습니다.</li>
+  <li>63일 상관은 표준오차(Standard Error)가 약 0.13인 추정치로, 몇 주 만에 크게 바뀔 수 있습니다.</li>
+  <li>몬테카를로(Monte Carlo)는 정규 금리 변화와 고정 변동성을 가정했습니다. 꼬리위험은 실제보다 작게 나올 수 있습니다.</li>
   <li>FRED 자료는 12/22까지입니다(12/23 종가는 게시판 자료로 참고).</li>
 </ul>
 
@@ -346,8 +346,8 @@
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798875437"></script>
-<script defer src="/assets/js/dl-return.js?v=1798875437"></script>
+<script defer src="/assets/js/main.js?v=1798876042"></script>
+<script defer src="/assets/js/dl-return.js?v=1798876042"></script>
 
 
 

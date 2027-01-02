@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798875437">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798875437">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798876042">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798876042">
 
 </head>
 <body class=" has-deck">
@@ -110,21 +110,21 @@
       <h2>핵심 요약</h2>
       <ul><li><strong>과제:</strong> 연기금 자산배분 위원회가 ‘내년 미국 주식이 국채보다 얼마나 더 벌까’를 숫자로 요구한다. 관측치는 연말 기준 25개뿐이고 두 예측변수의 상관은 0.59다.</li><li><strong>해법:</strong> 표준화한 두 변수로 릿지 해석해 β=(Z′Z+λI)⁻¹Z′(y−ȳ)를 2×2 역행렬로 계산한다. λ는 hᵢᵢ(햇 행렬 대각)를 쓰는 LOOCV 해석식으로 고른다. 25번 다시 적합할 필요가 없다.</li><li><strong>결과:</strong> λ=5에서 LOOCV 오차 270.4로 OLS(277.2)와 과거 평균(325.3)보다 작다. β = (7.73, −1.17), 2026년 말 예측 −6.2%(부호 제약 시 −6.3%).</li><li><strong>시사점:</strong> 벌점은 두 변수가 엇갈리는 방향(고유값 10.3)을 가장 많이 줄인다. 그 방향에 신용스프레드의 ‘틀린 부호’가 숨어 있으며, λ≈15에서 부호가 바뀐다.</li></ul>
     </div></header><div class="prose">
-  <p><strong>한 줄 요약.</strong> 관측치가 적고 예측변수끼리 상관된 실무 예측에서 릿지 회귀는 ‘정답에 가까운 기본기’입니다. 이 사례는 월보 1장 AI 예측 모형의 첫 구성요소인 릿지 회귀를 실제 미국 자료로 처음부터 끝까지 손으로 풀고, 같은 계산을 엑셀 셀 수식과 파이썬으로 재현합니다.</p>
+  <p><strong>한 줄 요약.</strong> 관측치(Observations)가 적고 예측변수(Predictor)끼리 상관된 실무 예측에서 릿지 회귀(Ridge Regression)는 ‘정답에 가까운 기본기’입니다. 이 사례는 월보 1장 AI 예측 모형의 첫 구성요소인 릿지 회귀를 실제 미국 자료로 처음부터 끝까지 손으로 풀고, 같은 계산을 엑셀 셀 수식과 파이썬으로 재현합니다.</p>
 
 <div class="callout"><b>사례 개요</b>대상 모형: 릿지 회귀(Hoerl &amp; Kennard 1970) · 활용 업무: 주식위험프리미엄(ERP) 예측과 자산배분 전망 · 자료: Shiller S&amp;P 500·CAPE, FRED BAA10Y·DGS10, 2000~2024년 연말 25개 · 산출물: 파이썬 `bp_models.py`, 엑셀 시트 <code>1_릿지</code>, <code>1b_λ격자</code></div>
 
 <h2 id="1-실무-과제">1. 실무 과제</h2>
 
-<p>연기금의 전략적 자산배분 위원회는 매년 12월 다음 해 주식 비중을 정합니다. 이때 블랙-리터만 모형의 ‘전망(view)’으로 넣을 숫자가 필요합니다. 바로 <strong>미국 주식의 향후 12개월 초과수익(국채 단기금리 대비)</strong>입니다. 위원회가 요구하는 조건은 세 가지입니다.</p>
+<p>연기금의 전략적 자산배분(Asset Allocation) 위원회는 매년 12월 다음 해 주식 비중을 정합니다. 이때 블랙-리터만(Black-Litterman) 모형의 ‘전망(view)’으로 넣을 숫자가 필요합니다. 바로 <strong>미국 주식의 향후 12개월 초과수익(국채 단기금리 대비)</strong>입니다. 위원회가 요구하는 조건은 세 가지입니다.</p>
 
 <ol>
   <li>근거가 경제적으로 설명돼야 한다(밸류에이션, 신용 위험).</li>
-  <li>과거 평균보다 <strong>표본 외에서</strong> 정확해야 한다.</li>
+  <li>과거 평균보다 <strong>표본 외(Out-of-Sample, OOS)에서</strong> 정확해야 한다.</li>
   <li>계산을 감사인이 엑셀로 다시 해볼 수 있어야 한다.</li>
 </ol>
 
-<p>예측변수는 두 가지입니다. <strong>CAPE 수익률 갭</strong>(경기조정 이익수익률 1/CAPE에서 10년물 금리를 뺀 값)은 주식이 채권보다 얼마나 싼지를 나타냅니다. <strong>신용스프레드</strong>(BAA 회사채 − 10년물)는 경제 전체의 위험 가격을 나타냅니다. 두 변수 모두 이론상 클수록 기대수익이 높아야 합니다.</p>
+<p>예측변수는 두 가지입니다. <strong>CAPE 수익률 갭</strong>(경기조정 이익수익률 1/CAPE에서 10년물 금리를 뺀 값)은 주식이 채권보다 얼마나 싼지를 나타냅니다. <strong>신용스프레드(Credit Spread)</strong>(BAA 회사채 − 10년물)는 경제 전체의 위험 가격을 나타냅니다. 두 변수 모두 이론상 클수록 기대수익이 높아야 합니다.</p>
 
 <h2 id="2-이론적-배경">2. 이론적 배경</h2>
 
@@ -134,11 +134,11 @@
 
 <h3 id="22-릿지-회귀의-정의와-해석해">2.2 릿지 회귀의 정의와 해석해</h3>
 
-<p>릿지는 오차제곱합에 계수 크기의 벌점을 더합니다.</p>
+<p>릿지는 오차제곱합에 계수 크기의 벌점(Penalty)을 더합니다.</p>
 
 \[\hat\beta_{R}(\lambda)=\arg\min_{\beta}\;\lVert y-\bar y\mathbf 1-Z\beta\rVert^2+\lambda\lVert\beta\rVert^2\]
 
-<p>여기서 \(Z\)는 표준화한 특성(평균 0, 표준편차 1)입니다. 표준화해야 벌점이 모든 변수에 공평하게 걸리고, 절편은 벌점 없이 \(\bar y\)가 됩니다. 목적함수를 \(\beta\)로 미분해 0으로 두면 1계 조건 \(-2Z^{\top}(y-\bar y\mathbf 1-Z\beta)+2\lambda\beta=0\)에서 닫힌 식이 나옵니다.</p>
+<p>여기서 \(Z\)는 표준화한 특성(평균 0, 표준편차 1)입니다. 표준화해야 벌점이 모든 변수에 공평하게 걸리고, 절편은 벌점 없이 \(\bar y\)가 됩니다. 목적함수를 \(\beta\)로 미분해 0으로 두면 1계 조건 \(-2Z^{\top}(y-\bar y\mathbf 1-Z\beta)+2\lambda\beta=0\)에서 닫힌 식(Closed Form)이 나옵니다.</p>
 
 \[\hat\beta_{R}(\lambda)=(Z^{\top}Z+\lambda I)^{-1}Z^{\top}(y-\bar y\mathbf 1)\]
 
@@ -158,11 +158,11 @@
 
 \[H=\tfrac1n\mathbf 1\mathbf 1^{\top}+Z(Z^{\top}Z+\lambda I)^{-1}Z^{\top},\qquad h_{ii}=\tfrac1n+z_i^{\top}(Z^{\top}Z+\lambda I)^{-1}z_i\]
 
-<p>선형 평활기에서는 i번째 관측치를 빼고 다시 적합했을 때의 예측오차가 <strong>정확히</strong> 다음과 같습니다(셔먼-모리슨 공식의 결과).</p>
+<p>선형 평활기에서는 i번째 관측치를 빼고 다시 적합했을 때의 예측오차(Forecast Error)가 <strong>정확히</strong> 다음과 같습니다(셔먼-모리슨 공식의 결과).</p>
 
 \[e_{(-i)}=\frac{y_i-\hat y_i}{1-h_{ii}},\qquad \mathrm{CV}(\lambda)=\frac1n\sum_{i=1}^{n}e_{(-i)}^2\]
 
-<p>모형을 n번 다시 적합하지 않고 한 번의 적합으로 교차검증 오차를 얻습니다. 엑셀에서도 셀 수식만으로 λ 격자 전체를 평가할 수 있는 이유입니다(단, 표준화 평균·표준편차는 전체 표본 값으로 고정합니다).</p>
+<p>모형을 n번 다시 적합하지 않고 한 번의 적합으로 교차검증(Cross-Validation) 오차를 얻습니다. 엑셀에서도 셀 수식만으로 λ 격자 전체를 평가할 수 있는 이유입니다(단, 표준화 평균·표준편차는 전체 표본 값으로 고정합니다).</p>
 
 <h3 id="25-표본-외-평가-지표">2.5 표본 외 평가 지표</h3>
 
@@ -222,7 +222,7 @@
 
 <h3 id="1단계-표준화와-교차곱">1단계: 표준화와 교차곱</h3>
 
-<p>표준화 \(z_{ij}=(x_{ij}-\bar x_j)/s_j\) 뒤에는 \(Z^{\top}Z\)의 대각이 n, 비대각이 n×상관계수가 됩니다.</p>
+<p>표준화 \(z_{ij}=(x_{ij}-\bar x_j)/s_j\) 뒤에는 \(Z^{\top}Z\)의 대각이 n, 비대각이 n×상관계수(Correlation Coefficient)가 됩니다.</p>
 
 \[Z^{\top}Z=\begin{pmatrix}25 &amp; 14.734\\ 14.734 &amp; 25\end{pmatrix},\qquad Z^{\top}(y-\bar y)=\begin{pmatrix}214.762\\ 78.934\end{pmatrix}\]
 
@@ -356,11 +356,11 @@
 
 <p><strong>① 벌점의 효과는 ‘부호가 불안한 방향’에 집중된다.</strong> OLS의 신용스프레드 계수 −2.92는 이론(스프레드가 넓을수록 기대수익이 높다)과 반대입니다. 이는 두 변수가 0.59로 상관돼 있어 ‘스프레드는 넓은데 밸류에이션은 비싼’ 해가 거의 없기 때문입니다. 릿지는 이 차이 방향을 33% 줄여 계수를 −1.17로 당겼고, 교차검증 오차도 줄었습니다. 공선성에서 생긴 잡음을 벌점이 걷어낸 것입니다.</p>
 
-<p><strong>② 과거 평균을 이기지만 큰 폭은 아니다.</strong> R²_OS 16.9%는 높아 보이지만, 월간 예측에서 흔히 보고되는 0.5~1%(Campbell &amp; Thompson 2008)와 달리 연간·겹치지 않는 표본의 수치라 직접 비교할 수 없습니다. 게다가 표준오차가 큽니다. 관측치가 25개이므로 한두 해(2008년, 닷컴 붕괴)가 결과를 좌우합니다.</p>
+<p><strong>② 과거 평균을 이기지만 큰 폭은 아니다.</strong> R²_OS 16.9%는 높아 보이지만, 월간 예측에서 흔히 보고되는 0.5~1%(Campbell &amp; Thompson 2008)와 달리 연간·겹치지 않는 표본의 수치라 직접 비교할 수 없습니다. 게다가 표준오차(Standard Error)가 큽니다. 관측치가 25개이므로 한두 해(2008년, 닷컴 붕괴)가 결과를 좌우합니다.</p>
 
-<p><strong>③ 현재 신호는 강한 음(−)이다.</strong> CAPE 38.3, 이익수익률 2.57%가 10년물 5.07%보다 2.5%p 낮습니다. 표본에서 이만큼 낮았던 해는 2000년(−2.61%p) 하나뿐이고, 그 해 다음 12개월 초과수익은 −15.9%였습니다. 2025년 말에도 모형은 −2.3%를 예측했지만 실제는 +5.5%였습니다. 밸류에이션 신호는 시점이 아니라 <strong>기대값의 기울기</strong>를 알려줄 뿐입니다.</p>
+<p><strong>③ 현재 신호는 강한 음(−)이다.</strong> CAPE 38.3, 이익수익률(Earnings Yield) 2.57%가 10년물 5.07%보다 2.5%p 낮습니다. 표본에서 이만큼 낮았던 해는 2000년(−2.61%p) 하나뿐이고, 그 해 다음 12개월 초과수익(Excess Return)은 −15.9%였습니다. 2025년 말에도 모형은 −2.3%를 예측했지만 실제는 +5.5%였습니다. 밸류에이션 신호는 시점이 아니라 <strong>기대값의 기울기</strong>를 알려줄 뿐입니다.</p>
 
-<p><strong>④ 실무 결론.</strong> 이 예측은 단독으로 비중을 크게 바꾸는 근거가 아니라, 블랙-리터만 모형에서 <strong>신뢰도를 낮게 둔 전망</strong>으로 쓰는 것이 맞습니다. 그 연결은 <a href="/posts/2026-12-31-bp-03-ensemble.html">사례 ③ 앙상블</a>에서 풉니다.</p>
+<p><strong>④ 실무 결론.</strong> 이 예측은 단독으로 비중을 크게 바꾸는 근거가 아니라, 블랙-리터만 모형에서 <strong>신뢰도를 낮게 둔 전망</strong>으로 쓰는 것이 맞습니다. 그 연결은 <a href="/posts/2026-12-31-bp-03-ensemble.html">사례 ③ 앙상블(Ensemble)</a>에서 풉니다.</p>
 
 <h2 id="7-엑셀파이썬-구현">7. 엑셀·파이썬 구현</h2>
 
@@ -416,7 +416,7 @@ def ridge_loocv(Z, y, lam):
   <li><strong>표준화 후 벌점</strong>: 단위가 다른 변수에 같은 벌점을 걸지 않는다. 절편은 벌점에서 뺀다.</li>
   <li><strong>겹치지 않는 표본으로 검증</strong>: 12개월 목표를 월별로 겹쳐 쓰면 교차검증이 낙관적으로 나온다.</li>
   <li><strong>λ는 해석식 LOOCV 또는 시계열 교차검증으로</strong>: 임의의 값을 쓰지 않고 근거를 남긴다. 표본이 길면 확장창(walk-forward) 검증을 함께 본다.</li>
-  <li><strong>계수 부호를 경제 이론과 대조</strong>: 부호가 틀리면 고유값 분해로 원인을 찾고, 부호 제약을 대안으로 보고한다.</li>
+  <li><strong>계수 부호를 경제 이론과 대조</strong>: 부호가 틀리면 고유값 분해로 원인을 찾고, 부호 제약(Sign Constraint)을 대안으로 보고한다.</li>
   <li><strong>지렛값 점검</strong>: hᵢᵢ가 큰 관측치(여기서는 2008년)를 빼고 결과가 유지되는지 확인한다.</li>
   <li><strong>기준 예측과 비교</strong>: R²_OS를 항상 과거 평균 대비로 보고하고, 예측을 자산배분에 넣을 때는 그 크기에 맞는 신뢰도를 쓴다.</li>
   <li><strong>재현성</strong>: 엑셀 수식과 파이썬이 같은 값을 내는지 매번 대조한다(이 사례 최대 차이 0).</li>
@@ -481,8 +481,8 @@ def ridge_loocv(Z, y, lam):
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798875437"></script>
-<script defer src="/assets/js/dl-return.js?v=1798875437"></script>
+<script defer src="/assets/js/main.js?v=1798876042"></script>
+<script defer src="/assets/js/dl-return.js?v=1798876042"></script>
 
 
 

@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798875437">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798875437">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798876042">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798876042">
 
 </head>
 <body class=" has-deck">
@@ -110,7 +110,7 @@
       <h2>핵심 요약</h2>
       <ul><li><strong>과제:</strong> 은행 ALM 부서가 감독기관 기준(SRP31)의 6개 표준 금리 충격으로 은행계정의 경제가치(EVE)와 순이자이익(NII) 민감도를 측정하고, 이상치 검정(최대 ΔEVE &gt; Tier 1의 15%) 결과에 따라 헤지 방안을 이사회에 제시한다.</li><li><strong>해법:</strong> 국채 수익률을 부트스트래핑해 제로 곡선을 만들고, 모든 현금흐름(요구불예금은 핵심·비핵심 분리, 주택담보대출은 조기상환 반영)을 19개 버킷에 배정한다. USD 충격(평행 200, 단기 300, 장기 225bp; 2024년 재보정)을 적용해 ΔEVE = Σ CF·(DF충격 − DF기준)을 계산하고, 스왑 1달러당 ΔEVE로 헤지 명목금액을 닫힌 식으로 푼다.</li><li><strong>결과:</strong> ΔEVE 평행 상승 −2,001만(−21.1%), 스티프너 −1,713만(−18.0%), 평행 하락 +2,584만. 손실의 주범은 주택담보대출(−1,996만)과 국채·고정 대출이며, 요구불·저축성 예금의 핵심 부분(+2,190만)이 일부 상쇄한다. 헤지 후 최대 손실 −1,257만(스티프너, −13.2%). 1년 EVE-at-Risk 99%는 1,909만 달러.</li><li><strong>시사점:</strong> NII만 보면 ‘금리 중립’인 은행도 EVE로는 이상치일 수 있다. 감독기관이 두 지표를 함께 요구하는 이유다. 지급 고정 스왑은 EVE 손실을 줄이고 금리 상승 시 NII를 늘리지만, 금리 하락 시 NII를 줄이므로 두 지표의 균형으로 규모를 정해야 한다.</li></ul>
     </div></header><div class="prose">
-  <p><strong>한 줄 요약.</strong> 은행계정 금리리스크(IRRBB)는 ‘지금 가진 자산·부채의 가치가 금리 충격에 얼마나 변하는가(EVE)’와 ‘앞으로 1년 이자이익이 얼마나 변하는가(NII)’의 두 렌즈로 봅니다. 이 사례는 바젤 표준 충격을 실제 국채 곡선과 가상의 은행 장부에 적용해 두 렌즈가 왜 다른 답을 내는지 보여 주고, 감독기관의 이상치 기준을 맞추는 헤지를 손으로 풉니다.</p>
+  <p><strong>한 줄 요약.</strong> 은행계정 금리리스크(IRRBB)는 ‘지금 가진 자산·부채의 가치가 금리 충격에 얼마나 변하는가(EVE)’와 ‘앞으로 1년 이자이익이 얼마나 변하는가(NII)’의 두 렌즈로 봅니다. 이 사례는 바젤 표준 충격을 실제 국채(Treasury Bond) 곡선과 가상의 은행 장부에 적용해 두 렌즈가 왜 다른 답을 내는지 보여 주고, 감독기관의 이상치 기준을 맞추는 헤지(Hedge)를 손으로 풉니다.</p>
 
 <div class="callout"><b>사례 개요</b>대상 모형: 표준 충격 기반 EVE·NII 민감도, 현금흐름 버킷 배정(repricing gap), 주성분 기반 EVE-at-Risk · 규제 기준: 바젤 프레임워크 SRP31(은행계정 금리리스크, 2024년 7월 충격 재보정·2026년 1월 시행), 이상치 검정(ΔEVE &gt; Tier 1의 15%), 모형리스크 관리 SR 11-7 · 자료: FRED 국채 수익률(1개월~30년, 2026-12-29), 월말 국채 수익률(2000~2026) · 산출물: 파이썬 <code>irrbb.py</code>, 셀 수식 엑셀 9개 시트</div>
 
@@ -175,7 +175,7 @@
 
 <ol>
   <li><strong>표준 충격 측정:</strong> SRP31의 6개 충격(평행 상승·하락, 스티프너, 플래트너, 단기 상승·하락)에서 ΔEVE를, 평행 ±200bp에서 12개월 ΔNII를 계산한다.</li>
-  <li><strong>이상치 검정과 헤지:</strong> 최대 ΔEVE 손실이 Tier 1의 15%를 넘으면 감독기관의 이상치 은행이 되므로, 이를 해소할 헤지 규모를 정한다.</li>
+  <li><strong>이상치 검정(Outlier Test)과 헤지:</strong> 최대 ΔEVE 손실이 Tier 1의 15%를 넘으면 감독기관의 이상치 은행이 되므로, 이를 해소할 헤지 규모를 정한다.</li>
   <li><strong>내부 측정:</strong> 규제 충격과 별도로 과거 금리 변동으로 1년 EVE-at-Risk 99%를 구해 위험성향과 비교한다.</li>
 </ol>
 
@@ -209,7 +209,7 @@
 
 <h3 id="24-스왑-헤지의-해석해">2.4 스왑 헤지의 해석해</h3>
 
-<p>지급 고정 스왑 1달러의 충격별 ΔEVE를 \(\delta_i\)라 하면 명목금액 \(N\)의 헤지 후 손익은 선형입니다.</p>
+<p>지급 고정 스왑(Swap) 1달러의 충격별 ΔEVE를 \(\delta_i\)라 하면 명목금액 \(N\)의 헤지 후 손익은 선형입니다.</p>
 
 \[\Delta EVE_i(N)=\Delta EVE_i+N\,\delta_i\quad\Rightarrow\quad N^{*}=\frac{\text{목표}-\Delta EVE_{up}}{\delta_{up}}\]
 
@@ -217,9 +217,9 @@
 
 <ul>
   <li><strong>곡선:</strong> FRED 국채 수익률(1·3·6개월, 1·2·3·5·7·10·20·30년, 2026-12-29). 1년 이상은 반기 파 수익률로 보고 0.5년 간격으로 보간·부트스트래핑, 1·3개월은 할인 수익률을 연속금리로 변환.</li>
-  <li><strong>현금흐름:</strong> 계약 현금흐름(원금 + 이자, 상업적 마진 포함)을 무위험 제로금리로 할인. 주택담보대출은 월 원리금 + CPR 8% 조기상환, 정기예금 1년물은 매월 1/12씩 만기.</li>
+  <li><strong>현금흐름:</strong> 계약 현금흐름(원금 + 이자, 상업적 마진 포함)을 무위험 제로금리로 할인. 주택담보대출은 월 원리금 + CPR 8% 조기상환(Prepayment), 정기예금(Term Deposits) 1년물은 매월 1/12씩 만기.</li>
   <li><strong>NII:</strong> 평행 ±200bp, 12개월, 일정 잔액. 베타: 현금·변동대출·도매조달·만기 정기예금 1, 결제성 예금 0.3, 저축성 0.5. 재조정 시점: 3개월 재설정은 평균 0.125년, 1년 정기예금은 평균 0.5년.</li>
-  <li><strong>EVE-at-Risk:</strong> 2000~2026년 월말 국채 수익률의 12개월 변화 312개로 공분산을 추정하고 주성분 3개(수준·기울기·곡률)로 다변량 정규 시나리오를 만들어 전체 재평가.</li>
+  <li><strong>EVE-at-Risk:</strong> 2000~2026년 월말 국채 수익률의 12개월 변화 312개로 공분산(Covariance)을 추정하고 주성분 3개(수준·기울기·곡률)로 다변량 정규 시나리오를 만들어 전체 재평가.</li>
 </ul>
 
 <h2 id="4-해석적-풀이">4. 해석적 풀이</h2>
@@ -238,7 +238,7 @@
 
 \[82.03\times\left(e^{-0.07168\times12.5}-e^{-0.05168\times12.5}\right)=82.03\times(0.4082-0.5242)=-9.51\]
 
-<p>한 버킷이 평행 상승 손실의 절반 가까이를 만듭니다. 반대로 1~3개월 버킷의 +3억 6,945만 달러(변동대출)는 \(369.45\times(0.9894-0.9927)=-1.22\)로 영향이 작습니다. <strong>만기가 길수록 같은 충격의 가치 효과가 커진다</strong>는 듀레이션의 직관입니다.</p>
+<p>한 버킷이 평행 상승(Parallel Up) 손실의 절반 가까이를 만듭니다. 반대로 1~3개월 버킷의 +3억 6,945만 달러(변동대출)는 \(369.45\times(0.9894-0.9927)=-1.22\)로 영향이 작습니다. <strong>만기가 길수록 같은 충격의 가치 효과가 커진다</strong>는 듀레이션(Duration)의 직관입니다.</p>
 
 <figure class="exhibit"><figcaption>도표 2: 버킷별 순현금흐름 — 1~3개월(변동대출)과 3·5년·10년 이후는 자산 초과, 익일과 3~12개월은 부채 초과</figcaption><img src="/assets/img/reports/2026-12-31/ko/bp-irrbb-gap.svg" alt="19개 시간 버킷별 순현금흐름 막대그래프" /><p class="exhibit__src">자료: GAFRC 계산. 익일 버킷 −1억 4,500만 = 현금 6,000만 − 비핵심 예금 2억 500만.</p></figure>
 
@@ -425,7 +425,7 @@
 
 \[N^{*}=\frac{-11.40-(-20.01)}{0.0883}=\$97.5\text{백만}\]
 
-<p>헤지 후 최대 손실은 스티프너 −1,257만(−13.2%)으로 15% 기준 안입니다. 스왑은 변동금리를 받으므로 금리 상승 시 NII가 +176만 달러(97.5 × 2% × 0.9) 늘고, 하락 시 같은 금액만큼 줄어듭니다.</p>
+<p>헤지 후 최대 손실은 스티프너(Steepener) −1,257만(−13.2%)으로 15% 기준 안입니다. 스왑은 변동금리를 받으므로 금리 상승 시 NII가 +176만 달러(97.5 × 2% × 0.9) 늘고, 하락 시 같은 금액만큼 줄어듭니다.</p>
 
 <h2 id="5-실증-결과--1년-eve-at-risk-몬테카를로">5. 실증 결과 — 1년 EVE-at-Risk 몬테카를로</h2>
 
@@ -462,7 +462,7 @@
 
 <p class="exhibit__src">자료: FRED 월말 국채 수익률(2000-01~2026-12), GAFRC 계산. 분산감소 배수 50. 중요도 표본추출은 선형 손실 방향으로 요인 평균을 2.33 표준편차 이동하고 우도비 가중, 그 위에 대칭 쌍.</p>
 
-<p>과거 변동성 기준 1년 99% 손실(1,909만 달러, Tier 1의 20.1%)은 규제 평행 상승 충격(2,001만 달러)과 비슷합니다. 선형 근사가 손실을 11% 과대평가하는 것은 자산의 볼록성(convexity) 때문입니다.</p>
+<p>과거 변동성(Volatility) 기준 1년 99% 손실(1,909만 달러, Tier 1의 20.1%)은 규제 평행 상승 충격(2,001만 달러)과 비슷합니다. 선형 근사가 손실을 11% 과대평가하는 것은 자산의 볼록성(convexity) 때문입니다.</p>
 
 <h2 id="6-연구모형과-분석결과-해설">6. 연구모형과 분석결과 해설</h2>
 
@@ -553,8 +553,8 @@ N_hedge = (-0.12 * TIER1 - dEVE['평행 상승']) / swap_dEVE_per_unit['평행 �
   <li><strong>비만기 예금 행태 가정의 근거</strong>: 핵심 비율·평균 만기·베타를 과거 자료로 추정하고, 감독 상한과 민감도를 함께 보고한다.</li>
   <li><strong>조기상환·옵션성 반영</strong>: 주택담보대출 조기상환(CPR), 정기예금 중도해지 같은 행태 옵션을 시나리오별로 반영한다.</li>
   <li><strong>EVE와 NII 동시 관리</strong>: 두 지표의 한도를 위험성향에 함께 두고, 헤지가 두 지표에 주는 효과를 같이 제시한다.</li>
-  <li><strong>6개 충격 전체로 헤지 점검</strong>: 평행 충격만이 아니라 스티프너·플래트너에서 헤지 후 결과를 확인한다.</li>
-  <li><strong>내부 측정과 모형 검증</strong>: 과거 곡선 변동 기반 EaR을 분산감소 몬테카를로로 산출하고, 선형 근사와 전체 재평가의 차이를 검증한다(SR 11-7).</li>
+  <li><strong>6개 충격 전체로 헤지 점검</strong>: 평행 충격만이 아니라 스티프너·플래트너(Flattener)에서 헤지 후 결과를 확인한다.</li>
+  <li><strong>내부 측정과 모형 검증(Model Validation)</strong>: 과거 곡선 변동 기반 EaR을 분산감소(Variance Reduction) 몬테카를로(Monte Carlo)로 산출하고, 선형 근사와 전체 재평가의 차이를 검증한다(SR 11-7).</li>
 </ol>
 
 <h2 id="레퍼런스">레퍼런스</h2>
@@ -617,8 +617,8 @@ N_hedge = (-0.12 * TIER1 - dEVE['평행 상승']) / swap_dEVE_per_unit['평행 �
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798875437"></script>
-<script defer src="/assets/js/dl-return.js?v=1798875437"></script>
+<script defer src="/assets/js/main.js?v=1798876042"></script>
+<script defer src="/assets/js/dl-return.js?v=1798876042"></script>
 
 
 

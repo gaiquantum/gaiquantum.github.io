@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798875437">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798875437">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798876042">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798876042">
 
 </head>
 <body class=" has-deck">
@@ -328,42 +328,42 @@
 <ul>
   <li><strong>Ridge:</strong> 표준화 후 \(\min_\beta \lVert y-Z\beta\rVert^2+\alpha\lVert\beta\rVert^2\), α=5. 제약 변형은 증강 행렬에 대한 NNLS(<code>SignRidge</code>).</li>
   <li><strong>GBM:</strong> <code>GradientBoostingRegressor</code>(150그루, 깊이 2, 학습률 0.05, subsample 0.8, 잎 최소 24). 제약 변형은 <code>HistGradientBoostingRegressor</code>(monotonic_cst=+1).</li>
-  <li><strong>앙상블:</strong> \(\hat y=\tfrac12(\hat y_{\text{Ridge}}+\hat y_{\text{GBM}})\). 제약 변형은 \(\max(\hat y,0)\) (Campbell–Thompson).</li>
+  <li><strong>앙상블(Ensemble):</strong> \(\hat y=\tfrac12(\hat y_{\text{Ridge}}+\hat y_{\text{GBM}})\). 제약 변형은 \(\max(\hat y,0)\) (Campbell–Thompson).</li>
 </ul>
 
 <h3 id="워크포워드와-평가">워크포워드와 평가</h3>
 
 <ul>
   <li>시작 START=120(2000.01), 매년 1월 재학습. 시점 t의 학습 표본은 \(t-h\)까지(중첩 목표의 정보 누출 방지).</li>
-  <li>기준 예측: 그때까지 실현된 목표의 확장창 평균 \(\bar y_t\).</li>
+  <li>기준 예측: 그때까지 실현된 목표의 확장창(Expanding Window) 평균 \(\bar y_t\).</li>
   <li>\(R^2_{OS}=1-\sum(y-\hat y)^2/\sum(y-\bar y)^2\), 2000.01~2025.12 (312개월). 롤링 R²: 최근 실현 60개.</li>
-  <li>Clark–West: \(f_t=(y-\bar y)^2-[(y-\hat y)^2-(\bar y-\hat y)^2]\)의 평균에 대한 단측 t검정, Newey–West 시차 h−1.</li>
+  <li>Clark–West: \(f_t=(y-\bar y)^2-[(y-\hat y)^2-(\bar y-\hat y)^2]\)의 평균에 대한 단측(One-Sided) t검정, Newey–West 시차 h−1.</li>
 </ul>
 
 <h3 id="예측-결합과-축소-v14-추가">예측 결합과 축소 (v1.4 추가)</h3>
 
 <ul>
   <li>단일 예측: 변수 \(x_i\)마다 \(y=a_i+b_ix_i\) OLS, 매년 1월 확장창 재추정.</li>
-  <li>동일가중: \(\hat y^C_t=\frac15\sum_i\hat y_{i,t}\). DMSPE: \(w_{i,t}\propto\big[\sum_{s\le t-12}(y_s-\hat y_{i,s})^2\big]^{-1}\), θ=1, 실현 오차 60개 미만이면 동일가중.</li>
+  <li>동일가중(Equal Weight): \(\hat y^C_t=\frac15\sum_i\hat y_{i,t}\). DMSPE: \(w_{i,t}\propto\big[\sum_{s\le t-12}(y_s-\hat y_{i,s})^2\big]^{-1}\), θ=1, 실현 오차 60개 미만이면 동일가중.</li>
   <li>AI 결합: V0~V4 앙상블의 평균. 축소: \(\hat y^S_t=\bar y_t+\kappa(\hat y_t-\bar y_t)\), κ=0.5.</li>
 </ul>
 
 <h3 id="구조변화-검정-v14-추가">구조변화 검정 (v1.4 추가)</h3>
 
-<p>\(y_t=a+bx_t+\mathbf 1{t&gt;\tau}(\delta_a+\delta_bx_t)+e_t\)에서 \(H_0:\delta_a=\delta_b=0\)의 Wald 통계량을 \(\tau\)마다 계산(양끝 15% 절단, Newey–West 시차 12)하고 최댓값을 Andrews(1993) 임계값(q=2: 10% 10.01, 5% 11.79, 1% 15.73)과 비교. 표본 1990.01~2025.12.</p>
+<p>\(y_t=a+bx_t+\mathbf 1{t&gt;\tau}(\delta_a+\delta_bx_t)+e_t\)에서 \(H_0:\delta_a=\delta_b=0\)의 Wald 통계량(Statistic)을 \(\tau\)마다 계산(양끝 15% 절단, Newey–West 시차 12)하고 최댓값을 Andrews(1993) 임계값(q=2: 10% 10.01, 5% 11.79, 1% 15.73)과 비교. 표본 1990.01~2025.12.</p>
 
 <h3 id="블랙-리터만-게이트-백테스트">블랙-리터만, 게이트, 백테스트</h3>
 
 <ul>
-  <li>3자산(미국 주식·한국 주식·미 국채 10년), 연 변동성 16/22/8%, 상관 [[1, .6, .1], [.6, 1, 0], [.1, 0, 1]], 시장비중 60/15/25, δ=2.5, τ=0.05. \(\Pi=\delta\Sigma w\).</li>
-  <li>전망: 미국 주식 \(Q\) = 앙상블 예측, \(\Omega=\tau\hat\sigma_e^2\)(롤링 60개월 예측오차). 비중은 시장비중 ±15%p 밴드 안에서 평균-분산 최적화(SLSQP).</li>
+  <li>3자산(미국 주식·한국 주식·미 국채 10년), 연 변동성(Volatility) 16/22/8%, 상관 [[1, .6, .1], [.6, 1, 0], [.1, 0, 1]], 시장비중(Market-Cap Weight) 60/15/25, δ=2.5, τ=0.05. \(\Pi=\delta\Sigma w\).</li>
+  <li>전망: 미국 주식 \(Q\) = 앙상블 예측, \(\Omega=\tau\hat\sigma_e^2\)(롤링 60개월 예측오차). 비중은 시장비중 ±15%p 밴드 안에서 평균-분산(Mean-Variance) 최적화(SLSQP).</li>
   <li><strong>게이트:</strong> 롤링 \(R^2_{OS}&gt;0\)일 때만 전망 반영, 아니면 시장비중.</li>
-  <li>동적 백테스트: 미국 주식·미 국채 2자산, 60/40 ±15%p, 2006.01~2026.11(251개월).</li>
+  <li>동적 백테스트(Dynamic Backtest): 미국 주식·미 국채(Treasury Bond) 2자산, 60/40 ±15%p, 2006.01~2026.11(251개월).</li>
 </ul>
 
 <h3 id="분산감소-몬테카를로">분산감소 몬테카를로</h3>
 
-<p>12개월 다변량 로그정규, 경로 40,000(대칭 쌍 20,000). 대조변수 \(X=\mathbf 1{L&lt;\ln(1+c)}\), \(L=\sum_iw_i\ln(1+R_i)\sim N(m_L,s_L^2)\)이므로 \(E[X]=\Phi((\ln(1+c)-m_L)/s_L)\). 추정량 \(\hat p=\overline{Y}-\hat\beta(\overline X-E[X])\). 단순 MC는 같은 경로 수의 독립 경로로 비교하고, 분산감소 배수 \((se_{\text{plain}}/se_{\text{CV}})^2\)를 보고합니다.</p>
+<p>12개월 다변량 로그정규, 경로 40,000(대칭 쌍 20,000). 대조변수(Control Variate) \(X=\mathbf 1{L&lt;\ln(1+c)}\), \(L=\sum_iw_i\ln(1+R_i)\sim N(m_L,s_L^2)\)이므로 \(E[X]=\Phi((\ln(1+c)-m_L)/s_L)\). 추정량 \(\hat p=\overline{Y}-\hat\beta(\overline X-E[X])\). 단순 MC는 같은 경로 수의 독립 경로로 비교하고, 분산감소(Variance Reduction) 배수 \((se_{\text{plain}}/se_{\text{CV}})^2\)를 보고합니다.</p>
 
 <h2 id="파이썬-구현">파이썬 구현</h2>
 
@@ -672,8 +672,8 @@ python build_excel.py              # 약 35초 → ERP_BL_Weekly_2026-12-25.xlsx
 <ul>
   <li>Shiller 12월 값은 잠정치이며 1월에 확정치로 바뀝니다. 당월 VIX·금리는 월중 평균입니다.</li>
   <li>GBM은 입력이 분할점을 넘으면 예측이 계단식으로 바뀝니다(12/25 V0 GBM +2.8%p).</li>
-  <li>구조변화 시점은 전체 표본으로 찾은 사후 결과입니다. 실시간 규칙은 다음 판(v1.5)에서 추가합니다.</li>
-  <li>블랙-리터만의 Σ·시장비중은 12/04 예제 가정을 유지합니다.</li>
+  <li>구조변화(Structural Break) 시점은 전체 표본(Full Sample)으로 찾은 사후 결과입니다. 실시간 규칙은 다음 판(v1.5)에서 추가합니다.</li>
+  <li>블랙-리터만(Black-Litterman)의 Σ·시장비중은 12/04 예제 가정을 유지합니다.</li>
 </ul>
 
 <h2 id="내려받기">내려받기</h2>
@@ -725,8 +725,8 @@ python build_excel.py              # 약 35초 → ERP_BL_Weekly_2026-12-25.xlsx
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798875437"></script>
-<script defer src="/assets/js/dl-return.js?v=1798875437"></script>
+<script defer src="/assets/js/main.js?v=1798876042"></script>
+<script defer src="/assets/js/dl-return.js?v=1798876042"></script>
 
 
 

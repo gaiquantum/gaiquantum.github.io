@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798875437">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798875437">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798876042">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798876042">
 
 </head>
 <body class=" has-deck">
@@ -110,16 +110,16 @@
       <h2>핵심 요약</h2>
       <ul><li><strong>결합이 해답의 절반.</strong> 예측변수 하나씩으로 만든 단순 회귀 예측 다섯 개를 평균하자 표본 외 R²가 기준 AI 모형 −40.4%에서 <strong>−6.4%</strong>로 개선됐고, 가장 좋은 단일 변수(−8.2%)보다도 나았습니다.</li><li><strong>축소가 나머지 절반.</strong> AI 결합 모형(V4)을 과거 평균 쪽으로 절반 당긴 예측은 <strong>−1.5%</strong>로 지금까지 시험한 모든 예측 중 최고이며 2008년 이후 세 구간에서 모두 양(+)이었습니다. 다만 Clark–West p=0.38로 아직 유의하지 않습니다.</li><li><strong>관계가 바뀌었다.</strong> sup-Wald 검정에서 CAPE 갭(1998년 9월)과 신용스프레드(2002년 7월)의 예측 관계가 <strong>1% 수준에서 유의하게</strong> 바뀌었습니다. 확장창 모형이 부진했던 이유입니다.</li><li><strong>배분: 시장비중 60/15/25 유지.</strong> 모든 모형의 최근 60개월 롤링 R²가 음수여서 블랙-리터만 전망을 넣지 않습니다. 결합 예측 +7.3%는 과거 평균 +8.6%보다 낮습니다.</li></ul>
     </div><a class="rn__comp" href="/posts/2026-12-25-techdoc-erp-bl.html">📘 이 노트의 방법론·코드: 기술 문서 →</a></header><div class="prose">
-  <p><strong>미국 주식이 앞으로 1년간 국채보다 얼마나 더 벌까?</strong> 센터는 이 질문(주식위험프리미엄, ERP)을 AI 모형으로 예측해 블랙-리터만 자산배분의 ‘전망(view)’으로 쓸 수 있는지 매주 검증하고 있습니다. 지금까지의 답은 “아직 아니다”였습니다. 이번 주에는 <a href="/posts/2026-12-18-weekly-erp-bl-model-improvements.html">지난주</a>에 미리 정해 둔 세 가지 처방 — <strong>예측 결합, 과거 평균으로의 축소, 구조변화 검정</strong> — 을 그대로 적용했습니다. 오차는 크게 줄었지만 결론은 바뀌지 않았습니다.</p>
+  <p><strong>미국 주식이 앞으로 1년간 국채(Treasury Bond)보다 얼마나 더 벌까?</strong> 센터는 이 질문(주식위험프리미엄, ERP)을 AI 모형으로 예측해 블랙-리터만(Black-Litterman) 자산배분(Asset Allocation)의 ‘전망(view)’으로 쓸 수 있는지 매주 검증하고 있습니다. 지금까지의 답은 “아직 아니다”였습니다. 이번 주에는 <a href="/posts/2026-12-18-weekly-erp-bl-model-improvements.html">지난주</a>에 미리 정해 둔 세 가지 처방 — <strong>예측 결합(Forecast Combination), 과거 평균으로의 축소, 구조변화 검정(Structural Break Test)</strong> — 을 그대로 적용했습니다. 오차는 크게 줄었지만 결론은 바뀌지 않았습니다.</p>
 
 <h2 id="1-예측을-평균하면-오차가-줄어든다">1. 예측을 평균하면 오차가 줄어든다</h2>
 
-<p><strong>한 변수에 기대지 말고 여러 변수의 예측을 평균하라</strong> — Rapach, Strauss &amp; Zhou (2010)의 처방입니다. 일드 갭, CAPE 갭, 금리 기울기, VIX, 신용스프레드 다섯 변수로 각각 단순 회귀 예측을 만들고(매년 재추정), 그 평균을 냈습니다. 개별 예측의 잡음이 서로 상쇄되고 결합 예측이 자연스럽게 과거 평균 근처로 모이기 때문입니다.</p>
+<p><strong>한 변수에 기대지 말고 여러 변수의 예측을 평균하라</strong> — Rapach, Strauss &amp; Zhou (2010)의 처방입니다. 일드 갭(Yield Gap), CAPE 갭, 금리 기울기(Term Spread), VIX, 신용스프레드(Credit Spread) 다섯 변수로 각각 단순 회귀 예측을 만들고(매년 재추정), 그 평균을 냈습니다. 개별 예측의 잡음이 서로 상쇄되고 결합 예측(Combined Forecast)이 자연스럽게 과거 평균 근처로 모이기 때문입니다.</p>
 
 <figure class="exhibit"><figcaption>도표 1: 결합과 축소가 표본 외 R²를 크게 끌어올렸지만, 0을 넘은 예측은 없다</figcaption><img src="/assets/img/reports/2026-12-25/ko/erp-ex1-r2.svg" alt="모형별 표본 외 R² 막대그래프" /><p class="exhibit__src">자료: Shiller, CBOE, FRED, GAFRC 계산. 12개월 초과수익률, 2000.01~2025.12(312개월). 진한 파랑 = 동일가중 결합·축소 V4.</p></figure>
 
 <ul>
-  <li>동일가중 결합(−6.4%)은 다섯 단일 예측 중 가장 좋은 VIX(−8.2%)보다도 낫습니다. <strong>어느 변수가 좋을지 미리 몰라도 평균만 내면 ‘최선의 변수’ 수준을 얻는다</strong>는 것이 결합의 핵심입니다.</li>
+  <li>동일가중(Equal Weight) 결합(−6.4%)은 다섯 단일 예측 중 가장 좋은 VIX(−8.2%)보다도 낫습니다. <strong>어느 변수가 좋을지 미리 몰라도 평균만 내면 ‘최선의 변수’ 수준을 얻는다</strong>는 것이 결합의 핵심입니다.</li>
   <li>과거 오차로 가중하는 DMSPE 결합(−6.7%)은 동일가중과 거의 같았습니다(현재 가중치 0.18~0.21). 다섯 변수의 과거 성적이 비슷하다는 뜻입니다.</li>
   <li>AI 다섯 모형의 평균은 −12.2%에 그쳤습니다. 같은 변수를 쓰는 모형끼리는 <strong>같이 틀리기</strong> 때문에 평균의 효과가 작습니다.</li>
 </ul>
@@ -259,8 +259,8 @@
 <p class="exhibit__src">자료: GAFRC 계산. 임계값(제약 2개): 10% 10.01, 5% 11.79, 1% 15.73. 표본 1990.01~2025.12.</p>
 
 <ul>
-  <li>두 변화 시점 모두 <strong>표본 외 평가가 시작되기(2000.01) 직전</strong>입니다. 이론에 맞는 관계(스프레드가 넓을수록, 주식이 쌀수록 기대수익이 높다)는 변화 <strong>이후</strong>에 나타났는데, 확장창 모형은 2000년대 내내 그 이전 관계를 학습 자료의 대부분으로 갖고 있었습니다.</li>
-  <li>주의: 변화 시점은 전체 표본으로 사후에 찾은 것이라 실시간으로는 알 수 없었습니다. 이 결과로 학습 기간을 다시 잘라 과거 성적을 매기면 미래 정보를 쓰는 셈이 됩니다.</li>
+  <li>두 변화 시점(Break Date) 모두 <strong>표본 외(Out-of-Sample, OOS) 평가가 시작되기(2000.01) 직전</strong>입니다. 이론에 맞는 관계(스프레드가 넓을수록, 주식이 쌀수록 기대수익이 높다)는 변화 <strong>이후</strong>에 나타났는데, 확장창(Expanding Window) 모형은 2000년대 내내 그 이전 관계를 학습 자료의 대부분으로 갖고 있었습니다.</li>
+  <li>주의: 변화 시점은 전체 표본(Full Sample)으로 사후에 찾은 것이라 실시간으로는 알 수 없었습니다. 이 결과로 학습 기간을 다시 잘라 과거 성적을 매기면 미래 정보를 쓰는 셈이 됩니다.</li>
 </ul>
 
 <h2 id="3-이번-주-숫자--예측과-배분">3. 이번 주 숫자 — 예측과 배분</h2>
@@ -268,7 +268,7 @@
 <figure class="exhibit"><figcaption>도표 6: 결합 예측(+7.3%)은 과거 평균(+8.6%)보다 낮다 — 밸류에이션이 기대수익을 누른다</figcaption><img src="/assets/img/reports/2026-12-25/ko/erp-ex4-forecast.svg" alt="모형별 향후 12개월 초과수익률 예측" /><p class="exhibit__src">자료: GAFRC 계산. 2026년 12월 입력(12/23까지 월중 평균): 일드 갭 −1.08%p, VIX 20.8, 신용스프레드 1.58%p, 2년물 4.79%, 3개월물 4.38%.</p></figure>
 
 <ul>
-  <li><strong>기준 모형 예측은 한 주 만에 +8.36% → +9.49%로 뛰었습니다.</strong> 입력은 VIX 월평균(22.2 → 20.8) 정도만 바뀌었는데 GBM이 +7.12% → +9.93%로 계단식으로 움직였습니다. 단일 모형 예측을 그대로 전망으로 쓰기 어려운 이유입니다.</li>
+  <li><strong>기준 모형(Benchmark Model) 예측은 한 주 만에 +8.36% → +9.49%로 뛰었습니다.</strong> 입력은 VIX 월평균(22.2 → 20.8) 정도만 바뀌었는데 GBM이 +7.12% → +9.93%로 계단식으로 움직였습니다. 단일 모형 예측을 그대로 전망으로 쓰기 어려운 이유입니다.</li>
   <li>결합 예측은 일드 갭(−1.08%p)과 CAPE 갭이 가리키는 <strong>비싼 밸류에이션</strong>을 반영합니다. 좁은 신용스프레드와 낮아진 VIX도 변화 이후의 양(+) 기울기 기준으로는 낮은 위험보상을 뜻합니다.</li>
 </ul>
 
@@ -318,9 +318,9 @@
 <h2 id="4-투자-시사점">4. 투자 시사점</h2>
 
 <ol>
-  <li><strong>배분은 시장비중 60/15/25를 유지합니다.</strong> 결합·축소로 예측의 질은 눈에 띄게 좋아졌지만, 롤링 기준으로 과거 평균을 이긴 모형은 아직 없습니다.</li>
+  <li><strong>배분은 시장비중(Market-Cap Weight) 60/15/25를 유지합니다.</strong> 결합·축소로 예측의 질은 눈에 띄게 좋아졌지만, 롤링 기준으로 과거 평균을 이긴 모형은 아직 없습니다.</li>
   <li><strong>예측의 방향은 ‘평균 이하’입니다.</strong> 결합 예측(+7.3%)과 축소 V4(+8.1%) 모두 과거 평균(+8.6%)보다 낮습니다. 비중을 줄이라는 신호는 아니지만, 주식 비중을 늘릴 근거도 없습니다.</li>
-  <li><strong>관찰 모형을 하나 더 둡니다.</strong> V1(CAPE 갭)에 더해 축소 V4를 매주 함께 보고합니다. 두 모형 모두 공식 모형으로 바꾸려면 실시간 검증을 통과해야 합니다(여러 변형 중 사후에 최선을 고르는 것은 과적합).</li>
+  <li><strong>관찰 모형(Observation Model)을 하나 더 둡니다.</strong> V1(CAPE 갭)에 더해 축소 V4를 매주 함께 보고합니다. 두 모형 모두 공식 모형으로 바꾸려면 실시간 검증을 통과해야 합니다(여러 변형 중 사후에 최선을 고르는 것은 과적합).</li>
 </ol>
 
 <h2 id="5-리스크--전망을-넣었다면">5. 리스크 — 전망을 넣었다면</h2>
@@ -363,13 +363,13 @@
 
 <p class="exhibit__src">자료: GAFRC 계산. 다변량 로그정규, 경로 40,000개, 대칭변수+대조변수 분산감소(손실확률 0% 기준 24~36배, 단순 MC 약 96만~145만 경로와 같은 정밀도).</p>
 
-<p><strong>우리 견해에 대한 리스크:</strong> ① 12월 자료는 12/23까지의 월중 평균과 Shiller 잠정치입니다. ② 구조변화가 2000년 전후에 한 번이 아니라 지금도 진행 중이라면, 결합 예측도 낡은 관계를 평균하고 있을 수 있습니다. ③ 축소 계수 κ=0.5는 미리 정한 값으로, 최적값이 아닙니다.</p>
+<p><strong>우리 견해에 대한 리스크:</strong> ① 12월 자료는 12/23까지의 월중 평균과 Shiller 잠정치입니다. ② 구조변화(Structural Break)가 2000년 전후에 한 번이 아니라 지금도 진행 중이라면, 결합 예측도 낡은 관계를 평균하고 있을 수 있습니다. ③ 축소 계수(Shrinkage Coefficient) κ=0.5는 미리 정한 값으로, 최적값이 아닙니다.</p>
 
 <h2 id="6-다음-주-관전-포인트">6. 다음 주 관전 포인트</h2>
 
 <ul>
   <li><strong>12월 확정치 반영</strong>(1월 첫 리포트): Shiller 12월 지수·이익, 12월 전체 VIX·금리</li>
-  <li><strong>실시간 구조변화 규칙:</strong> 매년 그때까지의 자료로 sup-Wald를 돌려 변화가 감지되면 학습창을 자르는 모형, 결합 예측의 롤링창(120개월)</li>
+  <li><strong>실시간 구조변화 규칙:</strong> 매년 그때까지의 자료로 sup-Wald를 돌려 변화가 감지되면 학습창(Training Window)을 자르는 모형, 결합 예측의 롤링창(120개월)</li>
   <li>축소 계수 κ의 실시간 추정(과거 오차만으로 매년 갱신)</li>
 </ul>
 
@@ -420,8 +420,8 @@
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798875437"></script>
-<script defer src="/assets/js/dl-return.js?v=1798875437"></script>
+<script defer src="/assets/js/main.js?v=1798876042"></script>
+<script defer src="/assets/js/dl-return.js?v=1798876042"></script>
 
 
 

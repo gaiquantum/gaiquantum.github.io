@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798875437">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798875437">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798876042">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798876042">
 
 </head>
 <body class=" has-deck">
@@ -103,7 +103,7 @@
     <span class="badge">주간 리포트</span>
     
   </div><div class="prose">
-  <p>지난 <a href="/posts/2026-12-03-equity-risk-premium.html">12월 3일 학술 글</a>에서 “AI로 ERP를 예측해 블랙-리터만의 AI 전망으로 쓴다”고 소개했습니다. 이번 주간 리포트는 그 과정을 <strong>예제 데이터로 처음부터 끝까지</strong> 계산해 봅니다.</p>
+  <p>지난 <a href="/posts/2026-12-03-equity-risk-premium.html">12월 3일 학술 글</a>에서 “AI로 ERP를 예측해 블랙-리터만(Black-Litterman)의 AI 전망으로 쓴다”고 소개했습니다. 이번 주간 리포트는 그 과정을 <strong>예제 데이터로 처음부터 끝까지</strong> 계산해 봅니다.</p>
 
 <blockquote>
   <p>⚠️ 이 글의 데이터는 방법을 설명하기 위해 만든 <strong>가상(시뮬레이션) 데이터</strong>입니다. 실제 시장 예측이나 투자 의견이 아닙니다. 엑셀(셀 산출식 포함)과 파이썬 코드는 글 끝의 <a href="#download">부속자료</a>에서 받을 수 있습니다.</p>
@@ -148,7 +148,7 @@
   </tbody>
 </table>
 
-<p>금리가 높아 일드 갭이 음수(−1.08%p)인 상황에서 AI 모형은 미국 주식의 초과수익을 낮게 봅니다. 블랙-리터만은 이 전망을 모형의 정확도만큼만 반영해, 주식 비중을 줄이고 채권 비중을 늘리는 쪽으로 기울입니다.</p>
+<p>금리가 높아 일드 갭(Yield Gap)이 음수(−1.08%p)인 상황에서 AI 모형은 미국 주식의 초과수익(Excess Return)을 낮게 봅니다. 블랙-리터만은 이 전망을 모형의 정확도만큼만 반영해, 주식 비중을 줄이고 채권 비중을 늘리는 쪽으로 기울입니다.</p>
 
 <hr />
 
@@ -216,7 +216,7 @@
 \(\hat\beta=\arg\min_\beta\sum_t\big(y_t-x_t^{\top}\beta\big)^2+\lambda\lVert\beta\rVert^2\)</li>
   <li><strong>그래디언트 부스팅(GBM)</strong>: 얕은 트리(깊이 2)를 차례로 더해 비선형·상호작용을 포착
 \(F_m(x)=F_{m-1}(x)+\nu\,h_m(x),\qquad h_m=\arg\min_h\sum_t\big(y_t-F_{m-1}(x_t)-h(x_t)\big)^2\)</li>
-  <li><strong>앙상블</strong>: \(\hat y_t=\tfrac12\hat y^{\text{Ridge}}_t+\tfrac12\hat y^{\text{GBM}}_t\)</li>
+  <li><strong>앙상블(Ensemble)</strong>: \(\hat y_t=\tfrac12\hat y^{\text{Ridge}}_t+\tfrac12\hat y^{\text{GBM}}_t\)</li>
 </ul>
 
 <h2 id="4단계-검증--미래를-보지-않는-워크포워드">4단계. 검증 — 미래를 보지 않는 워크포워드</h2>
@@ -224,9 +224,9 @@
 <p>12개월 수익률은 매달 겹치기 때문에, 그냥 섞어서 검증하면 미래 정보가 새어 들어갑니다(look-ahead bias). 그래서 다음 규칙을 지켰습니다.</p>
 
 <ol>
-  <li><strong>확장창 워크포워드</strong>: 처음 20년으로 학습하고, 이후 매달 한 걸음씩 예측합니다. 모형은 1년마다 다시 학습합니다.</li>
+  <li><strong>확장창(Expanding Window) 워크포워드</strong>: 처음 20년으로 학습하고, 이후 매달 한 걸음씩 예측합니다. 모형은 1년마다 다시 학습합니다.</li>
   <li><strong>12개월 퍼지(purge)</strong>: \(t\)월 예측에는 \(t\)월까지 <strong>이미 실현된</strong> 타깃(\(t-12\)월 이전 시작분)만 씁니다.</li>
-  <li><strong>기준 모형과 비교</strong>: “과거 평균을 그대로 쓰는” 단순 예측보다 나은지 Campbell–Thompson의 표본 외 \(R^2\)로 봅니다.</li>
+  <li><strong>기준 모형(Benchmark Model)과 비교</strong>: “과거 평균을 그대로 쓰는” 단순 예측보다 나은지 Campbell–Thompson의 표본 외(Out-of-Sample, OOS) \(R^2\)로 봅니다.</li>
 </ol>
 
 \[R^2_{OS}=1-\frac{\sum_t\big(y_t-\hat y_t\big)^2}{\sum_t\big(y_t-\bar y_t^{\text{hist}}\big)^2}\]
@@ -270,7 +270,7 @@
   </tbody>
 </table>
 
-<p>앙상블의 방향 적중률(오를지 내릴지)은 72.6%였고, <strong>예측오차 표준편차는 \(\hat\sigma_e=11.48\%\)</strong>입니다. 이 숫자가 6단계에서 블랙-리터만의 불확실성 \(\Omega\)가 됩니다.</p>
+<p>앙상블의 방향 적중률(오를지 내릴지)은 72.6%였고, <strong>예측오차(Forecast Error) 표준편차(Standard Deviation)는 \(\hat\sigma_e=11.48\%\)</strong>입니다. 이 숫자가 6단계에서 블랙-리터만의 불확실성 \(\Omega\)가 됩니다.</p>
 
 <blockquote>
   <p>견고성 점검: 같은 설정으로 난수 시드만 바꿔 6번 데이터를 만들면 앙상블의 \(R^2<em>{OS}\)는 <strong>−7.5%~+22.5%</strong>로 크게 흩어집니다 (시드 1·2·3·4·5·2026: 22.5%, 9.4%, −7.3%, −3.2%, −7.5%, 13.5%; 이 글은 시드 1 결과). 수익률 예측은 신호보다 잡음이 훨씬 커서, 좋은 모형도 표본에 따라 성과가 달라집니다. 그래서 AI 예측을 그대로 믿지 않고 <strong>예측오차만큼 할인해서</strong> 쓰는 블랙-리터만이 필요합니다. (실제 시장의 12개월 ERP 예측 \(R^2</em>{OS}\)는 보통 이보다 훨씬 낮은 한 자릿수입니다.)</p>
@@ -349,7 +349,7 @@
   </tbody>
 </table>
 
-<p>평균 상태라면 6.45%를 기대하지만, <strong>채권금리가 이익수익률보다 높고(일드 갭 음수) 금리곡선이 평평하며 위험보상(스프레드·VIX)이 작아서</strong> 기대수익이 크게 깎였습니다. GBM 모형은 같은 분해를 섀플리 값(SHAP)으로 합니다(<a href="/methodology.html#stock">분석방법론 01</a> 참고).</p>
+<p>평균 상태라면 6.45%를 기대하지만, <strong>채권금리가 이익수익률(Earnings Yield)보다 높고(일드 갭 음수) 금리곡선이 평평하며 위험보상(스프레드·VIX)이 작아서</strong> 기대수익이 크게 깎였습니다. GBM 모형은 같은 분해를 섀플리 값(SHAP)으로 합니다(<a href="/methodology.html#stock">분석방법론 01</a> 참고).</p>
 
 <hr />
 
@@ -386,7 +386,7 @@
   </tbody>
 </table>
 
-<p>상관계수: 미국–한국 주식 0.6, 미국 주식–국채 0.1, 한국 주식–국채 0.0. 위험회피계수 \(\delta=2.5\), 불확실성 척도 \(\tau=0.05\).</p>
+<p>상관계수(Correlation Coefficient): 미국–한국 주식 0.6, 미국 주식–국채(Treasury Bond) 0.1, 한국 주식–국채 0.0. 위험회피계수(Risk Aversion Coefficient) \(\delta=2.5\), 불확실성 척도 \(\tau=0.05\).</p>
 
 <p>시장 참가자 전체가 들고 있는 비중이 최적이라고 보고 거꾸로 풀면 균형 초과수익률이 나옵니다.</p>
 
@@ -463,7 +463,7 @@
   </tbody>
 </table>
 
-<p>미국 주식의 기대수익률은 균형값 4.71%에서 AI 전망 −1.15% 쪽으로 <strong>약 67%</strong> 이동한 0.81%가 됐습니다. 한국 주식도 미국 주식과의 상관(0.6) 때문에 함께 낮아졌지만, 상대 전망 덕분에 미국보다 1.74%p 높게 유지됩니다.</p>
+<p>미국 주식의 기대수익률(Expected Return)은 균형값 4.71%에서 AI 전망 −1.15% 쪽으로 <strong>약 67%</strong> 이동한 0.81%가 됐습니다. 한국 주식도 미국 주식과의 상관(0.6) 때문에 함께 낮아졌지만, 상대 전망 덕분에 미국보다 1.74%p 높게 유지됩니다.</p>
 
 <h3 id="6-4-자산배분">6-4. 자산배분</h3>
 
@@ -506,7 +506,7 @@
   </tbody>
 </table>
 
-<p>제한이 없으면 평균-분산 최적화가 미국 주식을 0%까지 줄이는 극단적 해를 냅니다. 실무에서는 <strong>시장비중 대비 틸트 한도(예: ±15%p)나 추적오차 한도</strong>를 두어, AI 전망이 틀렸을 때의 손실을 제한합니다.</p>
+<p>제한이 없으면 평균-분산(Mean-Variance) 최적화가 미국 주식을 0%까지 줄이는 극단적 해를 냅니다. 실무에서는 <strong>시장비중(Market-Cap Weight) 대비 틸트 한도(예: ±15%p)나 추적오차(Tracking Error) 한도</strong>를 두어, AI 전망이 틀렸을 때의 손실을 제한합니다.</p>
 
 <h3 id="6-5-모형-정확도에-따른-민감도">6-5. 모형 정확도에 따른 민감도</h3>
 
@@ -568,7 +568,7 @@
 
 <h2 id="다음-주-예고">다음 주 예고</h2>
 
-<p>실제 미국 데이터(실러 CAPE 이익수익률, 미 국채, 회사채 스프레드, VIX)로 같은 절차를 적용한 결과와, 롤링 \(\Omega\)를 쓴 동적 블랙-리터만 백테스트를 소개할 예정입니다.</p>
+<p>실제 미국 데이터(실러 CAPE 이익수익률, 미 국채, 회사채 스프레드, VIX)로 같은 절차를 적용한 결과와, 롤링 \(\Omega\)를 쓴 동적 블랙-리터만 백테스트(Backtest)를 소개할 예정입니다.</p>
 
 <p><strong>참고:</strong> Black &amp; Litterman (1992), <em>Global Portfolio Optimization</em>; He &amp; Litterman (1999), <em>The Intuition Behind Black-Litterman Model Portfolios</em>; Campbell &amp; Thompson (2008), <em>Predicting Excess Stock Returns Out of Sample</em>; Gu, Kelly &amp; Xiu (2020), <em>Empirical Asset Pricing via Machine Learning</em>.</p>
 
@@ -617,8 +617,8 @@
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798875437"></script>
-<script defer src="/assets/js/dl-return.js?v=1798875437"></script>
+<script defer src="/assets/js/main.js?v=1798876042"></script>
+<script defer src="/assets/js/dl-return.js?v=1798876042"></script>
 
 
 

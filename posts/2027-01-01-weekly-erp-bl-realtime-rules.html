@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798875437">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798875437">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798876042">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798876042">
 
 </head>
 <body class=" has-deck">
@@ -110,11 +110,11 @@
       <h2>핵심 요약</h2>
       <ul><li><strong>구조변화 규칙은 역효과.</strong> 매년 1월 그때까지의 자료로 sup-Wald 검정을 하고 유한표본 임계값(≈50)을 넘으면 학습창을 변화 시점부터 다시 시작했더니, 기준 AI 모형의 R²_OS가 −40.4%에서 <strong>−51.3%</strong>로, 동일가중 결합은 −6.4%에서 −7.6%로 나빠졌습니다. 경보가 2001~2008년에 몰려 학습 자료가 너무 짧아졌기 때문입니다.</li><li><strong>학습창을 섞어도 소용없다.</strong> 60·120·180개월·확장창 예측을 평균한 AveW 결합은 −9.2%로 확장창 결합(−6.4%)보다 못했습니다. 120개월 창 하나(−5.4%)가 가장 좋았지만, 이것은 사후에 고른 창입니다.</li><li><strong>실시간 κ_t는 ‘믿지 말라’고 답했다.</strong> 과거 오차로 매달 다시 추정한 축소 계수는 2006년 이후 거의 0이었고 지금은 <strong>0.14</strong>(사례 ⑦의 사후 최적값과 같음)입니다. 그 결과 축소 V4는 −1.5%(κ=0.5 고정)에서 −5.6%로 나빠졌습니다. 0.5라는 고정값은 사후적으로 운이 좋았던 셈입니다.</li><li><strong>배분: 시장비중 60/15/25 유지.</strong> 12월 확정치로 기준 모형 예측은 +10.0%로 올랐지만 최근 60개월 롤링 R²가 모든 후보에서 0 이하입니다. 6주 연속 블랙-리터만 전망 없음.</li></ul>
     </div><a class="rn__comp" href="/posts/2027-01-01-techdoc-erp-bl.html">📘 이 노트의 방법론·코드: 기술 문서 →</a></header><div class="prose">
-  <p><strong>미국 주식이 앞으로 1년간 국채보다 얼마나 더 벌까?</strong> 센터는 이 질문(주식위험프리미엄, ERP)을 AI 모형으로 예측해 블랙-리터만 자산배분의 ‘전망(view)’으로 쓸 수 있는지 매주 검증합니다. <a href="/posts/2026-12-25-weekly-erp-bl-forecast-combination.html">지난주</a>에는 예측 결합과 과거 평균으로의 축소가 오차를 크게 줄였지만, 그 처방들(축소 계수 0.5, 구조변화 시점)은 <strong>전체 표본을 보고 정한 것</strong>이라는 한계가 있었습니다. 이번 주에는 같은 처방을 <strong>그 시점에 알 수 있었던 정보만으로</strong> 다시 적용했습니다. 결과는 분명했습니다. 실시간으로 고치면 더 나빠집니다.</p>
+  <p><strong>미국 주식이 앞으로 1년간 국채(Treasury Bond)보다 얼마나 더 벌까?</strong> 센터는 이 질문(주식위험프리미엄, ERP)을 AI 모형으로 예측해 블랙-리터만(Black-Litterman) 자산배분(Asset Allocation)의 ‘전망(view)’으로 쓸 수 있는지 매주 검증합니다. <a href="/posts/2026-12-25-weekly-erp-bl-forecast-combination.html">지난주</a>에는 예측 결합(Forecast Combination)과 과거 평균으로의 축소가 오차를 크게 줄였지만, 그 처방들(축소 계수 0.5, 구조변화 시점)은 <strong>전체 표본(Full Sample)을 보고 정한 것</strong>이라는 한계가 있었습니다. 이번 주에는 같은 처방을 <strong>그 시점에 알 수 있었던 정보만으로</strong> 다시 적용했습니다. 결과는 분명했습니다. 실시간으로 고치면 더 나빠집니다.</p>
 
 <h2 id="1-12월-확정치--예측은-오르고-결론은-그대로">1. 12월 확정치 — 예측은 오르고 결론은 그대로</h2>
 
-<p>12월 S&amp;P 500 월평균을 FRED 일별 자료(12/30까지 21거래일)로 확정하자 지수 평균은 7,254로 지난주 잠정치보다 낮아졌고, 일드 갭은 −0.91%p(이익수익률 4.07% − 10년물 4.99%)로 0.17%p 개선됐습니다. 기준 모형(V0) 예측은 <strong>+9.49% → +10.02%</strong>로 올랐습니다(Ridge +8.80%, GBM +11.24%). 그러나 최근 60개월 롤링 R²는 −69.5%로 게이트를 통과하지 못합니다. 지난주 결과표의 표본 외 R²는 소수점 둘째 자리까지 같았습니다(12월 확정치는 아직 실현 목표에 들어가지 않으므로).</p>
+<p>12월 S&amp;P 500 월평균을 FRED 일별 자료(12/30까지 21거래일)로 확정하자 지수 평균은 7,254로 지난주 잠정치보다 낮아졌고, 일드 갭(Yield Gap)은 −0.91%p(이익수익률 4.07% − 10년물 4.99%)로 0.17%p 개선됐습니다. 기준 모형(V0) 예측은 <strong>+9.49% → +10.02%</strong>로 올랐습니다(Ridge +8.80%, GBM +11.24%). 그러나 최근 60개월 롤링 R²는 −69.5%로 게이트를 통과하지 못합니다. 지난주 결과표의 표본 외(Out-of-Sample, OOS) R²는 소수점 둘째 자리까지 같았습니다(12월 확정치는 아직 실현 목표에 들어가지 않으므로).</p>
 
 <h2 id="2-세-가지-실시간-처방--모두-사후-처방보다-못했다">2. 세 가지 실시간 처방 — 모두 사후 처방보다 못했다</h2>
 
@@ -233,23 +233,23 @@
 
 <h3 id="-구조변화-규칙--경보는-맞았지만-처방이-틀렸다">① 구조변화 규칙 — 경보는 맞았지만 처방이 틀렸다</h3>
 
-<p>매년 1월, 그때까지 실현된 자료로 예측회귀의 sup-Wald 통계량을 구하고 <a href="/posts/2026-12-31-bp-08-structural-breaks.html">베스트 프랙티스 사례 ⑧</a>의 <strong>유한표본 5% 임계값</strong>(일드 갭 52.9, CAPE 갭 50.6, 신용스프레드 49.9)을 넘으면 학습창을 추정 변화 시점부터 다시 시작했습니다(변화 뒤 60개월 이상일 때만).</p>
+<p>매년 1월, 그때까지 실현된 자료로 예측회귀의 sup-Wald 통계량(Statistic)을 구하고 <a href="/posts/2026-12-31-bp-08-structural-breaks.html">베스트 프랙티스 사례 ⑧</a>의 <strong>유한표본(Finite Sample) 5% 임계값(Critical Value)</strong>(일드 갭 52.9, CAPE 갭 50.6, 신용스프레드 49.9)을 넘으면 학습창(Training Window)을 추정 변화 시점(Break Date)부터 다시 시작했습니다(변화 뒤 60개월 이상일 때만).</p>
 
 <figure class="exhibit"><figcaption>도표 3: 경보는 2000년대 초에 몰렸고, 신용스프레드는 2011년부터 줄곧 경보 상태</figcaption><img src="/assets/img/reports/2027-01-01/ko/erp-ex3-breakrule.svg" alt="연도별 sup-Wald 통계량과 임계값" /><p class="exhibit__src">자료: GAFRC 계산. 그해 1월까지 실현된 12개월 수익으로 계산(양끝 15% 절단, Newey–West 시차 12). 점근 임계값(11.79)을 썼다면 거의 매년 경보가 울렸을 것.</p></figure>
 
 <ul>
-  <li>신용스프레드는 2011년부터 매년 “2002년 7월에 관계가 바뀌었다”는 경보를 냈고, 그에 따라 학습창이 2002년 7월부터로 잘렸습니다. <strong>경보 자체는 지난주 사후 검정과 일치합니다.</strong></li>
+  <li>신용스프레드(Credit Spread)는 2011년부터 매년 “2002년 7월에 관계가 바뀌었다”는 경보를 냈고, 그에 따라 학습창이 2002년 7월부터로 잘렸습니다. <strong>경보 자체는 지난주 사후 검정과 일치합니다.</strong></li>
   <li>문제는 처방입니다. 학습 자료가 줄면 추정 오차가 커지고, 잘라낸 구간에 들어 있던 정보도 버리게 됩니다. 기준 AI 모형의 2008~2012년 R²는 −75.5%에서 −104.6%로 더 나빠졌습니다. 2013년 이후는 일부 나아졌지만 손실을 메우지 못했습니다.</li>
   <li>교훈: <strong>“관계가 바뀌었다”는 진단과 “옛 자료를 버려라”는 처방은 다른 문제</strong>입니다. 사례 ⑧의 단일 변수 결과(신용스프레드에만 도움, 일드·CAPE 갭에는 손해)와 같은 방향입니다.</li>
 </ul>
 
 <h3 id="-롤링창-결합--창을-섞으면-최악의-창도-섞인다">② 롤링창 결합 — 창을 섞으면 최악의 창도 섞인다</h3>
 
-<p>Pesaran &amp; Pick (2011)의 AveW처럼 60·120·180개월·확장창 네 가지로 추정한 예측을 평균한 뒤 다섯 변수를 동일가중했습니다. 결과(−9.2%)는 확장창 하나(−6.4%)보다 나빴습니다. 60개월 창(−35.7%)이 지나치게 잡음이 커서 평균을 끌어내렸습니다. 120개월 창(−5.4%)이 가장 좋았지만, <strong>네 창 중 사후에 최선을 고르는 것은 과적합</strong>입니다.</p>
+<p>Pesaran &amp; Pick (2011)의 AveW처럼 60·120·180개월·확장창(Expanding Window) 네 가지로 추정한 예측을 평균한 뒤 다섯 변수를 동일가중(Equal Weight)했습니다. 결과(−9.2%)는 확장창 하나(−6.4%)보다 나빴습니다. 60개월 창(−35.7%)이 지나치게 잡음이 커서 평균을 끌어내렸습니다. 120개월 창(−5.4%)이 가장 좋았지만, <strong>네 창 중 사후에 최선을 고르는 것은 과적합(Overfitting)</strong>입니다.</p>
 
 <h3 id="-실시간-κ_t--과거-오차는-모형을-믿지-말라고-말한다">③ 실시간 κ_t — 과거 오차는 “모형을 믿지 말라”고 말한다</h3>
 
-<p>축소 예측 \(\bar y_t+\kappa(\hat y_t-\bar y_t)\)의 κ를 매달 그때까지 실현된 오차로 다시 추정했습니다. 포괄(encompassing) 최적값 \(\kappa_t=\sum(y-\bar y)(\hat y-\bar y)/\sum(\hat y-\bar y)^2\)을 0~1로 제한하고, 실현 오차가 60개 쌓이기 전에는 0.5를 썼습니다.</p>
+<p>축소 예측(Shrinkage Forecast) \(\bar y_t+\kappa(\hat y_t-\bar y_t)\)의 κ를 매달 그때까지 실현된 오차로 다시 추정했습니다. 포괄(encompassing) 최적값 \(\kappa_t=\sum(y-\bar y)(\hat y-\bar y)/\sum(\hat y-\bar y)^2\)을 0~1로 제한하고, 실현 오차가 60개 쌓이기 전에는 0.5를 썼습니다.</p>
 
 <figure class="exhibit"><figcaption>도표 4: 실시간 κ_t는 2006년 이후 거의 0 — 지금 0.14는 사례 ⑦의 사후 최적값과 같다</figcaption><img src="/assets/img/reports/2027-01-01/ko/erp-ex2-kappa.svg" alt="실시간 축소 계수 경로" /><p class="exhibit__src">자료: GAFRC 계산. κ = 1이면 모형 그대로, 0이면 과거 평균. 2000~2005년은 실현 오차가 60개 미만이라 0.5.</p></figure>
 
@@ -309,8 +309,8 @@
 <h2 id="4-투자-시사점">4. 투자 시사점</h2>
 
 <ol>
-  <li><strong>배분은 시장비중 60/15/25를 유지합니다(6주째).</strong> 이번 주 시험한 실시간 규칙 세 가지 모두 게이트를 통과하지 못했습니다.</li>
-  <li><strong>관찰 모형은 그대로 둡니다.</strong> V1(CAPE 갭)과 축소 V4(κ=0.5)를 계속 보고하되, 축소 V4는 실시간 κ_t(현재 0.14) 기준 예측 +8.39%를 함께 표기합니다. 고정 κ의 좋은 성적은 사후 선택의 결과일 가능성이 큽니다.</li>
+  <li><strong>배분은 시장비중(Market-Cap Weight) 60/15/25를 유지합니다(6주째).</strong> 이번 주 시험한 실시간 규칙 세 가지 모두 게이트를 통과하지 못했습니다.</li>
+  <li><strong>관찰 모형(Observation Model)은 그대로 둡니다.</strong> V1(CAPE 갭)과 축소 V4(κ=0.5)를 계속 보고하되, 축소 V4는 실시간 κ_t(현재 0.14) 기준 예측 +8.39%를 함께 표기합니다. 고정 κ의 좋은 성적은 사후 선택의 결과일 가능성이 큽니다.</li>
   <li><strong>“모형을 고치는 규칙”보다 “모형을 믿을지 정하는 규칙”이 중요합니다.</strong> 매주 확인하는 롤링 R² 게이트가 바로 그 규칙이며, 이번 결과는 게이트가 지난 6주간 옳은 판단(전망 제외)을 했음을 뒷받침합니다.</li>
 </ol>
 
@@ -360,7 +360,7 @@
 
 <ul>
   <li><strong>1월 첫 주 자료</strong>: 12월 31일 종가, 1월 고용보고서 주간의 VIX·금리</li>
-  <li><strong>게이트 자체의 검증:</strong> 롤링 창(36·60·120개월)에 따라 지난 26년 게이트 판정과 백테스트 샤프가 얼마나 달라지는지</li>
+  <li><strong>게이트 자체의 검증:</strong> 롤링 창(36·60·120개월)에 따라 지난 26년 게이트 판정과 백테스트(Backtest) 샤프가 얼마나 달라지는지</li>
   <li><strong>예측 구간:</strong> 점 예측 대신 분위 예측(분위 회귀·GBM 분위 손실)으로 불확실성을 직접 보고</li>
 </ul>
 
@@ -411,8 +411,8 @@
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798875437"></script>
-<script defer src="/assets/js/dl-return.js?v=1798875437"></script>
+<script defer src="/assets/js/main.js?v=1798876042"></script>
+<script defer src="/assets/js/dl-return.js?v=1798876042"></script>
 
 
 

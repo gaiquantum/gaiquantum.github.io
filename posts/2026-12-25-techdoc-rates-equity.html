@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798875437">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798875437">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798876042">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798876042">
 
 </head>
 <body class=" has-deck">
@@ -145,7 +145,7 @@
 
 <h2 id="목적과-범위">목적과 범위</h2>
 
-<p>리서치 노트의 상관·회귀·손실확률이 어떤 자료와 식에서 나왔는지 기록하고, 엑셀에서 같은 값을 셀 수식으로 다시 계산할 수 있게 합니다.</p>
+<p>리서치 노트의 상관·회귀·손실확률(Loss Probability)이 어떤 자료와 식에서 나왔는지 기록하고, 엑셀에서 같은 값을 셀 수식으로 다시 계산할 수 있게 합니다.</p>
 
 <h2 id="시스템-구성">시스템 구성</h2>
 
@@ -214,7 +214,7 @@
   <li>주식: \(\ell_e=(\mu_e-\tfrac12\sigma_e^2)+\sigma_eZ_1\), \(R_e=e^{\ell_e}-1\). \(\sigma_e\)=15.8%(최근 252일), \(\mu_e=y_0+3\%p\)(가정).</li>
   <li>채권(10년 액면, 반기 이자, 1년 보유): \(R_b=y_0-D\Delta y+\tfrac12C\Delta y^2\), \(\Delta y=\sigma_y(-\rho Z_1+\sqrt{1-\rho^2}Z_2)\). \(y_0\)=5.02%, \(\sigma_y\)=75bp, \(D\)=7.787, \(C\)=73.53 (현금흐름표로 계산).</li>
   <li>\(\rho\) = 국면별 주식-채권 상관(회귀 구간과 같음). 포트폴리오 \(R_p=0.6R_e+0.4R_b\).</li>
-  <li><strong>대조변수:</strong> \(L=0.6\ell_e+0.4(y_0-D\Delta y)+0.4\cdot\tfrac12C\sigma_y^2\)는 정확히 정규 \(N(m_L,s_L^2)\), \(s_L^2=(0.6\sigma_e)^2+(0.4D\sigma_y)^2+2(0.6)(0.4)\sigma_eD\sigma_y\rho\). \(X=\mathbf 1{L&lt;\ln(1+c)}\), \(E[X]=\Phi((\ln(1+c)-m_L)/s_L)\).</li>
+  <li><strong>대조변수(Control Variate):</strong> \(L=0.6\ell_e+0.4(y_0-D\Delta y)+0.4\cdot\tfrac12C\sigma_y^2\)는 정확히 정규 \(N(m_L,s_L^2)\), \(s_L^2=(0.6\sigma_e)^2+(0.4D\sigma_y)^2+2(0.6)(0.4)\sigma_eD\sigma_y\rho\). \(X=\mathbf 1{L&lt;\ln(1+c)}\), \(E[X]=\Phi((\ln(1+c)-m_L)/s_L)\).</li>
   <li><strong>추정:</strong> 대칭 쌍 20,000개(경로 40,000)의 쌍 평균 \(\bar Y_k,\bar X_k\)로 \(\hat p=\overline{\bar Y}-\hat\beta(\overline{\bar X}-E[X])\). 비교용 단순 MC는 독립 경로 40,000개. 손실 기준 c = 0, −5%, −10%.</li>
 </ul>
 
@@ -350,7 +350,7 @@ python build_excel.py        # → Rates_Equity_Weekly_Issue_2026-12-25.xlsx
   </tbody>
 </table>
 
-<p>λ(상관!B2)나 롤링 창을 바꾸면 상관이 다시 계산됩니다. 국면 상관 ρ는 구간회귀 시트를 참조하므로, 정확확률(F열)도 함께 바뀝니다(파이썬 MC 결과는 입력값).</p>
+<p>λ(상관!B2)나 롤링 창(Rolling Window)을 바꾸면 상관이 다시 계산됩니다. 국면 상관 ρ는 구간회귀 시트를 참조하므로, 정확확률(F열)도 함께 바뀝니다(파이썬 MC 결과는 입력값).</p>
 
 <h2 id="검증-결과">검증 결과</h2>
 
@@ -398,12 +398,12 @@ python build_excel.py        # → Rates_Equity_Weekly_Issue_2026-12-25.xlsx
   </tbody>
 </table>
 
-<p>MC 확인 과정에서, 첫 판의 비교용 단순 MC가 경로 절반(20,000개)으로 추정값을 내면서 표준오차는 40,000개 기준으로 표시해 둘이 맞지 않는 문제를 찾았습니다. 게시 전에 독립 경로 40,000개로 바꿨습니다(대조변수 추정값과 분산감소 배수의 정의는 그대로).</p>
+<p>MC 확인 과정에서, 첫 판의 비교용 단순 MC가 경로 절반(20,000개)으로 추정값을 내면서 표준오차(Standard Error)는 40,000개 기준으로 표시해 둘이 맞지 않는 문제를 찾았습니다. 게시 전에 독립 경로 40,000개로 바꿨습니다(대조변수 추정값과 분산감소 배수의 정의는 그대로).</p>
 
 <h2 id="한계">한계</h2>
 
 <ul>
-  <li>정규 금리 변화·고정 변동성 가정 → 꼬리위험 과소 가능. 국면별로 상관만 바꾼 결과는 하한으로 해석합니다.</li>
+  <li>정규 금리 변화·고정 변동성(Volatility) 가정 → 꼬리위험 과소 가능. 국면별로 상관만 바꾼 결과는 하한으로 해석합니다.</li>
   <li>63일 상관의 표준오차 ≈ 0.13.</li>
   <li>FRED는 약 1영업일 늦게 갱신됩니다.</li>
 </ul>
@@ -457,8 +457,8 @@ python build_excel.py        # → Rates_Equity_Weekly_Issue_2026-12-25.xlsx
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798875437"></script>
-<script defer src="/assets/js/dl-return.js?v=1798875437"></script>
+<script defer src="/assets/js/main.js?v=1798876042"></script>
+<script defer src="/assets/js/dl-return.js?v=1798876042"></script>
 
 
 

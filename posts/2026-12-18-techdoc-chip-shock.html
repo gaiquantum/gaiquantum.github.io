@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798875437">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798875437">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798876042">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798876042">
 
 </head>
 <body class=" has-deck">
@@ -173,10 +173,10 @@
 <h2 id="방법론">방법론</h2>
 
 <ul>
-  <li><strong>EWMA (RiskMetrics, λ=0.94):</strong> \(\sigma^2<em>t=\lambda\sigma^2</em>{t-1}+(1-\lambda)r_{t-1}^2\), 공분산도 같은 식. 처음 20일의 제곱(곱) 평균으로 시작. t일 값은 t−1일까지의 정보만 사용. 상관 \(\rho_t=\sigma_{sm,t}/(\sigma_{s,t}\sigma_{m,t})\), 베타 \(\sigma_{sm,t}/\sigma^2_{s,t}\), 표준화 수익 \(z_t=r_t/\sigma_t\).</li>
+  <li><strong>EWMA (RiskMetrics, λ=0.94):</strong> \(\sigma^2<em>t=\lambda\sigma^2</em>{t-1}+(1-\lambda)r_{t-1}^2\), 공분산(Covariance)도 같은 식. 처음 20일의 제곱(곱) 평균으로 시작. t일 값은 t−1일까지의 정보만 사용. 상관 \(\rho_t=\sigma_{sm,t}/(\sigma_{s,t}\sigma_{m,t})\), 베타 \(\sigma_{sm,t}/\sigma^2_{s,t}\), 표준화 수익 \(z_t=r_t/\sigma_t\).</li>
   <li><strong>OLS 베타:</strong> \(r^{SPY}=a+\beta\,r^{SOXX}+e\) → β=0.244, R²=0.675.</li>
   <li><strong>99% VaR 사후검증 (Kupiec 1995):</strong> 초과 \(r_t&lt;-z_{0.99}\sigma_t\), \(LR=-2[\ln((1-p)^{N-k}p^k)-\ln((1-\hat p)^{N-k}\hat p^k)]\sim\chi^2_1\). SOXX: N=79, k=4, LR=6.69, p=0.0097(기각).</li>
-  <li><strong>20거래일 MC:</strong> 경로마다 \(r_k=\sigma_kZ_k\), \(\sigma^2_{k+1}=\lambda\sigma^2_k+(1-\lambda)r_k^2\) (변동성 군집). 대칭변수 \(\pm Z\). 대조변수 \(X=\mathbf 1{\sigma_0\sum Z_k&lt;\ln(1+c)}\)(같은 난수의 변동성 고정 경로, 정확히 정규) → \(E[X]=\Phi(\ln(1+c)/(\sigma_0\sqrt{20}))\). 경로 40,000.</li>
+  <li><strong>20거래일 MC:</strong> 경로마다 \(r_k=\sigma_kZ_k\), \(\sigma^2_{k+1}=\lambda\sigma^2_k+(1-\lambda)r_k^2\) (변동성 군집). 대칭변수(Antithetic Variates) \(\pm Z\). 대조변수(Control Variate) \(X=\mathbf 1{\sigma_0\sum Z_k&lt;\ln(1+c)}\)(같은 난수의 변동성 고정 경로, 정확히 정규) → \(E[X]=\Phi(\ln(1+c)/(\sigma_0\sqrt{20}))\). 경로 40,000.</li>
 </ul>
 
 <h2 id="파이썬엑셀-구현">파이썬·엑셀 구현</h2>
@@ -264,14 +264,14 @@ python build_excel.py    # → Chip_Shock_Weekly_Issue_2026-12-18.xlsx
   </tbody>
 </table>
 
-<p><strong>알려진 문제 (2026-12-28 문서화 중 확인):</strong> 비교용 단순 MC는 경로 절반(20,000개)으로 추정값을 내고 표준오차는 40,000개 기준으로 표시했습니다. 대조변수 추정값과 분산감소 배수의 정의(같은 경로 수 기준)에는 영향이 없지만, 단순 MC 추정값 자체는 표시된 표준오차보다 √2배 더 흔들립니다. 12/25 판부터는 독립 경로 40,000개로 비교합니다.</p>
+<p><strong>알려진 문제 (2026-12-28 문서화 중 확인):</strong> 비교용 단순 MC는 경로 절반(20,000개)으로 추정값을 내고 표준오차(Standard Error)는 40,000개 기준으로 표시했습니다. 대조변수 추정값과 분산감소(Variance Reduction) 배수의 정의(같은 경로 수 기준)에는 영향이 없지만, 단순 MC 추정값 자체는 표시된 표준오차보다 √2배 더 흔들립니다. 12/25 판부터는 독립 경로 40,000개로 비교합니다.</p>
 
 <h2 id="한계">한계</h2>
 
 <ul>
   <li>표본이 99일로 짧고, SOXX는 배당 미조정 종가입니다.</li>
   <li>정규 EWMA VaR는 이 표본에서 반도체 꼬리를 과소평가했습니다(Kupiec 기각).</li>
-  <li>코스피 관측치 6일은 참고용입니다.</li>
+  <li>코스피 관측치(Observations) 6일은 참고용입니다.</li>
 </ul>
 
 <h2 id="내려받기">내려받기</h2>
@@ -321,8 +321,8 @@ python build_excel.py    # → Chip_Shock_Weekly_Issue_2026-12-18.xlsx
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798875437"></script>
-<script defer src="/assets/js/dl-return.js?v=1798875437"></script>
+<script defer src="/assets/js/main.js?v=1798876042"></script>
+<script defer src="/assets/js/dl-return.js?v=1798876042"></script>
 
 
 

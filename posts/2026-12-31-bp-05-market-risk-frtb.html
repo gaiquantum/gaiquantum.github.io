@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798875437">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798875437">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798876042">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798876042">
 
 </head>
 <body class=" has-deck">
@@ -110,7 +110,7 @@
       <h2>핵심 요약</h2>
       <ul><li><strong>과제:</strong> 은행 트레이딩 데스크(S&amp;P 500 6천만 + NASDAQ-100 4천만 달러)의 내부모형을 감독기관 기준으로 검증한다. 1일 VaR 99%·ES 97.5%를 매일 산출하고, 최근 250일 백테스트로 신호등 구역과 자본 승수를 정한 뒤, MAR33 내부모형 자본을 계산한다.</li><li><strong>해법:</strong> 세 모형(250일 역사적 시뮬레이션, λ=0.94 EWMA 정규, EWMA로 표준화한 500일 FHS)을 같은 손익에 적용하고, 예외 수(MAR32 신호등), 무조건 적중률(Kupiec), 예외 독립성(Christoffersen), ES 크기(Acerbi-Szekely Z2)를 검정한다. 10일 ES는 대형주 유동성 기간 10일로 √10 확대하고, 스트레스 창은 자료 기간(2017~2026년) 중 HS ES가 가장 큰 250일(2020년 6월 11일까지)이다(FRTB는 2007년부터 찾도록 요구하므로 이 값은 하한).</li><li><strong>결과:</strong> 예외 HS 5(황색, m_c 1.70), 정규 6(황색, 1.76), FHS 3(녹색, 1.50). Kupiec은 모두 5%에서 기각 안 됨(정규 p=0.059), Christoffersen은 군집 없음, Z2는 HS −0.76·정규 −1.02로 5% 임계값(−0.70)보다 낮아 ES 과소추정이고 FHS −0.22는 통과. 자본: 최근 창 IMCC 1,484만·1,865만·2,365만 달러, 스트레스 창 3,711만·3,843만·3,275만 달러.</li><li><strong>시사점:</strong> 예외가 적은 모형이 항상 좋은 모형은 아니다. 최근 창 자본만 보면 FHS가 가장 비싸지만, 규제자본은 스트레스 기간 ES × 승수이므로 백테스트 성적이 곧 자본 비용이다. HS는 2022년처럼 변동성이 오래 오르는 해에 예외 12회(적색)를 낸다.</li></ul>
     </div></header><div class="prose">
-  <p><strong>한 줄 요약.</strong> 바젤 FRTB에서 시장리스크 내부모형의 자본은 ‘스트레스 기간 ES × 백테스트로 정해지는 승수’입니다. 이 사례는 같은 데스크에 세 가지 VaR·ES 모형을 적용해, 감독기관이 쓰는 검정으로 성적을 매기고 그 성적이 자본으로 어떻게 바뀌는지 숫자로 보여 줍니다.</p>
+  <p><strong>한 줄 요약.</strong> 바젤 FRTB에서 시장리스크(Market Risk) 내부모형의 자본은 ‘스트레스 기간 ES × 백테스트(Backtest)로 정해지는 승수’입니다. 이 사례는 같은 데스크에 세 가지 VaR·ES 모형을 적용해, 감독기관이 쓰는 검정으로 성적을 매기고 그 성적이 자본으로 어떻게 바뀌는지 숫자로 보여 줍니다.</p>
 
 <div class="callout"><b>사례 개요</b>대상 모형: 역사적 시뮬레이션(HS), EWMA 정규(RiskMetrics 1996), 필터드 역사적 시뮬레이션(FHS, Barone-Adesi 외 1999) · 규제 기준: 바젤 프레임워크 MAR32(백테스트·손익귀속), MAR33(ES·자본 산식), 모형리스크 관리 SR 11-7 · 자료: FRED SP500·NASDAQ100 일별 종가(2017-01-03 ~ 2026-12-30, 수익률 2,511일) · 산출물: 파이썬 <code>marketrisk.py</code>, 셀 수식 엑셀 8개 시트</div>
 
@@ -120,7 +120,7 @@
 
 <ol>
   <li><strong>매일 위험 측정:</strong> 1일 VaR 99%(백테스트용)와 ES 97.5%(자본용)를 산출한다.</li>
-  <li><strong>백테스트와 신호등:</strong> 최근 250거래일의 실제 손익이 VaR를 넘은 날(예외)을 세어 녹색·황색·적색 구역과 자본 승수를 정한다(MAR32).</li>
+  <li><strong>백테스트와 신호등(Traffic Light):</strong> 최근 250거래일의 실제 손익이 VaR를 넘은 날(예외)을 세어 녹색·황색·적색 구역(Red Zone)과 자본 승수를 정한다(MAR32).</li>
   <li><strong>내부모형 자본:</strong> 유동성 기간과 스트레스 기간을 반영한 ES로 MAR33 자본을 계산하고, 모형 선택이 자본에 주는 영향을 이사회에 보고한다.</li>
 </ol>
 
@@ -132,21 +132,21 @@
 
 \[\text{VaR}_\alpha=-q_{1-\alpha}(X),\qquad \text{ES}_\alpha=-E\left[X\mid X\le -\text{VaR}_\alpha\right]\]
 
-<p>입니다. ES는 VaR보다 나쁜 날들의 평균 손실이어서 꼬리의 ‘깊이’를 봅니다. 바젤위원회는 FRTB에서 자본 측정치를 VaR 99%에서 ES 97.5%로 바꿨습니다. 정규분포에서 두 값은 거의 같습니다.</p>
+<p>입니다. ES는 VaR보다 나쁜 날들의 평균 손실이어서 꼬리의 ‘깊이’를 봅니다. 바젤위원회는 FRTB에서 자본 측정치를 VaR 99%에서 ES 97.5%로 바꿨습니다. 정규분포(Normal Distribution)에서 두 값은 거의 같습니다.</p>
 
 \[\text{VaR}_{99\%}=2.326\,\sigma,\qquad \text{ES}_{97.5\%}=\frac{\varphi(1.960)}{0.025}\,\sigma=2.338\,\sigma\]
 
-<p>두꺼운 꼬리에서는 ES가 VaR보다 커지므로, 같은 ‘정규 상당’ 수준에서 꼬리 위험을 더 반영합니다.</p>
+<p>두꺼운 꼬리(Fat Tails)에서는 ES가 VaR보다 커지므로, 같은 ‘정규 상당’ 수준에서 꼬리 위험(Tail Risk)을 더 반영합니다.</p>
 
 <h3 id="22-세-가지-모형">2.2 세 가지 모형</h3>
 
 <p><strong>① 역사적 시뮬레이션(HS):</strong> 최근 250일 손익을 그대로 시나리오로 씁니다. VaR 99%는 3번째로 나쁜 손익, ES 97.5%는 가장 나쁜 7개(250 × 2.5% = 6.25를 올림)의 평균입니다.</p>
 
-<p><strong>② EWMA 정규:</strong> 공분산을 지수가중으로 갱신하고 정규분포를 가정합니다(RiskMetrics 1996).</p>
+<p><strong>② EWMA 정규:</strong> 공분산(Covariance)을 지수가중으로 갱신하고 정규분포를 가정합니다(RiskMetrics 1996).</p>
 
 \[\Sigma_{t}=\lambda\,\Sigma_{t-1}+(1-\lambda)\,r_{t-1}r_{t-1}^{\top},\quad \lambda=0.94,\qquad \sigma_{P,t}=\sqrt{w^{\top}\Sigma_t w}\]
 
-<p><strong>③ 필터드 HS(FHS):</strong> 과거 500일 손익을 그날의 EWMA 변동성으로 나눈 표준화 잔차 \(z_s=X_s/\sigma_{P,s}\)의 분위수에 오늘의 변동성을 곱합니다. 꼬리 모양은 경험분포에서, 수준은 현재 변동성에서 가져옵니다.</p>
+<p><strong>③ 필터드 HS(FHS):</strong> 과거 500일 손익을 그날의 EWMA 변동성(Volatility)으로 나눈 표준화 잔차 \(z_s=X_s/\sigma_{P,s}\)의 분위수(Quantile)에 오늘의 변동성을 곱합니다. 꼬리 모양은 경험분포에서, 수준은 현재 변동성에서 가져옵니다.</p>
 
 \[\text{VaR}^{FHS}_{t}=-q_{0.01}(z)\,\sigma_{P,t},\qquad \text{ES}^{FHS}_{t}=-\overline{z}_{(1..13)}\,\sigma_{P,t}\]
 
@@ -385,7 +385,7 @@
 
 <h2 id="6-연구모형과-분석결과-해설">6. 연구모형과 분석결과 해설</h2>
 
-<p><strong>① 단순 모형은 2026년의 ‘변동성 계단’을 따라가지 못했다.</strong> 11월 5일(−516만)과 11월 20일 손실은 HS의 250일 창에 아직 비슷한 날이 없어서 VaR(약 250만)를 크게 넘었습니다. 정규 EWMA는 변동성을 빨리 따라갔지만 정규 꼬리가 얇아 1월 20일·10월 22일에도 예외가 났습니다. 두 모형 모두 황색 구역이어서 승수가 1.50에서 1.70~1.76으로 오릅니다.</p>
+<p><strong>① 단순 모형은 2026년의 ‘변동성 계단’을 따라가지 못했다.</strong> 11월 5일(−516만)과 11월 20일 손실은 HS의 250일 창에 아직 비슷한 날이 없어서 VaR(약 250만)를 크게 넘었습니다. 정규 EWMA는 변동성을 빨리 따라갔지만 정규 꼬리가 얇아 1월 20일·10월 22일에도 예외가 났습니다. 두 모형 모두 황색 구역(Yellow Zone)이어서 승수가 1.50에서 1.70~1.76으로 오릅니다.</p>
 
 <p><strong>② 예외 수와 ES 검정은 다른 것을 본다.</strong> Kupiec 검정은 세 모형 모두 5%에서 기각하지 않지만, Z2는 HS와 정규 모형이 꼬리 손실의 크기를 과소평가한다고 판정합니다. FRTB가 ES로 자본을 재는 이상, <strong>ES 검정을 백테스트 체계에 함께 두는 것</strong>이 실무 표준입니다(감독기관 승인 요건은 VaR 백테스트지만, 내부 모형검증 SR 11-7은 결과지표 분석을 폭넓게 요구).</p>
 
@@ -466,10 +466,10 @@ IMCC = max(es_last*np.sqrt(10), m_c*es_avg60*np.sqrt(10))  # MAR33
   <li><strong>사전 예측만 비교</strong>: VaR·ES는 전날까지의 정보로 만들고, 같은 포지션의 손익(실제·가상 손익)과 비교한다(MAR32).</li>
   <li><strong>VaR 99%와 97.5%를 모두 백테스트</strong>: 데스크 단위로 두 신뢰수준의 예외를 세고, 탈락 기준(12회, 30회)을 관리한다.</li>
   <li><strong>신호등과 통계 검정을 함께 보고</strong>: 예외 수·Kupiec·Christoffersen를 함께 보여 우연과 모형 결함을 구분한다.</li>
-  <li><strong>ES 자체를 검정</strong>: Acerbi-Szekely Z2 같은 ES 백테스트로 꼬리 크기를 점검하고, 임계값은 시뮬레이션으로 문서화한다.</li>
+  <li><strong>ES 자체를 검정</strong>: Acerbi-Szekely Z2 같은 ES 백테스트로 꼬리 크기를 점검하고, 임계값(Critical Value)은 시뮬레이션으로 문서화한다.</li>
   <li><strong>유동성 기간과 스트레스 보정</strong>: 위험요인별 유동성 기간을 적용하고, 2007년 이후 관측 기간에서 스트레스 창을 정기적으로 재선정한다(MAR33.7, MAR33.12).</li>
   <li><strong>모형 비교와 장기 점검</strong>: 대안 모형을 같은 손익에 병행 운영하고, 연도별 예외로 체제 전환에 대한 강건성을 확인한다(SR 11-7).</li>
-  <li><strong>몬테카를로 정밀도 문서화</strong>: 분포 가정(두꺼운 꼬리)의 영향을 해석해와 분산감소 MC로 확인하고 감소 배수를 보고한다.</li>
+  <li><strong>몬테카를로(Monte Carlo) 정밀도 문서화</strong>: 분포 가정(두꺼운 꼬리)의 영향을 해석해(Closed-Form Solution)와 분산감소(Variance Reduction) MC로 확인하고 감소 배수를 보고한다.</li>
 </ol>
 
 <h2 id="레퍼런스">레퍼런스</h2>
@@ -534,8 +534,8 @@ IMCC = max(es_last*np.sqrt(10), m_c*es_avg60*np.sqrt(10))  # MAR33
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798875437"></script>
-<script defer src="/assets/js/dl-return.js?v=1798875437"></script>
+<script defer src="/assets/js/main.js?v=1798876042"></script>
+<script defer src="/assets/js/dl-return.js?v=1798876042"></script>
 
 
 

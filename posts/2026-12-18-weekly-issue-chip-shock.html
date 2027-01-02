@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798875437">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798875437">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798876042">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798876042">
 
 </head>
 <body class=" has-deck">
@@ -103,10 +103,10 @@
     <span class="badge">주간 리포트</span>
     
   </div><div class="prose">
-  <p>이번 주부터 센터 주간 리포트는 정례 <a href="/posts/2026-12-18-weekly-erp-bl-model-improvements.html">AI ERP·블랙-리터만 리포트</a>와 함께, <strong>한 주간 증권·금융시장에서 가장 큰 이슈 하나(필요하면 둘)</strong>를 골라 분석하고 예제(파이썬 코드 + 셀 수식 엑셀)를 붙이는 <strong>주간 이슈 리포트</strong>를 냅니다. 첫 주제는 <strong>AI 반도체 급등락과 코스피 쇼크</strong>입니다.</p>
+  <p>이번 주부터 센터 주간 리포트는 정례 <a href="/posts/2026-12-18-weekly-erp-bl-model-improvements.html">AI ERP·블랙-리터만(Black-Litterman) 리포트</a>와 함께, <strong>한 주간 증권·금융시장에서 가장 큰 이슈 하나(필요하면 둘)</strong>를 골라 분석하고 예제(파이썬 코드 + 셀 수식 엑셀)를 붙이는 <strong>주간 이슈 리포트</strong>를 냅니다. 첫 주제는 <strong>AI 반도체 급등락과 코스피 쇼크</strong>입니다.</p>
 
 <blockquote>
-  <p>결론부터: 반도체 ETF(SOXX)의 일간 변동성은 지금 <strong>연율 약 83%</strong>(하루 5.2%)로 S&amp;P 500의 3배가 넘습니다. 이 수준에서는 이번 주 반도체 +8.7%도 <strong>1.8σ</strong>에 불과합니다. 변동성이 높아진 상태가 계속되는 것(변동성 군집)이 이번 주의 본질입니다. S&amp;P 500 일간 변동의 약 <strong>2/3가 반도체와 함께</strong> 움직였고, 정규분포 99% VaR는 반도체 손실을 <strong>기대의 5배 빈도</strong>로 넘어서 통계적으로 기각됐습니다. 변동성이 매일 갱신되는 모형으로 보면 향후 20거래일 반도체가 <strong>20% 이상 빠질 확률은 19.2%</strong>로, 변동성이 고정이라고 볼 때(16.9%)보다 큽니다.</p>
+  <p>결론부터: 반도체 ETF(SOXX)의 일간 변동성(Volatility)은 지금 <strong>연율 약 83%</strong>(하루 5.2%)로 S&amp;P 500의 3배가 넘습니다. 이 수준에서는 이번 주 반도체 +8.7%도 <strong>1.8σ</strong>에 불과합니다. 변동성이 높아진 상태가 계속되는 것(변동성 군집)이 이번 주의 본질입니다. S&amp;P 500 일간 변동의 약 <strong>2/3가 반도체와 함께</strong> 움직였고, 정규분포(Normal Distribution) 99% VaR는 반도체 손실을 <strong>기대의 5배 빈도</strong>로 넘어서 통계적으로 기각됐습니다. 변동성이 매일 갱신되는 모형으로 보면 향후 20거래일 반도체가 <strong>20% 이상 빠질 확률은 19.2%</strong>로, 변동성이 고정이라고 볼 때(16.9%)보다 큽니다.</p>
 </blockquote>
 
 <h2 id="한눈에-보는-이번-주">한눈에 보는 이번 주</h2>
@@ -175,7 +175,7 @@
 </table>
 
 <ul>
-  <li>12월 10일 미국 반도체가 −4.7%(필라델피아 반도체지수) 밀린 다음 날 코스피는 <strong>5.36% 급락</strong>했습니다. SK하이닉스 −8.12%, 삼성전자 −5.89%였고, 상승 118개·하락 765개였습니다. 서울신문은 미국 물가 부담에 따른 연준 긴축 장기화 우려, AI 데이터센터 자금조달 부담, 외국인 반도체 매도, 연말 유동성 약화를 원인으로 꼽았습니다.</li>
+  <li>12월 10일 미국 반도체가 −4.7%(필라델피아 반도체지수) 밀린 다음 날 코스피는 <strong>5.36% 급락</strong>했습니다. SK하이닉스 −8.12%, 삼성전자 −5.89%였고, 상승 118개·하락 765개였습니다. 서울신문은 미국 물가 부담에 따른 연준(Federal Reserve, Fed) 긴축 장기화 우려, AI 데이터센터 자금조달 부담, 외국인 반도체 매도, 연말 유동성 약화를 원인으로 꼽았습니다.</li>
   <li>외국인은 12월 17일까지 <strong>10거래일 연속</strong> 코스피를 팔았고, 12월 11~17일 5거래일 순매도만 <strong>7조 8,833억 원</strong>입니다.</li>
   <li>12/10→12/17 코스피는 −3.69%, 원화는 1.79% 약세여서, <strong>달러로 본 코스피는 −5.38%</strong>였습니다(<a href="/posts/2026-12-17-fx-dollar-return.html">환율 분해 글</a> 참고).</li>
   <li>미국에서는 S&amp;P 500이 고점 대비 −10.7%로 조정 국면에 들어갔다가(12/14), 반도체가 이틀 동안 +6.6%·+8.7% 반등하며 7,196으로 회복했습니다.</li>
@@ -318,7 +318,7 @@
 
 <ul>
   <li>반도체 변동성은 10월 중순 일간 2.2%에서 11월 말 5.9%로 <strong>2.7배</strong> 뛰었고, 이후 거의 내려오지 않았습니다. 진짜 ‘사건’은 10월 말~11월의 급락들이었고, 이번 주의 −5.0%·+6.6%·+8.7%는 <strong>높아진 변동성 안에서 평범한 크기</strong>였습니다.</li>
-  <li>이것이 <strong>변동성 군집</strong>입니다. 큰 움직임 뒤에 큰 움직임이 이어지므로, 반등 하루(+8.7%)를 위험이 끝났다는 신호로 읽으면 안 됩니다. 같은 σ에서 −8.7%도 똑같이 일어날 수 있습니다.</li>
+  <li>이것이 <strong>변동성 군집(Volatility Clustering)</strong>입니다. 큰 움직임 뒤에 큰 움직임이 이어지므로, 반등 하루(+8.7%)를 위험이 끝났다는 신호로 읽으면 안 됩니다. 같은 σ에서 −8.7%도 똑같이 일어날 수 있습니다.</li>
 </ul>
 
 <h2 id="3-sp-500의-반도체-베타">3. S&amp;P 500의 반도체 베타</h2>
@@ -430,18 +430,18 @@
 
 <ul>
   <li>반도체는 1%여야 할 초과가 5%로 나와 <strong>정규 VaR가 꼬리를 과소평가</strong>했습니다. 변동성이 빠르게 올라가는 구간의 첫 충격(10/22, 10/30, 11/05)은 EWMA가 따라잡기 전에 일어났기 때문입니다.</li>
-  <li>실무적 시사점: 반도체 비중이 큰 포트폴리오(코스피 포함)는 ① 두꺼운 꼬리 분포(스튜던트 t 등), ② 스트레스 시나리오(하루 −12%), ③ 아래 같은 변동성 갱신 시뮬레이션을 함께 봐야 합니다.</li>
+  <li>실무적 시사점: 반도체 비중이 큰 포트폴리오(코스피 포함)는 ① 두꺼운 꼬리(Fat Tails) 분포(스튜던트 t 등), ② 스트레스 시나리오(하루 −12%), ③ 아래 같은 변동성 갱신 시뮬레이션을 함께 봐야 합니다.</li>
 </ul>
 
 <h2 id="5-앞으로-20거래일의-꼬리위험--분산감소-몬테카를로">5. 앞으로 20거래일의 꼬리위험 — 분산감소 몬테카를로</h2>
 
 <p>12/18 시작 변동성(SOXX 5.21%, SPY 1.65%)에서 20거래일 경로 4만 개를 만들었습니다. 경로마다 변동성이 EWMA 식으로 매일 갱신되므로, 손실이 나면 다음 날 변동성이 커집니다.</p>
 
-<p><strong>분산 감소 방법</strong> (센터 원칙: 모든 몬테카를로는 분산 감소 기법을 씁니다)</p>
+<p><strong>분산 감소(Variance Reduction) 방법</strong> (센터 원칙: 모든 몬테카를로는 분산 감소 기법을 씁니다)</p>
 
 <ol>
-  <li><strong>대칭변수</strong>: \(Z\)와 \(-Z\)를 쌍으로 사용</li>
-  <li><strong>대조변수</strong>: 같은 난수로 만든 ‘변동성 고정’ 경로의 로그수익 \(L=\sigma_0\sum_{k=1}^{20}Z_k\)는 정확히 정규분포이므로 손실확률을 해석적으로 압니다.</li>
+  <li><strong>대칭변수(Antithetic Variates)</strong>: \(Z\)와 \(-Z\)를 쌍으로 사용</li>
+  <li><strong>대조변수(Control Variate)</strong>: 같은 난수로 만든 ‘변동성 고정’ 경로의 로그수익 \(L=\sigma_0\sum_{k=1}^{20}Z_k\)는 정확히 정규분포이므로 손실확률(Loss Probability)을 해석적으로 압니다.</li>
 </ol>
 
 \[\hat p_{CV}=\frac1n\sum_{i}\Big[Y_i-\hat\beta\Big(X_i-\Phi\Big(\frac{\ln(1+c)}{\sigma_0\sqrt{20}}\Big)\Big)\Big],\quad Y_i=\mathbf 1\{R_{20,i}&lt;c\},\ X_i=\mathbf 1\{L_i&lt;\ln(1+c)\}\]
@@ -543,7 +543,7 @@
 <ol>
   <li><strong>이번 주는 ‘새 충격’이 아니라 ‘높은 변동성의 지속’입니다.</strong> 반도체 일간 변동성 5%대(연율 80%대)에서는 ±8%가 1~2σ입니다. 하루 반등으로 위험이 끝났다고 보기 어렵습니다.</li>
   <li><strong>S&amp;P 500과 코스피 모두 반도체 한 요인에 묶여 있습니다.</strong> S&amp;P 500 변동의 2/3가 반도체와 함께 움직였고, 코스피는 전날 미국 반도체를 거의 그대로 따라갔습니다. 분산투자 효과가 평소보다 작다는 뜻입니다.</li>
-  <li><strong>정규 VaR는 반도체의 꼬리를 과소평가했습니다</strong>(Kupiec 기각). 반도체·코스피 비중이 큰 포트폴리오는 스트레스 시나리오와 변동성 갱신 시뮬레이션을 함께 봐야 합니다.</li>
+  <li><strong>정규 VaR는 반도체의 꼬리를 과소평가했습니다</strong>(Kupiec 기각). 반도체·코스피 비중이 큰 포트폴리오는 스트레스 시나리오(Stress Scenario)와 변동성 갱신 시뮬레이션을 함께 봐야 합니다.</li>
   <li>외국인의 10거래일 연속 매도와 원화 약세가 겹쳐 달러 기준 코스피 손실은 원화 기준보다 1.7%p 컸습니다. 외국인 수급이 돌아서려면 반도체 변동성 하락과 환율 안정이 함께 필요해 보입니다.</li>
   <li>같은 날 게시한 <a href="/posts/2026-12-18-weekly-erp-bl-model-improvements.html">ERP·블랙-리터만 리포트</a>의 결론(전망 없이 시장비중 유지)과도 맞습니다. 변동성이 이만큼 높을 때는 예측력이 검증되지 않은 전망으로 비중을 크게 바꾸지 않는 것이 낫습니다.</li>
 </ol>
@@ -553,7 +553,7 @@
 <p><a href="/downloads/weekly-issue-chip-shock-2026-12-18.zip">📦 주간 이슈 예제 내려받기 (zip, 약 0.05MB)</a></p>
 
 <ul>
-  <li><strong>Chip_Shock_Weekly_Issue_2026-12-18.xlsx</strong> — 데이터(분할 보정·수익률 수식), <strong>EWMA</strong>(분산·공분산 재귀식, 변동성·상관·베타·z·99% VaR·초과 여부가 모두 셀 수식, λ를 바꾸면 재계산), <strong>반도체베타</strong>(SLOPE·RSQ, 충격 시나리오), <strong>VaR검증</strong>(Kupiec LR·CHISQ.DIST.RT), <strong>코스피주간</strong>(달러 환산 수익률), <strong>몬테카를로</strong>(단순 MC vs 대칭+대조변수, 분산감소 배수, 정확확률 NORM.S.DIST 수식). LibreOffice 재계산 결과 파이썬과 일치(EWMA 차이 0)</li>
+  <li><strong>Chip_Shock_Weekly_Issue_2026-12-18.xlsx</strong> — 데이터(분할 보정·수익률 수식), <strong>EWMA</strong>(분산·공분산 재귀식, 변동성·상관·베타·z·99% VaR·초과 여부가 모두 셀 수식, λ를 바꾸면 재계산), <strong>반도체베타</strong>(SLOPE·RSQ, 충격 시나리오), <strong>VaR검증</strong>(Kupiec LR·CHISQ.DIST.RT), <strong>코스피주간</strong>(달러 환산 수익률), <strong>몬테카를로(Monte Carlo)</strong>(단순 MC vs 대칭+대조변수, 분산감소 배수, 정확확률 NORM.S.DIST 수식). LibreOffice 재계산 결과 파이썬과 일치(EWMA 차이 0)</li>
   <li><strong>chip_shock.py</strong>(분석 전체), <strong>build_excel.py</strong>, <strong>data/</strong>(SOXX·SPY 일별 종가, 코스피 주간 표), <strong>README.txt</strong></li>
 </ul>
 
@@ -608,8 +608,8 @@
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798875437"></script>
-<script defer src="/assets/js/dl-return.js?v=1798875437"></script>
+<script defer src="/assets/js/main.js?v=1798876042"></script>
+<script defer src="/assets/js/dl-return.js?v=1798876042"></script>
 
 
 
