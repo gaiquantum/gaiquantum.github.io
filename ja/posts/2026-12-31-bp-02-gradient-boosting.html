@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面を3本の木で手計算し、過学習を抑える | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<title>グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面をThree-tree GBM法で解析的に解き、過学習を抑える | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
 <meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
-<meta property="og:title" content="グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面を3本の木で手計算し、過学習を抑える | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:title" content="グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面をThree-tree GBM法で解析的に解き、過学習を抑える | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
 <meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:type" content="website">
@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798876042">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798876042">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798892610">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798892610">
 
 </head>
 <body class=" has-deck">
@@ -79,10 +79,10 @@
 </dialog>
 
 
-<section class="deck deck--page" aria-label="グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面を3本の木で手計算し、過学習を抑える">
+<section class="deck deck--page" aria-label="グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面をThree-tree GBM法で解析的に解き、過学習を抑える">
   <canvas class="mist" aria-hidden="true"></canvas>
   <div class="pb">
-    <h1 class="hero__title--page">グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面を3本の木で手計算し、過学習を抑える</h1>
+    <h1 class="hero__title--page">グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面をThree-tree GBM法で解析的に解き、過学習を抑える</h1>
     
   </div>
 </section>
@@ -93,7 +93,7 @@
 <div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
 </aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
 </aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
-</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面を3本の木で手計算し、過学習を抑える","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面を3本の木で手計算し、過学習を抑える","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面を3本の木で手計算し、過学習を抑える","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面を3本の木で手計算し、過学習を抑える","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面をThree-tree GBM法で解析的に解き、過学習を抑える","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面をThree-tree GBM法で解析的に解き、過学習を抑える","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面をThree-tree GBM法で解析的に解き、過学習を抑える","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面をThree-tree GBM法で解析的に解き、過学習を抑える","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
 
 <article class="container post post--report post--practice">
   <div class="post__meta">
@@ -106,9 +106,9 @@
     <div class="rn__bar"><span class="rn__series">GAFRC グローバル・ベストプラクティス</span><span class="rn__type">グローバル・ベストプラクティス事例分析 (Global Best Practice Case Analysis)</span></div>
     <div class="rn__meta">
       <span>2026-12-31</span>
-      <span>執筆: リサーチセンター（GAFRC クオンツ資産配分チーム）</span><span>文書番号: GAFRC-BP-2026-12-02</span><span>版 1.0 (2026-12-31)</span></div><p class="rn__call">3本の木で手計算したGBMはCAPE利回りギャップの3つの閾値（−1.78、−0.22、+1.82%pt）を見つけ、現在の値（−2.50%pt）は最も低い区間にある。しかし25個の標本では実戦GBMはサンプル外で過去平均に勝てなかった（R² −3.8%）。非線形モデルは単独ではなく結合の材料として使う。</p><div class="rn__stats"><div class="tn-b"><b>−3.8%</b><span>実戦GBMのサンプル外R²</span></div><div class="tn-n"><b>1,583</b><span>第1段階の最大分割利得</span></div><div class="tn-h"><b>−9.8%</b><span>手計算の2026年末予測</span></div><div class="tn-g"><b>0</b><span>Excel−Python 最大差</span></div></div><div class="rn__kp">
+      <span>執筆: リサーチセンター（GAFRC クオンツ資産配分チーム）</span><span>文書番号: GAFRC-BP-2026-12-02</span><span>版 1.0 (2026-12-31)</span></div><p class="rn__call">Three-tree GBM法を解析的に解いた結果、GBMはCAPE利回りギャップの3つの閾値（−1.78、−0.22、+1.82%pt）を見つけ、現在の値（−2.50%pt）は最も低い区間にある。しかし25個の標本では実戦GBMはサンプル外で過去平均に勝てなかった（R² −3.8%）。非線形モデルは単独ではなく結合の材料として使う。</p><div class="rn__stats"><div class="tn-b"><b>−3.8%</b><span>実戦GBMのサンプル外R²</span></div><div class="tn-n"><b>1,583</b><span>第1段階の最大分割利得</span></div><div class="tn-h"><b>−9.8%</b><span>解析解（Three-tree GBM）の2026年末予測</span></div><div class="tn-g"><b>0</b><span>Excel−Python 最大差</span></div></div><div class="rn__kp">
       <h2>要点</h2>
-      <ul><li><strong>課題:</strong> バリュエーションと期待リターンの関係は直線ではなく「区間」で変わる（非常に割高なときだけ大きく下がる）という実務感覚をモデルで検証する。</li><li><strong>解法:</strong> 二乗誤差では葉の値は残差の平均、分割利得は G = S_L²/n_L + S_R²/n_R − S²/n の閉じた式。48個の候補分割（変数2 × 閾値24）をすべて計算して最大の利得を選び、F ← F + ν·葉の値 で更新する。</li><li><strong>結果:</strong> 第1段階はCAPEギャップ−0.22%ptで分割（利得1,583）、第2段階は−1.78%pt（ドットコムバブルの2年）、第3段階は+1.82%pt（危機後の割安な4年）。SSE 7,494 → 4,995。2026年末の手計算予測−9.8%。</li><li><strong>示唆:</strong> 実戦設定はサンプル内SSEを52%減らしたが、LOO誤差337.6は過去平均325.3より大きい。深さ・学習率・葉の大きさ・早期終了を交差検証で決め、単調制約をかける。</li></ul>
+      <ul><li><strong>課題:</strong> バリュエーションと期待リターンの関係は直線ではなく「区間」で変わる（非常に割高なときだけ大きく下がる）という実務感覚をモデルで検証する。</li><li><strong>解法:</strong> 二乗誤差では葉の値は残差の平均、分割利得は G = S_L²/n_L + S_R²/n_R − S²/n の閉じた式。48個の候補分割（変数2 × 閾値24）をすべて計算して最大の利得を選び、F ← F + ν·葉の値 で更新する。</li><li><strong>結果:</strong> 第1段階はCAPEギャップ−0.22%ptで分割（利得1,583）、第2段階は−1.78%pt（ドットコムバブルの2年）、第3段階は+1.82%pt（危機後の割安な4年）。SSE 7,494 → 4,995。2026年末の解析解（Three-tree GBM）予測−9.8%。</li><li><strong>示唆:</strong> 実戦設定はサンプル内SSEを52%減らしたが、LOO誤差337.6は過去平均325.3より大きい。深さ・学習率・葉の大きさ・早期終了を交差検証で決め、単調制約をかける。</li></ul>
     </div></header><div class="prose">
   <p><strong>一行要約。</strong> 勾配ブースティングは「前のモデルが外した分を次の木が学ぶ」段階的な学習です。本事例では、木1本の計算が平均と二乗和だけで済むことを示し、その単純さゆえに小標本でいかに簡単に過学習するかも数字で確かめます。</p>
 
@@ -163,7 +163,7 @@
 
 <ul>
   <li>データは<a href="/ja/posts/2026-12-31-bp-01-ridge-regression.html">事例①</a>と同じです：2000〜2024年の年末25個、目標y = 今後12か月の超過リターン（%）、特徴量 x₁ = CAPE利回りギャップ（%pt）、x₂ = 信用スプレッド（%pt）。木は単調変換の影響を受けないので標準化しません。</li>
-  <li><strong>手計算の設定：</strong> スタンプ（深さ1）、ν = 0.5、M = 3、葉の最小2個。閾値の候補は並べ替えた観測値の中間点（変数ごとに24個）。</li>
+  <li><strong>解析解の設定（Three-tree GBM）：</strong> スタンプ（深さ1）、ν = 0.5、M = 3、葉の最小2個。閾値の候補は並べ替えた観測値の中間点（変数ごとに24個）。</li>
   <li><strong>実戦の設定：</strong> スタンプ、ν = 0.1、M = 50、葉の最小2個。サンプル外成績はLOO（観測値を1つ除いて50本を最初から学習し直す）で測ります。</li>
 </ul>
 
@@ -266,15 +266,15 @@
 
 <h2 id="5-実証結果">5. 実証結果</h2>
 
-<figure class="exhibit"><figcaption>図表1：3本の木が作った階段関数 — 現在のCAPE利回りギャップは最も低い区間にある</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-gbm.svg" alt="CAPE利回りギャップと今後12か月の超過リターンの散布図に重ねたGBM手計算の階段関数" /><p class="exhibit__src">出所：GAFRC計算。点線は3つの閾値（−1.78、−0.22、+1.82%pt）、赤い破線は2026年末の値（−2.50%pt）。3本の木はすべてCAPEギャップを選び、信用スプレッドは使われなかった。</p></figure>
+<figure class="exhibit"><figcaption>図表1：Three-tree GBMが作った階段関数 — 現在のCAPE利回りギャップは最も低い区間にある</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-gbm.svg" alt="CAPE利回りギャップと今後12か月の超過リターンの散布図に重ねたThree-tree GBM解析解の階段関数" /><p class="exhibit__src">出所：GAFRC計算。点線は3つの閾値（−1.78、−0.22、+1.82%pt）、赤い破線は2026年末の値（−2.50%pt）。3本の木はすべてCAPEギャップを選び、信用スプレッドは使われなかった。</p></figure>
 
-<p class="tcap">表2：手計算と実戦設定の比較</p>
+<p class="tcap">表2：Three-tree GBM解析解と実戦設定の比較</p>
 
 <table>
   <thead>
     <tr>
       <th>項目</th>
-      <th>手計算（M = 3、ν = 0.5）</th>
+      <th>解析解（Three-tree GBM、M = 3、ν = 0.5）</th>
       <th>実戦（M = 50、ν = 0.1）</th>
       <th>比較：リッジ（λ = 5）</th>
     </tr>
@@ -313,7 +313,7 @@
   </tbody>
 </table>
 
-<p class="exhibit__src">出所：GAFRC計算。実戦設定のLOOは観測値ごとに50本を最初から学習し直した値（Python）。手計算3段階はExcel数式とPythonの差0。</p>
+<p class="exhibit__src">出所：GAFRC計算。実戦設定のLOOは観測値ごとに50本を最初から学習し直した値（Python）。解析解3段階はExcel数式とPythonの差0。</p>
 
 <h2 id="6-研究モデルと分析結果の解説">6. 研究モデルと分析結果の解説</h2>
 
@@ -321,11 +321,98 @@
 
 <p><strong>② しかしその閾値は2〜3年で作られている。</strong> 第2段階の左の葉は観測値2個、第3段階の右の葉は4個です。こうした葉は標本が変われば消えます。実際LOOで該当年を除くと閾値が移動し、その年の予測は大きく外れます。実戦GBMのサンプル内適合はリッジより良いものの、サンプル外では過去平均よりも悪い（R² −3.8%）典型的な過学習です。</p>
 
-<p><strong>③ 現在の予測は設定によって大きく異なる。</strong> 手計算（ν = 0.5、3本）は−9.8%、実戦（ν = 0.1、50本）は−1.8%です。現在の値が標本の最低（2000年 −2.61%pt）付近にあるため、木は外挿できず最も左の葉の平均をそのまま使います。<strong>木モデルは標本範囲の外では平らになる</strong>ことを実務では必ず覚えておく必要があります。</p>
+<p><strong>③ 現在の予測は設定によって大きく異なる。</strong> 解析解（Three-tree GBM、ν = 0.5）は−9.8%、実戦（ν = 0.1、50本）は−1.8%です。現在の値が標本の最低（2000年 −2.61%pt）付近にあるため、木は外挿できず最も左の葉の平均をそのまま使います。<strong>木モデルは標本範囲の外では平らになる</strong>ことを実務では必ず覚えておく必要があります。</p>
 
 <p><strong>④ 実務上の結論。</strong> GBMは非線形局面を探す診断ツールとして使い、予測値は線形モデルと<strong>結合</strong>して使います。結合の理論とウェイトは<a href="/ja/posts/2026-12-31-bp-03-ensemble.html">事例③</a>で扱います。</p>
 
-<h2 id="7-excelpythonによる実装">7. Excel・Pythonによる実装</h2>
+<h2 id="7-応用例題--3つの決定木に基づく勾配ブースティングでデフォルト確率pdを推定する">7. 応用例題 — 3つの決定木に基づく勾配ブースティングでデフォルト確率（PD）を推定する</h2>
+
+<p>上の回帰例題は二乗誤差損失を使いました。信用リスクでは目標がデフォルトの有無（0か1）なので<strong>対数損失（Log Loss）</strong>を使い、木は確率ではなく<strong>対数オッズ（Log-odds）</strong>を調整します。例示企業（建設）1社のデフォルト確率を、3つの決定木に基づく勾配ブースティング法で解きます。<strong>以下の木の出力値は説明のための架空の値であり、実際の学習結果ではありません。</strong></p>
+
+<h3 id="71-モデル">7.1 モデル</h3>
+
+\[F_3(x)=F_0+\eta\,h_1(x)+\eta\,h_2(x)+\eta\,h_3(x),\qquad PD(x)=\frac{1}{1+e^{-F_3(x)}}\]
+
+<p>対数損失 \(L=-[y\ln p+(1-y)\ln(1-p)]\) の負の勾配は \(r_i=y_i-p_i\) です。回帰の残差の位置に「実際のデフォルト − 予測確率」が入ります。葉の値はニュートン法の1ステップ（Friedman 2001）で決まります。</p>
+
+\[\gamma=\frac{\sum_{i\in\text{leaf}}(y_i-p_i)}{\sum_{i\in\text{leaf}}p_i(1-p_i)}\]
+
+<p>例えば「負債比率200%超」の葉に企業が200社あり、初期確率2%なら期待デフォルトは4件ですが実際は8件だった場合、\(\gamma=(8-4)/(200\times0.02\times0.98)=1.02\) です。こうして各木が対数オッズをどれだけ上げるか（+）下げるか（−）が決まります。</p>
+
+<h3 id="72-段階別の解">7.2 段階別の解</h3>
+
+<p class="tcap">表4：3つの決定木のリスク調整値と段階別デフォルト確率（η = 0.3）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>段階</th>
+      <th>分割基準（例）</th>
+      <th style="text-align: right">木の出力 \(h_m\)</th>
+      <th style="text-align: right">対数オッズ \(F_m\)</th>
+      <th style="text-align: right">PD</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>初期値</td>
+      <td>全企業の平均PD 2%</td>
+      <td style="text-align: right">—</td>
+      <td style="text-align: right">−3.8918</td>
+      <td style="text-align: right">2.00%</td>
+    </tr>
+    <tr>
+      <td>木1</td>
+      <td>負債比率200%超（財務レバレッジ）</td>
+      <td style="text-align: right">+1.20</td>
+      <td style="text-align: right">−3.5318</td>
+      <td style="text-align: right">2.84%</td>
+    </tr>
+    <tr>
+      <td>木2</td>
+      <td>インタレスト・カバレッジ1倍未満（債務返済能力）</td>
+      <td style="text-align: right">+0.80</td>
+      <td style="text-align: right">−3.2918</td>
+      <td style="text-align: right">3.59%</td>
+    </tr>
+    <tr>
+      <td>木3</td>
+      <td>建設受注増加率がマイナス（建設景気）</td>
+      <td style="text-align: right">+1.50</td>
+      <td style="text-align: right">−2.8418</td>
+      <td style="text-align: right">5.51%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算（架空の木の出力値）。Python gbm_pd.pyと手計算が一致。</p>
+
+<ul>
+  <li><strong>初期値：</strong> \(F_0=\ln\frac{0.02}{0.98}=-3.8918\)。すべての企業に同じ出発点を与えます。</li>
+  <li><strong>最終対数オッズ：</strong> \(F_3=-3.8918+0.3\,(1.20+0.80+1.50)=-3.8918+1.05=-2.8418\)。</li>
+  <li><strong>デフォルト確率：</strong> \(PD=1/(1+e^{2.8418})=1/18.15=5.51\%\)。平均2%より3.51%pt高い水準です。</li>
+  <li><strong>期待損失（EL）：</strong> 保証エクスポージャー（EAD）100億ウォン、デフォルト時損失率（LGD）45%なら \(EL=PD\times LGD\times EAD=0.0551\times0.45\times100=2.48\) 億ウォンです。</li>
+</ul>
+
+<figure class="exhibit"><figcaption>図表2：木を加えるごとにPDが上がり、学習率が結果を大きく変える</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-gbm-pd.svg" alt="初期PD 2%から木1・2・3を加えて5.51%に上がる棒グラフと、学習率0.1・0.3・0.5別の最終PD 2.81%・5.51%・10.51%" /><p class="exhibit__src">出所：GAFRC計算（架空の木の出力値）。</p></figure>
+
+<h3 id="73-解釈と実務上の留意点">7.3 解釈と実務上の留意点</h3>
+
+<ul>
+  <li><strong>対数オッズは足し算できるが、確率は足し算できない。</strong> 3本の木の寄与を確率で見ると+0.84%pt、+0.74%pt、+1.92%ptで、同程度の調整でもリスクが高い側ほどPDを大きく押し上げます。シグモイド変換の非線形性のためです。</li>
+  <li><strong>学習率は結果を大きく変える。</strong> 同じ木でもη = 0.1ならPD 2.81%（EL 1.27億ウォン）、0.5なら10.51%（4.73億ウォン）です。実務ではηを0.01〜0.1と小さくして木を増やし、早期終了（Early Stopping）で木の数を決めます。</li>
+  <li><strong>木の数と深さは別の概念。</strong> Pythonの <code>GradientBoostingClassifier</code> では <code>n_estimators=3</code> が木3本、<code>max_depth</code> は木1本の深さです。実務のPDモデルは通常、木50〜1,000本・深さ2〜6を時系列のサンプル外検証（Out-of-Time Validation）で選びます。</li>
+  <li><strong>検証は順位と水準の両方を見る。</strong> 判別力（AUC、KS）だけでなく、推定PDと実際のデフォルト率の一致を見るキャリブレーション検証とBrierスコアも確認します。こうして推定したPD・LGD・EADが事例④のCreditMetrics経済資本の入力になります。</li>
+  <li><strong>勾配ブースティングはリスク尺度そのものではなく、リスク尺度を推定する方法である。</strong> PD・LGD・EADを推定し、それをCreditMetricsやVasicekモデルに入れてEL、非期待損失、VaR、必要資本を算出する構成が適切です。</li>
+</ul>
+
+<pre><code class="language-python">from sklearn.ensemble import GradientBoostingClassifier
+model = GradientBoostingClassifier(n_estimators=3, learning_rate=0.3, max_depth=2, random_state=2027)
+model.fit(X_train, y_train)                       # y: デフォルトの有無（0/1）
+pd_hat = model.predict_proba(X_test)[:, 1]        # 企業別のPD
+</code></pre>
+
+<h2 id="8-excelpythonによる実装">8. Excel・Pythonによる実装</h2>
 
 <p class="tcap">表3：Excel <code>2_GBM</code> シートの構成</p>
 
@@ -378,7 +465,7 @@ for m in range(M):
     F += nu * np.where(X[:, j] &lt;= t, gl, gr)
 </code></pre>
 
-<h2 id="8-ベストプラクティスチェックリスト">8. ベストプラクティス・チェックリスト</h2>
+<h2 id="9-ベストプラクティスチェックリスト">9. ベストプラクティス・チェックリスト</h2>
 
 <ol>
   <li><strong>ハイパーパラメータは交差検証で</strong>：深さ、ν、M、葉の最小サイズをサンプル外誤差で選ぶ。サンプル内適合は成績指標ではない。</li>
@@ -448,8 +535,8 @@ for m in range(M):
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798876042"></script>
-<script defer src="/assets/js/dl-return.js?v=1798876042"></script>
+<script defer src="/assets/js/main.js?v=1798892610"></script>
+<script defer src="/assets/js/dl-return.js?v=1798892610"></script>
 
 
 

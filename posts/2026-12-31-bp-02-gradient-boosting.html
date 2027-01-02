@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>글로벌 베스트 프랙티스 사례 분석 ② 그래디언트 부스팅(GBM) — 비선형 밸류에이션 국면을 나무 세 그루로 손풀이하고 과적합을 통제하기 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<title>글로벌 베스트 프랙티스 사례 분석 ② 그래디언트 부스팅(GBM) — 3개 의사결정 나무 기반 그래디언트 부스팅 방법으로 비선형 밸류에이션 국면을 풀고 과적합을 통제하기 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
 <meta name="description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
-<meta property="og:title" content="글로벌 베스트 프랙티스 사례 분석 ② 그래디언트 부스팅(GBM) — 비선형 밸류에이션 국면을 나무 세 그루로 손풀이하고 과적합을 통제하기 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:title" content="글로벌 베스트 프랙티스 사례 분석 ② 그래디언트 부스팅(GBM) — 3개 의사결정 나무 기반 그래디언트 부스팅 방법으로 비선형 밸류에이션 국면을 풀고 과적합을 통제하기 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
 <meta property="og:description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="website">
@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798876042">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798876042">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798892610">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798892610">
 
 </head>
 <body class=" has-deck">
@@ -79,10 +79,10 @@
 </dialog>
 
 
-<section class="deck deck--page" aria-label="글로벌 베스트 프랙티스 사례 분석 ② 그래디언트 부스팅(GBM) — 비선형 밸류에이션 국면을 나무 세 그루로 손풀이하고 과적합을 통제하기">
+<section class="deck deck--page" aria-label="글로벌 베스트 프랙티스 사례 분석 ② 그래디언트 부스팅(GBM) — 3개 의사결정 나무 기반 그래디언트 부스팅 방법으로 비선형 밸류에이션 국면을 풀고 과적합을 통제하기">
   <canvas class="mist" aria-hidden="true"></canvas>
   <div class="pb">
-    <h1 class="hero__title--page">글로벌 베스트 프랙티스 사례 분석 ② 그래디언트 부스팅(GBM) — 비선형 밸류에이션 국면을 나무 세 그루로 손풀이하고 과적합을 통제하기</h1>
+    <h1 class="hero__title--page">글로벌 베스트 프랙티스 사례 분석 ② 그래디언트 부스팅(GBM) — 3개 의사결정 나무 기반 그래디언트 부스팅 방법으로 비선형 밸류에이션 국면을 풀고 과적합을 통제하기</h1>
     
   </div>
 </section>
@@ -90,10 +90,10 @@
 
 
 <main id="main">
-<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__sum">We work through gradient boosting (GBM), one of the AI forecasting models in chapter 1 of the monthly, as a practical case. On the same 25 year-end observations we derive the split gain and leaf values of a depth-1 tree (stump) in closed form and compute three boosting steps by hand. We then evaluate a practical setting (50 trees, learning rate 0.1) out of sample by leave-one-out, and explain why GBM fails to beat the historical mean in a small sample (R² −3.8%) and how to control it.</p><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
-</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__sum">月報第1章のAI予測モデルのうち勾配ブースティング（GBM）を実務例題として解きました。同じ25個の年末データで深さ1の木（スタンプ）の分割利得と葉の値を閉じた式で求め、ブースティング3段階を手計算しました。続いて実戦設定（50本、学習率0.1）のサンプル外成績をLOOで評価し、小標本でGBMが過去平均に勝てない理由（R² −3.8%）と抑制方法をまとめました。</p><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
-</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__sum">Nous traitons le gradient boosting (GBM), l’un des modèles de prévision IA du chapitre 1 du bulletin, comme cas pratique. Sur les mêmes 25 observations de fin d’année, nous dérivons en forme fermée le gain de découpage et les valeurs de feuille d’un arbre de profondeur 1 (souche) et calculons trois étapes de boosting à la main. Nous évaluons ensuite un réglage pratique (50 arbres, taux d’apprentissage 0,1) hors échantillon par leave-one-out, et expliquons pourquoi le GBM ne bat pas la moyenne historique sur un petit échantillon (R² −3,8 %) et comment le maîtriser.</p><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
-</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"글로벌 베스트 프랙티스 사례 분석 ② 그래디언트 부스팅(GBM) — 비선형 밸류에이션 국면을 나무 세 그루로 손풀이하고 과적합을 통제하기","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Global Best Practice Case Analysis ② Gradient boosting (GBM) — solving nonlinear valuation regimes by hand with three trees, and keeping overfitting under control","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面を3本の木で手計算し、過学習を抑える","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Analyse de cas de bonnes pratiques mondiales ② Gradient boosting (GBM) — résoudre à la main des régimes de valorisation non linéaires avec trois arbres, et maîtriser le surapprentissage","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__sum">We work through gradient boosting (GBM), one of the AI forecasting models in chapter 1 of the monthly, as a practical case. On the same 25 year-end observations we derive the split gain and leaf values of a depth-1 tree (stump) in closed form and solve three boosting steps analytically. We then evaluate a practical setting (50 trees, learning rate 0.1) out of sample by leave-one-out, and explain why GBM fails to beat the historical mean in a small sample (R² −3.8%) and how to control it.</p><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__sum">月報第1章のAI予測モデルのうち勾配ブースティング（GBM）を実務例題として解きました。同じ25個の年末データで深さ1の木（スタンプ）の分割利得と葉の値を閉じた式で求め、Three-tree GBM法でブースティング3段階を解析的に解きました。続いて実戦設定（50本、学習率0.1）のサンプル外成績をLOOで評価し、小標本でGBMが過去平均に勝てない理由（R² −3.8%）と抑制方法をまとめました。</p><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__sum">Nous traitons le gradient boosting (GBM), l’un des modèles de prévision IA du chapitre 1 du bulletin, comme cas pratique. Sur les mêmes 25 observations de fin d’année, nous dérivons en forme fermée le gain de découpage et les valeurs de feuille d’un arbre de profondeur 1 (souche) et résolvons analytiquement trois étapes de boosting. Nous évaluons ensuite un réglage pratique (50 arbres, taux d’apprentissage 0,1) hors échantillon par leave-one-out, et expliquons pourquoi le GBM ne bat pas la moyenne historique sur un petit échantillon (R² −3,8 %) et comment le maîtriser.</p><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"글로벌 베스트 프랙티스 사례 분석 ② 그래디언트 부스팅(GBM) — 3개 의사결정 나무 기반 그래디언트 부스팅 방법으로 비선형 밸류에이션 국면을 풀고 과적합을 통제하기","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Global Best Practice Case Analysis ② Gradient boosting (GBM) — solving nonlinear valuation regimes analytically with the three-tree GBM method, and keeping overfitting under control","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"グローバル・ベストプラクティス事例分析 ② 勾配ブースティング（GBM）— 非線形のバリュエーション局面をThree-tree GBM法で解析的に解き、過学習を抑える","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Analyse de cas de bonnes pratiques mondiales ② Gradient boosting (GBM) — résoudre analytiquement des régimes de valorisation non linéaires par la méthode GBM à trois arbres, et maîtriser le surapprentissage","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
 
 <article class="container post post--report post--practice">
   <div class="post__meta">
@@ -106,9 +106,9 @@
     <div class="rn__bar"><span class="rn__series">GAFRC 글로벌 베스트 프랙티스</span><span class="rn__type">글로벌 베스트 프랙티스 사례 분석 (Global Best Practice Case Analysis)</span></div>
     <div class="rn__meta">
       <span>2026-12-31</span>
-      <span>작성: 리서치 센터 (GAFRC 퀀트 자산배분팀)</span><span>문서 번호: GAFRC-BP-2026-12-02</span><span>판 1.0 (2026-12-31)</span></div><p class="rn__call">나무 세 그루로 손으로 푼 GBM은 CAPE 수익률 갭의 세 문턱(−1.78, −0.22, +1.82%p)을 찾아냈고, 현재 값(−2.50%p)은 가장 낮은 구간에 있다. 그러나 25개 표본에서 실전 GBM은 표본 외로 과거 평균을 이기지 못했다(R² −3.8%). 비선형 모형은 단독이 아니라 결합의 재료로 쓴다.</p><div class="rn__stats"><div class="tn-b"><b>−3.8%</b><span>실전 GBM 표본 외 R²</span></div><div class="tn-n"><b>1,583</b><span>1단계 최대 분할 이득</span></div><div class="tn-h"><b>−9.8%</b><span>손풀이 2026년 말 예측</span></div><div class="tn-g"><b>0</b><span>엑셀−파이썬 최대 차이</span></div></div><div class="rn__kp">
+      <span>작성: 리서치 센터 (GAFRC 퀀트 자산배분팀)</span><span>문서 번호: GAFRC-BP-2026-12-02</span><span>판 1.0 (2026-12-31)</span></div><p class="rn__call">3개 의사결정 나무 기반 그래디언트 부스팅 방법(Gradient Boosting with Three Decision Trees)으로 풀어서 CAPE 수익률 갭의 세 문턱(−1.78, −0.22, +1.82%p)을 찾아냈고, 현재 값(−2.50%p)은 가장 낮은 구간에 있다. 그러나 25개 표본에서 실전 GBM은 표본 외로 과거 평균을 이기지 못했다(R² −3.8%). 비선형 모형은 단독이 아니라 결합의 재료로 쓴다.</p><div class="rn__stats"><div class="tn-b"><b>−3.8%</b><span>실전 GBM 표본 외 R²</span></div><div class="tn-n"><b>1,583</b><span>1단계 최대 분할 이득</span></div><div class="tn-h"><b>−9.8%</b><span>3개 나무 풀이 2026년 말 예측</span></div><div class="tn-g"><b>0</b><span>엑셀−파이썬 최대 차이</span></div></div><div class="rn__kp">
       <h2>핵심 요약</h2>
-      <ul><li><strong>과제:</strong> 밸류에이션과 기대수익의 관계가 직선이 아니라 ‘구간’으로 바뀐다는 실무 감각(아주 비쌀 때만 크게 빠진다)을 모형으로 검증한다.</li><li><strong>해법:</strong> 제곱오차에서 잎 값은 잔차 평균, 분할 이득은 G = S_L²/n_L + S_R²/n_R − S²/n의 닫힌 식이다. 48개 후보 분할(변수 2 × 문턱 24)을 모두 계산해 가장 큰 이득을 고르고, F ← F + ν·잎 값으로 갱신한다.</li><li><strong>결과:</strong> 1단계 CAPE 갭 −0.22%p 분할(이득 1,583), 2단계 −1.78%p(닷컴 버블 2개 해), 3단계 +1.82%p(위기 후 저평가 4개 해). SSE 7,494 → 4,995. 2026년 말 손풀이 예측 −9.8%.</li><li><strong>시사점:</strong> 실전 설정은 표본 내 SSE를 52% 줄였지만 LOO 오차 337.6은 과거 평균 325.3보다 크다. 깊이·학습률·잎 크기·조기 종료를 교차검증으로 정하고, 단조 제약을 건다.</li></ul>
+      <ul><li><strong>과제:</strong> 밸류에이션과 기대수익의 관계가 직선이 아니라 ‘구간’으로 바뀐다는 실무 감각(아주 비쌀 때만 크게 빠진다)을 모형으로 검증한다.</li><li><strong>해법:</strong> 제곱오차에서 잎 값은 잔차 평균, 분할 이득은 G = S_L²/n_L + S_R²/n_R − S²/n의 닫힌 식이다. 48개 후보 분할(변수 2 × 문턱 24)을 모두 계산해 가장 큰 이득을 고르고, F ← F + ν·잎 값으로 갱신한다.</li><li><strong>결과:</strong> 1단계 CAPE 갭 −0.22%p 분할(이득 1,583), 2단계 −1.78%p(닷컴 버블 2개 해), 3단계 +1.82%p(위기 후 저평가 4개 해). SSE 7,494 → 4,995. 2026년 말 3개 나무 풀이 예측 −9.8%.</li><li><strong>시사점:</strong> 실전 설정은 표본 내 SSE를 52% 줄였지만 LOO 오차 337.6은 과거 평균 325.3보다 크다. 깊이·학습률·잎 크기·조기 종료를 교차검증으로 정하고, 단조 제약을 건다.</li></ul>
     </div></header><div class="prose">
   <p><strong>한 줄 요약.</strong> 그래디언트 부스팅(Gradient Boosting)은 ‘앞 모형이 틀린 만큼을 다음 나무가 배우는’ 단계적 학습입니다. 이 사례는 나무 한 그루의 계산이 평균과 제곱합뿐이라는 점을 보여주고, 그 단순함 때문에 작은 표본에서 얼마나 쉽게 과적합(Overfitting)되는지도 숫자로 확인합니다.</p>
 
@@ -163,7 +163,7 @@
 
 <ul>
   <li>자료는 <a href="/posts/2026-12-31-bp-01-ridge-regression.html">사례 ①</a>과 같습니다: 2000~2024년 연말 25개, 목표 y = 향후 12개월 초과수익(%), 특성 x₁ = CAPE 수익률 갭(%p), x₂ = 신용스프레드(%p). 나무는 단조 변환에 영향을 받지 않으므로 표준화하지 않습니다.</li>
-  <li><strong>손풀이 설정:</strong> 스텀프(깊이 1), ν = 0.5, M = 3, 잎 최소 2개. 문턱 후보는 정렬한 관측치의 중간점(변수마다 24개).</li>
+  <li><strong>3개 의사결정 나무 기반 그래디언트 부스팅 방법(3개 나무 풀이) 설정:</strong> 스텀프(깊이 1), ν = 0.5, M = 3, 잎 최소 2개. 문턱 후보는 정렬한 관측치의 중간점(변수마다 24개).</li>
   <li><strong>실전 설정:</strong> 스텀프, ν = 0.1, M = 50, 잎 최소 2개. 표본 외 성과는 LOO(관측치 하나를 빼고 50그루를 처음부터 다시 학습)로 잽니다.</li>
 </ul>
 
@@ -266,15 +266,15 @@
 
 <h2 id="5-실증-결과">5. 실증 결과</h2>
 
-<figure class="exhibit"><figcaption>도표 1: 나무 세 그루가 만든 계단 함수 — 현재 CAPE 수익률 갭은 가장 낮은 구간에 있다</figcaption><img src="/assets/img/reports/2026-12-31/ko/bp-gbm.svg" alt="CAPE 수익률 갭과 향후 12개월 초과수익의 산점도 위에 그린 GBM 손풀이 계단 함수" /><p class="exhibit__src">자료: GAFRC 계산. 점선은 세 문턱(−1.78, −0.22, +1.82%p), 빨간 점선은 2026년 말 값(−2.50%p). 세 나무 모두 CAPE 갭을 골라 신용스프레드는 쓰이지 않았다.</p></figure>
+<figure class="exhibit"><figcaption>도표 1: 3개 의사결정 나무가 만든 계단 함수 — 현재 CAPE 수익률 갭은 가장 낮은 구간에 있다</figcaption><img src="/assets/img/reports/2026-12-31/ko/bp-gbm.svg" alt="CAPE 수익률 갭과 향후 12개월 초과수익의 산점도 위에 그린 3개 의사결정 나무 기반 그래디언트 부스팅 방법으로 푼 계단 함수" /><p class="exhibit__src">자료: GAFRC 계산. 점선은 세 문턱(−1.78, −0.22, +1.82%p), 빨간 점선은 2026년 말 값(−2.50%p). 세 나무 모두 CAPE 갭을 골라 신용스프레드는 쓰이지 않았다.</p></figure>
 
-<p class="tcap">표 2: 손풀이와 실전 설정의 비교</p>
+<p class="tcap">표 2: 3개 나무 풀이와 실전 설정의 비교</p>
 
 <table>
   <thead>
     <tr>
       <th>항목</th>
-      <th>손풀이 (M = 3, ν = 0.5)</th>
+      <th>3개 나무 풀이 (M = 3, ν = 0.5)</th>
       <th>실전 (M = 50, ν = 0.1)</th>
       <th>비교: 릿지 (λ = 5)</th>
     </tr>
@@ -313,7 +313,7 @@
   </tbody>
 </table>
 
-<p class="exhibit__src">자료: GAFRC 계산. 실전 설정의 LOO는 관측치마다 50그루를 처음부터 다시 학습한 값(파이썬). 손풀이 3단계는 엑셀 수식과 파이썬의 차이 0.</p>
+<p class="exhibit__src">자료: GAFRC 계산. 실전 설정의 LOO는 관측치마다 50그루를 처음부터 다시 학습한 값(파이썬). 3개 나무 풀이 3단계는 엑셀 수식과 파이썬의 차이 0.</p>
 
 <h2 id="6-연구모형과-분석결과-해설">6. 연구모형과 분석결과 해설</h2>
 
@@ -321,11 +321,98 @@
 
 <p><strong>② 하지만 그 문턱은 두세 개 해가 만든 것이다.</strong> 2단계 왼쪽 잎은 관측치 2개, 3단계 오른쪽 잎은 4개입니다. 이런 잎은 표본이 바뀌면 사라집니다. 실제로 LOO에서 해당 해를 빼면 문턱이 이동하고, 그 해의 예측이 크게 빗나갑니다. 실전 GBM의 표본 내 적합은 릿지보다 좋지만 표본 외에서는 과거 평균보다도 나쁜(R² −3.8%) 전형적 과적합입니다.</p>
 
-<p><strong>③ 현재 예측이 설정에 따라 크게 다르다.</strong> 손풀이(ν = 0.5, 3그루)는 −9.8%, 실전(ν = 0.1, 50그루)은 −1.8%입니다. 현재 값이 표본 최저(2000년 −2.61%p) 근처여서, 나무는 외삽하지 못하고 가장 왼쪽 잎의 평균을 그대로 씁니다. <strong>나무 모형은 표본 범위 밖에서 평평하다</strong>는 점을 실무에서 반드시 기억해야 합니다.</p>
+<p><strong>③ 현재 예측이 설정에 따라 크게 다르다.</strong> 3개 나무 풀이(ν = 0.5)는 −9.8%, 실전(ν = 0.1, 50그루)은 −1.8%입니다. 현재 값이 표본 최저(2000년 −2.61%p) 근처여서, 나무는 외삽하지 못하고 가장 왼쪽 잎의 평균을 그대로 씁니다. <strong>나무 모형은 표본 범위 밖에서 평평하다</strong>는 점을 실무에서 반드시 기억해야 합니다.</p>
 
 <p><strong>④ 실무 결론.</strong> GBM은 비선형 국면을 찾는 진단 도구로 쓰고, 예측값은 선형 모형과 <strong>결합</strong>해 씁니다. 결합의 이론과 가중치는 <a href="/posts/2026-12-31-bp-03-ensemble.html">사례 ③</a>에서 다룹니다.</p>
 
-<h2 id="7-엑셀파이썬-구현">7. 엑셀·파이썬 구현</h2>
+<h2 id="7-응용-예제--3개-의사결정-나무-기반-그래디언트-부스팅으로-부도확률pd-추정">7. 응용 예제 — 3개 의사결정 나무 기반 그래디언트 부스팅으로 부도확률(PD) 추정</h2>
+
+<p>앞의 회귀 예제는 제곱오차 손실을 썼습니다. 신용위험(Credit Risk)에서는 목표가 부도 여부(0 또는 1)이므로 <strong>로그손실(Log Loss)</strong> 을 쓰고, 나무는 확률이 아니라 <strong>로그오즈(Log-odds)</strong> 를 조정합니다. 예시 기업(건설) 한 곳의 부도확률(Probability of Default, PD)을 3개 의사결정 나무 기반 그래디언트 부스팅 방법으로 풀어 봅니다. <strong>아래 나무 출력값은 설명을 위한 가상의 값이며 실제 학습 결과가 아닙니다.</strong></p>
+
+<h3 id="71-모형">7.1 모형</h3>
+
+\[F_3(x)=F_0+\eta\,h_1(x)+\eta\,h_2(x)+\eta\,h_3(x),\qquad PD(x)=\frac{1}{1+e^{-F_3(x)}}\]
+
+<p>로그손실 \(L=-[y\ln p+(1-y)\ln(1-p)]\)의 음의 기울기는 \(r_i=y_i-p_i\)입니다. 회귀의 잔차 자리에 ‘실제 부도 − 예측 확률’이 들어갑니다. 한 잎의 값은 뉴턴 한 걸음(Newton step, Friedman 2001)으로 정합니다.</p>
+
+\[\gamma=\frac{\sum_{i\in\text{leaf}}(y_i-p_i)}{\sum_{i\in\text{leaf}}p_i(1-p_i)}\]
+
+<p>예를 들어 ‘부채비율 200% 초과’ 잎에 기업 200곳이 있고 초기 확률 2%에서 기대 부도는 4건인데 실제로 8건이 났다면 \(\gamma=(8-4)/(200\times0.02\times0.98)=1.02\)입니다. 이런 식으로 각 나무가 로그오즈를 얼마나 올릴지(+) 내릴지(−)가 정해집니다.</p>
+
+<h3 id="72-단계별-풀이">7.2 단계별 풀이</h3>
+
+<p class="tcap">표 4: 3개 의사결정 나무의 위험 조정값과 단계별 부도확률 (η = 0.3)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>단계</th>
+      <th>분할 기준 (예시)</th>
+      <th style="text-align: right">나무 출력 \(h_m\)</th>
+      <th style="text-align: right">로그오즈 \(F_m\)</th>
+      <th style="text-align: right">부도확률 PD</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>초기값</td>
+      <td>전체 기업 평균 PD 2%</td>
+      <td style="text-align: right">—</td>
+      <td style="text-align: right">−3.8918</td>
+      <td style="text-align: right">2.00%</td>
+    </tr>
+    <tr>
+      <td>나무 1</td>
+      <td>부채비율 200% 초과 (재무 레버리지)</td>
+      <td style="text-align: right">+1.20</td>
+      <td style="text-align: right">−3.5318</td>
+      <td style="text-align: right">2.84%</td>
+    </tr>
+    <tr>
+      <td>나무 2</td>
+      <td>이자보상배율 1배 미만 (채무상환능력)</td>
+      <td style="text-align: right">+0.80</td>
+      <td style="text-align: right">−3.2918</td>
+      <td style="text-align: right">3.59%</td>
+    </tr>
+    <tr>
+      <td>나무 3</td>
+      <td>건설수주 증가율 음수 (건설경기)</td>
+      <td style="text-align: right">+1.50</td>
+      <td style="text-align: right">−2.8418</td>
+      <td style="text-align: right">5.51%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">자료: GAFRC 계산(가상의 나무 출력값). 파이썬 gbm_pd.py와 손 계산이 일치.</p>
+
+<ul>
+  <li><strong>초기값:</strong> \(F_0=\ln\frac{0.02}{0.98}=-3.8918\). 모든 기업에 같은 출발점을 줍니다.</li>
+  <li><strong>최종 로그오즈:</strong> \(F_3=-3.8918+0.3\,(1.20+0.80+1.50)=-3.8918+1.05=-2.8418\).</li>
+  <li><strong>부도확률:</strong> \(PD=1/(1+e^{2.8418})=1/18.15=5.51\%\). 평균 2%보다 3.51%p 높습니다.</li>
+  <li><strong>예상손실(Expected Loss, EL):</strong> 보증 익스포저(EAD) 100억원, 부도시 손실률(LGD) 45%이면 \(EL=PD\times LGD\times EAD=0.0551\times0.45\times100=2.48\)억원입니다.</li>
+</ul>
+
+<figure class="exhibit"><figcaption>도표 2: 나무를 더할 때마다 부도확률이 오르고, 학습률이 결과를 크게 바꾼다</figcaption><img src="/assets/img/reports/2026-12-31/ko/bp-gbm-pd.svg" alt="초기 PD 2%에서 나무 1·2·3을 더해 5.51%로 오르는 막대그래프와, 학습률 0.1·0.3·0.5별 최종 PD 2.81%·5.51%·10.51%" /><p class="exhibit__src">자료: GAFRC 계산(가상의 나무 출력값).</p></figure>
+
+<h3 id="73-해석과-실무-유의점">7.3 해석과 실무 유의점</h3>
+
+<ul>
+  <li><strong>로그오즈는 더해지지만 확률은 더해지지 않는다.</strong> 세 나무의 기여를 확률로 나누면 +0.84%p, +0.74%p, +1.92%p로, 같은 크기의 조정도 위험이 높은 쪽에서 PD를 더 많이 올립니다. 시그모이드(Sigmoid) 변환의 비선형성 때문입니다.</li>
+  <li><strong>학습률은 결과를 크게 바꾼다.</strong> 같은 나무에서 η = 0.1이면 PD 2.81%(EL 1.27억원), 0.5이면 10.51%(4.73억원)입니다. 실전에서는 η를 0.01~0.1로 작게 두고 나무 수를 늘린 뒤, 조기종료(Early Stopping)로 나무 수를 정합니다.</li>
+  <li><strong>나무 수와 깊이는 다른 개념이다.</strong> 파이썬 <code>GradientBoostingClassifier</code>에서 <code>n_estimators=3</code>이 나무 3개이고, <code>max_depth</code>는 나무 한 개의 깊이입니다. 실전 PD 모형은 보통 나무 50~1,000개, 깊이 2~6을 시간 순서 표본 외 검증(Out-of-Time Validation)으로 고릅니다.</li>
+  <li><strong>검증은 순위와 수준을 함께 본다.</strong> 판별력(AUC, KS)만이 아니라 추정 PD와 실제 부도율이 맞는지 보는 보정(Calibration) 검증과 Brier 점수를 봅니다. 사례 ④의 CreditMetrics 경제적 자본(Economic Capital, EC)에는 이렇게 추정한 PD·LGD·EAD가 입력으로 들어갑니다.</li>
+  <li><strong>그래디언트 부스팅은 위험측정치 자체가 아니라 위험측정치를 추정하는 방법이다.</strong> PD·LGD·EAD를 추정하고, 이를 CreditMetrics나 Vasicek 모형에 넣어 EL, 비예상손실(Unexpected Loss, UL), VaR, 적정자본을 산출하는 구조가 적절합니다.</li>
+</ul>
+
+<pre><code class="language-python">from sklearn.ensemble import GradientBoostingClassifier
+model = GradientBoostingClassifier(n_estimators=3, learning_rate=0.3, max_depth=2, random_state=2027)
+model.fit(X_train, y_train)                       # y: 부도 여부(0/1)
+pd_hat = model.predict_proba(X_test)[:, 1]        # 기업별 부도확률
+</code></pre>
+
+<h2 id="8-엑셀파이썬-구현">8. 엑셀·파이썬 구현</h2>
 
 <p class="tcap">표 3: 엑셀 <code>2_GBM</code> 시트 구성</p>
 
@@ -378,7 +465,7 @@ for m in range(M):
     F += nu * np.where(X[:, j] &lt;= t, gl, gr)
 </code></pre>
 
-<h2 id="8-베스트-프랙티스-체크리스트">8. 베스트 프랙티스 체크리스트</h2>
+<h2 id="9-베스트-프랙티스-체크리스트">9. 베스트 프랙티스 체크리스트</h2>
 
 <ol>
   <li><strong>하이퍼파라미터는 교차검증(Cross-Validation)으로</strong>: 깊이, ν, M, 잎 최소 크기를 표본 외 오차로 고른다. 표본 내 적합은 성과 지표가 아니다.</li>
@@ -448,8 +535,8 @@ for m in range(M):
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798876042"></script>
-<script defer src="/assets/js/dl-return.js?v=1798876042"></script>
+<script defer src="/assets/js/main.js?v=1798892610"></script>
+<script defer src="/assets/js/dl-return.js?v=1798892610"></script>
 
 
 

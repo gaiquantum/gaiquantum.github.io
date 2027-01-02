@@ -395,7 +395,7 @@ L 477.178027 214.158919
 " style="fill: none; stroke: #b8892b; stroke-width: 2.2; stroke-linecap: square"/>
     </g>
     <g id="text_25">
-     <text style="font-size: 8.5px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: start" x="483.978027" y="217.133919" transform="rotate(-0 483.978027 217.133919)">GBM by hand, 3 steps (ν=0.5)</text>
+     <text style="font-size: 8.5px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: start" x="483.978027" y="217.133919" transform="rotate(-0 483.978027 217.133919)">Three-tree GBM (ν=0.5)</text>
     </g>
    </g>
   </g>

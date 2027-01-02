@@ -395,7 +395,7 @@ L 495.120996 214.686665
 " style="fill: none; stroke: #b8892b; stroke-width: 2.2; stroke-linecap: square"/>
     </g>
     <g id="text_25">
-     <text style="font-size: 8.5px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: start" x="501.920996" y="217.661665" transform="rotate(-0 501.920996 217.661665)">GBM 손풀이 3단계 (ν=0.5)</text>
+     <text style="font-size: 8.5px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: start" x="501.920996" y="217.661665" transform="rotate(-0 501.920996 217.661665)">3개 나무 GBM (ν=0.5)</text>
     </g>
    </g>
   </g>
