@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Global Asset Allocation — Fixing it in real time makes it worse: break rules, rolling-window combination and a real-time shrinkage factor for the AI ERP forecast | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:title" content="Global Asset Allocation — Fixing it in real time makes it worse: break rules, rolling-window combination and a real-time shrinkage factor for the AI ERP forecast | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/en/posts/2027-01-01-weekly-erp-bl-realtime-rules">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798872351">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798872351">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/en/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Home">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choose language"><a href="/posts/2027-01-01-weekly-erp-bl-realtime-rules.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2027-01-01-weekly-erp-bl-realtime-rules.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/posts/2027-01-01-weekly-erp-bl-realtime-rules.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2027-01-01-weekly-erp-bl-realtime-rules.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Main menu">
+  <button class="fmenu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/greeting.html">About the Center</a></h2>
+      
+      <ul><li><a data-i="0" href="/en/greeting.html">Director's Greeting</a></li><li><a data-i="1" href="/en/about.html">History & Organization</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/research.html">What we study</a></h2>
+      
+      <ul><li><a data-i="2" href="/en/research.html">Research Areas</a></li><li><a data-i="3" href="/en/methodology.html">Methodology</a></li><li><a data-i="4" href="/en/systems.html">Packages & Systems</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/weekly.html">What we publish</a></h2>
+      
+      <ul><li><a data-i="6" href="/en/weekly.html" aria-current="page">Weekly Reports</a></li><li><a data-i="7" href="/en/practice.html">Best Practice</a></li><li><a data-i="5" href="/en/board.html">Board</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/library.html">Files and media</a></h2>
+      
+      <ul><li><a data-i="8" href="/en/library.html">Library</a></li><li><a data-i="9" href="/en/media.html">Media</a></li><li><a href="/en/app.html">Get the app</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Global Asset Allocation — Fixing it in real time makes it worse: break rules, rolling-window combination and a real-time shrinkage factor for the AI ERP forecast">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Global Asset Allocation — Fixing it in real time makes it worse: break rules, rolling-window combination and a real-time shrinkage factor for the AI ERP forecast</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="What we publish"><div><a data-i="6" href="/en/weekly.html" aria-current="page">Weekly Reports</a><a data-i="7" href="/en/practice.html">Best Practice</a><a data-i="5" href="/en/board.html">Board</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Global Asset Allocation — Fixing it in real time makes it worse: break rules, rolling-window combination and a real-time shrinkage factor for the AI ERP forecast","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Global Asset Allocation — Fixing it in real time makes it worse: break rules, rolling-window combination and a real-time shrinkage factor for the AI ERP forecast","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Global Asset Allocation — Fixing it in real time makes it worse: break rules, rolling-window combination and a real-time shrinkage factor for the AI ERP forecast","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Global Asset Allocation — Fixing it in real time makes it worse: break rules, rolling-window combination and a real-time shrinkage factor for the AI ERP forecast","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--note">
+  <div class="post__meta">
+    <a class="post__back" href="/en/weekly.html">← Weekly Reports list</a>
+    <span>2027.01.01</span>
+    <span>Research Center (GAFRC Quant Asset Allocation)</span>
+    <span class="badge">Weekly Report</span>
+    <a class="orig" href="/posts/2027-01-01-weekly-erp-bl-realtime-rules.html" lang="ko">Korean original</a>
+  </div><header class="rn rn--note">
+    <div class="rn__bar"><span class="rn__series">GAFRC Global Macro & Asset Allocation Research</span><span class="rn__type">Weekly Research Note</span></div>
+    <div class="rn__meta">
+      <span>2027-01-01</span>
+      <span>Authors: Research Center (GAFRC Quant Asset Allocation)</span></div><p class="rn__call">Real-time rules failed to reproduce the performance of remedies chosen after the fact. Past errors say 'the historical mean beats the model', and the allocation stays at market weights 60/15/25.</p><div class="rn__stats"><div class="tn-b"><b>−51.3%</b><span>V0 + real-time break rule</span></div><div class="tn-n"><b>−5.6%</b><span>Shrunk V4, real-time κ_t</span></div><div class="tn-g"><b>0.14</b><span>Current real-time κ_t (V4)</span></div><div class="tn-h"><b>60/15/25</b><span>Allocation (US eq. · Korea · bonds)</span></div></div><div class="rn__kp">
+      <h2>Key points</h2>
+      <ul><li><strong>The break rule backfired.</strong> Each January we ran a sup-Wald test on data to date and, when it exceeded the finite-sample critical value (≈50), restarted the training window at the break date. The baseline AI model’s R²_OS worsened from −40.4% to <strong>−51.3%</strong>, and the equal-weight combination from −6.4% to −7.6%. Alarms clustered in 2001–2008 and left too little training data.</li><li><strong>Mixing windows does not help.</strong> The AveW combination, averaging forecasts from 60-, 120- and 180-month and expanding windows, scored −9.2%, worse than the expanding-window combination (−6.4%). A single 120-month window (−5.4%) did best, but it was chosen after the fact.</li><li><strong>The real-time κ_t says ‘don’t trust it’.</strong> The shrinkage factor re-estimated monthly from past errors has been almost zero since 2006 and is now <strong>0.14</strong> (the same as the after-the-fact optimum in case ⑦). As a result, shrunk V4 fell from −1.5% (κ fixed at 0.5) to −5.6%. The fixed 0.5 was lucky in hindsight.</li><li><strong>Allocation: market weights 60/15/25.</strong> With final December data the baseline forecast rose to +10.0%, but the latest 60-month rolling R² is at or below zero for every candidate. No Black-Litterman view for a sixth week.</li></ul>
+    </div><a class="rn__comp" href="/en/posts/2027-01-01-techdoc-erp-bl.html">📘 Methodology and code behind this note: Technology Document →</a></header><div class="prose">
+  <p><strong>How much more will US stocks earn than Treasuries over the next year?</strong> Each week the Center forecasts this quantity (the equity risk premium, ERP) with AI models and checks whether the forecast can serve as a ‘view’ in Black-Litterman allocation. <a href="/en/posts/2026-12-25-weekly-erp-bl-forecast-combination.html">Last week</a> forecast combination and shrinkage towards the historical mean cut the error sharply, but those remedies (a shrinkage factor of 0.5, the break dates) <strong>were chosen by looking at the full sample</strong>. This week we applied the same remedies again <strong>using only information available at each point in time</strong>. The result was clear: fixing it in real time makes it worse.</p>
+
+<h2 id="1-final-december-data--the-forecast-rises-the-conclusion-does-not-change">1. Final December data — the forecast rises, the conclusion does not change</h2>
+
+<p>With the December S&amp;P 500 average finalised from FRED daily data (21 trading days to 12/30), the index average came in at 7,254, below last week’s preliminary figure, and the yield gap improved by 0.17pp to −0.91pp (earnings yield 4.07% − 10-year 4.99%). The baseline model (V0) forecast rose from <strong>+9.49% to +10.02%</strong> (Ridge +8.80%, GBM +11.24%). But its latest 60-month rolling R² is −69.5%, so it fails the gate. Last week’s out-of-sample R² figures are unchanged to two decimals (the final December data do not yet enter any realised target).</p>
+
+<h2 id="2-three-real-time-remedies--all-worse-than-the-after-the-fact-remedies">2. Three real-time remedies — all worse than the after-the-fact remedies</h2>
+
+<figure class="exhibit"><figcaption>Exhibit 1: None of the real-time rules (dark bars) beat the existing forecasts</figcaption><img src="/assets/img/reports/2027-01-01/en/erp-ex1-r2.svg" alt="Bar chart of out-of-sample R² by model" /><p class="exhibit__src">Source: Shiller, CBOE, FRED, GAFRC calculations. 12-month excess return, 2000.01–2025.12 (312 months). Above zero = more accurate than the historical mean.</p></figure>
+
+<p class="tcap">Exhibit 2: Out-of-sample performance of real-time and after-the-fact remedies</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Forecast</th>
+      <th>R²_OS</th>
+      <th>CW p</th>
+      <th>2000–07</th>
+      <th>2008–12</th>
+      <th>2013–19</th>
+      <th>2020–26</th>
+      <th>Rolling 60m</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>V0 baseline AI</td>
+      <td>−40.4%</td>
+      <td>0.84</td>
+      <td>−17.3%</td>
+      <td>−75.5%</td>
+      <td>−104.8%</td>
+      <td>−18.6%</td>
+      <td>−69.5%</td>
+    </tr>
+    <tr>
+      <td>V0 + real-time break rule</td>
+      <td>−51.3%</td>
+      <td>0.95</td>
+      <td>−26.1%</td>
+      <td>−104.6%</td>
+      <td>−82.6%</td>
+      <td>−17.7%</td>
+      <td>−38.3%</td>
+    </tr>
+    <tr>
+      <td>Equal-weight combination (expanding)</td>
+      <td>−6.4%</td>
+      <td>0.86</td>
+      <td>−7.1%</td>
+      <td>−13.4%</td>
+      <td>+9.4%</td>
+      <td>+1.6%</td>
+      <td>−9.0%</td>
+    </tr>
+    <tr>
+      <td>Combination + real-time break rule</td>
+      <td>−7.6%</td>
+      <td>0.86</td>
+      <td>−10.0%</td>
+      <td>−13.1%</td>
+      <td>+10.2%</td>
+      <td>+1.8%</td>
+      <td>−11.4%</td>
+    </tr>
+    <tr>
+      <td>Combination, 120-month window</td>
+      <td>−5.4%</td>
+      <td>0.50</td>
+      <td>−8.3%</td>
+      <td>−4.6%</td>
+      <td>−8.6%</td>
+      <td>+3.5%</td>
+      <td>−43.1%</td>
+    </tr>
+    <tr>
+      <td>Combination AveW (four windows)</td>
+      <td>−9.2%</td>
+      <td>0.95</td>
+      <td>−11.9%</td>
+      <td>−9.7%</td>
+      <td>−1.4%</td>
+      <td>−3.5%</td>
+      <td>−35.8%</td>
+    </tr>
+    <tr>
+      <td><strong>Shrunk V4, κ fixed at 0.5</strong></td>
+      <td><strong>−1.5%</strong></td>
+      <td><strong>0.38</strong></td>
+      <td>−9.8%</td>
+      <td>+6.5%</td>
+      <td>+6.8%</td>
+      <td>+5.6%</td>
+      <td>−28.4%</td>
+    </tr>
+    <tr>
+      <td>Shrunk V4, real-time κ_t</td>
+      <td>−5.6%</td>
+      <td>0.95</td>
+      <td>−9.5%</td>
+      <td>0.0%</td>
+      <td>0.0%</td>
+      <td>−6.7%</td>
+      <td>−14.4%</td>
+    </tr>
+    <tr>
+      <td>Shrunk AveW, real-time κ_t</td>
+      <td>−2.6%</td>
+      <td>0.96</td>
+      <td>−5.4%</td>
+      <td>0.0%</td>
+      <td>0.0%</td>
+      <td>0.0%</td>
+      <td>0.0%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. CW p = one-sided Clark–West p-value (Newey–West lag 11). 0.0% = the forecast equalled the historical mean in that period (κ_t = 0).</p>
+
+<h3 id="-the-break-rule--the-alarm-was-right-the-remedy-was-wrong">① The break rule — the alarm was right, the remedy was wrong</h3>
+
+<p>Each January we computed the sup-Wald statistic of the predictive regression on data realised to date and, if it exceeded the <strong>finite-sample 5% critical value</strong> from <a href="/en/posts/2026-12-31-bp-08-structural-breaks.html">best-practice case ⑧</a> (yield gap 52.9, CAPE gap 50.6, credit spread 49.9), restarted the training window at the estimated break (only when at least 60 months followed the break).</p>
+
+<figure class="exhibit"><figcaption>Exhibit 3: Alarms clustered in the early 2000s, and the credit spread has been in alarm every year since 2011</figcaption><img src="/assets/img/reports/2027-01-01/en/erp-ex3-breakrule.svg" alt="Yearly sup-Wald statistics and critical values" /><p class="exhibit__src">Source: GAFRC calculations. Computed on 12-month returns realised by January of each year (15% trimming, Newey–West lag 12). With the asymptotic critical value (11.79) the alarm would have rung almost every year.</p></figure>
+
+<ul>
+  <li>From 2011 onwards the credit spread signalled every year that “the relationship changed in July 2002”, and the training window was cut to start in July 2002. <strong>The alarm itself matches last week’s after-the-fact test.</strong></li>
+  <li>The problem is the remedy. Less training data means larger estimation error, and the information in the discarded period is thrown away. The baseline AI model’s 2008–2012 R² worsened from −75.5% to −104.6%. Things improved somewhat after 2013, but not enough to make up the loss.</li>
+  <li>Lesson: <strong>the diagnosis “the relationship has changed” and the remedy “throw away the old data” are different questions.</strong> This points the same way as case ⑧’s single-predictor result (it helped the credit spread and hurt the yield and CAPE gaps).</li>
+</ul>
+
+<h3 id="-rolling-window-combination--mixing-windows-also-mixes-in-the-worst-window">② Rolling-window combination — mixing windows also mixes in the worst window</h3>
+
+<p>As in Pesaran &amp; Pick’s (2011) AveW, we averaged forecasts estimated on four windows (60, 120 and 180 months and expanding) and then weighted the five predictors equally. The result (−9.2%) was worse than the expanding window alone (−6.4%). The 60-month window (−35.7%) was too noisy and dragged the average down. The 120-month window (−5.4%) did best, but <strong>picking the best of four windows after the fact is overfitting.</strong></p>
+
+<h3 id="-real-time-κ_t--past-errors-say-do-not-trust-the-model">③ Real-time κ_t — past errors say “do not trust the model”</h3>
+
+<p>We re-estimated the κ of the shrunk forecast \(\bar y_t+\kappa(\hat y_t-\bar y_t)\) every month from errors realised to date. The encompassing optimum \(\kappa_t=\sum(y-\bar y)(\hat y-\bar y)/\sum(\hat y-\bar y)^2\) was clipped to 0–1, with 0.5 used until 60 realised errors had accumulated.</p>
+
+<figure class="exhibit"><figcaption>Exhibit 4: The real-time κ_t has been close to zero since 2006 — today's 0.14 equals the after-the-fact optimum in case ⑦</figcaption><img src="/assets/img/reports/2027-01-01/en/erp-ex2-kappa.svg" alt="Path of the real-time shrinkage factor" /><p class="exhibit__src">Source: GAFRC calculations. κ = 1 means the model as is, 0 means the historical mean. 2000–2005 use 0.5 because fewer than 60 errors had been realised.</p></figure>
+
+<ul>
+  <li>V4’s κ_t fell to zero in 2006, rose to 0.35 when V4 was briefly right in 2021–2022, and came back down to <strong>0.14 today</strong> — exactly the after-the-fact optimum (≈0.14) that case ⑦ found on the full sample.</li>
+  <li>Yet its performance (−5.6%) was worse than the fixed κ = 0.5 (−1.5%). The years 2000–2005 used 0.5, and V4 went wrong again right after κ rose in 2022. <strong>The fixed 0.5 looked good after the fact because it coincided with 2008–2019, when V4 happened to be right.</strong></li>
+  <li>The κ_t of the AveW combination has been zero since 2006. Shrunk AveW in real time was in effect the historical mean itself after 2006, and its R² of −2.6% came almost entirely from the 0.5 period in 2000–2005.</li>
+</ul>
+
+<h2 id="3-this-weeks-numbers--forecasts-and-allocation">3. This week’s numbers — forecasts and allocation</h2>
+
+<figure class="exhibit"><figcaption>Exhibit 5: Candidate forecasts range from +7.4% to +10.1%, scattered around the historical mean (+8.57%)</figcaption><img src="/assets/img/reports/2027-01-01/en/erp-ex4-forecast.svg" alt="Next-12-month excess return forecasts by model" /><p class="exhibit__src">Source: GAFRC calculations. Final December 2026 inputs: yield gap −0.91pp, 10y−2y +0.18pp, VIX 19.9, credit spread 1.58pp, 3-month 4.40%.</p></figure>
+
+<p class="tcap">Exhibit 6: Whichever forecast is used, US equities rise to the 75% limit, but no forecast passes the gate</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Asset</th>
+      <th>Equilibrium return Π</th>
+      <th>Posterior μ (V0)</th>
+      <th>Posterior μ (shrunk V4, κ_t)</th>
+      <th>Weight with view</th>
+      <th><strong>Rule weight</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>US equities</td>
+      <td>4.71%</td>
+      <td>7.56%</td>
+      <td>7.03%</td>
+      <td>75%</td>
+      <td><strong>60%</strong></td>
+    </tr>
+    <tr>
+      <td>Korean equities</td>
+      <td>4.98%</td>
+      <td>7.33%</td>
+      <td>–</td>
+      <td>15%</td>
+      <td><strong>15%</strong></td>
+    </tr>
+    <tr>
+      <td>US 10y Treasury</td>
+      <td>0.59%</td>
+      <td>0.73%</td>
+      <td>–</td>
+      <td>10%</td>
+      <td><strong>25%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. δ = 2.5, τ = 0.05, ±15pp band around market weights. Gate: a view enters only if the latest 60-month rolling R²_OS &gt; 0 (shrunk AveW κ_t is exactly 0 and fails).</p>
+
+<h2 id="4-investment-implications">4. Investment implications</h2>
+
+<ol>
+  <li><strong>The allocation stays at market weights 60/15/25 (sixth week).</strong> None of the three real-time rules tested this week passes the gate.</li>
+  <li><strong>The observation models stay.</strong> We keep reporting V1 (CAPE gap) and shrunk V4 (κ = 0.5), and for shrunk V4 we now also show the forecast with the real-time κ_t (0.14 today): +8.39%. The good record of the fixed κ is probably a result of choosing it after the fact.</li>
+  <li><strong>A rule that decides whether to trust the model matters more than a rule that fixes the model.</strong> The rolling-R² gate we check every week is exactly that rule, and this week’s results support the gate’s call (no view) over the past six weeks.</li>
+</ol>
+
+<h2 id="5-risk--if-we-had-used-the-view">5. Risk — if we had used the view</h2>
+
+<p class="tcap">Exhibit 7: With the view, expected return rises by 3.4pp, but the probability of losing 20% or more is 1.7 times higher</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Portfolio</th>
+      <th>Mean 12m return</th>
+      <th>P(loss)</th>
+      <th>P(≤ −10%)</th>
+      <th>P(≤ −20%)</th>
+      <th>VaR 95%</th>
+      <th>ES 95%</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Rule 60/15/25</td>
+      <td>8.46%</td>
+      <td>27.71%</td>
+      <td>6.96%</td>
+      <td>0.63%</td>
+      <td>11.6%</td>
+      <td>15.7%</td>
+    </tr>
+    <tr>
+      <td>With view 75/15/10</td>
+      <td>11.90%</td>
+      <td>23.96%</td>
+      <td>7.32%</td>
+      <td>1.08%</td>
+      <td>12.3%</td>
+      <td>17.0%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. Multivariate lognormal, 40,000 paths, antithetic + control-variate variance reduction (25–36× at the 0% threshold, 11–20× at −10%: the precision of a plain MC with about 430,000–1,430,000 paths).</p>
+
+<p><strong>Risks to our view:</strong> ① 31 December is not yet in FRED, and Shiller’s December earnings are an estimate. ② The performance of real-time rules can depend on their details (critical value, 60-month minimum, re-estimation frequency). ③ The gate itself depends on its 60-month window.</p>
+
+<h2 id="6-what-to-watch-next-week">6. What to watch next week</h2>
+
+<ul>
+  <li><strong>First week of January data:</strong> the 31 December close, VIX and rates in the week of the January jobs report</li>
+  <li><strong>Validating the gate itself:</strong> how much the gate’s calls and backtest Sharpe ratios over the past 26 years change with the rolling window (36, 60 or 120 months)</li>
+  <li><strong>Forecast intervals:</strong> reporting uncertainty directly with quantile forecasts (quantile regression, GBM with quantile loss) instead of point forecasts</li>
+</ul>
+
+<div class="callout"><b>Methodology and data</b>The definitions and formulas of the real-time rules, the Python module (realtime_0101.py), the cell formulas of the new Excel sheet (실시간규칙, real-time rules) and the validation results are in <a href="/en/posts/2027-01-01-techdoc-erp-bl.html">Technology Document GAFRC-TD-2027-01-ERP (v1.5)</a>. The Python code and the live-formula Excel (AES-256 zip) can be downloaded from that document.</div>
+
+<p><strong>References:</strong> Pesaran &amp; Pick (2011), <em>Forecast Combination Across Estimation Windows</em>; Pesaran &amp; Timmermann (2007), <em>Selection of Estimation Window in the Presence of Breaks</em>; Andrews (1993); Rapach, Strauss &amp; Zhou (2010); Clark &amp; West (2007); Goyal &amp; Welch (2008); Black &amp; Litterman (1992).</p>
+
+<div class="disclosure">This report is research information from the GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER (GAFRC) and does not recommend buying or selling any financial product. Backtests and simulations computed on past data do not guarantee future performance. Figures use data up to 30 December 2026.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Global AIQUANTUM Financial Research Center</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Director, Research Center</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Business name</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Address</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Business type</span> Professional, scientific and technical services · management consulting</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Research materials on this site are for information only and do not constitute investment advice.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798872351"></script>
+<script defer src="/assets/js/dl-return.js?v=1798872351"></script>
+
+
+
+</body>
+</html>

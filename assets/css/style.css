@@ -909,3 +909,8 @@ html[lang="en"] .hero__lead, html[lang="fr"] .hero__lead { font-weight: 700 !imp
 .post--note .rn__bar { background: #1A0A34 url(/assets/img/reports/note-fluid-banner.jpg) right center / cover no-repeat; color: #EDE2FA; padding: 30px 24px 26px; align-items: flex-end; min-height: 130px; }
 .post--note .rn__bar .rn__series { font-weight: 700; letter-spacing: .12em; color: #F0B8F2; align-self: flex-start; width: 100%; }
 .post--note .rn__bar .rn__type { color: #fff; font-weight: 700; font-size: 1.35rem; letter-spacing: -.01em; text-shadow: 0 1px 3px rgba(20,0,40,.5); }
+/* weekly Technology Document title band: "orbit" style (navy, glowing sphere, concentric arcs), same as the 기술 문서 편 월보 cover (2027-01-02) */
+.post--techdoc .rn { border-top: 0; }
+.post--techdoc .rn__bar { background: #060F30 url(/assets/img/reports/techdoc-orbit-banner.jpg) right center / cover no-repeat; color: #D7E6FF; padding: 30px 24px 26px; align-items: flex-end; min-height: 130px; }
+.post--techdoc .rn__bar .rn__series { font-weight: 700; letter-spacing: .12em; color: #63C8FF; align-self: flex-start; width: 100%; }
+.post--techdoc .rn__bar .rn__type { color: #fff; font-weight: 700; font-size: 1.35rem; letter-spacing: -.01em; text-shadow: 0 1px 3px rgba(0,10,50,.5); }

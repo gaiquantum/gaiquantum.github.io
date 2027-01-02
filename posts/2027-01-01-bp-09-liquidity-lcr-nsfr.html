@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>글로벌 베스트 프랙티스 사례 분석 ⑨ 유동성리스크 — 바젤 LCR·NSFR을 계산하고, 30일 예금인출 스트레스 몬테카를로로 '비율은 통과해도 위험한 은행'을 찾아내기 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:title" content="글로벌 베스트 프랙티스 사례 분석 ⑨ 유동성리스크 — 바젤 LCR·NSFR을 계산하고, 30일 예금인출 스트레스 몬테카를로로 '비율은 통과해도 위험한 은행'을 찾아내기 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798872351">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798872351">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER 홈">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="언어 선택"><a href="/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/en/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="주 메뉴">
+  <button class="fmenu__close" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/greeting.html">연구센터</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/greeting.html">센터장 인사말</a></li><li><a data-i="1" href="/about.html">연혁 및 조직</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/research.html">연구</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/research.html">주요 연구분야</a></li><li><a data-i="3" href="/methodology.html">분석방법론</a></li><li><a data-i="4" href="/systems.html">패키지 & 시스템</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/weekly.html">인사이트</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/weekly.html">주간 리포팅</a></li><li><a data-i="7" href="/practice.html" aria-current="page">베스트 프랙티스</a></li><li><a data-i="5" href="/board.html">게시판</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/library.html">자료·미디어</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/library.html">자료실</a></li><li><a data-i="9" href="/media.html">음악·영상</a></li><li><a href="/app.html">앱 설치</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="글로벌 베스트 프랙티스 사례 분석 ⑨ 유동성리스크 — 바젤 LCR·NSFR을 계산하고, 30일 예금인출 스트레스 몬테카를로로 &#39;비율은 통과해도 위험한 은행&#39;을 찾아내기">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">글로벌 베스트 프랙티스 사례 분석 ⑨ 유동성리스크 — 바젤 LCR·NSFR을 계산하고, 30일 예금인출 스트레스 몬테카를로로 '비율은 통과해도 위험한 은행'을 찾아내기</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="인사이트"><div><a data-i="6" href="/weekly.html">주간 리포팅</a><a data-i="7" href="/practice.html" aria-current="page">베스트 프랙티스</a><a data-i="5" href="/board.html">게시판</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__sum">We applied the Basel liquidity standards (LCR 2013, NSFR 2014) by hand to a hypothetical US regional bank ($10bn assets) and measured the probability of a liquidity shortfall with a 30-day stress Monte Carlo built on a one-factor deposit-run model plus the 20 largest corporate depositors (importance sampling + control variate, variance reduction 138×). With an LCR of 105.4% and an NSFR of 110.0% the bank passes both ratios, yet concentration in a few large depositors lifts the shortfall probability to 0.127%, above the 0.1% appetite. FRED H.8 weekly deposit data (2000–2026) put the March 2023 outflows in context, and a +200bp rate shock cuts the market value of HQLA enough to push the LCR down to 97.1%.</p><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__sum">バーゼル流動性基準（LCR 2013、NSFR 2014）を仮想の米国地方銀行（資産100億ドル）に適用して手計算で解き、1因子預金流出モデルと上位20社の法人預金者を入れた30日ストレス・モンテカルロ（重要度サンプリング＋制御変量、分散減少138倍）で流動性不足確率を測定しました。LCR 105.4%・NSFR 110.0%で両比率は満たしますが、少数の大口預金者への集中により不足確率は0.127%とリスク選好（0.1%）を超えます。FRED H.8週次預金データ（2000〜2026年）で2023年3月の流出規模を確認し、金利+200bpでHQLAの時価が下がるとLCRが97.1%に低下することも示しました。</p><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__sum">Nous avons appliqué à la main les normes de liquidité de Bâle (LCR 2013, NSFR 2014) à une banque régionale américaine fictive (10 Md$ d’actifs) et mesuré la probabilité de manque de liquidité par un Monte-Carlo de stress à 30 jours fondé sur un modèle de retraits à un facteur et sur les 20 plus gros déposants entreprises (échantillonnage préférentiel + variable de contrôle, réduction de variance 138×). Avec un LCR de 105,4 % et un NSFR de 110,0 %, la banque respecte les deux ratios, mais la concentration sur quelques gros déposants porte la probabilité de manque à 0,127 %, au-dessus de l’appétit de 0,1 %. Les données hebdomadaires de dépôts H.8 de la FRED (2000–2026) situent les retraits de mars 2023, et un choc de taux de +200 pb fait baisser la valeur de marché des HQLA au point de ramener le LCR à 97,1 %.</p><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"글로벌 베스트 프랙티스 사례 분석 ⑨ 유동성리스크 — 바젤 LCR·NSFR을 계산하고, 30일 예금인출 스트레스 몬테카를로로 '비율은 통과해도 위험한 은행'을 찾아내기","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Global Best Practice Case Analysis ⑨ Liquidity risk — computing Basel LCR and NSFR, and using a 30-day deposit-run Monte Carlo to find a bank that passes the ratios but is still at risk","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"グローバル・ベストプラクティス事例分析 ⑨ 流動性リスク — バーゼルLCR・NSFRを計算し、30日預金流出ストレスのモンテカルロで「比率は満たしても危うい銀行」を見つける","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Analyse de cas de bonnes pratiques mondiales ⑨ Risque de liquidité — calculer le LCR et le NSFR de Bâle, et repérer par un Monte-Carlo de retraits sur 30 jours une banque qui respecte les ratios mais reste exposée","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/practice.html">← 베스트 프랙티스 목록</a>
+    <span>2027.01.01</span>
+    <span>리서치 센터 (GAFRC 자금·유동성리스크팀)</span>
+    <span class="badge">사례 분석</span>
+    
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC 글로벌 베스트 프랙티스</span><span class="rn__type">글로벌 베스트 프랙티스 사례 분석 (Global Best Practice Case Analysis)</span></div>
+    <div class="rn__meta">
+      <span>2027-01-01</span>
+      <span>작성: 리서치 센터 (GAFRC 자금·유동성리스크팀)</span><span>문서 번호: GAFRC-BP-2027-01-09</span><span>판 1.0 (2027-01-01)</span></div><p class="rn__call">이 은행의 LCR은 105.4%, NSFR은 110.0%로 감독 기준(100%)을 모두 넘는다. 그러나 비부보 법인예금 12억 달러가 상위 20곳에 몰려 있어, 같은 평균 인출률이라도 큰 예금자 몇 곳이 동시에 빠지는 꼬리가 두꺼워진다. 30일 유동성 부족확률은 대규모 풀 가정의 0.099%에서 0.127%로 28% 높아져 위험성향 0.1%를 넘는다. 국채 7,360만 달러를 더 사거나, 상위 5곳을 1년 정기예금으로 돌리면(부족확률 0.026%, LCR 127%) 해소된다.</p><div class="rn__stats"><div class="tn-g"><b>105.4% / 110.0%</b><span>LCR / NSFR</span></div><div class="tn-h"><b>0.127%</b><span>30일 부족확률 (덩어리 반영)</span></div><div class="tn-n"><b>97.1%</b><span>금리 +200bp 때 LCR</span></div><div class="tn-g"><b>138배</b><span>MC 분산감소 (IS+CV)</span></div></div><div class="rn__kp">
+      <h2>핵심 요약</h2>
+      <ul><li><strong>과제:</strong> 은행 자금부(Treasury)가 바젤 LCR·NSFR을 계산해 감독 보고를 하고, 내부 유동성 스트레스 테스트(ILAAP)로 ‘30일 동안 유동성이 바닥날 확률’을 위험성향(0.1%)과 비교한 뒤, 부족하면 처방을 이사회에 제시한다.</li><li><strong>해법:</strong> HQLA의 헤어컷과 15%·40% 상한 조정, 유출률·유입 75% 상한을 셀 단위로 풀고(LCR), ASF·RSF 계수를 곱해 NSFR을 구한다. 인출은 1요인 Vasicek 모형(범주별 평시 인출률 p와 상관 ρ)으로, 상위 20개 법인 예금자는 개별 베르누이로 모형화하고, 공통요인의 평균을 z*로 옮기는 중요도 표본추출과 대규모 풀 근사(정확확률 1 − Φ(z*))를 대조변수로 쓴다.</li><li><strong>결과:</strong> HQLA 18.7억, 순현금유출 17.75억 → LCR 105.4%. ASF 66.45억, RSF 60.40억 → NSFR 110.0%. 풀 근사 z* = 3.093(부족확률 0.099%), 덩어리 반영 0.127% ± 0.0007%p(단순 MC 대비 분산 138분의 1). 처방: L1 +7,360만(LCR 109.5%) 또는 상위 5곳 7.6억 정기예금 전환(LCR 127.2%, 0.026%).</li><li><strong>시사점:</strong> LCR은 범주별 ‘평균’ 유출률로 계산하므로 예금자 집중을 보지 못한다. 2023년 3월 미국 소형은행 전체 예금은 4주에 4.1% 줄었을 뿐이지만, 비부보 예금이 몰린 개별 은행은 하루에 예금의 4분의 1을 잃었다. 비율 준수와 함께 집중도·금리 민감도를 반영한 내부 스트레스가 필요하다.</li></ul>
+    </div></header><div class="prose">
+  <p><strong>한 줄 요약.</strong> 유동성커버리지비율(LCR)은 ‘심한 스트레스가 30일 이어질 때 팔아서 현금을 만들 수 있는 고유동성자산(HQLA)이 순유출보다 많은가’를, 순안정자금조달비율(NSFR)은 ‘1년 넘게 머무는 자산을 1년 넘게 머무는 자금으로 조달하는가’를 봅니다. 이 사례는 두 비율을 손으로 푼 다음, 비율이 놓치는 예금자 집중과 금리 위험을 몬테카를로로 측정합니다.</p>
+
+<div class="callout"><b>사례 개요</b>대상 모형: 바젤 LCR·NSFR, 1요인 Vasicek 예금인출 모형, 덩어리 예금자 몬테카를로 · 규제 기준: 바젤 III LCR(BCBS 2013, 바젤 프레임워크 LCR30·LCR40), NSFR(BCBS 2014, NSF), 건전한 유동성리스크 관리 원칙(BCBS 2008), 내부 유동성 적정성 평가(ILAAP) · 자료: FRED H.8 주간 예금(전체·소형·대형 국내 상업은행, 2000-01~2026-12-23), FRED 10년 국채(DGS10) · 산출물: 파이썬 <code>liquidity.py</code>, 셀 수식 엑셀 7개 시트</div>
+
+<h2 id="1-실무-과제">1. 실무 과제</h2>
+
+<p>가상의 미국 지역은행을 가정합니다. 자산 100억 달러, Tier 1 자본 10억 달러이며, 비부보(예금보험 한도 25만 달러 초과) 법인예금이 25억 달러로 많고 그 절반(12억)이 상위 20개 기업에 몰려 있습니다. 2023년 3월 미국 지역은행 사태의 교훈을 그대로 담은 장부입니다.</p>
+
+<p class="tcap">표 1: 장부 ($백만)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>자산</th>
+      <th>금액</th>
+      <th>부채·자본</th>
+      <th>금액</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>현금·중앙은행 지준 (L1)</td>
+      <td>400</td>
+      <td>소매 안정 예금 (부보)</td>
+      <td>1,500</td>
+    </tr>
+    <tr>
+      <td>미국 국채 (L1)</td>
+      <td>800</td>
+      <td>소매 덜 안정 예금</td>
+      <td>1,800</td>
+    </tr>
+    <tr>
+      <td>GSE 정부기관 MBS (L2A)</td>
+      <td>600</td>
+      <td>영업적 예금 (법인 결제·자금관리)</td>
+      <td>800</td>
+    </tr>
+    <tr>
+      <td>AA− 이상 회사채 (L2A)</td>
+      <td>100</td>
+      <td>비영업 법인 예금 (부보)</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>BBB 회사채·주식 (L2B)</td>
+      <td>150</td>
+      <td>비영업 법인 예금 (비부보, 분산)</td>
+      <td>1,300</td>
+    </tr>
+    <tr>
+      <td>금융기관 대출 (6개월 미만)</td>
+      <td>200</td>
+      <td>비영업 법인 예금 (비부보, 상위 20곳)</td>
+      <td>1,200</td>
+    </tr>
+    <tr>
+      <td>법인 대출 (1년 미만)</td>
+      <td>600</td>
+      <td>금융기관 예금</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>주택담보대출 (위험가중치 35% 이하)</td>
+      <td>3,500</td>
+      <td>L1 담보 RP (30일 이내)</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>법인 대출 (1년 초과)</td>
+      <td>2,800</td>
+      <td>장기 도매조달 (1년 초과)</td>
+      <td>800</td>
+    </tr>
+    <tr>
+      <td>비HQLA 증권 (지방채 등)</td>
+      <td>500</td>
+      <td>기타 부채</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>기타 자산</td>
+      <td>350</td>
+      <td>자기자본 (Tier 1)</td>
+      <td>1,000</td>
+    </tr>
+    <tr>
+      <td><strong>합계</strong></td>
+      <td><strong>10,000</strong></td>
+      <td><strong>합계</strong></td>
+      <td><strong>10,000</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">자료: GAFRC 가정. 부외: 법인 약정 신용한도 미사용분 10억, 유동성한도 미사용분 2억. 30일 안에 만기가 오는 대출: 법인 4억, 금융기관 2억. 상위 20곳 예금은 Zipf 분포(1위 3.3억 → 20위 0.17억).</p>
+
+<p>자금부의 과제는 세 가지입니다.</p>
+
+<ol>
+  <li><strong>감독 비율:</strong> 바젤 기준으로 LCR과 NSFR을 계산한다(최저 100%).</li>
+  <li><strong>내부 스트레스:</strong> 30일 인출 시나리오의 분포를 모형화해 ‘가용 유동성 &lt; 인출액’이 될 확률을 위험성향 0.1%(1,000년에 한 번)와 비교한다.</li>
+  <li><strong>처방과 민감도:</strong> 부족하면 비용이 가장 적은 처방을 찾고, 금리 상승으로 보유 채권의 시가가 떨어질 때 비율이 어떻게 변하는지 보인다.</li>
+</ol>
+
+<h2 id="2-이론적-배경">2. 이론적 배경</h2>
+
+<h3 id="21-lcr">2.1 LCR</h3>
+
+<p>\[ \text{LCR}=\frac{\text{HQLA 재고}}{\text{30일 순현금유출}}\ge 100\% ,\qquad \text{NCO}=\sum_i B_i r_i-\min\Big(\sum_j A_j s_j,\;0.75\sum_i B_i r_i\Big) \]</p>
+
+<p>\(B_i\)는 부채·약정 잔액, \(r_i\)는 바젤 유출률(안정 소매 5%, 덜 안정 소매 10%, 영업적 예금 25%, 부보 법인 20%, 비부보 법인 40%, 금융기관 100%, L1 담보 RP 0%, 법인 신용한도 10%, 유동성한도 30%), \(A_j s_j\)는 계약상 유입(법인 대출 50%, 금융기관 대출 100%)입니다. 유입은 유출의 75%까지만 인정합니다.</p>
+
+<p>HQLA는 헤어컷(L2A 15%, L2B 50%) 뒤 상한을 적용합니다(바젤 LCR 부속서 1, 28문단).</p>
+
+<p>\[ \text{adj}_{15}=\max\Big(L2B-\tfrac{15}{85}(L1+L2A),\;L2B-\tfrac{15}{60}L1,\;0\Big),\qquad \text{adj}_{40}=\max\big(L2A+L2B-\text{adj}_{15}-\tfrac23L1,\;0\big) \]</p>
+
+<p>\[ \text{HQLA}=L1+L2A+L2B-\text{adj}_{15}-\text{adj}_{40} \]</p>
+
+<h3 id="22-nsfr">2.2 NSFR</h3>
+
+<p>\[ \text{NSFR}=\frac{\text{ASF}}{\text{RSF}}=\frac{\sum_k L_k a_k}{\sum_m A_m f_m+0.05\times\text{미사용 약정}}\ge100\% \]</p>
+
+<p>ASF 계수 \(a_k\): 자본·1년 초과 조달 100%, 안정 소매 95%, 덜 안정 소매 90%, 법인 예금 50%, 금융기관 1년 미만 0%. RSF 계수 \(f_m\): 현금 0%, L1 국채 5%, L2A 15%, L2B 50%, 금융기관 6개월 미만 대출 15%, 1년 미만 법인 대출 50%, 위험가중치 35% 이하 주택담보대출 65%, 1년 초과 대출·비HQLA 증권 85%, 기타 100%.</p>
+
+<h3 id="23-1요인-예금인출-모형">2.3 1요인 예금인출 모형</h3>
+
+<p>예금자가 30일 안에 돈을 빼는 사건을 ‘잠재 변수 \(\sqrt\rho\,Z+\sqrt{1-\rho}\,\varepsilon&lt;\Phi^{-1}(p)\)’로 봅니다(Vasicek 2002의 부도 모형과 같은 구조, 부호만 인출 방향). \(Z\)는 모든 예금자에게 공통인 공포(시장 소문, 다른 은행 파산), \(\varepsilon\)은 개별 사정입니다. 예금자가 아주 많으면 범주 \(i\)의 인출 비율은 \(Z\)만의 함수가 됩니다.</p>
+
+<p>\[ \text{인출률}_i(Z)=\Phi\left(\frac{\Phi^{-1}(p_i)+\sqrt{\rho_i}\,Z}{\sqrt{1-\rho_i}}\right) \]</p>
+
+<p>전체 인출액 \(L(Z)=\sum_i B_i\,\text{인출률}_i(Z)\)는 \(Z\)에 대해 단조 증가하므로, 가용 유동성 \(H\)와 같아지는 \(z^*\)를 찾으면 <strong>부족확률은 정확히 \(1-\Phi(z^*)\)</strong>입니다. 이것이 몬테카를로의 대조변수가 됩니다.</p>
+
+<h3 id="24-덩어리-예금자와-분산감소">2.4 덩어리 예금자와 분산감소</h3>
+
+<p>상위 20곳은 ‘많은 예금자’가 아닙니다. 각 기업 \(k\)는 \(Z\)가 주어지면 확률 \(\text{인출률}(Z)\)로 예금 \(D_k\) 전액을 뺍니다(조건부 독립 베르누이). 평균은 풀 근사와 같지만 분산이 커서 꼬리가 두꺼워집니다. 0.1% 근처의 희귀 사건이므로 단순 MC는 비효율적입니다.</p>
+
+<ul>
+  <li><strong>중요도 표본추출(IS):</strong> \(Z\sim N(\theta,1)\), \(\theta=z^*\)에서 뽑고 가중치 \(w=e^{-\theta Z+\theta^2/2}\)를 곱합니다.</li>
+  <li><strong>대조변수(CV):</strong> 같은 \(Z\)로 계산한 풀 근사 지표 \(X=w\,\mathbf 1\{L(Z)&gt;H\}\)는 기댓값이 \(1-\Phi(z^*)\)로 정확히 알려져 있습니다. \(\hat p=\bar Y-\hat\beta(\bar X-(1-\Phi(z^*)))\).</li>
+</ul>
+
+<h2 id="3-자료와-실증-설계">3. 자료와 실증 설계</h2>
+
+<ul>
+  <li><strong>FRED H.8 (주간, 계절조정):</strong> 전체 상업은행(DPSACBW027SBOG), 소형 국내은행(DPSSCBW027SBOG), 대형 국내은행(DPSLCBW027SBOG) 예금, 2000-01-05~2026-12-23(1,408주). 4주 변화율을 30일 인출의 시스템 수준 대리 변수로 씁니다.</li>
+  <li><strong>FRED DGS10:</strong> 2000~2026년 월평균 10년물의 12개월 최대 상승폭(2.40%p, 2022년)으로 금리 충격 크기를 정합니다.</li>
+  <li><strong>모형 매개변수(가정):</strong> 평시 30일 인출률 p와 상관 ρ는 표 3과 같습니다. 99.9% 인출률이 대체로 바젤 유출률 근처가 되도록 정했고(감독 시나리오가 ‘천 년에 한 번’ 수준이라는 해석), 영업적 예금은 결제 목적이라 바젤보다 낮게, 약정 한도는 스트레스 때 인출이 몰리는 점을 반영해 높게 두었습니다.</li>
+  <li><strong>몬테카를로:</strong> 경로 20만 개(단순 MC 20만 개와 비교), 위험성향 0.1%.</li>
+</ul>
+
+<h2 id="4-해석적-풀이">4. 해석적 풀이</h2>
+
+<h3 id="1단계-hqla와-상한">1단계: HQLA와 상한</h3>
+
+<p>L1 = 400 + 800 = 1,200. L2A = (600 + 100) × 0.85 = 595. L2B = 150 × 0.5 = 75.</p>
+
+<p>15% 상한: 75 − (15/85) × 1,795 = −241.8, 75 − (15/60) × 1,200 = −225 → 둘 다 음수이므로 조정 0. 40% 상한: 595 + 75 − 0 − (2/3) × 1,200 = −130 → 조정 0. <strong>HQLA = 1,870.</strong></p>
+
+<h3 id="2단계-순현금유출과-lcr">2단계: 순현금유출과 LCR</h3>
+
+<p class="tcap">표 2: 30일 유출 ($백만)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>항목</th>
+      <th>잔액</th>
+      <th>유출률</th>
+      <th>유출액</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>소매 안정 / 덜 안정</td>
+      <td>1,500 / 1,800</td>
+      <td>5% / 10%</td>
+      <td>75 / 180</td>
+    </tr>
+    <tr>
+      <td>영업적 예금</td>
+      <td>800</td>
+      <td>25%</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>법인 부보 / 비부보 분산 / 비부보 상위 20</td>
+      <td>300 / 1,300 / 1,200</td>
+      <td>20% / 40% / 40%</td>
+      <td>60 / 520 / 480</td>
+    </tr>
+    <tr>
+      <td>금융기관 예금</td>
+      <td>500</td>
+      <td>100%</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>L1 담보 RP</td>
+      <td>300</td>
+      <td>0%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>신용한도 / 유동성한도</td>
+      <td>1,000 / 200</td>
+      <td>10% / 30%</td>
+      <td>100 / 60</td>
+    </tr>
+    <tr>
+      <td><strong>총 유출</strong></td>
+      <td> </td>
+      <td> </td>
+      <td><strong>2,175</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>유입 = 400 × 50% + 200 × 100% = 400. 75% 상한은 1,631이므로 400 전액 인정. NCO = 2,175 − 400 = 1,775. <strong>LCR = 1,870 / 1,775 = 105.4%.</strong></p>
+
+<h3 id="3단계-nsfr">3단계: NSFR</h3>
+
+<p>ASF = 1,500×0.95 + 1,800×0.90 + (800 + 300 + 1,300 + 1,200)×0.50 + 800 + 1,000 = 1,425 + 1,620 + 1,800 + 1,800 = <strong>6,645</strong>.</p>
+
+<p>RSF = 800×0.05 + 700×0.15 + 150×0.50 + 200×0.15 + 600×0.50 + 3,500×0.65 + (2,800 + 500)×0.85 + 350 + 1,200×0.05 = 40 + 105 + 75 + 30 + 300 + 2,275 + 2,805 + 350 + 60 = <strong>6,040</strong>. <strong>NSFR = 110.0%.</strong></p>
+
+<h3 id="4단계-스트레스-인출률">4단계: 스트레스 인출률</h3>
+
+<p>비부보 분산 법인예금(p = 6%, ρ = 0.20)을 \(Z=3.09\)(99.9%)에서 계산하면 \(\Phi^{-1}(0.06)=-1.555\), \(\sqrt{0.2}\times3.09=1.382\), \((-1.555+1.382)/\sqrt{0.8}=-0.193\), \(\Phi(-0.193)=42.3\%\) → 550(바젤 520).</p>
+
+<p class="tcap">표 3: 범주별 매개변수와 99.9% 인출액 ($백만)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>항목</th>
+      <th>p</th>
+      <th>ρ</th>
+      <th>99.9% 인출률</th>
+      <th>99.9% 인출액</th>
+      <th>바젤 유출액</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>소매 안정</td>
+      <td>1%</td>
+      <td>0.06</td>
+      <td>5.3%</td>
+      <td>79</td>
+      <td>75</td>
+    </tr>
+    <tr>
+      <td>소매 덜 안정</td>
+      <td>2%</td>
+      <td>0.08</td>
+      <td>10.9%</td>
+      <td>197</td>
+      <td>180</td>
+    </tr>
+    <tr>
+      <td>영업적 예금</td>
+      <td>3%</td>
+      <td>0.10</td>
+      <td>17.0%</td>
+      <td>136</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>법인 부보</td>
+      <td>4%</td>
+      <td>0.10</td>
+      <td>20.7%</td>
+      <td>62</td>
+      <td>60</td>
+    </tr>
+    <tr>
+      <td>법인 비부보 (분산·상위 20)</td>
+      <td>6%</td>
+      <td>0.20</td>
+      <td>42.3%</td>
+      <td>550·508</td>
+      <td>520·480</td>
+    </tr>
+    <tr>
+      <td>금융기관 예금</td>
+      <td>20%</td>
+      <td>0.25</td>
+      <td>79.2%</td>
+      <td>396</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>신용한도 / 유동성한도</td>
+      <td>3% / 10%</td>
+      <td>0.15 / 0.20</td>
+      <td>22.9% / 54.5%</td>
+      <td>229 / 109</td>
+      <td>100 / 60</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="exhibit"><figcaption>도표 1: 범주별 바젤 유출액과 모형 99.9% 인출액 — 약정 한도는 바젤보다 크고, 금융기관·영업적 예금은 작다</figcaption><img src="/assets/img/reports/2027-01-01/ko/bp-liq-categories.svg" alt="9개 범주의 바젤 30일 유출액과 모형 99.9% 인출액 비교 막대그래프" /><p class="exhibit__src">자료: BCBS(2013), GAFRC 계산. 범주별 99.9%를 더한 값(2,266)은 실제 결합 99.9%(2,324, 덩어리 포함)보다 작다. 공통요인이 하나라 모든 범주가 같은 Z에서 함께 커지기 때문이다.</p></figure>
+
+<h3 id="5단계-z와-정확-부족확률">5단계: z*와 정확 부족확률</h3>
+
+<p>가용 유동성 H = HQLA 1,870 + 계약상 유입 400 = 2,270. \(L(z)=2{,}270\)을 이분법으로 풀면 <strong>z* = 3.093</strong>, 풀 근사 부족확률 <strong>1 − Φ(3.093) = 0.099%</strong>. 위험성향 0.1%에 정확히 걸쳐 있습니다.</p>
+
+<figure class="exhibit"><figcaption>도표 2: 공통 인출 요인과 30일 인출액 — 인출액은 Z에 대해 볼록하게 늘고, Z = 3.09에서 가용 유동성을 넘는다</figcaption><img src="/assets/img/reports/2027-01-01/ko/bp-liq-stress.svg" alt="공통요인 Z에 따른 30일 인출액 곡선과 가용 유동성·바젤 유출 기준선" /><p class="exhibit__src">자료: GAFRC 계산. 엑셀 '스트레스모형' 시트가 45회 이분법으로 같은 z*를 셀 수식으로 구한다(차이 6×10⁻¹⁴).</p></figure>
+
+<h2 id="5-실증-결과">5. 실증 결과</h2>
+
+<h3 id="51-덩어리-예금자-몬테카를로">5.1 덩어리 예금자 몬테카를로</h3>
+
+<p class="tcap">표 4: 30일 유동성 부족확률 (경로 20만 개)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>방법</th>
+      <th>기준 장부</th>
+      <th>표준오차</th>
+      <th>분산감소</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>풀 근사 (정확)</td>
+      <td>0.0990%</td>
+      <td>–</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>단순 MC (덩어리 반영)</td>
+      <td>0.1170%</td>
+      <td>0.0076%p</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>중요도 표본추출</td>
+      <td>0.1269%</td>
+      <td>0.0007%p</td>
+      <td>125배</td>
+    </tr>
+    <tr>
+      <td><strong>IS + 대조변수</strong></td>
+      <td><strong>0.1268%</strong></td>
+      <td><strong>0.0007%p</strong></td>
+      <td><strong>138배</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">자료: GAFRC 계산. β = 0.52. 단순 MC로 IS+CV와 같은 정밀도를 얻으려면 경로 약 2,760만 개가 필요하다.</p>
+
+<p>상위 20곳을 개별 예금자로 다루면 부족확률이 0.099%에서 0.127%로 <strong>28% 높아져</strong> 위험성향을 넘습니다. 평균 인출액(3.88억)은 그대로인데 꼬리가 두꺼워진 결과입니다. 1위 기업(3.3억) 하나만 빠져도 가용 유동성의 15%가 사라집니다.</p>
+
+<h3 id="52-처방">5.2 처방</h3>
+
+<figure class="exhibit"><figcaption>도표 3: 처방별 30일 부족확률 — 국채 추가 매입은 위험성향을 겨우 맞추고, 큰 예금자의 만기 연장이 훨씬 효과적이다</figcaption><img src="/assets/img/reports/2027-01-01/ko/bp-liq-remedy.svg" alt="풀 근사, 덩어리 반영, L1 추가 매입, 상위 5곳 정기예금 전환의 부족확률 막대와 0.1% 위험성향 선" /><p class="exhibit__src">자료: GAFRC 계산. 오차 막대 = 95% 구간(IS+CV).</p></figure>
+
+<p class="tcap">표 5: 처방 비교</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>처방</th>
+      <th>내용</th>
+      <th>LCR</th>
+      <th>부족확률</th>
+      <th>비용 (연, 가정)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>기준</td>
+      <td>–</td>
+      <td>105.4%</td>
+      <td>0.127%</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>A. L1 추가 매입</td>
+      <td>1년 초과 조달 7,360만으로 국채 매입</td>
+      <td>109.5%</td>
+      <td>0.099%</td>
+      <td>조달 스프레드 × 7,360만</td>
+    </tr>
+    <tr>
+      <td>B. 만기 연장</td>
+      <td>상위 5곳 7.62억 → 1년 정기예금</td>
+      <td>127.2%</td>
+      <td>0.026%</td>
+      <td>정기예금 가산금리 × 7.62억</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>처방 A의 금액은 ‘같은 난수로 계산한 IS+CV 추정치 = 0.1%’를 이분법으로 풀어 얻었습니다(풀 근사로는 추가 매입이 0으로 나와 덩어리 효과를 놓칩니다). 처방 B는 유출액이 305(= 762 × 40%) 줄어 LCR이 크게 오르고 집중도 자체가 낮아집니다. 가산금리가 조달 스프레드의 10분의 1 이하라면 B가 더 쌉니다.</p>
+
+<h3 id="53-금리-민감도와-h8-자료">5.3 금리 민감도와 H.8 자료</h3>
+
+<p>금리가 200bp 오르면(2022년 10년물은 12개월에 2.40%p 상승) 국채(수정 듀레이션 4.5), MBS(6.0), 회사채(5.0) 시가가 떨어져 HQLA가 1,870에서 1,724로 줄고 <strong>LCR은 97.1%로 기준 아래</strong>가 됩니다. HQLA를 장부가가 아닌 시가로 평가하는 이유이며, 만기보유(HTM) 증권의 평가손이 유동성 위기 때 드러난 2023년의 교훈입니다.</p>
+
+<figure class="exhibit"><figcaption>도표 4: 미국 은행 예금의 4주 변화율 — 시스템 전체로는 2023년 3월에도 소형은행 −4.1%에 그쳤다</figcaption><img src="/assets/img/reports/2027-01-01/ko/bp-liq-h8.svg" alt="2000~2026년 소형·대형 국내은행 예금 4주 변화율 시계열" /><p class="exhibit__src">자료: FRED H.8 (DPSSCBW027SBOG, DPSLCBW027SBOG), 2026-12-23까지. 2001년 10월 대형은행 −7.6%는 9·11 직후 급증한 예금이 되돌아간 것이다.</p></figure>
+
+<p class="tcap">표 6: H.8 4주 예금 변화율 (2000-02~2026-12, 1,404개)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>은행군</th>
+      <th>평균</th>
+      <th>표준편차</th>
+      <th>1% 분위</th>
+      <th>0.1% 분위</th>
+      <th>최저 (날짜)</th>
+      <th>2023년 3~4월 최저</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>전체 상업은행</td>
+      <td>+0.50%</td>
+      <td>0.76</td>
+      <td>−0.89%</td>
+      <td>−2.36%</td>
+      <td>−5.23% (2001-10-10)</td>
+      <td>−2.38%</td>
+    </tr>
+    <tr>
+      <td>소형 국내은행</td>
+      <td>+0.57%</td>
+      <td>0.76</td>
+      <td>−0.97%</td>
+      <td>−3.85%</td>
+      <td>−4.11% (2023-03-29)</td>
+      <td>−4.11%</td>
+    </tr>
+    <tr>
+      <td>대형 국내은행</td>
+      <td>+0.49%</td>
+      <td>0.99</td>
+      <td>−1.13%</td>
+      <td>−2.28%</td>
+      <td>−7.59% (2001-10-10)</td>
+      <td>−1.30%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>소형은행 전체의 2023년 최악 4주는 −4.1%였지만, 이 은행 모형의 소매 덜 안정 예금 99.9% 인출률만 해도 10.9%이고 바젤 가중 예금 유출률은 27.2%(2,015 / 7,400)입니다. 시스템 전체는 은행 사이에서 예금이 옮겨 가며 분산되기 때문입니다. 연준의 SVB 감독 검토(2023)에 따르면 SVB는 3월 9일 하루에 420억 달러(예금의 약 4분의 1)가 빠졌고, 다음 날 약 1,000억 달러의 인출 요청이 대기했습니다. <strong>시스템 자료는 개별 은행의 꼬리를 말해 주지 않습니다.</strong></p>
+
+<h2 id="6-연구모형과-분석결과-해설">6. 연구모형과 분석결과 해설</h2>
+
+<ol>
+  <li><strong>비율은 필요조건이다.</strong> LCR은 범주별 평균 유출률을 쓰는 선형 계산이라, 같은 25억 비부보 예금이 1,000곳에 흩어져 있든 20곳에 몰려 있든 같은 값을 냅니다. 집중도는 바젤 ‘모니터링 도구’(자금조달 집중도)에서 따로 보도록 되어 있고, 이 사례는 그것을 확률로 바꿔 보여 줍니다.</li>
+  <li><strong>꼬리는 상관이 만든다.</strong> ρ를 0.20에서 0.10으로 낮추면 비부보 법인예금의 99.9% 인출률은 42%에서 27%로 떨어집니다. 매개변수 가운데 결과를 가장 크게 바꾸는 것은 p가 아니라 ρ입니다. 디지털 뱅킹과 SNS로 예금자 행동이 동조화되면 ρ가 커집니다.</li>
+  <li><strong>금리와 유동성은 한 위험이다.</strong> +200bp에서 LCR이 8.2%p 떨어집니다. 금리리스크(사례 ⑥)의 EVE 손실이 HQLA 시가 하락으로 유동성 비율에 직접 옮겨 옵니다.</li>
+  <li><strong>처방은 분모와 분자 모두에서.</strong> HQLA를 늘리는 처방(A)은 수익을 깎는 ‘보험료’이고, 예금 만기를 늘리는 처방(B)은 위험의 원천(집중·단기성)을 줄입니다.</li>
+  <li><strong>분산감소가 결정을 가능하게 한다.</strong> 0.1% 대 0.127%를 구분하려면 표준오차가 0.005%p 아래여야 합니다. 단순 MC로는 2,700만 경로가 드는 일을 IS+CV가 20만 경로로 해냅니다.</li>
+</ol>
+
+<h2 id="7-엑셀파이썬-구현">7. 엑셀·파이썬 구현</h2>
+
+<p class="tcap">표 7: 엑셀 시트 구성 (노란 칸 = 입력, 나머지 = 셀 수식, 파이썬 값은 대조용)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>시트</th>
+      <th>내용</th>
+      <th>핵심 수식</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>요약</td>
+      <td>LCR, NSFR, z*, 부족확률, 처방, 검증</td>
+      <td>다른 시트 참조</td>
+    </tr>
+    <tr>
+      <td>LCR</td>
+      <td>HQLA 헤어컷·15%·40% 상한, 유출·유입, 75% 상한, LCR, 추가 L1 입력</td>
+      <td><code>SUMIF</code>, <code>MAX</code>, <code>MIN</code>, <code>SUMPRODUCT</code></td>
+    </tr>
+    <tr>
+      <td>NSFR</td>
+      <td>ASF·RSF 계수, 부외 약정 5%</td>
+      <td><code>SUMPRODUCT</code></td>
+    </tr>
+    <tr>
+      <td>예금자료</td>
+      <td>H.8 1,408주, 4주 변화율, 통계, 차트</td>
+      <td><code>AVERAGE</code>, <code>STDEV.S</code>, <code>PERCENTILE.INC</code>, <code>MIN</code></td>
+    </tr>
+    <tr>
+      <td>스트레스모형</td>
+      <td>범주별 Vasicek 인출률, z* 이분법 45회, 정확확률, Z 그리드와 차트</td>
+      <td><code>NORM.S.DIST</code>, <code>NORM.S.INV</code>, <code>SQRT</code>, <code>IF</code></td>
+    </tr>
+    <tr>
+      <td>몬테카를로</td>
+      <td>Zipf 예금액, MC 결과(단순·IS·IS+CV), 정확확률 재계산, 덩어리 효과</td>
+      <td><code>NORM.S.DIST</code></td>
+    </tr>
+    <tr>
+      <td>처방</td>
+      <td>금리 +200bp HQLA 시가, 상위 5곳 전환 LCR, L1 처방 LCR</td>
+      <td>듀레이션 근사</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>LibreOffice 재계산 결과 오류 셀 0개, LCR·NSFR·처방 LCR·H.8 통계·Z 그리드는 파이썬과 차이 0, z*는 6×10⁻¹⁴입니다.</p>
+
+<pre><code class="language-python">def vas(p, rho, z):                                    # 1요인 인출률
+    return norm.cdf((norm.ppf(p) + np.sqrt(rho) * z) / np.sqrt(1 - rho))
+z1 = rng.standard_normal(n) + theta                    # 중요도 표본추출: Z ~ N(z*, 1)
+w = np.exp(-theta * z1 + 0.5 * theta**2)
+lump = (rng.random((n, 20)) &lt; vas(0.06, 0.2, z1)[:, None]) @ TOPS   # 상위 20곳
+Y = w * (pool(z1) + lump &gt; H); X = w * (pool_all(z1) &gt; H)           # X의 기댓값 = 1 − Φ(z*)
+p_hat = Y.mean() - beta * (X.mean() - norm.sf(zstar))
+</code></pre>
+
+<h2 id="8-베스트-프랙티스-체크리스트-감독기관-기준">8. 베스트 프랙티스 체크리스트 (감독기관 기준)</h2>
+
+<ol>
+  <li><strong>비율과 내부 스트레스를 함께:</strong> LCR·NSFR은 최저 기준이고, 은행 고유의 위험(집중·상품 특성)은 내부 스트레스로 측정한다(BCBS 2008 원칙 5·10, ILAAP).</li>
+  <li><strong>집중도 모니터링:</strong> 상위 예금자·조달처의 비중을 정기 보고하고(바젤 LCR 모니터링 도구), 스트레스 모형에 개별로 반영한다.</li>
+  <li><strong>HQLA는 시가로:</strong> 금리 충격 시 HQLA 시가와 헤어컷 변화를 함께 본다. 만기보유 증권도 담보·매각 가능성을 점검한다.</li>
+  <li><strong>유입은 보수적으로:</strong> 75% 상한, 스트레스 때 대출 회수 가능성을 반영한다.</li>
+  <li><strong>위험성향과 연결:</strong> ‘30일 생존 확률’ 같은 측정 가능한 지표로 위험성향을 정하고, 한도 초과 시 조치(처방 A·B)를 미리 정한다(조기경보·비상조달계획).</li>
+  <li><strong>매개변수 민감도:</strong> p보다 ρ에 민감하므로 ρ의 범위를 바꿔 보고한다. 시스템 자료(H.8)만으로 개별 은행 매개변수를 정하지 않는다.</li>
+  <li><strong>몬테카를로 관리:</strong> 희귀 사건은 중요도 표본추출·대조변수로 분산을 줄이고 배수(138배)와 표준오차를 보고한다.</li>
+</ol>
+
+<h2 id="레퍼런스">레퍼런스</h2>
+
+<ol>
+  <li>Basel Committee on Banking Supervision (2013). <em>Basel III: The Liquidity Coverage Ratio and liquidity risk monitoring tools</em>. BIS. (바젤 프레임워크 LCR30·LCR40)</li>
+  <li>Basel Committee on Banking Supervision (2014). <em>Basel III: the net stable funding ratio</em>. BIS. (바젤 프레임워크 NSF)</li>
+  <li>Basel Committee on Banking Supervision (2008). <em>Principles for Sound Liquidity Risk Management and Supervision</em>. BIS.</li>
+  <li>Board of Governors of the Federal Reserve System (2023). <em>Review of the Federal Reserve’s Supervision and Regulation of Silicon Valley Bank</em> (April 28).</li>
+  <li>Vasicek, O. (2002). Loan Portfolio Value. <em>Risk</em>, 15(12), 160–162.</li>
+  <li>Glasserman, P. (2004). <em>Monte Carlo Methods in Financial Engineering</em>. Springer (중요도 표본추출, 대조변수).</li>
+  <li>Glasserman, P., &amp; Li, J. (2005). Importance Sampling for Portfolio Credit Risk. <em>Management Science</em>, 51(11), 1643–1656.</li>
+  <li>Diamond, D. W., &amp; Dybvig, P. H. (1983). Bank Runs, Deposit Insurance, and Liquidity. <em>Journal of Political Economy</em>, 91(3), 401–419.</li>
+  <li>자료: Federal Reserve Board, H.8 Assets and Liabilities of Commercial Banks in the United States; Federal Reserve Bank of St. Louis, FRED (DPSACBW027SBOG, DPSSCBW027SBOG, DPSLCBW027SBOG, DGS10).</li>
+</ol>
+
+<div class="callout"><b>같은 시리즈</b><a href="/posts/2026-12-31-bp-04-credit-economic-capital.html">사례 ④ 신용리스크</a> · <a href="/posts/2026-12-31-bp-05-market-risk-frtb.html">사례 ⑤ 시장리스크</a> · <a href="/posts/2026-12-31-bp-06-irrbb.html">사례 ⑥ 금리리스크</a> · <a href="/posts/2026-12-31-bp-08-structural-breaks.html">사례 ⑧ 구조변화</a> · 코드와 엑셀: <a href="/downloads/gafrc-best-practice-liquidity-2027-01.zip">gafrc-best-practice-liquidity-2027-01.zip</a> (비밀번호 보호)</div>
+
+<div class="disclosure">본 자료는 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER(GAFRC)의 연구·교육 목적 사례 분석이며 특정 금융상품의 매매를 권유하지 않습니다. 은행 장부와 인출 매개변수는 가정이며, 예금 자료는 FRED 공표 자료입니다.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>글로벌 AIQUANTUM 금융연구센터</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">리서치 센터장</span> Ph.D. 이홍재 · Ph.D. Lee Hong Jae (Charles)</p><p><span class="muted">상호</span> 글로벌에이아이퀀텀연구소 (GLOBAL AIQUANTUM RESEARCH)</p>
+      <p><span class="muted">소재지</span> 서울특별시 강남구 테헤란로70길 12, 402-C65호 (대치동, H타워)</p>
+      <p><span class="muted">업태·종목</span> 전문, 과학 및 기술서비스업 · 경영 컨설팅업</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">010-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 본 사이트의 연구 자료는 정보 제공 목적이며 투자 권유가 아닙니다.<br>© 2026 Lee Hong Jae. 무단 복제·변형·배포 금지</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798872351"></script>
+<script defer src="/assets/js/dl-return.js?v=1798872351"></script>
+
+
+
+</body>
+</html>

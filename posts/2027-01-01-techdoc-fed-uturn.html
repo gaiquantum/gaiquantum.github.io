@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>기술 문서 GAFRC-TD-2027-01-FED — 정책금리 국면·U턴 분류, 블록 부트스트랩과 분산감소 몬테카를로: 데이터·수식·파이썬·엑셀 명세 (v1.0) | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:title" content="기술 문서 GAFRC-TD-2027-01-FED — 정책금리 국면·U턴 분류, 블록 부트스트랩과 분산감소 몬테카를로: 데이터·수식·파이썬·엑셀 명세 (v1.0) | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="글로벌 AIQUANTUM 금융연구센터(GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER) — AI 기반 종목선택, 자산배분, 시장·신용리스크, 금융공학, 구조화상품, 시계열 분석, AI 금융 아티팩트, AI 비서 업무자동화 연구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/posts/2027-01-01-techdoc-fed-uturn.html">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798872351">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798872351">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER 홈">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="언어 선택"><a href="/posts/2027-01-01-techdoc-fed-uturn.html" hreflang="ko" lang="ko" title="한국어" aria-current="true">KO</a><a href="/en/posts/2027-01-01-techdoc-fed-uturn.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2027-01-01-techdoc-fed-uturn.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2027-01-01-techdoc-fed-uturn.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="주 메뉴">
+  <button class="fmenu__close" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/greeting.html">연구센터</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/greeting.html">센터장 인사말</a></li><li><a data-i="1" href="/about.html">연혁 및 조직</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/research.html">연구</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/research.html">주요 연구분야</a></li><li><a data-i="3" href="/methodology.html">분석방법론</a></li><li><a data-i="4" href="/systems.html">패키지 & 시스템</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/weekly.html">인사이트</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/weekly.html" aria-current="page">주간 리포팅</a></li><li><a data-i="7" href="/practice.html">베스트 프랙티스</a></li><li><a data-i="5" href="/board.html">게시판</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/library.html">자료·미디어</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/library.html">자료실</a></li><li><a data-i="9" href="/media.html">음악·영상</a></li><li><a href="/app.html">앱 설치</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="기술 문서 GAFRC-TD-2027-01-FED — 정책금리 국면·U턴 분류, 블록 부트스트랩과 분산감소 몬테카를로: 데이터·수식·파이썬·엑셀 명세 (v1.0)">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">기술 문서 GAFRC-TD-2027-01-FED — 정책금리 국면·U턴 분류, 블록 부트스트랩과 분산감소 몬테카를로: 데이터·수식·파이썬·엑셀 명세 (v1.0)</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="인사이트"><div><a data-i="6" href="/weekly.html" aria-current="page">주간 리포팅</a><a data-i="7" href="/practice.html">베스트 프랙티스</a><a data-i="5" href="/board.html">게시판</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__sum">The technology document behind the weekly issue note on the Fed's U-turn: specification of FRED policy-target and Treasury data and Shiller S&P 500 monthly data, the regime and U-turn classification rules, next-12-month excess returns and Newey–West t, a circular block bootstrap with a control variate, an antithetic and control-variate Monte Carlo with t-distributed shocks, and the structure and validation of the Python code and live-formula Excel.</p><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__sum">週間イシューのリサーチノート「FRBのUターン」を裏付ける技術文書です。FREDの政策金利目標・国債利回りとShillerのS&P 500月次データの仕様、局面とUターンの分類ルール、今後12か月の超過収益とNewey–West t、制御変量を用いた循環ブロック・ブートストラップ、t分布ショックの対称変量・制御変量モンテカルロ、PythonとセルExcelの構造と検証結果を記録します。</p><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__sum">Le document technique de la note « le demi-tour de la Fed » : spécification des données FRED (cible du taux directeur, taux du Trésor) et Shiller S&P 500 mensuelles, règles de classification des régimes et des demi-tours, rendements excédentaires à 12 mois et t de Newey–West, bootstrap par blocs circulaires avec variable de contrôle, Monte-Carlo antithétique avec variable de contrôle et chocs de Student, et structure et validation du code Python et de l’Excel à formules.</p><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"기술 문서 GAFRC-TD-2027-01-FED — 정책금리 국면·U턴 분류, 블록 부트스트랩과 분산감소 몬테카를로: 데이터·수식·파이썬·엑셀 명세 (v1.0)","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Technology Document GAFRC-TD-2027-01-FED — Policy-rate regimes and U-turn classification, block bootstrap and variance-reduced Monte Carlo: data, formulas, Python and Excel specification (v1.0)","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"技術文書 GAFRC-TD-2027-01-FED — 政策金利局面・Uターン分類、ブロック・ブートストラップと分散減少モンテカルロ：データ・数式・Python・Excel仕様（v1.0）","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Document technique GAFRC-TD-2027-01-FED — Régimes de taux directeur et classification des demi-tours, bootstrap par blocs et Monte-Carlo à variance réduite : spécification des données, formules, Python et Excel (v1.0)","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--techdoc">
+  <div class="post__meta">
+    <a class="post__back" href="/weekly.html">← 주간 리포팅 목록</a>
+    <span>2027.01.01</span>
+    <span>리서치 센터 (GAFRC 크로스에셋 전략팀)</span>
+    <span class="badge">기술 문서</span>
+    
+  </div><header class="rn rn--techdoc">
+    <div class="rn__bar"><span class="rn__series">GAFRC 글로벌 매크로·자산배분 리서치</span><span class="rn__type">기술 문서 (Technology Document)</span></div>
+    <div class="rn__meta">
+      <span>2027-01-01</span>
+      <span>작성: 리서치 센터 (GAFRC 크로스에셋 전략팀)</span><span>문서 번호: GAFRC-TD-2027-01-FED</span><span>판 1.0 (2027-01-01)</span></div><p class="rn__call">FRED 8개 계열과 Shiller 월별 자료 531개월로 국면을 나누고, 엑셀 6개 시트가 국면·수익·통계·정확확률을 셀 수식으로 다시 계산한다.</p><div class="rn__stats"><div class="tn-h"><b>0</b><span>엑셀 vs 파이썬 최대 차이</span></div><div class="tn-g"><b>0</b><span>오류 셀</span></div><div class="tn-n"><b>531</b><span>월별 표본</span></div><div class="tn-g"><b>2.2–4.6×</b><span>MC 분산감소 배수</span></div></div><div class="rn__kp">
+      <h2>핵심 요약</h2>
+      <ul><li><strong>범위:</strong> 1982년 10월~2026년 12월 정책금리 국면(인상·동결·인하·U턴)별 향후 12개월 S&amp;P 500 초과수익, 2년물 − 정책금리 스프레드 구간별 수익, 국면별 12개월 −10% 손실확률.</li><li><strong>자료:</strong> FRED API(DFEDTAR·DFEDTARU·FEDFUNDS·TB3MS·GS2·DGS2·SP500·USREC)와 Shiller S&amp;P 500 월별(가격·배당). 키는 환경변수 <code>FRED_API_KEY</code>로만 읽습니다.</li><li><strong>분산감소:</strong> 부트스트랩은 재표본 전체 평균(기댓값이 정확히 표본 평균)을 대조변수로 1.3~2.8배, 몬테카를로는 대칭변수 + 같은 난수의 정규 충격(정확확률) 대조변수로 2.2~4.6배.</li><li><strong>검증:</strong> LibreOffice 재계산 — 국면별 개수·평균·손실 빈도, 스프레드 구간 평균, μ·σ와 정규 근사 확률이 파이썬과 일치(차이 0), 오류 셀 0.</li></ul>
+    </div><a class="rn__comp" href="/posts/2027-01-01-weekly-issue-fed-uturn.html">📘 이 문서가 뒷받침하는 리서치 노트 →</a></header><div class="prose">
+  <p class="tcap">표 0: 문서 정보</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>항목</th>
+      <th>내용</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>문서 번호 / 판</td>
+      <td>GAFRC-TD-2027-01-FED / v1.0 (2027-01-01)</td>
+    </tr>
+    <tr>
+      <td>대상 리서치 노트</td>
+      <td><a href="/posts/2027-01-01-weekly-issue-fed-uturn.html">연준의 U턴 — 인하 뒤 다시 올리는 연준, 미국 주식에는 정말 악재였나</a></td>
+    </tr>
+    <tr>
+      <td>패키지</td>
+      <td><code>weekly-issue-fed-uturn-2027-01-01.zip</code> (AES-256, 17개 파일, 0.2MB)</td>
+    </tr>
+    <tr>
+      <td>실행 환경</td>
+      <td>Python 3.10+, numpy · pandas · scipy · openpyxl, 엑셀 2016+ 또는 LibreOffice 7+</td>
+    </tr>
+    <tr>
+      <td>자료 기준일</td>
+      <td>2026-12-30 (FRED 일별 최신일), 월별은 2026-11</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="목적과-범위">목적과 범위</h2>
+
+<p>리서치 노트의 국면 통계·U턴 사례·스프레드 구간·손실확률이 어떤 자료와 규칙에서 나왔는지 기록하고, 엑셀에서 같은 값을 셀 수식으로 다시 계산할 수 있게 합니다.</p>
+
+<h2 id="데이터-명세">데이터 명세</h2>
+
+<p class="tcap">표 1: 입력 자료</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>계열</th>
+      <th>내용</th>
+      <th>빈도</th>
+      <th>사용</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>DFEDTAR</td>
+      <td>연방기금 목표금리 (1982.09~2008.12)</td>
+      <td>일별</td>
+      <td>월말 값 → 정책금리</td>
+    </tr>
+    <tr>
+      <td>DFEDTARU</td>
+      <td>목표 범위 상단 (2008.12~)</td>
+      <td>일별</td>
+      <td>월말 값 → 정책금리</td>
+    </tr>
+    <tr>
+      <td>FEDFUNDS</td>
+      <td>실효 연방기금금리 월평균</td>
+      <td>월별</td>
+      <td>1982.09 이전 보조(본 분석 표본 밖)</td>
+    </tr>
+    <tr>
+      <td>TB3MS</td>
+      <td>3개월물 국채(할인율)</td>
+      <td>월별</td>
+      <td>무위험금리</td>
+    </tr>
+    <tr>
+      <td>GS2 / DGS2</td>
+      <td>2년물 국채 월평균 / 일별</td>
+      <td>월별 / 일별</td>
+      <td>스프레드 (2026-12는 DGS2 평균 4.81%)</td>
+    </tr>
+    <tr>
+      <td>SP500</td>
+      <td>S&amp;P 500 종가</td>
+      <td>일별</td>
+      <td>2026-12 월평균(12/30까지 21거래일)</td>
+    </tr>
+    <tr>
+      <td>USREC</td>
+      <td>NBER 경기침체 지표</td>
+      <td>월별</td>
+      <td>U턴 뒤 24개월 침체 여부</td>
+    </tr>
+    <tr>
+      <td>Shiller</td>
+      <td>S&amp;P 500 월평균 가격, 연간 배당</td>
+      <td>월별</td>
+      <td>초과수익</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>표본: 1982.10 ~ 2026.12 (531개월). 향후 12개월 수익이 실현된 시작 월은 2025.12까지 519개월입니다. 2026-12 정책금리 상단은 4.25%, 3개월물은 11월 값을 이어 씁니다.</p>
+
+<h2 id="방법론">방법론</h2>
+
+<h3 id="국면-분류">국면 분류</h3>
+
+<ul>
+  <li>정책금리 변화 \(\Delta p_t=p_t-p_{t-1}\). 변경 = \(\lvert\Delta p_t\rvert&gt;0.001\).</li>
+  <li>마지막 변경 시점 \(\ell_t\)와 방향 \(d_t\in\{+1,-1\}\)을 재귀적으로 갱신하고, \(t-\ell_t&lt;6\)이면 \(d_t\)에 따라 인상기·인하기, 아니면 동결기.</li>
+  <li><strong>사이클:</strong> 같은 방향 변경을 이어 붙인 묶음. <strong>U턴:</strong> 누적 인하 폭 0.75%p 이상인 인하 사이클의 마지막 인하 뒤 24개월 안에 시작한 인상 사이클. 첫 인상 달부터 12개월을 ‘U턴 인상기’로 표시.</li>
+</ul>
+
+<h3 id="수익과-통계">수익과 통계</h3>
+
+<ul>
+  <li>월 초과수익: \(RE_t=100\big[(P_{t+1}+D_t/12)/P_t-1\big]-TB3_t/12\) (%). 향후 12개월: \(y_t=\sum_{k=0}^{11}RE_{t+k}\).</li>
+  <li>국면별 개수·평균·중앙값·\(P(y\le-10)\)·\(P(y&lt;0)\). 평균의 t값은 Newey–West(시차 11)로 중첩을 보정.</li>
+  <li>스프레드 \(s_t=GS2_t-p_t\) 구간: (−∞, −0.5], (−0.5, 0], (0, 0.5], (0.5, ∞).</li>
+</ul>
+
+<h3 id="순환-블록-부트스트랩-대조변수">순환 블록 부트스트랩 (대조변수)</h3>
+
+<p>실현된 519개 \(y_t\)를 12개월 블록 단위로 순환 재표본(4,000회). 재표본마다 국면 평균 \(m_g^\ast \)와 전체 평균 \(m^\ast \)를 계산합니다. 순환 블록 재표본에서 \(E[m^\ast ]=\bar y\)(표본 평균)가 정확히 성립하므로 \(m^\ast \)를 대조변수로 써서 \(\hat m_g=\overline{m_g^\ast }-\hat\beta(\overline{m^\ast }-\bar y)\). 보고값: \(m_g^\ast -m^\ast \)의 5%·95% 분위수(90% 구간), 분산감소 배수 \(\mathrm{Var}(m_g^\ast )/\mathrm{Var}(m_g^\ast -\hat\beta m^\ast )\).</p>
+
+<h3 id="몬테카를로--국면별-12개월-10-손실확률">몬테카를로 — 국면별 12개월 −10% 손실확률</h3>
+
+<ul>
+  <li>월 초과수익 \(r_k=\mu_g+\sigma_g\,\varepsilon_k\), \(\varepsilon_k=\sqrt{(\nu-2)/\nu}\;t_\nu^{-1}(U_k)\), ν=5, k=1..12. 누적 \(S=\sum_k r_k\). \(\mu_g,\sigma_g\) = 국면별 월 초과수익의 평균·표준편차.</li>
+  <li><strong>대칭변수:</strong> \(U\)와 \(1-U\) 쌍(20,000쌍 = 경로 40,000).</li>
+  <li><strong>대조변수:</strong> 같은 \(U_k\)로 만든 정규 충격 \(z_k=\Phi^{-1}(U_k)\)의 누적 \(G=12\mu_g+\sigma_g\sum z_k\). \(E[\mathbf 1\{G\le c\}]=\Phi\big((c-12\mu_g)/(\sigma_g\sqrt{12})\big)\)로 정확히 알 수 있음. 추정 \(\hat p=\bar Y-\hat\beta(\bar X-E[X])\).</li>
+  <li>비교용 단순 MC는 독립 경로 40,000개. 분산감소 배수 \((se_{\text{plain}}/se_{\text{CV}})^2\).</li>
+</ul>
+
+<h2 id="파이썬-구현">파이썬 구현</h2>
+
+<p class="tcap">표 2: 모듈</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>파일</th>
+      <th>함수·객체</th>
+      <th>역할</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>fetch_fred.py</td>
+      <td>–</td>
+      <td>FRED API 8개 계열 → data/*.csv</td>
+    </tr>
+    <tr>
+      <td>fed_uturn.py</td>
+      <td><code>pol</code>, <code>df</code></td>
+      <td>정책금리 목표 월말 값, 월별 표, 초과수익</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>reg</code>, <code>cycles</code>, <code>uturn</code></td>
+      <td>국면, 사이클, U턴 분류</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>stats(mask)</code>, <code>nw_t(x)</code></td>
+      <td>국면 통계, Newey–West t</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>boot(mask)</code></td>
+      <td>순환 블록 부트스트랩 + 대조변수</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>bins</code>, <code>SP</code></td>
+      <td>스프레드 구간 통계</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>mc_t(mu, sd)</code></td>
+      <td>t분포 충격 MC(단순·대칭+대조변수)</td>
+    </tr>
+    <tr>
+      <td>build_excel.py</td>
+      <td>–</td>
+      <td>엑셀 6개 시트</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code>export FRED_API_KEY=...      # 자료 갱신 시에만
+python fetch_fred.py
+python fed_uturn.py          # 약 30초 → results.json, monthly_calc.csv
+python build_excel.py        # → Fed_UTurn_Weekly_Issue_2027-01-01.xlsx
+</code></pre>
+
+<h2 id="엑셀-통합문서-명세">엑셀 통합문서 명세</h2>
+
+<p class="tcap">표 3: 시트 구성 (6개)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>시트</th>
+      <th>내용</th>
+      <th>대표 수식</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>요약</td>
+      <td>핵심 수치</td>
+      <td>다른 시트 참조</td>
+    </tr>
+    <tr>
+      <td>월별</td>
+      <td>531개월 원자료, Δ정책금리, 마지막 변경 행·방향, 국면, U턴 표시, 월·12개월 초과수익, 스프레드</td>
+      <td><code>IF</code>, <code>ROW</code>, <code>COUNTIFS</code>, <code>SUM</code></td>
+    </tr>
+    <tr>
+      <td>U턴</td>
+      <td>사례 12개, 시작·끝 행, 12개월 수익</td>
+      <td><code>INDEX</code>형 참조, <code>AVERAGE</code>, <code>COUNTIF</code></td>
+    </tr>
+    <tr>
+      <td>국면통계</td>
+      <td>개수·평균·손실 빈도, 파이썬 대조</td>
+      <td><code>SUMPRODUCT</code>, <code>AVERAGEIFS</code>, <code>COUNTIFS</code></td>
+    </tr>
+    <tr>
+      <td>스프레드</td>
+      <td>구간 경계(입력)별 개수·평균·손실 빈도</td>
+      <td><code>COUNTIFS</code>, <code>AVERAGEIFS</code></td>
+    </tr>
+    <tr>
+      <td>몬테카를로</td>
+      <td>국면별 μ·σ, 정규 근사 정확확률, MC 결과, 분산감소 배수</td>
+      <td><code>SUMPRODUCT</code>, <code>SQRT</code>, <code>NORM.S.DIST</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>국면 규칙의 6개월(월별!K열)이나 스프레드 구간 경계(스프레드!B·C열), 손실 기준(몬테카를로!B3)을 바꾸면 통계와 정확확률이 다시 계산됩니다(MC 결과와 부트스트랩은 파이썬 입력값).</p>
+
+<h2 id="검증-결과">검증 결과</h2>
+
+<p class="tcap">표 4: 대조 검증 (2027-01-01)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>항목</th>
+      <th>방법</th>
+      <th>결과</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>국면별 개수·평균·손실 빈도 (5개 국면)</td>
+      <td>셀 수식 vs 파이썬</td>
+      <td>차이 0</td>
+    </tr>
+    <tr>
+      <td>스프레드 구간 평균 (4개)</td>
+      <td>AVERAGEIFS vs pandas</td>
+      <td>차이 0</td>
+    </tr>
+    <tr>
+      <td>국면별 μ·σ, 정규 근사 P(≤ −10%)</td>
+      <td>SUMPRODUCT·NORM.S.DIST vs numpy·scipy</td>
+      <td>차이 0 (표시 자릿수 기준)</td>
+    </tr>
+    <tr>
+      <td>U턴 12개월 수익 (11개)</td>
+      <td>INDEX 참조 vs 파이썬</td>
+      <td>일치</td>
+    </tr>
+    <tr>
+      <td>MC 추정</td>
+      <td>대칭+대조변수 vs 단순 MC</td>
+      <td>표준오차 범위 안 (예: U턴 8.85% vs 8.75%±0.14%p)</td>
+    </tr>
+    <tr>
+      <td>오류 셀</td>
+      <td>6개 시트 스캔</td>
+      <td>0개</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="한계">한계</h2>
+
+<ul>
+  <li>12개월 중첩 수익의 독립 관측치는 약 43개입니다. 부트스트랩 구간이 넓은 이유입니다.</li>
+  <li>MC는 월 수익의 독립성을 가정해 추세가 이어지는 하락장(역사적 −10% 빈도)보다 손실확률이 낮습니다. 국면 간 비교용입니다.</li>
+  <li>2026-12 3개월물은 11월 값, Shiller 배당은 마지막 값을 이어 썼습니다.</li>
+</ul>
+
+<h2 id="내려받기">내려받기</h2>
+
+<p><a href="/downloads/weekly-issue-fed-uturn-2027-01-01.zip">📦 weekly-issue-fed-uturn-2027-01-01.zip (0.2MB)</a> — 엑셀, 파이썬 3개 파일, FRED·Shiller CSV 9개, 결과 파일, README. 🔒 AES-256 암호 파일이며 비밀번호는 연구센터에 문의해 주세요.</p>
+
+<p><strong>데이터 출처:</strong> FRED <a href="https://fred.stlouisfed.org/series/DFEDTAR">DFEDTAR</a> · <a href="https://fred.stlouisfed.org/series/DFEDTARU">DFEDTARU</a> · <a href="https://fred.stlouisfed.org/series/TB3MS">TB3MS</a> · <a href="https://fred.stlouisfed.org/series/GS2">GS2</a> · <a href="https://fred.stlouisfed.org/series/DGS2">DGS2</a> · <a href="https://fred.stlouisfed.org/series/SP500">SP500</a> · <a href="https://fred.stlouisfed.org/series/USREC">USREC</a>, <a href="https://github.com/datasets/s-and-p-500">Shiller S&amp;P 500 (datasets/s-and-p-500)</a>.</p>
+
+<div class="disclosure">본 문서는 GAFRC 리서치의 방법론 기록이며 투자 권유가 아닙니다.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>글로벌 AIQUANTUM 금융연구센터</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">리서치 센터장</span> Ph.D. 이홍재 · Ph.D. Lee Hong Jae (Charles)</p><p><span class="muted">상호</span> 글로벌에이아이퀀텀연구소 (GLOBAL AIQUANTUM RESEARCH)</p>
+      <p><span class="muted">소재지</span> 서울특별시 강남구 테헤란로70길 12, 402-C65호 (대치동, H타워)</p>
+      <p><span class="muted">업태·종목</span> 전문, 과학 및 기술서비스업 · 경영 컨설팅업</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">010-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 본 사이트의 연구 자료는 정보 제공 목적이며 투자 권유가 아닙니다.<br>© 2026 Lee Hong Jae. 무단 복제·변형·배포 금지</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798872351"></script>
+<script defer src="/assets/js/dl-return.js?v=1798872351"></script>
+
+
+
+</body>
+</html>

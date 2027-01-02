@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Document technique GAFRC-TD-2027-01-FED — Régimes de taux directeur et classification des demi-tours, bootstrap par blocs et Monte-Carlo à variance réduite : spécification des données, formules, Python et Excel (v1.0) | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:title" content="Document technique GAFRC-TD-2027-01-FED — Régimes de taux directeur et classification des demi-tours, bootstrap par blocs et Monte-Carlo à variance réduite : spécification des données, formules, Python et Excel (v1.0) | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/fr/posts/2027-01-01-techdoc-fed-uturn">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798872351">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798872351">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/fr/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Accueil">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choisir la langue"><a href="/posts/2027-01-01-techdoc-fed-uturn.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2027-01-01-techdoc-fed-uturn.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2027-01-01-techdoc-fed-uturn.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2027-01-01-techdoc-fed-uturn.html" hreflang="fr" lang="fr" title="Français" aria-current="true">FR</a></nav>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Menu principal">
+  <button class="fmenu__close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/greeting.html">Le Centre</a></h2>
+      
+      <ul><li><a data-i="0" href="/fr/greeting.html">Mot du directeur</a></li><li><a data-i="1" href="/fr/about.html">Histoire & organisation</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/research.html">Nos recherches</a></h2>
+      
+      <ul><li><a data-i="2" href="/fr/research.html">Domaines de recherche</a></li><li><a data-i="3" href="/fr/methodology.html">Méthodologie</a></li><li><a data-i="4" href="/fr/systems.html">Outils & systèmes</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/weekly.html">Nos publications</a></h2>
+      
+      <ul><li><a data-i="6" href="/fr/weekly.html" aria-current="page">Rapports hebdo</a></li><li><a data-i="7" href="/fr/practice.html">Bonnes pratiques</a></li><li><a data-i="5" href="/fr/board.html">Actualités</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/library.html">Fichiers et médias</a></h2>
+      
+      <ul><li><a data-i="8" href="/fr/library.html">Documents</a></li><li><a data-i="9" href="/fr/media.html">Médias</a></li><li><a href="/fr/app.html">Application</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Document technique GAFRC-TD-2027-01-FED — Régimes de taux directeur et classification des demi-tours, bootstrap par blocs et Monte-Carlo à variance réduite : spécification des données, formules, Python et Excel (v1.0)">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Document technique GAFRC-TD-2027-01-FED — Régimes de taux directeur et classification des demi-tours, bootstrap par blocs et Monte-Carlo à variance réduite : spécification des données, formules, Python et Excel (v1.0)</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="Nos publications"><div><a data-i="6" href="/fr/weekly.html" aria-current="page">Rapports hebdo</a><a data-i="7" href="/fr/practice.html">Bonnes pratiques</a><a data-i="5" href="/fr/board.html">Actualités</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Document technique GAFRC-TD-2027-01-FED — Régimes de taux directeur et classification des demi-tours, bootstrap par blocs et Monte-Carlo à variance réduite : spécification des données, formules, Python et Excel (v1.0)","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Document technique GAFRC-TD-2027-01-FED — Régimes de taux directeur et classification des demi-tours, bootstrap par blocs et Monte-Carlo à variance réduite : spécification des données, formules, Python et Excel (v1.0)","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Document technique GAFRC-TD-2027-01-FED — Régimes de taux directeur et classification des demi-tours, bootstrap par blocs et Monte-Carlo à variance réduite : spécification des données, formules, Python et Excel (v1.0)","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Document technique GAFRC-TD-2027-01-FED — Régimes de taux directeur et classification des demi-tours, bootstrap par blocs et Monte-Carlo à variance réduite : spécification des données, formules, Python et Excel (v1.0)","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--techdoc">
+  <div class="post__meta">
+    <a class="post__back" href="/fr/weekly.html">← Rapports hebdo liste</a>
+    <span>2027.01.01</span>
+    <span>Centre de recherche (équipe stratégie multi-actifs GAFRC)</span>
+    <span class="badge">Document technique</span>
+    <a class="orig" href="/posts/2027-01-01-techdoc-fed-uturn.html" lang="ko">original coréen</a>
+  </div><header class="rn rn--techdoc">
+    <div class="rn__bar"><span class="rn__series">GAFRC Recherche macro mondiale et allocation d’actifs</span><span class="rn__type">Document technique (Technology Document)</span></div>
+    <div class="rn__meta">
+      <span>2027-01-01</span>
+      <span>Auteurs: Centre de recherche (équipe stratégie multi-actifs GAFRC)</span><span>N° de document: GAFRC-TD-2027-01-FED</span><span>Version 1.0 (2027-01-01)</span></div><p class="rn__call">Huit séries FRED et 531 mois de données Shiller définissent les régimes, et six feuilles Excel recalculent en formules régimes, rendements, statistiques et probabilités exactes.</p><div class="rn__stats"><div class="tn-h"><b>0</b><span>Écart max Excel vs Python</span></div><div class="tn-g"><b>0</b><span>Cellules en erreur</span></div><div class="tn-n"><b>531</b><span>Échantillon mensuel</span></div><div class="tn-g"><b>2,2–4,6×</b><span>Réduction de variance MC</span></div></div><div class="rn__kp">
+      <h2>Points clés</h2>
+      <ul><li><strong>Périmètre :</strong> rendements excédentaires du S&amp;P 500 sur 12 mois par régime de taux directeur (hausse, statu quo, baisse, demi-tour) d’octobre 1982 à décembre 2026, rendements par tranche d’écart 2 ans − taux directeur, et probabilité de perte de −10 % sur 12 mois par régime.</li><li><strong>Données :</strong> API FRED (DFEDTAR, DFEDTARU, FEDFUNDS, TB3MS, GS2, DGS2, SP500, USREC) et Shiller S&amp;P 500 mensuel (prix, dividendes). La clé n’est lue que dans la variable d’environnement <code>FRED_API_KEY</code>.</li><li><strong>Réduction de variance :</strong> le bootstrap utilise la moyenne totale rééchantillonnée (d’espérance exactement égale à la moyenne de l’échantillon) comme variable de contrôle, 1,3–2,8× ; le Monte-Carlo combine variables antithétiques et variable de contrôle issue de chocs normaux sur les mêmes nombres aléatoires (probabilité exacte), 2,2–4,6×.</li><li><strong>Validation :</strong> recalcul LibreOffice — effectifs, moyennes et fréquences de perte par régime, moyennes par tranche d’écart, μ, σ et probabilités de l’approximation normale identiques à Python (écart 0) ; 0 cellule en erreur.</li></ul>
+    </div><a class="rn__comp" href="/fr/posts/2027-01-01-weekly-issue-fed-uturn.html">📘 La note de recherche appuyée par ce document →</a></header><div class="prose">
+  <p class="tcap">Tableau 0 : informations sur le document</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Élément</th>
+      <th>Détail</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>N° de document / version</td>
+      <td>GAFRC-TD-2027-01-FED / v1.0 (2027-01-01)</td>
+    </tr>
+    <tr>
+      <td>Note de recherche associée</td>
+      <td><a href="/fr/posts/2027-01-01-weekly-issue-fed-uturn.html">Le demi-tour de la Fed — Remonter les taux après les avoir baissés est-il vraiment mauvais pour les actions américaines ?</a></td>
+    </tr>
+    <tr>
+      <td>Paquet</td>
+      <td><code>weekly-issue-fed-uturn-2027-01-01.zip</code> (AES-256, 17 fichiers, 0,2 Mo)</td>
+    </tr>
+    <tr>
+      <td>Environnement</td>
+      <td>Python 3.10+, numpy · pandas · scipy · openpyxl, Excel 2016+ ou LibreOffice 7+</td>
+    </tr>
+    <tr>
+      <td>Données arrêtées au</td>
+      <td>2026-12-30 (dernière date quotidienne FRED) ; séries mensuelles à 2026-11</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="objet-et-périmètre">Objet et périmètre</h2>
+
+<p>Ce document consigne les données et règles qui sous-tendent les statistiques par régime, les cas de demi-tour, les tranches d’écart et les probabilités de perte de la note, afin que les mêmes valeurs puissent être recalculées en formules Excel.</p>
+
+<h2 id="spécification-des-données">Spécification des données</h2>
+
+<p class="tcap">Tableau 1 : données d’entrée</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Série</th>
+      <th>Contenu</th>
+      <th>Fréquence</th>
+      <th>Usage</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>DFEDTAR</td>
+      <td>Cible des fonds fédéraux (1982.09–2008.12)</td>
+      <td>Quotidienne</td>
+      <td>Valeur de fin de mois → taux directeur</td>
+    </tr>
+    <tr>
+      <td>DFEDTARU</td>
+      <td>Borne haute de la fourchette cible (2008.12–)</td>
+      <td>Quotidienne</td>
+      <td>Valeur de fin de mois → taux directeur</td>
+    </tr>
+    <tr>
+      <td>FEDFUNDS</td>
+      <td>Taux effectif des fonds fédéraux, moyenne mensuelle</td>
+      <td>Mensuelle</td>
+      <td>Auxiliaire avant 1982.09 (hors échantillon)</td>
+    </tr>
+    <tr>
+      <td>TB3MS</td>
+      <td>Bon du Trésor à 3 mois (base escompte)</td>
+      <td>Mensuelle</td>
+      <td>Taux sans risque</td>
+    </tr>
+    <tr>
+      <td>GS2 / DGS2</td>
+      <td>Trésor à 2 ans, moyenne mensuelle / quotidien</td>
+      <td>Mensuelle / quotidienne</td>
+      <td>Écart (2026-12 = moyenne DGS2 4,81 %)</td>
+    </tr>
+    <tr>
+      <td>SP500</td>
+      <td>Clôture du S&amp;P 500</td>
+      <td>Quotidienne</td>
+      <td>Moyenne de 2026-12 (21 séances jusqu’au 30/12)</td>
+    </tr>
+    <tr>
+      <td>USREC</td>
+      <td>Indicateur de récession NBER</td>
+      <td>Mensuelle</td>
+      <td>Récession dans les 24 mois d’un demi-tour</td>
+    </tr>
+    <tr>
+      <td>Shiller</td>
+      <td>Prix moyen mensuel du S&amp;P 500, dividendes annuels</td>
+      <td>Mensuelle</td>
+      <td>Rendements excédentaires</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Échantillon : 1982.10–2026.12 (531 mois). Les mois de départ dont les 12 mois suivants sont réalisés vont jusqu’à 2025.12, soit 519 mois. La borne haute de 2026-12 est de 4,25 % ; le taux à 3 mois reprend la valeur de novembre.</p>
+
+<h2 id="méthodologie">Méthodologie</h2>
+
+<h3 id="classification-des-régimes">Classification des régimes</h3>
+
+<ul>
+  <li>Variation du taux directeur \(\Delta p_t=p_t-p_{t-1}\). Changement = \(\lvert\Delta p_t\rvert&gt;0.001\).</li>
+  <li>La date du dernier changement \(\ell_t\) et son sens \(d_t\in\{+1,-1\}\) sont mis à jour récursivement ; si \(t-\ell_t&lt;6\), le mois est en hausse ou en baisse selon \(d_t\), sinon en statu quo.</li>
+  <li><strong>Cycle :</strong> suite de changements de même sens. <strong>Demi-tour :</strong> cycle de hausse commençant dans les 24 mois suivant la dernière baisse d’un cycle de baisse cumulée d’au moins 0,75 point. Les 12 mois à partir de la première hausse sont marqués « hausse en U ».</li>
+</ul>
+
+<h3 id="rendements-et-statistiques">Rendements et statistiques</h3>
+
+<ul>
+  <li>Rendement excédentaire mensuel : \(RE_t=100\big[(P_{t+1}+D_t/12)/P_t-1\big]-TB3_t/12\) (%). 12 mois suivants : \(y_t=\sum_{k=0}^{11}RE_{t+k}\).</li>
+  <li>Par régime : effectif, moyenne, médiane, \(P(y\le-10)\), \(P(y&lt;0)\). Le t de la moyenne utilise Newey–West (retard 11) pour corriger le chevauchement.</li>
+  <li>Tranches de l’écart \(s_t=GS2_t-p_t\) : (−∞, −0,5], (−0,5, 0], (0, 0,5], (0,5, ∞).</li>
+</ul>
+
+<h3 id="bootstrap-par-blocs-circulaires-variable-de-contrôle">Bootstrap par blocs circulaires (variable de contrôle)</h3>
+
+<p>Les 519 \(y_t\) réalisés sont rééchantillonnés circulairement par blocs de 12 mois (4 000 tirages). Pour chaque tirage, on calcule la moyenne du régime \(m_g^\ast \) et la moyenne totale \(m^\ast \). Avec des blocs circulaires, \(E[m^\ast ]=\bar y\) (moyenne de l’échantillon) exactement ; \(m^\ast \) sert donc de variable de contrôle : \(\hat m_g=\overline{m_g^\ast }-\hat\beta(\overline{m^\ast }-\bar y)\). Publiés : quantiles 5 % et 95 % de \(m_g^\ast -m^\ast \) (intervalle à 90 %) et réduction de variance \(\mathrm{Var}(m_g^\ast )/\mathrm{Var}(m_g^\ast -\hat\beta m^\ast )\).</p>
+
+<h3 id="monte-carlo--probabilité-de-perte-de-10--à-12-mois-par-régime">Monte-Carlo — probabilité de perte de −10 % à 12 mois par régime</h3>
+
+<ul>
+  <li>Rendement excédentaire mensuel \(r_k=\mu_g+\sigma_g\,\varepsilon_k\), \(\varepsilon_k=\sqrt{(\nu-2)/\nu}\;t_\nu^{-1}(U_k)\), ν = 5, k = 1..12. Cumul \(S=\sum_k r_k\). \(\mu_g,\sigma_g\) = moyenne et écart-type des rendements mensuels du régime g.</li>
+  <li><strong>Antithétique :</strong> paires \(U\) et \(1-U\) (20 000 paires = 40 000 trajectoires).</li>
+  <li><strong>Variable de contrôle :</strong> le cumul de chocs normaux \(G=12\mu_g+\sigma_g\sum z_k\), \(z_k=\Phi^{-1}(U_k)\), avec les mêmes \(U_k\). \(E[\mathbf 1\{G\le c\}]=\Phi\big((c-12\mu_g)/(\sigma_g\sqrt{12})\big)\) est connu exactement. Estimation \(\hat p=\bar Y-\hat\beta(\bar X-E[X])\).</li>
+  <li>Le MC simple de comparaison utilise 40 000 trajectoires indépendantes. Réduction de variance \((se_{\text{simple}}/se_{\text{CV}})^2\).</li>
+</ul>
+
+<h2 id="implémentation-python">Implémentation Python</h2>
+
+<p class="tcap">Tableau 2 : modules</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Fichier</th>
+      <th>Fonction / objet</th>
+      <th>Rôle</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>fetch_fred.py</td>
+      <td>–</td>
+      <td>API FRED, 8 séries → data/*.csv</td>
+    </tr>
+    <tr>
+      <td>fed_uturn.py</td>
+      <td><code>pol</code>, <code>df</code></td>
+      <td>Cible de fin de mois, tableau mensuel, rendements excédentaires</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>reg</code>, <code>cycles</code>, <code>uturn</code></td>
+      <td>Régimes, cycles, demi-tours</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>stats(mask)</code>, <code>nw_t(x)</code></td>
+      <td>Statistiques par régime, t de Newey–West</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>boot(mask)</code></td>
+      <td>Bootstrap par blocs circulaires + variable de contrôle</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>bins</code>, <code>SP</code></td>
+      <td>Statistiques par tranche d’écart</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>mc_t(mu, sd)</code></td>
+      <td>MC à chocs de Student (simple, antithétique + contrôle)</td>
+    </tr>
+    <tr>
+      <td>build_excel.py</td>
+      <td>–</td>
+      <td>Classeur Excel de six feuilles</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code>export FRED_API_KEY=...      # seulement pour rafraîchir les données
+python fetch_fred.py
+python fed_uturn.py          # ~30 s → results.json, monthly_calc.csv
+python build_excel.py        # → Fed_UTurn_Weekly_Issue_2027-01-01.xlsx
+</code></pre>
+
+<h2 id="spécification-du-classeur-excel">Spécification du classeur Excel</h2>
+
+<p class="tcap">Tableau 3 : feuilles (6)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Feuille</th>
+      <th>Contenu</th>
+      <th>Formules clés</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>요약 (Synthèse)</td>
+      <td>Chiffres clés</td>
+      <td>Références aux autres feuilles</td>
+    </tr>
+    <tr>
+      <td>월별 (Mensuel)</td>
+      <td>531 mois de données brutes, Δtaux directeur, ligne et sens du dernier changement, régime, marque de demi-tour, rendements mensuels et à 12 mois, écart</td>
+      <td><code>IF</code>, <code>ROW</code>, <code>COUNTIFS</code>, <code>SUM</code></td>
+    </tr>
+    <tr>
+      <td>U턴 (Demi-tours)</td>
+      <td>12 cas, lignes de début et de fin, rendements à 12 mois</td>
+      <td>Références de type <code>INDEX</code>, <code>AVERAGE</code>, <code>COUNTIF</code></td>
+    </tr>
+    <tr>
+      <td>국면통계 (Stat. par régime)</td>
+      <td>Effectifs, moyennes, fréquences de perte, contrôle Python</td>
+      <td><code>SUMPRODUCT</code>, <code>AVERAGEIFS</code>, <code>COUNTIFS</code></td>
+    </tr>
+    <tr>
+      <td>스프레드 (Écart)</td>
+      <td>Effectifs, moyennes et fréquences de perte par bornes (saisie)</td>
+      <td><code>COUNTIFS</code>, <code>AVERAGEIFS</code></td>
+    </tr>
+    <tr>
+      <td>몬테카를로 (Monte-Carlo)</td>
+      <td>μ et σ par régime, probabilité exacte de l’approximation normale, résultats MC, réduction de variance</td>
+      <td><code>SUMPRODUCT</code>, <code>SQRT</code>, <code>NORM.S.DIST</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Modifier la règle des 6 mois (월별, colonne K), les bornes des tranches (스프레드, colonnes B et C) ou le seuil de perte (몬테카를로!B3) recalcule statistiques et probabilités exactes (résultats MC et bootstrap sont des entrées Python).</p>
+
+<h2 id="validation">Validation</h2>
+
+<p class="tcap">Tableau 4 : contrôles croisés (2027-01-01)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Élément</th>
+      <th>Méthode</th>
+      <th>Résultat</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Effectifs, moyennes, fréquences de perte (5 régimes)</td>
+      <td>Formules vs Python</td>
+      <td>Écart 0</td>
+    </tr>
+    <tr>
+      <td>Moyennes par tranche d’écart (4)</td>
+      <td>AVERAGEIFS vs pandas</td>
+      <td>Écart 0</td>
+    </tr>
+    <tr>
+      <td>μ et σ par régime, P(≤ −10 %) de l’approximation normale</td>
+      <td>SUMPRODUCT · NORM.S.DIST vs numpy · scipy</td>
+      <td>Écart 0 (à la précision affichée)</td>
+    </tr>
+    <tr>
+      <td>Rendements à 12 mois des demi-tours (11)</td>
+      <td>Références INDEX vs Python</td>
+      <td>Identiques</td>
+    </tr>
+    <tr>
+      <td>Estimations MC</td>
+      <td>Antithétique + contrôle vs MC simple</td>
+      <td>Dans les écarts-types (ex. demi-tour 8,85 % vs 8,75 % ± 0,14 pt)</td>
+    </tr>
+    <tr>
+      <td>Cellules en erreur</td>
+      <td>Balayage des 6 feuilles</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="limites">Limites</h2>
+
+<ul>
+  <li>Les rendements à 12 mois chevauchants ne donnent qu’environ 43 observations indépendantes, d’où des intervalles bootstrap larges.</li>
+  <li>Le MC suppose des rendements mensuels indépendants ; ses probabilités de perte sont donc inférieures à celles des marchés baissiers persistants (fréquence historique de −10 %). Il sert à comparer les régimes.</li>
+  <li>Le taux à 3 mois de 2026-12 reprend la valeur de novembre, et le dividende de Shiller la dernière valeur.</li>
+</ul>
+
+<h2 id="téléchargement">Téléchargement</h2>
+
+<p><a href="/downloads/weekly-issue-fed-uturn-2027-01-01.zip">📦 weekly-issue-fed-uturn-2027-01-01.zip (0,2 Mo)</a> — Excel, 3 fichiers Python, 9 CSV FRED et Shiller, fichiers de résultats, README. 🔒 Chiffré AES-256 ; le mot de passe est à demander au Centre de recherche.</p>
+
+<p><strong>Sources des données :</strong> FRED <a href="https://fred.stlouisfed.org/series/DFEDTAR">DFEDTAR</a> · <a href="https://fred.stlouisfed.org/series/DFEDTARU">DFEDTARU</a> · <a href="https://fred.stlouisfed.org/series/TB3MS">TB3MS</a> · <a href="https://fred.stlouisfed.org/series/GS2">GS2</a> · <a href="https://fred.stlouisfed.org/series/DGS2">DGS2</a> · <a href="https://fred.stlouisfed.org/series/SP500">SP500</a> · <a href="https://fred.stlouisfed.org/series/USREC">USREC</a>, <a href="https://github.com/datasets/s-and-p-500">Shiller S&amp;P 500 (datasets/s-and-p-500)</a>.</p>
+
+<div class="disclosure">Ce document est un relevé méthodologique de la recherche GAFRC et ne constitue pas un conseil en investissement.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Centre de recherche financière GLOBAL AIQUANTUM</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Directeur du centre de recherche</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Raison sociale</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Adresse</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Activité</span> Services professionnels, scientifiques et techniques · conseil en gestion</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Les documents de recherche de ce site sont fournis à titre d’information et ne constituent pas un conseil en investissement.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798872351"></script>
+<script defer src="/assets/js/dl-return.js?v=1798872351"></script>
+
+
+
+</body>
+</html>

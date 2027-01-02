@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Technology Document GAFRC-TD-2027-01-ERP — AI ERP forecasting and Black-Litterman allocation system: data, models, Python and Excel specification (v1.5) | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:title" content="Technology Document GAFRC-TD-2027-01-ERP — AI ERP forecasting and Black-Litterman allocation system: data, models, Python and Excel specification (v1.5) | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/en/posts/2027-01-01-techdoc-erp-bl">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798872351">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798872351">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/en/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Home">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choose language"><a href="/posts/2027-01-01-techdoc-erp-bl.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2027-01-01-techdoc-erp-bl.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/posts/2027-01-01-techdoc-erp-bl.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2027-01-01-techdoc-erp-bl.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Main menu">
+  <button class="fmenu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/greeting.html">About the Center</a></h2>
+      
+      <ul><li><a data-i="0" href="/en/greeting.html">Director's Greeting</a></li><li><a data-i="1" href="/en/about.html">History & Organization</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/research.html">What we study</a></h2>
+      
+      <ul><li><a data-i="2" href="/en/research.html">Research Areas</a></li><li><a data-i="3" href="/en/methodology.html">Methodology</a></li><li><a data-i="4" href="/en/systems.html">Packages & Systems</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/weekly.html">What we publish</a></h2>
+      
+      <ul><li><a data-i="6" href="/en/weekly.html" aria-current="page">Weekly Reports</a></li><li><a data-i="7" href="/en/practice.html">Best Practice</a></li><li><a data-i="5" href="/en/board.html">Board</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/library.html">Files and media</a></h2>
+      
+      <ul><li><a data-i="8" href="/en/library.html">Library</a></li><li><a data-i="9" href="/en/media.html">Media</a></li><li><a href="/en/app.html">Get the app</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Technology Document GAFRC-TD-2027-01-ERP — AI ERP forecasting and Black-Litterman allocation system: data, models, Python and Excel specification (v1.5)">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Technology Document GAFRC-TD-2027-01-ERP — AI ERP forecasting and Black-Litterman allocation system: data, models, Python and Excel specification (v1.5)</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="What we publish"><div><a data-i="6" href="/en/weekly.html" aria-current="page">Weekly Reports</a><a data-i="7" href="/en/practice.html">Best Practice</a><a data-i="5" href="/en/board.html">Board</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Technology Document GAFRC-TD-2027-01-ERP — AI ERP forecasting and Black-Litterman allocation system: data, models, Python and Excel specification (v1.5)","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Technology Document GAFRC-TD-2027-01-ERP — AI ERP forecasting and Black-Litterman allocation system: data, models, Python and Excel specification (v1.5)","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Technology Document GAFRC-TD-2027-01-ERP — AI ERP forecasting and Black-Litterman allocation system: data, models, Python and Excel specification (v1.5)","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Technology Document GAFRC-TD-2027-01-ERP — AI ERP forecasting and Black-Litterman allocation system: data, models, Python and Excel specification (v1.5)","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--techdoc">
+  <div class="post__meta">
+    <a class="post__back" href="/en/weekly.html">← Weekly Reports list</a>
+    <span>2027.01.01</span>
+    <span>Research Center (GAFRC Quant Asset Allocation)</span>
+    <span class="badge">Technology Document</span>
+    <a class="orig" href="/posts/2027-01-01-techdoc-erp-bl.html" lang="ko">Korean original</a>
+  </div><header class="rn rn--techdoc">
+    <div class="rn__bar"><span class="rn__series">GAFRC Global Macro & Asset Allocation Research</span><span class="rn__type">Technology Document</span></div>
+    <div class="rn__meta">
+      <span>2027-01-01</span>
+      <span>Authors: Research Center (GAFRC Quant Asset Allocation)</span><span>Document no.: GAFRC-TD-2027-01-ERP</span><span>Version 1.5 (2027-01-01)</span></div><p class="rn__call">Every number in the research note is reproduced from eight raw-data files and six Python modules, and 16 Excel sheets recompute the same values in cell formulas.</p><div class="rn__stats"><div class="tn-h"><b>9.9×10⁻¹⁴</b><span>Max Excel vs Python diff.</span></div><div class="tn-g"><b>0</b><span>Error cells</span></div><div class="tn-n"><b>16</b><span>Excel sheets</span></div><div class="tn-n"><b>4–36×</b><span>MC variance reduction (loss prob.)</span></div></div><div class="rn__kp">
+      <h2>Key points</h2>
+      <ul><li><strong>Scope:</strong> five AI models forecasting the US equity risk premium (next-12-month S&amp;P 500 excess return), combined and shrunk forecasts, three real-time rules, the gate that decides whether a forecast becomes a Black-Litterman view, three-asset allocation and risk measurement.</li><li><strong>Reproducibility:</strong> <code>python erp_bl_weekly.py</code> → <code>python realtime_0101.py</code> → <code>python build_excel.py</code> (about 90 seconds). The FRED key is read only from the environment variable <code>FRED_API_KEY</code>.</li><li><strong>Excel = calculation record:</strong> the new ‘실시간규칙’ (real-time rules) sheet computes single-predictor OLS coefficients for four estimation windows (200 INTERCEPT·SLOPE block cells), the monthly AveW and reset combinations, the real-time κ_t (SUMPRODUCT) and R²_OS in cell formulas. Maximum difference from Python 8.3×10⁻¹⁵.</li><li><strong>Changes in v1.5:</strong> final December values (S&amp;P 500, 10-year, 2-year and 3-month = FRED daily averages to 12/30, <code>data/month_override.csv</code>), <code>realtime_0101.py</code> and <code>rt_sheets.py</code> added, real-time rules sheet.</li></ul>
+    </div><a class="rn__comp" href="/en/posts/2027-01-01-weekly-erp-bl-realtime-rules.html">📘 The research note this document supports →</a></header><div class="prose">
+  <p class="tcap">Table 0: Document information</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Detail</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Document no. / version</td>
+      <td>GAFRC-TD-2027-01-ERP / v1.5 (2027-01-01)</td>
+    </tr>
+    <tr>
+      <td>Research note supported</td>
+      <td><a href="/en/posts/2027-01-01-weekly-erp-bl-realtime-rules.html">Global Asset Allocation — Fixing the model in real time makes it worse</a></td>
+    </tr>
+    <tr>
+      <td>Package</td>
+      <td><code>erp-bl-weekly-2027-01-01.zip</code> (AES-256, 22 files, 4.9MB)</td>
+    </tr>
+    <tr>
+      <td>Environment</td>
+      <td>Python 3.10+, numpy · pandas · scipy · scikit-learn · openpyxl (requirements.txt), Excel 2016+ or LibreOffice 7+</td>
+    </tr>
+    <tr>
+      <td>Data as of</td>
+      <td>2026-12-30 (December prices and yields = FRED daily averages; Shiller December earnings estimated)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="purpose-and-scope">Purpose and scope</h2>
+
+<p>This document records <strong>from which data, by which formulas and in which code and cells</strong> every number in the weekly research note was produced. The goal is that a reader can download the package, reproduce the results and follow the calculation cell by cell in Excel. Interpretation and investment judgement are left to the research note.</p>
+
+<h2 id="system-overview">System overview</h2>
+
+<figure class="exhibit"><figcaption>Figure 1: Processing flow — from raw data to report</figcaption><img src="/assets/img/reports/2026-12-25/en/td-erp-flow.svg" alt="Raw data → CSV → Python analysis → results → Excel build → LibreOffice check → report" /><p class="exhibit__src">Navy boxes = steps where calculation happens. Python and Excel compute independently from the same raw data and are cross-checked at the end.</p></figure>
+
+<h2 id="data-specification">Data specification</h2>
+
+<p class="tcap">Table 1: Inputs</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Variable</th>
+      <th>Definition</th>
+      <th>Source (series)</th>
+      <th>Frequency · transform</th>
+      <th>File</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>P, D, E</td>
+      <td>S&amp;P 500 index, dividends, earnings</td>
+      <td>Shiller (datasets/s-and-p-500); 2026-12 P = FRED SP500 daily average</td>
+      <td>Monthly</td>
+      <td>data/shiller_sp500.csv, data/month_override.csv</td>
+    </tr>
+    <tr>
+      <td>Y10</td>
+      <td>10-year Treasury yield</td>
+      <td>Shiller “Long Interest Rate”; 2026-12 = FRED DGS10 daily average</td>
+      <td>Monthly</td>
+      <td>same file, month_override.csv</td>
+    </tr>
+    <tr>
+      <td>CPI</td>
+      <td>Consumer price index (for CAPE)</td>
+      <td>Shiller</td>
+      <td>Monthly</td>
+      <td>same file</td>
+    </tr>
+    <tr>
+      <td>VIX</td>
+      <td>CBOE volatility index</td>
+      <td>datasets/finance-vix</td>
+      <td>Daily close → monthly mean</td>
+      <td>data/vix_daily.csv</td>
+    </tr>
+    <tr>
+      <td>CS</td>
+      <td>Credit spread (Moody’s Baa − 10-year)</td>
+      <td>FRED BAA10Y (API)</td>
+      <td>Daily → monthly mean</td>
+      <td>data/baa10y_daily.csv</td>
+    </tr>
+    <tr>
+      <td>Y2</td>
+      <td>2-year Treasury yield</td>
+      <td>FRED DGS2</td>
+      <td>Monthly mean (current month: daily mean)</td>
+      <td>data/ust_2y_monthly.csv</td>
+    </tr>
+    <tr>
+      <td>B3</td>
+      <td>3-month Treasury yield (risk-free)</td>
+      <td>FRED <strong>DGS3MO</strong></td>
+      <td>Monthly mean (current month: daily mean)</td>
+      <td>data/ust_3m_monthly.csv</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Sample: 1990.01–2026.12 (444 months). December values are averages of FRED daily data to 12/30 (SP500 21 trading days, DGS10·DGS2·DGS3MO 20–21 days). The December price in Shiller’s file (7,405.98) reflected only part of the month and was replaced with the final average (7,253.78).</p>
+
+<p class="tcap">Table 2: Derived variables</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Symbol</th>
+      <th>Definition</th>
+      <th>Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>EY</td>
+      <td>\(E_{t-3}/P_t\times100\)</td>
+      <td>3-month earnings reporting lag (E_LAG=3)</td>
+    </tr>
+    <tr>
+      <td>GAP (yield gap)</td>
+      <td>EY − Y10</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>CAPE</td>
+      <td>\((P_t/CPI_t)\,/\,\overline{(E/CPI)}_{t-120..t-1}\)</td>
+      <td>Computed from raw data (not an observed series)</td>
+    </tr>
+    <tr>
+      <td>CGAP (CAPE gap)</td>
+      <td>\((P/CAPE)_{t-3}/P_t\times100\) − Y10</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>SLP (term spread)</td>
+      <td>Y10 − Y2</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>RE (monthly excess return)</td>
+      <td>\((P_{t+1}+D_t/12)/P_t-1\) − B3/12 (%)</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>RB (bond excess return)</td>
+      <td>Y10/12 − 7.5·ΔY10 − B3/12</td>
+      <td>Modified duration approx. 7.5</td>
+    </tr>
+    <tr>
+      <td>Target \(y_t^{(h)}\)</td>
+      <td>\(\sum_{k=0}^{h-1} RE_{t+k}\), h = 1, 3, 12</td>
+      <td>12 months by default</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="methodology">Methodology</h2>
+
+<h3 id="forecasting-models-v0v4">Forecasting models (V0–V4)</h3>
+
+<p>Each variant uses four features (GAP or CGAP, SLP, VIX, CS).</p>
+
+<p class="tcap">Table 3: Model variants</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Variant</th>
+      <th>Features</th>
+      <th>Training window</th>
+      <th>Constraint</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>V0 baseline</td>
+      <td>GAP, SLP, VIX, CS</td>
+      <td>Expanding</td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td>V1 CAPE gap</td>
+      <td>CGAP, SLP, VIX, CS</td>
+      <td>Expanding</td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td>V2 rolling</td>
+      <td>GAP, SLP, VIX, CS</td>
+      <td>Last 120 months</td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td>V3 constrained</td>
+      <td>GAP, SLP, VIX, CS</td>
+      <td>Expanding</td>
+      <td>Coefficients ≥ 0, monotone increasing</td>
+    </tr>
+    <tr>
+      <td>V4 combined</td>
+      <td>CGAP, SLP, VIX, CS</td>
+      <td>Last 120 months</td>
+      <td>Coefficients ≥ 0, monotone increasing</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>Ridge:</strong> after standardisation, \(\min_\beta \lVert y-Z\beta\rVert^2+\alpha\lVert\beta\rVert^2\), α=5. Constrained variants use NNLS on the augmented matrix (<code>SignRidge</code>).</li>
+  <li><strong>GBM:</strong> <code>GradientBoostingRegressor</code> (150 trees, depth 2, learning rate 0.05, subsample 0.8, min 24 per leaf). Constrained variants use <code>HistGradientBoostingRegressor</code> (monotonic_cst=+1).</li>
+  <li><strong>Ensemble:</strong> \(\hat y=\tfrac12(\hat y_{\text{Ridge}}+\hat y_{\text{GBM}})\). Constrained variants use \(\max(\hat y,0)\) (Campbell–Thompson).</li>
+</ul>
+
+<h3 id="walk-forward-and-evaluation">Walk-forward and evaluation</h3>
+
+<ul>
+  <li>Start START=120 (2000.01), refit every January. The training sample at time t runs to \(t-h\) (no leakage from overlapping targets).</li>
+  <li>Benchmark: expanding-window mean of realised targets to date, \(\bar y_t\).</li>
+  <li>\(R^2_{OS}=1-\sum(y-\hat y)^2/\sum(y-\bar y)^2\), 2000.01–2025.12 (312 months). Rolling R²: last 60 realisations.</li>
+  <li>Clark–West: one-sided t-test on the mean of \(f_t=(y-\bar y)^2-[(y-\hat y)^2-(\bar y-\hat y)^2]\), Newey–West lag h−1.</li>
+</ul>
+
+<h3 id="forecast-combination-and-shrinkage-added-in-v14">Forecast combination and shrinkage (added in v1.4)</h3>
+
+<ul>
+  <li>Single forecasts: OLS \(y=a_i+b_ix_i\) for each predictor \(x_i\), re-estimated each January on an expanding window.</li>
+  <li>Equal weight: \(\hat y^C_t=\frac15\sum_i\hat y_{i,t}\). DMSPE: \(w_{i,t}\propto\big[\sum_{s\le t-12}(y_s-\hat y_{i,s})^2\big]^{-1}\), θ=1, equal weights while fewer than 60 realised errors.</li>
+  <li>AI combination: mean of the V0–V4 ensembles. Shrinkage: \(\hat y^S_t=\bar y_t+\kappa(\hat y_t-\bar y_t)\), κ=0.5.</li>
+</ul>
+
+<h3 id="structural-break-test-added-in-v14">Structural-break test (added in v1.4)</h3>
+
+<p>In \(y_t=a+bx_t+\mathbf 1\{t&gt;\tau\}(\delta_a+\delta_bx_t)+e_t\), the Wald statistic for \(H_0:\delta_a=\delta_b=0\) is computed for each \(\tau\) (15% trimming at both ends, Newey–West lag 12), and its maximum is compared with Andrews (1993) critical values (q=2: 10% 10.01, 5% 11.79, 1% 15.73). Sample 1990.01–2025.12.</p>
+
+<h3 id="real-time-rules-added-in-v15">Real-time rules (added in v1.5)</h3>
+
+<p>Every rule uses only data realised by time t (\(s+12\le t\)).</p>
+
+<ul>
+  <li><strong>Break rule:</strong> each January, compute the sup-Wald statistic of the single predictive regression \(y=a+bx\) (x ∈ {GAP, CGAP, CS}) on data to date (15% trimming, Newey–West 12). If it exceeds the finite-sample 5% critical value (best-practice case ⑧: GAP 52.88, CGAP 50.64, CS 49.94) and at least 60 months of data follow the estimated break, move the start of the estimation window to the break. V0 uses the later of the GAP and CS start dates.</li>
+  <li><strong>Combination across windows (AveW):</strong> for each predictor \(\hat y^{AveW}_{i,t}=\frac14\sum_{w\in\{60,120,180,\infty\}}\hat y_{i,t}(w)\), equal weights across the five predictors (Pesaran &amp; Pick 2011).</li>
+  <li><strong>Real-time κ_t:</strong> \(\kappa_t=\min\{1,\max[0,\sum_s(y_s-\bar y_s)(\hat y_s-\bar y_s)/\sum_s(\hat y_s-\bar y_s)^2]\}\), 0.5 until 60 realised errors. The shrunk forecast \(\bar y_t+\kappa_t(\hat y_t-\bar y_t)\) is applied to V4 and AveW.</li>
+</ul>
+
+<h3 id="black-litterman-gate-and-backtest">Black-Litterman, gate and backtest</h3>
+
+<ul>
+  <li>Three assets (US equities, Korean equities, US 10-year Treasuries), annual volatility 16/22/8%, correlations [[1, .6, .1], [.6, 1, 0], [.1, 0, 1]], market weights 60/15/25, δ=2.5, τ=0.05. \(\Pi=\delta\Sigma w\).</li>
+  <li>View: US equities \(Q\) = ensemble forecast, \(\Omega=\tau\hat\sigma_e^2\) (rolling 60-month forecast error). Weights from mean-variance optimisation within ±15pp of market weights (SLSQP).</li>
+  <li><strong>Gate:</strong> the view is used only when rolling \(R^2_{OS}&gt;0\); otherwise market weights.</li>
+  <li>Dynamic backtest: two assets (US equities, US Treasuries), 60/40 ±15pp, 2006.01–2026.11 (251 months).</li>
+</ul>
+
+<h3 id="variance-reduced-monte-carlo">Variance-reduced Monte Carlo</h3>
+
+<p>12-month multivariate lognormal, 40,000 paths (20,000 antithetic pairs). Control variate \(X=\mathbf 1\{L&lt;\ln(1+c)\}\), with \(L=\sum_iw_i\ln(1+R_i)\sim N(m_L,s_L^2)\), so \(E[X]=\Phi((\ln(1+c)-m_L)/s_L)\). Estimator \(\hat p=\overline{Y}-\hat\beta(\overline X-E[X])\). Plain MC is compared on the same number of independent paths, and the variance-reduction factor \((se_{\text{plain}}/se_{\text{CV}})^2\) is reported.</p>
+
+<h2 id="python-implementation">Python implementation</h2>
+
+<p class="tcap">Table 4: Modules and main functions</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>File</th>
+      <th>Function · object</th>
+      <th>Role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>erp_bl_weekly.py</td>
+      <td><code>download()</code>, <code>fetch_baa()</code></td>
+      <td>Download Shiller and VIX CSVs and FRED BAA10Y (<code>--download</code>)</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>load()</code>, <code>load_cs()</code></td>
+      <td>Raw data → monthly table, derived variables</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>target(h)</code>, <code>train_idx(t,h,window)</code></td>
+      <td>Target, leakage-free training sample</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>models(cons,k)</code>, <code>SignRidge</code></td>
+      <td>Build Ridge and GBM (constrained or not)</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>walk(v,h)</code>, <code>evaluate(P,h)</code>, <code>clark_west()</code></td>
+      <td>Walk-forward forecasts, evaluation</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>walk_single(f)</code>, <code>eval_series(p)</code></td>
+      <td>Single forecasts, combination and shrinkage evaluation (v1.4)</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>sup_wald(f)</code></td>
+      <td>Structural-break test (v1.4)</td>
+    </tr>
+    <tr>
+      <td>realtime_0101.py</td>
+      <td><code>sup_wald_xy()</code>, <code>single_reset()</code>, <code>single_win()</code>, <code>kappa_rt()</code></td>
+      <td>Real-time break rule, single OLS by window, real-time κ_t (v1.5)</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>bl()</code>, <code>banded()</code>, <code>backtest(v)</code>, <code>mc_loss()</code></td>
+      <td>Black-Litterman, banded optimisation, backtest, MC</td>
+    </tr>
+    <tr>
+      <td>build_excel.py</td>
+      <td>–</td>
+      <td>Summary, real data, OOS validation, BL, dynamic backtest, variant forecasts, improvement experiments and Monte Carlo sheets</td>
+    </tr>
+    <tr>
+      <td>calc_sheets.py</td>
+      <td><code>add_calc_sheets()</code></td>
+      <td>CAPE, credit spread, Ridge, GBM tree and forecast calculation sheets</td>
+    </tr>
+    <tr>
+      <td>comb_sheets.py</td>
+      <td><code>add_comb_sheets()</code></td>
+      <td>Forecast combination and structural break sheets (v1.4)</td>
+    </tr>
+    <tr>
+      <td>rt_sheets.py</td>
+      <td><code>add_rt_sheets()</code></td>
+      <td>Real-time rules sheet (v1.5)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="tcap">Table 5: Main parameters (top of the code)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Value</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>H, START, ROLL, WIN</code></td>
+      <td>12, 120, 60, 120</td>
+      <td>Horizon, first out-of-sample point, rolling evaluation window, rolling training window</td>
+    </tr>
+    <tr>
+      <td><code>E_LAG</code></td>
+      <td>3</td>
+      <td>Earnings reporting lag (months)</td>
+    </tr>
+    <tr>
+      <td><code>USE_CS</code></td>
+      <td>True</td>
+      <td>Use the credit spread feature</td>
+    </tr>
+    <tr>
+      <td><code>SHRINK</code>, <code>DMSPE_MIN</code></td>
+      <td>0.5, 60</td>
+      <td>Shrinkage factor, minimum realised errors for DMSPE</td>
+    </tr>
+    <tr>
+      <td><code>DUR</code></td>
+      <td>7.5</td>
+      <td>Approximate modified duration of the 10-year</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Run</strong></p>
+
+<pre><code>pip install -r requirements.txt
+export FRED_API_KEY=...            # only when refreshing data (never written to files)
+python erp_bl_weekly.py --download # refresh raw data (optional)
+python erp_bl_weekly.py            # ~20 s → results.json, real_data_monthly.csv, backtest.csv
+python realtime_0101.py            # ~20 s → results_realtime.json, realtime_series.csv
+python build_excel.py              # ~60 s → ERP_BL_Weekly_2027-01-01.xlsx
+</code></pre>
+
+<h2 id="excel-workbook-specification">Excel workbook specification</h2>
+
+<p>Blue text and yellow cells are inputs (raw data or Python results), green cells are key result formulas, and everything else is cell formulas.</p>
+
+<p class="tcap">Table 6: Sheets (16)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Sheet</th>
+      <th>Content</th>
+      <th>Typical formulas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>요약 (Summary)</td>
+      <td>Key figures</td>
+      <td>References to other sheets</td>
+    </tr>
+    <tr>
+      <td>실제데이터 (Real data)</td>
+      <td>444 months of raw and derived variables</td>
+      <td>GAP, SLP, RE formulas; column W = monthly credit spread</td>
+    </tr>
+    <tr>
+      <td>OOS검증 (OOS validation)</td>
+      <td>R²_OS, RMSE, hit rate, IC</td>
+      <td><code>SUMSQ</code>, <code>SUMPRODUCT</code>, <code>CORREL</code>, <code>SIGN</code></td>
+    </tr>
+    <tr>
+      <td>변형예측 (Variant forecasts)</td>
+      <td>V0–V4 monthly forecasts, expanding historical mean</td>
+      <td><code>AVERAGE</code>, <code>ISNUMBER</code></td>
+    </tr>
+    <tr>
+      <td>개선실험 (Improvements)</td>
+      <td>R²_OS by variant and period</td>
+      <td><code>SUMXMY2</code></td>
+    </tr>
+    <tr>
+      <td>BL</td>
+      <td>Π, posterior μ, banded weights, gate</td>
+      <td><code>SUMSQ</code>, <code>IF</code> (posterior μ and weights are Python values)</td>
+    </tr>
+    <tr>
+      <td>동적백테스트 (Dynamic backtest)</td>
+      <td>Monthly rolling Σ, weights, returns, drawdown</td>
+      <td><code>COVARIANCE.S</code>, <code>VAR.S</code>, <code>MAX</code>·<code>MIN</code> (δ, τ input cells)</td>
+    </tr>
+    <tr>
+      <td>몬테카를로 (Monte Carlo)</td>
+      <td>Loss probabilities, variance reduction</td>
+      <td><code>NORM.S.DIST</code> (exact control-variate probability)</td>
+    </tr>
+    <tr>
+      <td>CAPE계산 (CAPE)</td>
+      <td>Real price ÷ mean real earnings of previous 120 months</td>
+      <td><code>AVERAGE</code> (previous 120 rows), <code>IF</code></td>
+    </tr>
+    <tr>
+      <td>신용스프레드 (Credit spread)</td>
+      <td>BAA10Y daily → monthly mean</td>
+      <td><code>AVERAGEIFS</code></td>
+    </tr>
+    <tr>
+      <td>Ridge계산 (Ridge)</td>
+      <td>Means, SDs and covariances at each refit → 4×4 linear system</td>
+      <td>Cramer’s rule (Leibniz determinants); sign constraint = best of 15 subsets</td>
+    </tr>
+    <tr>
+      <td>GBM트리 (GBM trees)</td>
+      <td>Splits and leaf values of the fitted trees</td>
+      <td>Thresholds at float32 boundaries</td>
+    </tr>
+    <tr>
+      <td>예측계산 (Forecasts)</td>
+      <td>Monthly Ridge, GBM, ensemble</td>
+      <td>Python check column; T3 = max difference</td>
+    </tr>
+    <tr>
+      <td>예측결합 (Combination)</td>
+      <td>Single-regression coefficients, equal weight, DMSPE, shrinkage, R²_OS</td>
+      <td><code>INTERCEPT</code>, <code>SLOPE</code>, <code>SUMXMY2</code>, <code>SUMPRODUCT</code></td>
+    </tr>
+    <tr>
+      <td>구조변화 (Structural break)</td>
+      <td>sup-Wald, break date, path chart</td>
+      <td>Critical-value comparison with <code>IF</code></td>
+    </tr>
+    <tr>
+      <td>실시간규칙 (Real-time rules)</td>
+      <td>Yearly coefficients for 4 windows × 5 predictors + 3 resets, monthly AveW, reset combination, κ_t and shrunk forecasts, evaluation table, break log, κ_t chart</td>
+      <td><code>INTERCEPT</code>, <code>SLOPE</code>, <code>SUMPRODUCT</code>, <code>SUMXMY2</code>, <code>MAX</code>·<code>MIN</code> (v1.5)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="validation">Validation</h2>
+
+<p class="tcap">Table 7: Cross-checks (v1.5, 2027-01-01)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Check</th>
+      <th>Method</th>
+      <th>Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Forecast calculation (9 series × months)</td>
+      <td>LibreOffice recalculation vs Python</td>
+      <td>Max difference 9.9×10⁻¹⁴</td>
+    </tr>
+    <tr>
+      <td>Credit spread monthly mean</td>
+      <td>AVERAGEIFS vs pandas resample</td>
+      <td>Difference 0</td>
+    </tr>
+    <tr>
+      <td>Combination (equal weight, DMSPE, shrinkage)</td>
+      <td>Cell formulas vs Python</td>
+      <td>Max difference 1.1×10⁻¹⁴</td>
+    </tr>
+    <tr>
+      <td>Single-regression slopes</td>
+      <td>SLOPE vs numpy OLS</td>
+      <td>Difference 0</td>
+    </tr>
+    <tr>
+      <td>Real-time rules (AveW, reset combination, κ_t shrinkage)</td>
+      <td>Cell formulas vs Python</td>
+      <td>Max difference 8.3×10⁻¹⁵</td>
+    </tr>
+    <tr>
+      <td>Error cells</td>
+      <td>Scan of all 16 sheets</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>MC estimates</td>
+      <td>Control-variate vs plain MC</td>
+      <td>Within standard errors (e.g. 27.71% vs 27.81% ± 0.22pp)</td>
+    </tr>
+    <tr>
+      <td>Distributed files</td>
+      <td>zip integrity (testzip), published vs original byte comparison</td>
+      <td>Identical</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="change-log">Change log</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Version</th>
+      <th>Date</th>
+      <th>Change</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1.0</td>
+      <td>2026-12-04</td>
+      <td>AI ERP forecast → Black-Litterman procedure built on example data</td>
+    </tr>
+    <tr>
+      <td>1.1</td>
+      <td>2026-12-11</td>
+      <td>Real US data (1990–2026), walk-forward, gate, dynamic backtest</td>
+    </tr>
+    <tr>
+      <td>1.2</td>
+      <td>2026-12-18</td>
+      <td>Improvement experiments V1–V4, 1- and 3-month targets, Clark–West, variance-reduced MC</td>
+    </tr>
+    <tr>
+      <td>1.3</td>
+      <td>2026-12-18</td>
+      <td>Credit spread (FRED BAA10Y) as 4th feature; calculation sheets (CAPE, Ridge, GBM, forecasts)</td>
+    </tr>
+    <tr>
+      <td>1.4</td>
+      <td>2026-12-25</td>
+      <td>Forecast combination, DMSPE, shrinkage; sup-Wald structural-break test; combination and break sheets; 3-month series label DTB3 → DGS3MO corrected</td>
+    </tr>
+    <tr>
+      <td><strong>1.5</strong></td>
+      <td><strong>2027-01-01</strong></td>
+      <td><strong>Final December data (FRED daily averages), real-time break rule, AveW combination and real-time κ_t, real-time rules sheet, realtime_0101.py and rt_sheets.py</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="limitations-and-known-issues">Limitations and known issues</h2>
+
+<ul>
+  <li>FRED does not yet have 31 December (data to 12/30), and Shiller’s December earnings are an estimate.</li>
+  <li>GBM forecasts jump when an input crosses a split point (1/1 V0 GBM +11.24%).</li>
+  <li>The real-time break rule uses finite-sample critical values computed for the full 1990–2025 sample length in every year (somewhat conservative in early years with short samples).</li>
+  <li>Black-Litterman Σ and market weights keep the 12/04 example assumptions.</li>
+</ul>
+
+<h2 id="download">Download</h2>
+
+<p><a href="/downloads/erp-bl-weekly-2027-01-01.zip">📦 erp-bl-weekly-2027-01-01.zip (4.9MB)</a> — Excel, 6 Python files, 8 raw-data CSVs, result files, README, requirements.txt. 🔒 AES-256 encrypted; please contact the Research Center for the password (open with 7-Zip, Bandizip or Keka).</p>
+
+<p><strong>Data sources:</strong> <a href="https://github.com/datasets/s-and-p-500">Shiller S&amp;P 500 (datasets/s-and-p-500)</a>, <a href="https://github.com/datasets/finance-vix">CBOE VIX (datasets/finance-vix)</a>, FRED <a href="https://fred.stlouisfed.org/series/BAA10Y">BAA10Y</a> · <a href="https://fred.stlouisfed.org/series/DGS2">DGS2</a> · <a href="https://fred.stlouisfed.org/series/DGS3MO">DGS3MO</a> · <a href="https://fred.stlouisfed.org/series/SP500">SP500</a> · <a href="https://fred.stlouisfed.org/series/DGS10">DGS10</a>.</p>
+
+<div class="disclosure">This document is a methodology record of GAFRC research and not an investment recommendation. The code and data are provided for research and educational purposes.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Global AIQUANTUM Financial Research Center</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Director, Research Center</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Business name</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Address</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Business type</span> Professional, scientific and technical services · management consulting</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Research materials on this site are for information only and do not constitute investment advice.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798872351"></script>
+<script defer src="/assets/js/dl-return.js?v=1798872351"></script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Analyse de cas de bonnes pratiques mondiales ⑨ Risque de liquidité — calculer le LCR et le NSFR de Bâle, et repérer par un Monte-Carlo de retraits sur 30 jours une banque qui respecte les ratios mais reste exposée | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:title" content="Analyse de cas de bonnes pratiques mondiales ⑨ Risque de liquidité — calculer le LCR et le NSFR de Bâle, et repérer par un Monte-Carlo de retraits sur 30 jours une banque qui respecte les ratios mais reste exposée | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/fr/posts/2027-01-01-bp-09-liquidity-lcr-nsfr">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798872351">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798872351">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/fr/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Accueil">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choisir la langue"><a href="/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html" hreflang="fr" lang="fr" title="Français" aria-current="true">FR</a></nav>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Menu principal">
+  <button class="fmenu__close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/greeting.html">Le Centre</a></h2>
+      
+      <ul><li><a data-i="0" href="/fr/greeting.html">Mot du directeur</a></li><li><a data-i="1" href="/fr/about.html">Histoire & organisation</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/research.html">Nos recherches</a></h2>
+      
+      <ul><li><a data-i="2" href="/fr/research.html">Domaines de recherche</a></li><li><a data-i="3" href="/fr/methodology.html">Méthodologie</a></li><li><a data-i="4" href="/fr/systems.html">Outils & systèmes</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/weekly.html">Nos publications</a></h2>
+      
+      <ul><li><a data-i="6" href="/fr/weekly.html">Rapports hebdo</a></li><li><a data-i="7" href="/fr/practice.html" aria-current="page">Bonnes pratiques</a></li><li><a data-i="5" href="/fr/board.html">Actualités</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/library.html">Fichiers et médias</a></h2>
+      
+      <ul><li><a data-i="8" href="/fr/library.html">Documents</a></li><li><a data-i="9" href="/fr/media.html">Médias</a></li><li><a href="/fr/app.html">Application</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Analyse de cas de bonnes pratiques mondiales ⑨ Risque de liquidité — calculer le LCR et le NSFR de Bâle, et repérer par un Monte-Carlo de retraits sur 30 jours une banque qui respecte les ratios mais reste exposée">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Analyse de cas de bonnes pratiques mondiales ⑨ Risque de liquidité — calculer le LCR et le NSFR de Bâle, et repérer par un Monte-Carlo de retraits sur 30 jours une banque qui respecte les ratios mais reste exposée</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="Nos publications"><div><a data-i="6" href="/fr/weekly.html">Rapports hebdo</a><a data-i="7" href="/fr/practice.html" aria-current="page">Bonnes pratiques</a><a data-i="5" href="/fr/board.html">Actualités</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Analyse de cas de bonnes pratiques mondiales ⑨ Risque de liquidité — calculer le LCR et le NSFR de Bâle, et repérer par un Monte-Carlo de retraits sur 30 jours une banque qui respecte les ratios mais reste exposée","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Analyse de cas de bonnes pratiques mondiales ⑨ Risque de liquidité — calculer le LCR et le NSFR de Bâle, et repérer par un Monte-Carlo de retraits sur 30 jours une banque qui respecte les ratios mais reste exposée","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Analyse de cas de bonnes pratiques mondiales ⑨ Risque de liquidité — calculer le LCR et le NSFR de Bâle, et repérer par un Monte-Carlo de retraits sur 30 jours une banque qui respecte les ratios mais reste exposée","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Analyse de cas de bonnes pratiques mondiales ⑨ Risque de liquidité — calculer le LCR et le NSFR de Bâle, et repérer par un Monte-Carlo de retraits sur 30 jours une banque qui respecte les ratios mais reste exposée","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/fr/practice.html">← Bonnes pratiques liste</a>
+    <span>2027.01.01</span>
+    <span>Centre de recherche (équipe trésorerie et risque de liquidité GAFRC)</span>
+    <span class="badge">Analyse de cas</span>
+    <a class="orig" href="/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html" lang="ko">original coréen</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC Bonnes pratiques mondiales</span><span class="rn__type">Analyse de cas de bonnes pratiques mondiales (Global Best Practice Case Analysis)</span></div>
+    <div class="rn__meta">
+      <span>2027-01-01</span>
+      <span>Auteurs: Centre de recherche (équipe trésorerie et risque de liquidité GAFRC)</span><span>N° de document: GAFRC-BP-2027-01-09</span><span>Version 1.0 (2027-01-01)</span></div><p class="rn__call">Le LCR de cette banque est de 105,4 % et son NSFR de 110,0 %, tous deux au-dessus du minimum prudentiel (100 %). Mais 1,2 Md$ de dépôts d’entreprises non assurés sont concentrés sur les 20 premiers déposants : à taux de retrait moyen égal, la queue où quelques gros déposants partent ensemble est plus épaisse. La probabilité de manque de liquidité à 30 jours passe de 0,099 % (hypothèse de grand portefeuille) à 0,127 %, soit +28 %, au-dessus de l’appétit de 0,1 %. Acheter 73,6 M$ de bons du Trésor supplémentaires, ou transformer les 5 premiers en dépôts à terme d’un an (probabilité 0,026 %, LCR 127 %), règle le problème.</p><div class="rn__stats"><div class="tn-g"><b>105,4 % / 110,0 %</b><span>LCR / NSFR</span></div><div class="tn-h"><b>0,127 %</b><span>Prob. de manque à 30 jours (gros déposants)</span></div><div class="tn-n"><b>97,1 %</b><span>LCR après +200 pb</span></div><div class="tn-g"><b>138×</b><span>Réduction de variance MC (IS+CV)</span></div></div><div class="rn__kp">
+      <h2>Points clés</h2>
+      <ul><li><strong>Problème :</strong> la trésorerie de la banque calcule le LCR et le NSFR de Bâle pour le reporting prudentiel, compare grâce à un stress test interne de liquidité (ILAAP) « la probabilité de manquer de liquidité sous 30 jours » à l’appétit pour le risque (0,1 %) et, en cas d’insuffisance, propose des remèdes au conseil.</li><li><strong>Solution :</strong> dérouler cellule par cellule les décotes des HQLA et les ajustements des plafonds de 15 % et 40 %, les taux de sortie et le plafond de 75 % des entrées (LCR), puis appliquer les coefficients ASF et RSF (NSFR). Modéliser les retraits par un modèle de Vasicek à un facteur (taux de retrait en temps calme p et corrélation ρ par catégorie) et les 20 plus gros déposants entreprises par des tirages de Bernoulli individuels ; utiliser un échantillonnage préférentiel qui déplace la moyenne du facteur commun en z*, avec l’approximation de grand portefeuille (probabilité exacte 1 − Φ(z*)) comme variable de contrôle.</li><li><strong>Résultat :</strong> HQLA 1,87 Md$, sorties nettes 1,775 Md$ → LCR 105,4 %. ASF 6,645 Md$, RSF 6,040 Md$ → NSFR 110,0 %. z* du grand portefeuille = 3,093 (probabilité 0,099 %) ; avec les gros déposants 0,127 % ± 0,0007 pt (variance divisée par 138 par rapport au MC simple). Remèdes : +73,6 M$ de L1 (LCR 109,5 %) ou 762 M$ des 5 premiers en dépôts à terme (LCR 127,2 %, 0,026 %).</li><li><strong>Enseignement :</strong> le LCR utilise des taux de sortie « moyens » par catégorie et ne voit pas la concentration des déposants. En mars 2023, les dépôts totaux des petites banques américaines n’ont reculé que de 4,1 % en quatre semaines, mais des banques à dépôts non assurés concentrés ont perdu un quart de leurs dépôts en une journée. Outre le respect des ratios, il faut un stress interne qui intègre la concentration et la sensibilité aux taux.</li></ul>
+    </div></header><div class="prose">
+  <p><strong>En une ligne.</strong> Le ratio de liquidité à court terme (LCR) demande si les actifs liquides de haute qualité (HQLA) qu’une banque peut vendre contre du cash dépassent ses sorties nettes sur 30 jours de stress sévère ; le ratio de financement stable net (NSFR) demande si les actifs qui restent plus d’un an sont financés par des ressources qui restent plus d’un an. Ce cas déroule les deux ratios à la main, puis mesure par Monte-Carlo la concentration des déposants et le risque de taux que les ratios ne voient pas.</p>
+
+<div class="callout"><b>Aperçu du cas</b>Modèles : LCR et NSFR de Bâle, modèle de retraits de Vasicek à un facteur, Monte-Carlo avec gros déposants · Normes : LCR de Bâle III (BCBS 2013, cadre de Bâle LCR30 et LCR40), NSFR (BCBS 2014, NSF), Principes de saine gestion du risque de liquidité (BCBS 2008), évaluation interne de l’adéquation de la liquidité (ILAAP) · Données : dépôts hebdomadaires H.8 de la FRED (toutes banques commerciales, petites et grandes banques domestiques, 2000-01 au 2026-12-23), Trésor à 10 ans FRED (DGS10) · Livrables : Python <code>liquidity.py</code>, Excel à formules de 7 feuilles</div>
+
+<h2 id="1-le-problème">1. Le problème</h2>
+
+<p>Prenons une banque régionale américaine fictive : 10 Md$ d’actifs, 1 Md$ de fonds propres Tier 1. Elle détient beaucoup de dépôts d’entreprises non assurés (au-delà du plafond d’assurance de 250 000 $), 2,5 Md$, dont la moitié (1,2 Md$) chez 20 entreprises. Ce bilan reprend les leçons de la crise des banques régionales américaines de mars 2023.</p>
+
+<p class="tcap">Tableau 1 : bilan (M$)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Actifs</th>
+      <th>Montant</th>
+      <th>Passifs et fonds propres</th>
+      <th>Montant</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Caisse et réserves en banque centrale (L1)</td>
+      <td>400</td>
+      <td>Dépôts de détail stables (assurés)</td>
+      <td>1 500</td>
+    </tr>
+    <tr>
+      <td>Bons du Trésor US (L1)</td>
+      <td>800</td>
+      <td>Dépôts de détail moins stables</td>
+      <td>1 800</td>
+    </tr>
+    <tr>
+      <td>MBS d’agences GSE (L2A)</td>
+      <td>600</td>
+      <td>Dépôts opérationnels (paiements et gestion de trésorerie des entreprises)</td>
+      <td>800</td>
+    </tr>
+    <tr>
+      <td>Obligations d’entreprises AA− ou mieux (L2A)</td>
+      <td>100</td>
+      <td>Dépôts d’entreprises non opérationnels (assurés)</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>Obligations BBB et actions (L2B)</td>
+      <td>150</td>
+      <td>Dépôts d’entreprises non opérationnels (non assurés, granulaires)</td>
+      <td>1 300</td>
+    </tr>
+    <tr>
+      <td>Prêts aux institutions financières (&lt; 6 mois)</td>
+      <td>200</td>
+      <td>Dépôts d’entreprises non opérationnels (non assurés, top 20)</td>
+      <td>1 200</td>
+    </tr>
+    <tr>
+      <td>Prêts aux entreprises (&lt; 1 an)</td>
+      <td>600</td>
+      <td>Dépôts d’institutions financières</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>Prêts immobiliers résidentiels (pondération ≤ 35 %)</td>
+      <td>3 500</td>
+      <td>Pensions garanties par du L1 (≤ 30 jours)</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>Prêts aux entreprises (&gt; 1 an)</td>
+      <td>2 800</td>
+      <td>Financement de gros à long terme (&gt; 1 an)</td>
+      <td>800</td>
+    </tr>
+    <tr>
+      <td>Titres non HQLA (obligations municipales, etc.)</td>
+      <td>500</td>
+      <td>Autres passifs</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>Autres actifs</td>
+      <td>350</td>
+      <td>Fonds propres (Tier 1)</td>
+      <td>1 000</td>
+    </tr>
+    <tr>
+      <td><strong>Total</strong></td>
+      <td><strong>10 000</strong></td>
+      <td><strong>Total</strong></td>
+      <td><strong>10 000</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : hypothèses GAFRC. Hors bilan : lignes de crédit confirmées non tirées aux entreprises 1 Md$, lignes de liquidité non tirées 0,2 Md$. Prêts arrivant à échéance sous 30 jours : entreprises 0,4 Md$, institutions financières 0,2 Md$. Les dépôts du top 20 suivent une loi de Zipf (n° 1 : 333 M$ → n° 20 : 17 M$).</p>
+
+<p>La trésorerie a trois tâches.</p>
+
+<ol>
+  <li><strong>Ratios prudentiels :</strong> calculer le LCR et le NSFR selon Bâle (minimum 100 %).</li>
+  <li><strong>Stress interne :</strong> modéliser la distribution des retraits à 30 jours et comparer la probabilité que « liquidité disponible &lt; retraits » à un appétit de 0,1 % (une fois en 1 000 ans).</li>
+  <li><strong>Remèdes et sensibilité :</strong> en cas d’insuffisance, trouver le remède le moins coûteux, et montrer comment les ratios évoluent quand la hausse des taux fait baisser la valeur de marché des obligations détenues.</li>
+</ol>
+
+<h2 id="2-cadre-théorique">2. Cadre théorique</h2>
+
+<h3 id="21-lcr">2.1 LCR</h3>
+
+<p>\[ \text{LCR}=\frac{\text{Encours de HQLA}}{\text{Sorties nettes à 30 jours}}\ge 100\% ,\qquad \text{NCO}=\sum_i B_i r_i-\min\Big(\sum_j A_j s_j,\;0.75\sum_i B_i r_i\Big) \]</p>
+
+<p>\(B_i\) est l’encours d’un passif ou d’un engagement et \(r_i\) son taux de sortie bâlois (détail stable 5 %, moins stable 10 %, dépôts opérationnels 25 %, entreprises assurées 20 %, non assurées 40 %, institutions financières 100 %, pensions garanties par du L1 0 %, lignes de crédit aux entreprises 10 %, lignes de liquidité 30 %) ; \(A_j s_j\) sont les entrées contractuelles (prêts aux entreprises 50 %, aux institutions financières 100 %). Les entrées ne comptent que jusqu’à 75 % des sorties.</p>
+
+<p>Les HQLA sont plafonnés après décote (L2A 15 %, L2B 50 %) (LCR de Bâle, annexe 1, paragraphe 28).</p>
+
+<p>\[ \text{adj}_{15}=\max\Big(L2B-\tfrac{15}{85}(L1+L2A),\;L2B-\tfrac{15}{60}L1,\;0\Big),\qquad \text{adj}_{40}=\max\big(L2A+L2B-\text{adj}_{15}-\tfrac23L1,\;0\big) \]</p>
+
+<p>\[ \text{HQLA}=L1+L2A+L2B-\text{adj}_{15}-\text{adj}_{40} \]</p>
+
+<h3 id="22-nsfr">2.2 NSFR</h3>
+
+<p>\[ \text{NSFR}=\frac{\text{ASF}}{\text{RSF}}=\frac{\sum_k L_k a_k}{\sum_m A_m f_m+0.05\times\text{engagements non tirés}}\ge100\% \]</p>
+
+<p>Coefficients ASF \(a_k\) : fonds propres et financements à plus d’un an 100 %, détail stable 95 %, moins stable 90 %, dépôts d’entreprises 50 %, institutions financières à moins d’un an 0 %. Coefficients RSF \(f_m\) : caisse 0 %, Trésor L1 5 %, L2A 15 %, L2B 50 %, prêts aux institutions financières à moins de six mois 15 %, prêts aux entreprises à moins d’un an 50 %, prêts immobiliers pondérés ≤ 35 % 65 %, prêts à plus d’un an et titres non HQLA 85 %, autres 100 %.</p>
+
+<h3 id="23-modèle-de-retraits-à-un-facteur">2.3 Modèle de retraits à un facteur</h3>
+
+<p>Un déposant retire ses fonds sous 30 jours lorsque la variable latente \(\sqrt\rho\,Z+\sqrt{1-\rho}\,\varepsilon&lt;\Phi^{-1}(p)\) (même structure que le modèle de défaut de Vasicek 2002, le signe orienté vers le retrait). \(Z\) est une peur commune à tous les déposants (rumeurs de marché, faillite d’une autre banque), \(\varepsilon\) la situation individuelle. Avec un très grand nombre de déposants, la part retirée de la catégorie \(i\) ne dépend plus que de \(Z\).</p>
+
+<p>\[ \text{taux de retrait}_i(Z)=\Phi\left(\frac{\Phi^{-1}(p_i)+\sqrt{\rho_i}\,Z}{\sqrt{1-\rho_i}}\right) \]</p>
+
+<p>Les retraits totaux \(L(Z)=\sum_i B_i\,\text{taux}_i(Z)\) croissent de façon monotone en \(Z\) ; trouver le \(z^*\) où ils égalent la liquidité disponible \(H\) donne <strong>la probabilité de manque exactement égale à \(1-\Phi(z^*)\)</strong>. C’est la variable de contrôle du Monte-Carlo.</p>
+
+<h3 id="24-gros-déposants-et-réduction-de-variance">2.4 Gros déposants et réduction de variance</h3>
+
+<p>Les 20 premiers ne sont pas « de nombreux déposants ». Sachant \(Z\), chaque entreprise \(k\) retire la totalité de son dépôt \(D_k\) avec la probabilité \(\text{taux}(Z)\) (Bernoulli conditionnellement indépendantes). La moyenne est celle de l’approximation de grand portefeuille, mais la variance est plus forte et la queue plus épaisse. Pour un événement rare autour de 0,1 %, le MC simple est inefficace.</p>
+
+<ul>
+  <li><strong>Échantillonnage préférentiel (IS) :</strong> tirer \(Z\sim N(\theta,1)\) avec \(\theta=z^*\) et pondérer par \(w=e^{-\theta Z+\theta^2/2}\).</li>
+  <li><strong>Variable de contrôle (CV) :</strong> l’indicateur de grand portefeuille \(X=w\,\mathbf 1\{L(Z)&gt;H\}\) calculé avec le même \(Z\) a une espérance exactement connue, \(1-\Phi(z^*)\). \(\hat p=\bar Y-\hat\beta(\bar X-(1-\Phi(z^*)))\).</li>
+</ul>
+
+<h2 id="3-données-et-protocole">3. Données et protocole</h2>
+
+<ul>
+  <li><strong>FRED H.8 (hebdomadaire, CVS) :</strong> dépôts de toutes les banques commerciales (DPSACBW027SBOG), des petites banques domestiques (DPSSCBW027SBOG) et des grandes banques domestiques (DPSLCBW027SBOG), du 2000-01-05 au 2026-12-23 (1 408 semaines). La variation sur 4 semaines sert d’approximation, au niveau du système, des retraits à 30 jours.</li>
+  <li><strong>FRED DGS10 :</strong> la plus forte hausse sur 12 mois du 10 ans moyen mensuel en 2000–2026 (2,40 pts, 2022) fixe la taille du choc de taux.</li>
+  <li><strong>Paramètres (hypothèses) :</strong> taux de retrait à 30 jours en temps calme p et corrélation ρ comme au tableau 3. Ils sont calibrés pour que le taux de retrait à 99,9 % soit proche du taux de sortie bâlois (lecture du scénario prudentiel comme « une fois en mille ans ») ; les dépôts opérationnels, détenus pour les paiements, sont plus bas que Bâle, et les lignes confirmées plus hautes, car elles sont tirées en masse sous stress.</li>
+  <li><strong>Monte-Carlo :</strong> 200 000 trajectoires (comparées à 200 000 trajectoires de MC simple), appétit de 0,1 %.</li>
+</ul>
+
+<h2 id="4-résolution-analytique">4. Résolution analytique</h2>
+
+<h3 id="étape-1--hqla-et-plafonds">Étape 1 : HQLA et plafonds</h3>
+
+<p>L1 = 400 + 800 = 1 200. L2A = (600 + 100) × 0,85 = 595. L2B = 150 × 0,5 = 75.</p>
+
+<p>Plafond de 15 % : 75 − (15/85) × 1 795 = −241,8 et 75 − (15/60) × 1 200 = −225 → tous deux négatifs, ajustement 0. Plafond de 40 % : 595 + 75 − 0 − (2/3) × 1 200 = −130 → ajustement 0. <strong>HQLA = 1 870.</strong></p>
+
+<h3 id="étape-2--sorties-nettes-et-lcr">Étape 2 : sorties nettes et LCR</h3>
+
+<p class="tcap">Tableau 2 : sorties à 30 jours (M$)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Poste</th>
+      <th>Encours</th>
+      <th>Taux</th>
+      <th>Sortie</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Détail stable / moins stable</td>
+      <td>1 500 / 1 800</td>
+      <td>5 % / 10 %</td>
+      <td>75 / 180</td>
+    </tr>
+    <tr>
+      <td>Dépôts opérationnels</td>
+      <td>800</td>
+      <td>25 %</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>Entreprises assurées / non assurées granulaires / non assurées top 20</td>
+      <td>300 / 1 300 / 1 200</td>
+      <td>20 % / 40 % / 40 %</td>
+      <td>60 / 520 / 480</td>
+    </tr>
+    <tr>
+      <td>Dépôts d’institutions financières</td>
+      <td>500</td>
+      <td>100 %</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>Pensions garanties par du L1</td>
+      <td>300</td>
+      <td>0 %</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Lignes de crédit / de liquidité</td>
+      <td>1 000 / 200</td>
+      <td>10 % / 30 %</td>
+      <td>100 / 60</td>
+    </tr>
+    <tr>
+      <td><strong>Total des sorties</strong></td>
+      <td> </td>
+      <td> </td>
+      <td><strong>2 175</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Entrées = 400 × 50 % + 200 × 100 % = 400. Le plafond de 75 % est de 1 631 : les 400 comptent en totalité. NCO = 2 175 − 400 = 1 775. <strong>LCR = 1 870 / 1 775 = 105,4 %.</strong></p>
+
+<h3 id="étape-3--nsfr">Étape 3 : NSFR</h3>
+
+<p>ASF = 1 500×0,95 + 1 800×0,90 + (800 + 300 + 1 300 + 1 200)×0,50 + 800 + 1 000 = 1 425 + 1 620 + 1 800 + 1 800 = <strong>6 645</strong>.</p>
+
+<p>RSF = 800×0,05 + 700×0,15 + 150×0,50 + 200×0,15 + 600×0,50 + 3 500×0,65 + (2 800 + 500)×0,85 + 350 + 1 200×0,05 = 40 + 105 + 75 + 30 + 300 + 2 275 + 2 805 + 350 + 60 = <strong>6 040</strong>. <strong>NSFR = 110,0 %.</strong></p>
+
+<h3 id="étape-4--taux-de-retrait-sous-stress">Étape 4 : taux de retrait sous stress</h3>
+
+<p>Pour les dépôts d’entreprises non assurés granulaires (p = 6 %, ρ = 0,20) à \(Z=3.09\) (99,9 %) : \(\Phi^{-1}(0.06)=-1.555\), \(\sqrt{0.2}\times3.09=1.382\), \((-1.555+1.382)/\sqrt{0.8}=-0.193\), \(\Phi(-0.193)=42.3\%\) → 550 (Bâle 520).</p>
+
+<p class="tcap">Tableau 3 : paramètres et retraits à 99,9 % par catégorie (M$)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Poste</th>
+      <th>p</th>
+      <th>ρ</th>
+      <th>Taux à 99,9 %</th>
+      <th>Retrait à 99,9 %</th>
+      <th>Sortie Bâle</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Détail stable</td>
+      <td>1 %</td>
+      <td>0,06</td>
+      <td>5,3 %</td>
+      <td>79</td>
+      <td>75</td>
+    </tr>
+    <tr>
+      <td>Détail moins stable</td>
+      <td>2 %</td>
+      <td>0,08</td>
+      <td>10,9 %</td>
+      <td>197</td>
+      <td>180</td>
+    </tr>
+    <tr>
+      <td>Dépôts opérationnels</td>
+      <td>3 %</td>
+      <td>0,10</td>
+      <td>17,0 %</td>
+      <td>136</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>Entreprises assurées</td>
+      <td>4 %</td>
+      <td>0,10</td>
+      <td>20,7 %</td>
+      <td>62</td>
+      <td>60</td>
+    </tr>
+    <tr>
+      <td>Entreprises non assurées (granulaires · top 20)</td>
+      <td>6 %</td>
+      <td>0,20</td>
+      <td>42,3 %</td>
+      <td>550 · 508</td>
+      <td>520 · 480</td>
+    </tr>
+    <tr>
+      <td>Dépôts d’institutions financières</td>
+      <td>20 %</td>
+      <td>0,25</td>
+      <td>79,2 %</td>
+      <td>396</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>Lignes de crédit / de liquidité</td>
+      <td>3 % / 10 %</td>
+      <td>0,15 / 0,20</td>
+      <td>22,9 % / 54,5 %</td>
+      <td>229 / 109</td>
+      <td>100 / 60</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="exhibit"><figcaption>Graphique 1 : sorties bâloises et retraits du modèle à 99,9 % par catégorie — les lignes confirmées dépassent Bâle, les dépôts d’institutions financières et opérationnels restent en deçà</figcaption><img src="/assets/img/reports/2027-01-01/fr/bp-liq-categories.svg" alt="Histogramme comparant les sorties bâloises à 30 jours et les retraits du modèle à 99,9 % pour neuf catégories" /><p class="exhibit__src">Source : BCBS (2013), calculs GAFRC. La somme des 99,9 % par catégorie (2 266) est inférieure au 99,9 % joint (2 324, gros déposants compris) : avec un seul facteur commun, toutes les catégories augmentent ensemble au même Z.</p></figure>
+
+<h3 id="étape-5--z-et-probabilité-exacte-de-manque">Étape 5 : z* et probabilité exacte de manque</h3>
+
+<p>Liquidité disponible H = HQLA 1 870 + entrées contractuelles 400 = 2 270. En résolvant \(L(z)=2\,270\) par dichotomie, on obtient <strong>z* = 3,093</strong> et une probabilité de manque du grand portefeuille de <strong>1 − Φ(3,093) = 0,099 %</strong> — pile à l’appétit de 0,1 %.</p>
+
+<figure class="exhibit"><figcaption>Graphique 2 : facteur commun de retrait et retraits à 30 jours — les retraits croissent de façon convexe en Z et dépassent la liquidité disponible à Z = 3,09</figcaption><img src="/assets/img/reports/2027-01-01/fr/bp-liq-stress.svg" alt="Courbe des retraits à 30 jours selon le facteur commun Z avec les lignes de liquidité disponible et de sorties bâloises" /><p class="exhibit__src">Source : calculs GAFRC. La feuille Excel « 스트레스모형 » (modèle de stress) retrouve le même z* en formules avec 45 étapes de dichotomie (écart 6×10⁻¹⁴).</p></figure>
+
+<h2 id="5-résultats-empiriques">5. Résultats empiriques</h2>
+
+<h3 id="51-monte-carlo-avec-gros-déposants">5.1 Monte-Carlo avec gros déposants</h3>
+
+<p class="tcap">Tableau 4 : probabilité de manque de liquidité à 30 jours (200 000 trajectoires)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Méthode</th>
+      <th>Bilan de base</th>
+      <th>Écart-type</th>
+      <th>Réduction de variance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Approximation de grand portefeuille (exacte)</td>
+      <td>0,0990 %</td>
+      <td>–</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>MC simple (gros déposants)</td>
+      <td>0,1170 %</td>
+      <td>0,0076 pt</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>Échantillonnage préférentiel</td>
+      <td>0,1269 %</td>
+      <td>0,0007 pt</td>
+      <td>125×</td>
+    </tr>
+    <tr>
+      <td><strong>IS + variable de contrôle</strong></td>
+      <td><strong>0,1268 %</strong></td>
+      <td><strong>0,0007 pt</strong></td>
+      <td><strong>138×</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. β = 0,52. Pour atteindre la précision d’IS+CV avec un MC simple, il faudrait environ 27,6 millions de trajectoires.</p>
+
+<p>Traiter les 20 premiers comme des déposants individuels fait passer la probabilité de manque de 0,099 % à 0,127 %, <strong>soit +28 %</strong>, au-dessus de l’appétit. Les retraits moyens (388 M$) ne changent pas ; c’est la queue qui s’épaissit. Le départ de la seule première entreprise (333 M$) efface 15 % de la liquidité disponible.</p>
+
+<h3 id="52-remèdes">5.2 Remèdes</h3>
+
+<figure class="exhibit"><figcaption>Graphique 3 : probabilité de manque par remède — des bons du Trésor supplémentaires respectent tout juste l’appétit, l’allongement des échéances des gros déposants est bien plus efficace</figcaption><img src="/assets/img/reports/2027-01-01/fr/bp-liq-remedy.svg" alt="Barres de probabilité de manque pour le grand portefeuille, les gros déposants, l’achat de L1 et la mise à terme du top 5, avec une ligne d’appétit à 0,1 %" /><p class="exhibit__src">Source : calculs GAFRC. Barres d’erreur = intervalle à 95 % (IS+CV).</p></figure>
+
+<p class="tcap">Tableau 5 : comparaison des remèdes</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Remède</th>
+      <th>Contenu</th>
+      <th>LCR</th>
+      <th>Probabilité de manque</th>
+      <th>Coût (annuel, hypothèse)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Base</td>
+      <td>–</td>
+      <td>105,4 %</td>
+      <td>0,127 %</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>A. Acheter du L1</td>
+      <td>Achat de bons du Trésor financé par 73,6 M$ à plus d’un an</td>
+      <td>109,5 %</td>
+      <td>0,099 %</td>
+      <td>Spread de financement × 73,6 M$</td>
+    </tr>
+    <tr>
+      <td>B. Allonger les échéances</td>
+      <td>Top 5, 762 M$ → dépôts à terme d’un an</td>
+      <td>127,2 %</td>
+      <td>0,026 %</td>
+      <td>Prime des dépôts à terme × 762 M$</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Le montant du remède A a été obtenu par dichotomie sur « estimation IS+CV avec les mêmes nombres aléatoires = 0,1 % » (l’approximation de grand portefeuille donnerait un achat nul et manquerait l’effet des gros déposants). Le remède B réduit les sorties de 305 (= 762 × 40 %), relève fortement le LCR et diminue la concentration elle-même. Si la prime des dépôts à terme est inférieure au dixième du spread de financement, B est moins cher.</p>
+
+<h3 id="53-sensibilité-aux-taux-et-données-h8">5.3 Sensibilité aux taux et données H.8</h3>
+
+<p>Si les taux montent de 200 pb (en 2022, le 10 ans a gagné 2,40 pts en 12 mois), la valeur de marché des bons du Trésor (duration modifiée 4,5), des MBS (6,0) et des obligations d’entreprises (5,0) baisse, les HQLA passent de 1 870 à 1 724 et <strong>le LCR tombe à 97,1 %, sous le minimum</strong>. C’est pourquoi les HQLA sont évalués en valeur de marché et non comptable, et c’est la leçon de 2023, quand les moins-values latentes des titres détenus jusqu’à l’échéance (HTM) sont apparues dans une crise de liquidité.</p>
+
+<figure class="exhibit"><figcaption>Graphique 4 : variation sur 4 semaines des dépôts bancaires américains — au niveau du système, les petites banques n’ont perdu que 4,1 % même en mars 2023</figcaption><img src="/assets/img/reports/2027-01-01/fr/bp-liq-h8.svg" alt="Série chronologique des variations sur 4 semaines des dépôts des petites et grandes banques domestiques, 2000–2026" /><p class="exhibit__src">Source : FRED H.8 (DPSSCBW027SBOG, DPSLCBW027SBOG), jusqu’au 2026-12-23. Le −7,6 % des grandes banques en octobre 2001 correspond au reflux des dépôts gonflés juste après le 11-Septembre.</p></figure>
+
+<p class="tcap">Tableau 6 : variation des dépôts H.8 sur 4 semaines (2000-02 à 2026-12, 1 404 observations)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Groupe</th>
+      <th>Moyenne</th>
+      <th>Écart-type</th>
+      <th>Quantile 1 %</th>
+      <th>Quantile 0,1 %</th>
+      <th>Minimum (date)</th>
+      <th>Min. mars–avril 2023</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Toutes banques commerciales</td>
+      <td>+0,50 %</td>
+      <td>0,76</td>
+      <td>−0,89 %</td>
+      <td>−2,36 %</td>
+      <td>−5,23 % (2001-10-10)</td>
+      <td>−2,38 %</td>
+    </tr>
+    <tr>
+      <td>Petites banques domestiques</td>
+      <td>+0,57 %</td>
+      <td>0,76</td>
+      <td>−0,97 %</td>
+      <td>−3,85 %</td>
+      <td>−4,11 % (2023-03-29)</td>
+      <td>−4,11 %</td>
+    </tr>
+    <tr>
+      <td>Grandes banques domestiques</td>
+      <td>+0,49 %</td>
+      <td>0,99</td>
+      <td>−1,13 %</td>
+      <td>−2,28 %</td>
+      <td>−7,59 % (2001-10-10)</td>
+      <td>−1,30 %</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Les pires 4 semaines des petites banques prises ensemble en 2023 ont été de −4,1 %, mais dans le modèle de cette banque le taux de retrait à 99,9 % des seuls dépôts de détail moins stables est de 10,9 %, et le taux de sortie des dépôts pondéré selon Bâle de 27,2 % (2 015 / 7 400). À l’échelle du système, les dépôts passent d’une banque à l’autre et se diversifient. Selon la revue de la Fed sur la supervision de SVB (2023), SVB a perdu 42 Md$ (environ un quart de ses dépôts) le 9 mars en une seule journée, et environ 100 Md$ de demandes de retrait attendaient le lendemain. <strong>Les données du système ne disent rien de la queue d’une banque individuelle.</strong></p>
+
+<h2 id="6-commentaire-du-modèle-et-des-résultats">6. Commentaire du modèle et des résultats</h2>
+
+<ol>
+  <li><strong>Les ratios sont une condition nécessaire.</strong> Le LCR est un calcul linéaire avec des taux de sortie moyens par catégorie : il donne la même valeur que les 2,5 Md$ de dépôts non assurés soient répartis entre 1 000 déposants ou concentrés sur 20. La concentration doit être suivie à part avec les « outils de suivi » de Bâle (concentration du financement) ; ce cas la traduit en probabilité.</li>
+  <li><strong>C’est la corrélation qui fait la queue.</strong> Abaisser ρ de 0,20 à 0,10 fait passer le taux de retrait à 99,9 % des dépôts d’entreprises non assurés de 42 % à 27 %. Parmi les paramètres, c’est ρ, non p, qui pèse le plus sur le résultat. La banque numérique et les réseaux sociaux synchronisent les comportements et font monter ρ.</li>
+  <li><strong>Taux et liquidité forment un seul risque.</strong> À +200 pb, le LCR perd 8,2 pts. Les pertes d’EVE du risque de taux (cas ⑥) passent directement dans le ratio de liquidité via la baisse de valeur des HQLA.</li>
+  <li><strong>Les remèdes jouent sur le numérateur comme sur le dénominateur.</strong> Ajouter des HQLA (A) est une « prime d’assurance » qui ronge les revenus ; allonger les échéances des dépôts (B) réduit la source du risque (concentration, court terme).</li>
+  <li><strong>La réduction de variance rend la décision possible.</strong> Distinguer 0,1 % de 0,127 % exige un écart-type inférieur à 0,005 pt. Ce qui demanderait 27 millions de trajectoires en MC simple, IS+CV le fait avec 200 000.</li>
+</ol>
+
+<h2 id="7-mise-en-œuvre-excel-et-python">7. Mise en œuvre Excel et Python</h2>
+
+<p class="tcap">Tableau 7 : feuilles Excel (jaune = saisie ; le reste = formules ; valeurs Python pour contrôle)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Feuille</th>
+      <th>Contenu</th>
+      <th>Formules clés</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>요약 (Synthèse)</td>
+      <td>LCR, NSFR, z*, probabilité de manque, remèdes, validation</td>
+      <td>Références aux autres feuilles</td>
+    </tr>
+    <tr>
+      <td>LCR</td>
+      <td>Décotes HQLA et plafonds 15 %/40 %, sorties, entrées, plafond 75 %, LCR, saisie de L1 supplémentaire</td>
+      <td><code>SUMIF</code>, <code>MAX</code>, <code>MIN</code>, <code>SUMPRODUCT</code></td>
+    </tr>
+    <tr>
+      <td>NSFR</td>
+      <td>Coefficients ASF et RSF, 5 % pour les engagements hors bilan</td>
+      <td><code>SUMPRODUCT</code></td>
+    </tr>
+    <tr>
+      <td>예금자료 (Dépôts)</td>
+      <td>H.8, 1 408 semaines, variations sur 4 semaines, statistiques, graphique</td>
+      <td><code>AVERAGE</code>, <code>STDEV.S</code>, <code>PERCENTILE.INC</code>, <code>MIN</code></td>
+    </tr>
+    <tr>
+      <td>스트레스모형 (Modèle de stress)</td>
+      <td>Taux de retrait de Vasicek par catégorie, 45 étapes de dichotomie pour z*, probabilité exacte, grille de Z et graphique</td>
+      <td><code>NORM.S.DIST</code>, <code>NORM.S.INV</code>, <code>SQRT</code>, <code>IF</code></td>
+    </tr>
+    <tr>
+      <td>몬테카를로 (Monte-Carlo)</td>
+      <td>Dépôts de Zipf, résultats MC (simple, IS, IS+CV), probabilité exacte recalculée, effet des gros déposants</td>
+      <td><code>NORM.S.DIST</code></td>
+    </tr>
+    <tr>
+      <td>처방 (Remèdes)</td>
+      <td>Valeur de marché des HQLA à +200 pb, LCR après mise à terme du top 5, LCR après remède L1</td>
+      <td>Approximation par la duration</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Le recalcul LibreOffice donne 0 cellule en erreur ; LCR, NSFR, LCR des remèdes, statistiques H.8 et grille de Z sont identiques à Python, et z* à 6×10⁻¹⁴ près.</p>
+
+<pre><code class="language-python">def vas(p, rho, z):                                    # taux de retrait à un facteur
+    return norm.cdf((norm.ppf(p) + np.sqrt(rho) * z) / np.sqrt(1 - rho))
+z1 = rng.standard_normal(n) + theta                    # échantillonnage préférentiel : Z ~ N(z*, 1)
+w = np.exp(-theta * z1 + 0.5 * theta**2)
+lump = (rng.random((n, 20)) &lt; vas(0.06, 0.2, z1)[:, None]) @ TOPS   # top 20
+Y = w * (pool(z1) + lump &gt; H); X = w * (pool_all(z1) &gt; H)           # E[X] = 1 − Φ(z*)
+p_hat = Y.mean() - beta * (X.mean() - norm.sf(zstar))
+</code></pre>
+
+<h2 id="8-liste-de-contrôle-des-bonnes-pratiques-normes-prudentielles">8. Liste de contrôle des bonnes pratiques (normes prudentielles)</h2>
+
+<ol>
+  <li><strong>Ratios et stress interne ensemble :</strong> le LCR et le NSFR sont des minimums ; les risques propres à la banque (concentration, caractéristiques des produits) se mesurent par des stress internes (BCBS 2008, principes 5 et 10, ILAAP).</li>
+  <li><strong>Suivi de la concentration :</strong> publier régulièrement la part des principaux déposants et bailleurs de fonds (outils de suivi du LCR) et les modéliser individuellement dans les stress tests.</li>
+  <li><strong>HQLA en valeur de marché :</strong> examiner ensemble valeur de marché et décotes des HQLA sous choc de taux. Vérifier aussi la mobilisabilité et la cessibilité des titres détenus jusqu’à l’échéance.</li>
+  <li><strong>Entrées prudentes :</strong> appliquer le plafond de 75 % et tenir compte de la possibilité réelle de récupérer les prêts sous stress.</li>
+  <li><strong>Lien avec l’appétit pour le risque :</strong> fixer l’appétit avec un indicateur mesurable comme la « probabilité de survivre 30 jours » et convenir à l’avance des actions en cas de dépassement (remèdes A et B) — alerte précoce et plan de financement d’urgence.</li>
+  <li><strong>Sensibilité aux paramètres :</strong> les résultats sont plus sensibles à ρ qu’à p ; publier une plage de ρ. Ne pas fixer les paramètres d’une banque à partir des seules données du système (H.8).</li>
+  <li><strong>Gouvernance du Monte-Carlo :</strong> réduire la variance des événements rares par échantillonnage préférentiel et variable de contrôle, et publier le multiple (138×) et l’écart-type.</li>
+</ol>
+
+<h2 id="références">Références</h2>
+
+<ol>
+  <li>Basel Committee on Banking Supervision (2013). <em>Basel III: The Liquidity Coverage Ratio and liquidity risk monitoring tools</em>. BIS. (cadre de Bâle LCR30 et LCR40)</li>
+  <li>Basel Committee on Banking Supervision (2014). <em>Basel III: the net stable funding ratio</em>. BIS. (cadre de Bâle NSF)</li>
+  <li>Basel Committee on Banking Supervision (2008). <em>Principles for Sound Liquidity Risk Management and Supervision</em>. BIS.</li>
+  <li>Board of Governors of the Federal Reserve System (2023). <em>Review of the Federal Reserve’s Supervision and Regulation of Silicon Valley Bank</em> (April 28).</li>
+  <li>Vasicek, O. (2002). Loan Portfolio Value. <em>Risk</em>, 15(12), 160–162.</li>
+  <li>Glasserman, P. (2004). <em>Monte Carlo Methods in Financial Engineering</em>. Springer (échantillonnage préférentiel, variables de contrôle).</li>
+  <li>Glasserman, P., &amp; Li, J. (2005). Importance Sampling for Portfolio Credit Risk. <em>Management Science</em>, 51(11), 1643–1656.</li>
+  <li>Diamond, D. W., &amp; Dybvig, P. H. (1983). Bank Runs, Deposit Insurance, and Liquidity. <em>Journal of Political Economy</em>, 91(3), 401–419.</li>
+  <li>Données : Federal Reserve Board, H.8 Assets and Liabilities of Commercial Banks in the United States ; Federal Reserve Bank of St. Louis, FRED (DPSACBW027SBOG, DPSSCBW027SBOG, DPSLCBW027SBOG, DGS10).</li>
+</ol>
+
+<div class="callout"><b>Même série</b><a href="/fr/posts/2026-12-31-bp-04-credit-economic-capital.html">Cas ④ Risque de crédit</a> · <a href="/fr/posts/2026-12-31-bp-05-market-risk-frtb.html">Cas ⑤ Risque de marché</a> · <a href="/fr/posts/2026-12-31-bp-06-irrbb.html">Cas ⑥ Risque de taux</a> · <a href="/fr/posts/2026-12-31-bp-08-structural-breaks.html">Cas ⑧ Ruptures structurelles</a> · Code et Excel : <a href="/downloads/gafrc-best-practice-liquidity-2027-01.zip">gafrc-best-practice-liquidity-2027-01.zip</a> (protégé par mot de passe)</div>
+
+<div class="disclosure">Ce document est une analyse de cas à visée de recherche et d’enseignement du GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER (GAFRC) et ne recommande l’achat ni la vente d’aucun produit financier. Le bilan de la banque et les paramètres de retrait sont des hypothèses ; les données de dépôts sont des données publiées par la FRED.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Centre de recherche financière GLOBAL AIQUANTUM</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Directeur du centre de recherche</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Raison sociale</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Adresse</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Activité</span> Services professionnels, scientifiques et techniques · conseil en gestion</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Les documents de recherche de ce site sont fournis à titre d’information et ne constituent pas un conseil en investissement.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798872351"></script>
+<script defer src="/assets/js/dl-return.js?v=1798872351"></script>
+
+
+
+</body>
+</html>

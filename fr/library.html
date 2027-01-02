@@ -29,8 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798869394">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798869394">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798872351">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798872351">
 
 </head>
 <body class=" has-deck">
@@ -110,6 +110,24 @@
     <table class="board lib">
       <thead><tr><th class="c-cat">Rubrique</th><th>Titre</th><th class="c-date">Date</th><th class="c-dl">Télécharger</th></tr></thead>
       <tbody>
+        <tr data-item data-cat="password">
+          <td class="c-cat"><span class="lib-badge lib-badge--password">🔒 Mot de passe requis</span></td>
+          <td><strong>Analyse de cas de bonnes pratiques mondiales ⑨ Risque de liquidité — LCR et NSFR de Bâle et stress de retraits à 30 jours (janv. 2027)</strong><br><span class="muted small">LCR (décotes, plafonds de 15 % et 40 %) et NSFR d’une banque régionale fictive de 10 Md$, statistiques hebdomadaires de dépôts H.8 (FRED), modèle de retraits Vasicek à un facteur et Monte-Carlo des 20 plus gros déposants (échantillonnage préférentiel + variable de contrôle, réduction de variance 138×), remèdes et sensibilité aux taux — code Python et Excel à formules de 7 feuilles</span><br><a class="small" href="/fr/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html">Page associée →</a></td>
+          <td class="c-date">2027.01.01</td>
+          <td class="c-dl"><a class="btn btn--gold btn--sm" href="/downloads/gafrc-best-practice-liquidity-2027-01.zip" download>⬇ Télécharger</a><br><span class="muted small">zip · 0.2MB</span></td>
+        </tr>
+        <tr data-item data-cat="password">
+          <td class="c-cat"><span class="lib-badge lib-badge--password">🔒 Mot de passe requis</span></td>
+          <td><strong>Le demi-tour de la Fed — relever à nouveau après des baisses, et les actions américaines (enjeu hebdomadaire 1.1)</strong><br><span class="muted small">Régimes de taux directeur et demi-tours 1982–2026, rendements excédentaires du S&P 500 à 12 mois et t de Newey–West, bootstrap par blocs avec variable de contrôle, tranches d’écart 2 ans − taux directeur, Monte-Carlo à variance réduite avec chocs de Student — code Python et Excel à formules</span><br><a class="small" href="/fr/posts/2027-01-01-techdoc-fed-uturn.html">Page associée →</a></td>
+          <td class="c-date">2027.01.01</td>
+          <td class="c-dl"><a class="btn btn--gold btn--sm" href="/downloads/weekly-issue-fed-uturn-2027-01-01.zip" download>⬇ Télécharger</a><br><span class="muted small">zip · 0.2MB</span></td>
+        </tr>
+        <tr data-item data-cat="password">
+          <td class="c-cat"><span class="lib-badge lib-badge--password">🔒 Mot de passe requis</span></td>
+          <td><strong>Règles en temps réel pour la prévision IA de la prime de risque — réinitialisation après rupture, combinaison de fenêtres et rétrécissement en temps réel (rapport hebdomadaire 1.1)</strong><br><span class="muted small">Données définitives de décembre, règle de rupture sup-Wald annuelle en temps réel (valeurs critiques à distance finie), combinaison sur fenêtres d’estimation (AveW), κ_t en temps réel, Black-Litterman, Monte-Carlo à variance réduite — six fichiers Python et un Excel à formules de 16 feuilles</span><br><a class="small" href="/fr/posts/2027-01-01-techdoc-erp-bl.html">Page associée →</a></td>
+          <td class="c-date">2027.01.01</td>
+          <td class="c-dl"><a class="btn btn--gold btn--sm" href="/downloads/erp-bl-weekly-2027-01-01.zip" download>⬇ Télécharger</a><br><span class="muted small">zip · 4.9MB</span></td>
+        </tr>
         <tr data-item data-cat="book">
           <td class="c-cat"><span class="lib-badge lib-badge--book">📚 Publications</span></td>
           <td><div class="lib-book"><img src="/assets/img/reports/2026-12/book-practice-ko.png?v=2" alt="" loading="lazy"><div><strong>Mensuel empirique des bonnes pratiques Global AI Quantum, décembre 2026 (livret, coréen)</strong><br><span class="muted small">Les huit analyses de cas de bonnes pratiques de décembre (ridge, GBM, ensemble, capital économique CreditMetrics, ES FRTB, IRRBB, validation SR 11-7, ruptures) et l’hebdomadaire empirique n° 1, réunis en livret PDF avec couverture, sommaire et pagination.</span><br><a class="small" href="/fr/posts/2026-12-31-bp-monthly-2026-12.html">Page associée →</a></div></div></td>
@@ -196,27 +214,27 @@
         </tr>
         <tr data-item data-cat="book">
           <td class="c-cat"><span class="lib-badge lib-badge--book">📚 Publications</span></td>
-          <td><div class="lib-book"><img src="/assets/img/reports/2026-12/book-techdoc-ko.png" alt="" loading="lazy"><div><strong>Bulletin mensuel de recherche Global AI Quantum · Édition technique, décembre 2026 (livret, coréen)</strong><br><span class="muted small">Les trois documents techniques de décembre (système ERP · BL v1.4, exemple choc des puces, exemple taux–actions) : spécifications des données, formules, Python et Excel et relevés de validation, en livret PDF.</span><br><a class="small" href="/fr/posts/2026-12-29-monthly-booklet-2026-12.html">Page associée →</a></div></div></td>
+          <td><div class="lib-book"><img src="/assets/img/reports/2026-12/book-techdoc-ko.png?v=2" alt="" loading="lazy"><div><strong>Bulletin mensuel de recherche Global AI Quantum · Édition technique, décembre 2026 (livret, coréen)</strong><br><span class="muted small">Les trois documents techniques de décembre (système ERP · BL v1.4, exemple choc des puces, exemple taux–actions) : spécifications des données, formules, Python et Excel et relevés de validation, en livret PDF.</span><br><a class="small" href="/fr/posts/2026-12-29-monthly-booklet-2026-12.html">Page associée →</a></div></div></td>
           <td class="c-date">2026.12.29</td>
-          <td class="c-dl"><a class="btn btn--sm lib-view" href="/viewer.html?file=/downloads/gfrc-monthly-techdoc-2026-12-ko.pdf&lang=fr">🔍 Lire</a><br><a class="btn btn--gold btn--sm" href="/downloads/gfrc-monthly-techdoc-2026-12-ko.pdf" download>⬇ Télécharger</a><br><span class="muted small">pdf · 4.9MB</span></td>
+          <td class="c-dl"><a class="btn btn--sm lib-view" href="/viewer.html?file=/downloads/gfrc-monthly-techdoc-2026-12-ko.pdf?v=2&lang=fr">🔍 Lire</a><br><a class="btn btn--gold btn--sm" href="/downloads/gfrc-monthly-techdoc-2026-12-ko.pdf?v=2" download>⬇ Télécharger</a><br><span class="muted small">pdf · 5.7MB</span></td>
         </tr>
         <tr data-item data-cat="book">
           <td class="c-cat"><span class="lib-badge lib-badge--book">📚 Publications</span></td>
-          <td><div class="lib-book"><img src="/assets/img/reports/2026-12/book-techdoc-en.png" alt="" loading="lazy"><div><strong>Bulletin mensuel de recherche Global AI Quantum · Édition technique, décembre 2026 (livret, anglais)</strong><br><span class="muted small">Les trois documents techniques de décembre (système ERP · BL v1.4, exemple choc des puces, exemple taux–actions) : spécifications des données, formules, Python et Excel et relevés de validation, en livret PDF.</span><br><a class="small" href="/fr/posts/2026-12-29-monthly-booklet-2026-12.html">Page associée →</a></div></div></td>
+          <td><div class="lib-book"><img src="/assets/img/reports/2026-12/book-techdoc-en.png?v=2" alt="" loading="lazy"><div><strong>Bulletin mensuel de recherche Global AI Quantum · Édition technique, décembre 2026 (livret, anglais)</strong><br><span class="muted small">Les trois documents techniques de décembre (système ERP · BL v1.4, exemple choc des puces, exemple taux–actions) : spécifications des données, formules, Python et Excel et relevés de validation, en livret PDF.</span><br><a class="small" href="/fr/posts/2026-12-29-monthly-booklet-2026-12.html">Page associée →</a></div></div></td>
           <td class="c-date">2026.12.29</td>
-          <td class="c-dl"><a class="btn btn--sm lib-view" href="/viewer.html?file=/downloads/gfrc-monthly-techdoc-2026-12-en.pdf&lang=fr">🔍 Lire</a><br><a class="btn btn--gold btn--sm" href="/downloads/gfrc-monthly-techdoc-2026-12-en.pdf" download>⬇ Télécharger</a><br><span class="muted small">pdf · 3.3MB</span></td>
+          <td class="c-dl"><a class="btn btn--sm lib-view" href="/viewer.html?file=/downloads/gfrc-monthly-techdoc-2026-12-en.pdf?v=2&lang=fr">🔍 Lire</a><br><a class="btn btn--gold btn--sm" href="/downloads/gfrc-monthly-techdoc-2026-12-en.pdf?v=2" download>⬇ Télécharger</a><br><span class="muted small">pdf · 4.0MB</span></td>
         </tr>
         <tr data-item data-cat="book">
           <td class="c-cat"><span class="lib-badge lib-badge--book">📚 Publications</span></td>
-          <td><div class="lib-book"><img src="/assets/img/reports/2026-12/book-techdoc-ja.png" alt="" loading="lazy"><div><strong>Bulletin mensuel de recherche Global AI Quantum · Édition technique, décembre 2026 (livret, japonais)</strong><br><span class="muted small">Les trois documents techniques de décembre (système ERP · BL v1.4, exemple choc des puces, exemple taux–actions) : spécifications des données, formules, Python et Excel et relevés de validation, en livret PDF.</span><br><a class="small" href="/fr/posts/2026-12-29-monthly-booklet-2026-12.html">Page associée →</a></div></div></td>
+          <td><div class="lib-book"><img src="/assets/img/reports/2026-12/book-techdoc-ja.png?v=2" alt="" loading="lazy"><div><strong>Bulletin mensuel de recherche Global AI Quantum · Édition technique, décembre 2026 (livret, japonais)</strong><br><span class="muted small">Les trois documents techniques de décembre (système ERP · BL v1.4, exemple choc des puces, exemple taux–actions) : spécifications des données, formules, Python et Excel et relevés de validation, en livret PDF.</span><br><a class="small" href="/fr/posts/2026-12-29-monthly-booklet-2026-12.html">Page associée →</a></div></div></td>
           <td class="c-date">2026.12.29</td>
-          <td class="c-dl"><a class="btn btn--sm lib-view" href="/viewer.html?file=/downloads/gfrc-monthly-techdoc-2026-12-ja.pdf&lang=fr">🔍 Lire</a><br><a class="btn btn--gold btn--sm" href="/downloads/gfrc-monthly-techdoc-2026-12-ja.pdf" download>⬇ Télécharger</a><br><span class="muted small">pdf · 5.5MB</span></td>
+          <td class="c-dl"><a class="btn btn--sm lib-view" href="/viewer.html?file=/downloads/gfrc-monthly-techdoc-2026-12-ja.pdf?v=2&lang=fr">🔍 Lire</a><br><a class="btn btn--gold btn--sm" href="/downloads/gfrc-monthly-techdoc-2026-12-ja.pdf?v=2" download>⬇ Télécharger</a><br><span class="muted small">pdf · 6.3MB</span></td>
         </tr>
         <tr data-item data-cat="book">
           <td class="c-cat"><span class="lib-badge lib-badge--book">📚 Publications</span></td>
-          <td><div class="lib-book"><img src="/assets/img/reports/2026-12/book-techdoc-fr.png" alt="" loading="lazy"><div><strong>Bulletin mensuel de recherche Global AI Quantum · Édition technique, décembre 2026 (livret, français)</strong><br><span class="muted small">Les trois documents techniques de décembre (système ERP · BL v1.4, exemple choc des puces, exemple taux–actions) : spécifications des données, formules, Python et Excel et relevés de validation, en livret PDF.</span><br><a class="small" href="/fr/posts/2026-12-29-monthly-booklet-2026-12.html">Page associée →</a></div></div></td>
+          <td><div class="lib-book"><img src="/assets/img/reports/2026-12/book-techdoc-fr.png?v=2" alt="" loading="lazy"><div><strong>Bulletin mensuel de recherche Global AI Quantum · Édition technique, décembre 2026 (livret, français)</strong><br><span class="muted small">Les trois documents techniques de décembre (système ERP · BL v1.4, exemple choc des puces, exemple taux–actions) : spécifications des données, formules, Python et Excel et relevés de validation, en livret PDF.</span><br><a class="small" href="/fr/posts/2026-12-29-monthly-booklet-2026-12.html">Page associée →</a></div></div></td>
           <td class="c-date">2026.12.29</td>
-          <td class="c-dl"><a class="btn btn--sm lib-view" href="/viewer.html?file=/downloads/gfrc-monthly-techdoc-2026-12-fr.pdf&lang=fr">🔍 Lire</a><br><a class="btn btn--gold btn--sm" href="/downloads/gfrc-monthly-techdoc-2026-12-fr.pdf" download>⬇ Télécharger</a><br><span class="muted small">pdf · 3.5MB</span></td>
+          <td class="c-dl"><a class="btn btn--sm lib-view" href="/viewer.html?file=/downloads/gfrc-monthly-techdoc-2026-12-fr.pdf?v=2&lang=fr">🔍 Lire</a><br><a class="btn btn--gold btn--sm" href="/downloads/gfrc-monthly-techdoc-2026-12-fr.pdf?v=2" download>⬇ Télécharger</a><br><span class="muted small">pdf · 4.2MB</span></td>
         </tr>
         <tr data-item data-cat="password">
           <td class="c-cat"><span class="lib-badge lib-badge--password">🔒 Mot de passe requis</span></td>
@@ -303,10 +321,10 @@
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798869394"></script>
-<script defer src="/assets/js/dl-return.js?v=1798869394"></script>
+<script defer src="/assets/js/main.js?v=1798872351"></script>
+<script defer src="/assets/js/dl-return.js?v=1798872351"></script>
 
-<script type="module" src="/assets/js/intro.js?v=1798869394"></script>
+<script type="module" src="/assets/js/intro.js?v=1798872351"></script>
 
 </body>
 </html>

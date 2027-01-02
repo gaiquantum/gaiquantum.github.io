@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Global Best Practice Case Analysis ⑨ Liquidity risk — computing Basel LCR and NSFR, and using a 30-day deposit-run Monte Carlo to find a bank that passes the ratios but is still at risk | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:title" content="Global Best Practice Case Analysis ⑨ Liquidity risk — computing Basel LCR and NSFR, and using a 30-day deposit-run Monte Carlo to find a bank that passes the ratios but is still at risk | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/en/posts/2027-01-01-bp-09-liquidity-lcr-nsfr">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798872351">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798872351">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/en/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Home">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choose language"><a href="/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Main menu">
+  <button class="fmenu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/greeting.html">About the Center</a></h2>
+      
+      <ul><li><a data-i="0" href="/en/greeting.html">Director's Greeting</a></li><li><a data-i="1" href="/en/about.html">History & Organization</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/research.html">What we study</a></h2>
+      
+      <ul><li><a data-i="2" href="/en/research.html">Research Areas</a></li><li><a data-i="3" href="/en/methodology.html">Methodology</a></li><li><a data-i="4" href="/en/systems.html">Packages & Systems</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/weekly.html">What we publish</a></h2>
+      
+      <ul><li><a data-i="6" href="/en/weekly.html">Weekly Reports</a></li><li><a data-i="7" href="/en/practice.html" aria-current="page">Best Practice</a></li><li><a data-i="5" href="/en/board.html">Board</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/library.html">Files and media</a></h2>
+      
+      <ul><li><a data-i="8" href="/en/library.html">Library</a></li><li><a data-i="9" href="/en/media.html">Media</a></li><li><a href="/en/app.html">Get the app</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Global Best Practice Case Analysis ⑨ Liquidity risk — computing Basel LCR and NSFR, and using a 30-day deposit-run Monte Carlo to find a bank that passes the ratios but is still at risk">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Global Best Practice Case Analysis ⑨ Liquidity risk — computing Basel LCR and NSFR, and using a 30-day deposit-run Monte Carlo to find a bank that passes the ratios but is still at risk</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="What we publish"><div><a data-i="6" href="/en/weekly.html">Weekly Reports</a><a data-i="7" href="/en/practice.html" aria-current="page">Best Practice</a><a data-i="5" href="/en/board.html">Board</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Global Best Practice Case Analysis ⑨ Liquidity risk — computing Basel LCR and NSFR, and using a 30-day deposit-run Monte Carlo to find a bank that passes the ratios but is still at risk","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Global Best Practice Case Analysis ⑨ Liquidity risk — computing Basel LCR and NSFR, and using a 30-day deposit-run Monte Carlo to find a bank that passes the ratios but is still at risk","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Global Best Practice Case Analysis ⑨ Liquidity risk — computing Basel LCR and NSFR, and using a 30-day deposit-run Monte Carlo to find a bank that passes the ratios but is still at risk","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Global Best Practice Case Analysis ⑨ Liquidity risk — computing Basel LCR and NSFR, and using a 30-day deposit-run Monte Carlo to find a bank that passes the ratios but is still at risk","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/en/practice.html">← Best Practice list</a>
+    <span>2027.01.01</span>
+    <span>Research Center (GAFRC Treasury & Liquidity Risk)</span>
+    <span class="badge">Case Analysis</span>
+    <a class="orig" href="/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html" lang="ko">Korean original</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC Global Best Practice</span><span class="rn__type">Global Best Practice Case Analysis</span></div>
+    <div class="rn__meta">
+      <span>2027-01-01</span>
+      <span>Authors: Research Center (GAFRC Treasury & Liquidity Risk)</span><span>Document no.: GAFRC-BP-2027-01-09</span><span>Version 1.0 (2027-01-01)</span></div><p class="rn__call">This bank's LCR is 105.4% and its NSFR 110.0%, both above the supervisory minimum (100%). But $1.2bn of uninsured corporate deposits sit with the top 20 depositors, so even at the same average run rate the tail in which a few large depositors leave together is fatter. The 30-day liquidity shortfall probability rises 28%, from 0.099% under a large-pool assumption to 0.127%, above the 0.1% appetite. Buying $73.6m more Treasuries, or moving the top 5 into 1-year term deposits (shortfall probability 0.026%, LCR 127%), fixes it.</p><div class="rn__stats"><div class="tn-g"><b>105.4% / 110.0%</b><span>LCR / NSFR</span></div><div class="tn-h"><b>0.127%</b><span>30-day shortfall prob. (lumpy)</span></div><div class="tn-n"><b>97.1%</b><span>LCR after +200bp</span></div><div class="tn-g"><b>138×</b><span>MC variance reduction (IS+CV)</span></div></div><div class="rn__kp">
+      <h2>Key points</h2>
+      <ul><li><strong>Problem:</strong> the bank’s Treasury computes the Basel LCR and NSFR for supervisory reporting, uses an internal liquidity stress test (ILAAP) to compare ‘the probability of running out of liquidity within 30 days’ with the risk appetite (0.1%), and, if it falls short, proposes remedies to the board.</li><li><strong>Solution:</strong> work through HQLA haircuts and the 15% and 40% cap adjustments, outflow rates and the 75% inflow cap cell by cell (LCR), and multiply by ASF and RSF factors (NSFR). Model runs with a one-factor Vasicek model (calm run rate p and correlation ρ by category) and the top 20 corporate depositors as individual Bernoulli draws; use importance sampling that shifts the common factor’s mean to z*, with the large-pool approximation (exact probability 1 − Φ(z*)) as a control variate.</li><li><strong>Result:</strong> HQLA $1.87bn, net cash outflows $1.775bn → LCR 105.4%. ASF $6.645bn, RSF $6.040bn → NSFR 110.0%. Large-pool z* = 3.093 (shortfall probability 0.099%); with lumpy depositors 0.127% ± 0.0007pp (1/138 of the plain-MC variance). Remedies: +$73.6m of L1 (LCR 109.5%) or $762m of the top 5 moved to term deposits (LCR 127.2%, 0.026%).</li><li><strong>Takeaway:</strong> the LCR uses ‘average’ outflow rates by category and cannot see depositor concentration. In March 2023 total deposits at small US banks fell only 4.1% in four weeks, yet individual banks with concentrated uninsured deposits lost a quarter of their deposits in a day. Alongside compliance with the ratios, an internal stress test that reflects concentration and rate sensitivity is needed.</li></ul>
+    </div></header><div class="prose">
+  <p><strong>In one line.</strong> The liquidity coverage ratio (LCR) asks whether the high-quality liquid assets (HQLA) a bank can sell for cash exceed its net outflows over 30 days of severe stress; the net stable funding ratio (NSFR) asks whether assets that stay for more than a year are funded by money that stays for more than a year. This case works both ratios by hand, then measures with a Monte Carlo the depositor concentration and rate risk that the ratios miss.</p>
+
+<div class="callout"><b>Case overview</b>Models: Basel LCR and NSFR, one-factor Vasicek deposit-run model, Monte Carlo with lumpy depositors · Regulatory standards: Basel III LCR (BCBS 2013, Basel Framework LCR30 and LCR40), NSFR (BCBS 2014, NSF), Principles for Sound Liquidity Risk Management (BCBS 2008), internal liquidity adequacy assessment (ILAAP) · Data: FRED H.8 weekly deposits (all, small and large domestically chartered commercial banks, 2000-01 to 2026-12-23), FRED 10-year Treasury (DGS10) · Outputs: Python <code>liquidity.py</code>, 7-sheet live-formula Excel</div>
+
+<h2 id="1-the-problem">1. The problem</h2>
+
+<p>Take a hypothetical US regional bank with $10bn of assets and $1bn of Tier 1 capital. It has a large book of uninsured corporate deposits (above the $250,000 deposit-insurance limit), $2.5bn, and half of it ($1.2bn) sits with 20 companies. The book carries the lessons of the March 2023 US regional bank turmoil.</p>
+
+<p class="tcap">Table 1: Balance sheet ($m)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Assets</th>
+      <th>Amount</th>
+      <th>Liabilities and equity</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Cash and central bank reserves (L1)</td>
+      <td>400</td>
+      <td>Stable retail deposits (insured)</td>
+      <td>1,500</td>
+    </tr>
+    <tr>
+      <td>US Treasuries (L1)</td>
+      <td>800</td>
+      <td>Less stable retail deposits</td>
+      <td>1,800</td>
+    </tr>
+    <tr>
+      <td>GSE agency MBS (L2A)</td>
+      <td>600</td>
+      <td>Operational deposits (corporate payments and cash management)</td>
+      <td>800</td>
+    </tr>
+    <tr>
+      <td>Corporate bonds AA− or better (L2A)</td>
+      <td>100</td>
+      <td>Non-operational corporate deposits (insured)</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>BBB corporate bonds and equities (L2B)</td>
+      <td>150</td>
+      <td>Non-operational corporate deposits (uninsured, granular)</td>
+      <td>1,300</td>
+    </tr>
+    <tr>
+      <td>Loans to financial institutions (&lt; 6 months)</td>
+      <td>200</td>
+      <td>Non-operational corporate deposits (uninsured, top 20)</td>
+      <td>1,200</td>
+    </tr>
+    <tr>
+      <td>Corporate loans (&lt; 1 year)</td>
+      <td>600</td>
+      <td>Deposits from financial institutions</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>Residential mortgages (risk weight ≤ 35%)</td>
+      <td>3,500</td>
+      <td>Repo backed by L1 (within 30 days)</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>Corporate loans (&gt; 1 year)</td>
+      <td>2,800</td>
+      <td>Long-term wholesale funding (&gt; 1 year)</td>
+      <td>800</td>
+    </tr>
+    <tr>
+      <td>Non-HQLA securities (municipals etc.)</td>
+      <td>500</td>
+      <td>Other liabilities</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>Other assets</td>
+      <td>350</td>
+      <td>Equity (Tier 1)</td>
+      <td>1,000</td>
+    </tr>
+    <tr>
+      <td><strong>Total</strong></td>
+      <td><strong>10,000</strong></td>
+      <td><strong>Total</strong></td>
+      <td><strong>10,000</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC assumptions. Off balance sheet: undrawn committed corporate credit facilities $1bn, undrawn liquidity facilities $0.2bn. Loans maturing within 30 days: corporate $0.4bn, financial institutions $0.2bn. Top-20 deposits follow a Zipf distribution (no. 1 $333m → no. 20 $17m).</p>
+
+<p>The Treasury has three tasks.</p>
+
+<ol>
+  <li><strong>Supervisory ratios:</strong> compute the LCR and NSFR under the Basel standards (minimum 100%).</li>
+  <li><strong>Internal stress:</strong> model the distribution of 30-day withdrawals and compare the probability that ‘available liquidity &lt; withdrawals’ with a risk appetite of 0.1% (once in 1,000 years).</li>
+  <li><strong>Remedies and sensitivity:</strong> if it falls short, find the cheapest remedy, and show how the ratios move when higher rates cut the market value of the bonds held.</li>
+</ol>
+
+<h2 id="2-theory">2. Theory</h2>
+
+<h3 id="21-lcr">2.1 LCR</h3>
+
+<p>\[ \text{LCR}=\frac{\text{Stock of HQLA}}{\text{30-day net cash outflows}}\ge 100\% ,\qquad \text{NCO}=\sum_i B_i r_i-\min\Big(\sum_j A_j s_j,\;0.75\sum_i B_i r_i\Big) \]</p>
+
+<p>\(B_i\) is the balance of a liability or commitment and \(r_i\) its Basel outflow rate (stable retail 5%, less stable retail 10%, operational deposits 25%, insured corporate 20%, uninsured corporate 40%, financial institutions 100%, L1-backed repo 0%, corporate credit facilities 10%, liquidity facilities 30%); \(A_j s_j\) are contractual inflows (corporate loans 50%, loans to financial institutions 100%). Inflows count only up to 75% of outflows.</p>
+
+<p>HQLA is capped after haircuts (L2A 15%, L2B 50%) (Basel LCR Annex 1, paragraph 28).</p>
+
+<p>\[ \text{adj}_{15}=\max\Big(L2B-\tfrac{15}{85}(L1+L2A),\;L2B-\tfrac{15}{60}L1,\;0\Big),\qquad \text{adj}_{40}=\max\big(L2A+L2B-\text{adj}_{15}-\tfrac23L1,\;0\big) \]</p>
+
+<p>\[ \text{HQLA}=L1+L2A+L2B-\text{adj}_{15}-\text{adj}_{40} \]</p>
+
+<h3 id="22-nsfr">2.2 NSFR</h3>
+
+<p>\[ \text{NSFR}=\frac{\text{ASF}}{\text{RSF}}=\frac{\sum_k L_k a_k}{\sum_m A_m f_m+0.05\times\text{undrawn commitments}}\ge100\% \]</p>
+
+<p>ASF factors \(a_k\): capital and funding over one year 100%, stable retail 95%, less stable retail 90%, corporate deposits 50%, financial institutions under one year 0%. RSF factors \(f_m\): cash 0%, L1 Treasuries 5%, L2A 15%, L2B 50%, loans to financial institutions under six months 15%, corporate loans under one year 50%, mortgages with risk weight ≤ 35% 65%, loans over one year and non-HQLA securities 85%, other 100%.</p>
+
+<h3 id="23-one-factor-deposit-run-model">2.3 One-factor deposit-run model</h3>
+
+<p>A depositor withdraws within 30 days when the latent variable \(\sqrt\rho\,Z+\sqrt{1-\rho}\,\varepsilon&lt;\Phi^{-1}(p)\) (the same structure as Vasicek’s 2002 default model, with the sign turned towards withdrawal). \(Z\) is a fear common to all depositors (market rumours, another bank’s failure) and \(\varepsilon\) the individual circumstances. With very many depositors, the withdrawn share of category \(i\) becomes a function of \(Z\) alone.</p>
+
+<p>\[ \text{run rate}_i(Z)=\Phi\left(\frac{\Phi^{-1}(p_i)+\sqrt{\rho_i}\,Z}{\sqrt{1-\rho_i}}\right) \]</p>
+
+<p>Total withdrawals \(L(Z)=\sum_i B_i\,\text{run rate}_i(Z)\) increase monotonically in \(Z\), so finding the \(z^*\) at which they equal available liquidity \(H\) gives <strong>the shortfall probability exactly as \(1-\Phi(z^*)\)</strong>. This becomes the Monte Carlo’s control variate.</p>
+
+<h3 id="24-lumpy-depositors-and-variance-reduction">2.4 Lumpy depositors and variance reduction</h3>
+
+<p>The top 20 are not ‘many depositors’. Given \(Z\), each company \(k\) withdraws its whole deposit \(D_k\) with probability \(\text{run rate}(Z)\) (conditionally independent Bernoulli). The mean is the same as in the pool approximation, but the variance is larger and the tail fatter. A rare event near 0.1% makes plain MC inefficient.</p>
+
+<ul>
+  <li><strong>Importance sampling (IS):</strong> draw \(Z\sim N(\theta,1)\) with \(\theta=z^*\) and multiply by the weight \(w=e^{-\theta Z+\theta^2/2}\).</li>
+  <li><strong>Control variate (CV):</strong> the pool-approximation indicator \(X=w\,\mathbf 1\{L(Z)&gt;H\}\) computed with the same \(Z\) has the exactly known expectation \(1-\Phi(z^*)\). \(\hat p=\bar Y-\hat\beta(\bar X-(1-\Phi(z^*)))\).</li>
+</ul>
+
+<h2 id="3-data-and-design">3. Data and design</h2>
+
+<ul>
+  <li><strong>FRED H.8 (weekly, seasonally adjusted):</strong> deposits at all commercial banks (DPSACBW027SBOG), small domestically chartered banks (DPSSCBW027SBOG) and large domestically chartered banks (DPSLCBW027SBOG), 2000-01-05 to 2026-12-23 (1,408 weeks). The 4-week change serves as a system-level proxy for 30-day withdrawals.</li>
+  <li><strong>FRED DGS10:</strong> the largest 12-month rise in the monthly average 10-year yield over 2000–2026 (2.40pp, 2022) sets the size of the rate shock.</li>
+  <li><strong>Model parameters (assumptions):</strong> the calm 30-day run rate p and correlation ρ are as in Table 3. They were set so that the 99.9% run rate is broadly close to the Basel outflow rate (reading the supervisory scenario as ‘once in a thousand years’); operational deposits, held for payments, are set lower than Basel, and committed facilities higher, reflecting the rush to draw them under stress.</li>
+  <li><strong>Monte Carlo:</strong> 200,000 paths (compared with 200,000 plain-MC paths), risk appetite 0.1%.</li>
+</ul>
+
+<h2 id="4-analytical-solution">4. Analytical solution</h2>
+
+<h3 id="step-1-hqla-and-caps">Step 1: HQLA and caps</h3>
+
+<p>L1 = 400 + 800 = 1,200. L2A = (600 + 100) × 0.85 = 595. L2B = 150 × 0.5 = 75.</p>
+
+<p>15% cap: 75 − (15/85) × 1,795 = −241.8 and 75 − (15/60) × 1,200 = −225 → both negative, adjustment 0. 40% cap: 595 + 75 − 0 − (2/3) × 1,200 = −130 → adjustment 0. <strong>HQLA = 1,870.</strong></p>
+
+<h3 id="step-2-net-cash-outflows-and-lcr">Step 2: net cash outflows and LCR</h3>
+
+<p class="tcap">Table 2: 30-day outflows ($m)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Balance</th>
+      <th>Rate</th>
+      <th>Outflow</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Retail stable / less stable</td>
+      <td>1,500 / 1,800</td>
+      <td>5% / 10%</td>
+      <td>75 / 180</td>
+    </tr>
+    <tr>
+      <td>Operational deposits</td>
+      <td>800</td>
+      <td>25%</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>Corporate insured / uninsured granular / uninsured top 20</td>
+      <td>300 / 1,300 / 1,200</td>
+      <td>20% / 40% / 40%</td>
+      <td>60 / 520 / 480</td>
+    </tr>
+    <tr>
+      <td>Deposits from financial institutions</td>
+      <td>500</td>
+      <td>100%</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>L1-backed repo</td>
+      <td>300</td>
+      <td>0%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Credit facilities / liquidity facilities</td>
+      <td>1,000 / 200</td>
+      <td>10% / 30%</td>
+      <td>100 / 60</td>
+    </tr>
+    <tr>
+      <td><strong>Total outflows</strong></td>
+      <td> </td>
+      <td> </td>
+      <td><strong>2,175</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Inflows = 400 × 50% + 200 × 100% = 400. The 75% cap is 1,631, so all 400 count. NCO = 2,175 − 400 = 1,775. <strong>LCR = 1,870 / 1,775 = 105.4%.</strong></p>
+
+<h3 id="step-3-nsfr">Step 3: NSFR</h3>
+
+<p>ASF = 1,500×0.95 + 1,800×0.90 + (800 + 300 + 1,300 + 1,200)×0.50 + 800 + 1,000 = 1,425 + 1,620 + 1,800 + 1,800 = <strong>6,645</strong>.</p>
+
+<p>RSF = 800×0.05 + 700×0.15 + 150×0.50 + 200×0.15 + 600×0.50 + 3,500×0.65 + (2,800 + 500)×0.85 + 350 + 1,200×0.05 = 40 + 105 + 75 + 30 + 300 + 2,275 + 2,805 + 350 + 60 = <strong>6,040</strong>. <strong>NSFR = 110.0%.</strong></p>
+
+<h3 id="step-4-stressed-run-rates">Step 4: stressed run rates</h3>
+
+<p>For uninsured granular corporate deposits (p = 6%, ρ = 0.20) at \(Z=3.09\) (99.9%): \(\Phi^{-1}(0.06)=-1.555\), \(\sqrt{0.2}\times3.09=1.382\), \((-1.555+1.382)/\sqrt{0.8}=-0.193\), \(\Phi(-0.193)=42.3\%\) → 550 (Basel 520).</p>
+
+<p class="tcap">Table 3: Parameters and 99.9% withdrawals by category ($m)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>p</th>
+      <th>ρ</th>
+      <th>99.9% run rate</th>
+      <th>99.9% withdrawal</th>
+      <th>Basel outflow</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Retail stable</td>
+      <td>1%</td>
+      <td>0.06</td>
+      <td>5.3%</td>
+      <td>79</td>
+      <td>75</td>
+    </tr>
+    <tr>
+      <td>Retail less stable</td>
+      <td>2%</td>
+      <td>0.08</td>
+      <td>10.9%</td>
+      <td>197</td>
+      <td>180</td>
+    </tr>
+    <tr>
+      <td>Operational deposits</td>
+      <td>3%</td>
+      <td>0.10</td>
+      <td>17.0%</td>
+      <td>136</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>Corporate insured</td>
+      <td>4%</td>
+      <td>0.10</td>
+      <td>20.7%</td>
+      <td>62</td>
+      <td>60</td>
+    </tr>
+    <tr>
+      <td>Corporate uninsured (granular · top 20)</td>
+      <td>6%</td>
+      <td>0.20</td>
+      <td>42.3%</td>
+      <td>550 · 508</td>
+      <td>520 · 480</td>
+    </tr>
+    <tr>
+      <td>Deposits from financial institutions</td>
+      <td>20%</td>
+      <td>0.25</td>
+      <td>79.2%</td>
+      <td>396</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>Credit / liquidity facilities</td>
+      <td>3% / 10%</td>
+      <td>0.15 / 0.20</td>
+      <td>22.9% / 54.5%</td>
+      <td>229 / 109</td>
+      <td>100 / 60</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="exhibit"><figcaption>Exhibit 1: Basel outflows and model 99.9% withdrawals by category — committed facilities exceed Basel, financial-institution and operational deposits fall short of it</figcaption><img src="/assets/img/reports/2027-01-01/en/bp-liq-categories.svg" alt="Bar chart comparing Basel 30-day outflows and model 99.9% withdrawals for nine categories" /><p class="exhibit__src">Source: BCBS (2013), GAFRC calculations. The sum of category 99.9% values (2,266) is below the joint 99.9% (2,324, including lumpiness), because with a single common factor all categories rise together at the same Z.</p></figure>
+
+<h3 id="step-5-z-and-the-exact-shortfall-probability">Step 5: z* and the exact shortfall probability</h3>
+
+<p>Available liquidity H = HQLA 1,870 + contractual inflows 400 = 2,270. Solving \(L(z)=2{,}270\) by bisection gives <strong>z* = 3.093</strong> and a pool shortfall probability of <strong>1 − Φ(3.093) = 0.099%</strong> — right at the 0.1% appetite.</p>
+
+<figure class="exhibit"><figcaption>Exhibit 2: Common run factor and 30-day withdrawals — withdrawals grow convexly in Z and exceed available liquidity at Z = 3.09</figcaption><img src="/assets/img/reports/2027-01-01/en/bp-liq-stress.svg" alt="Curve of 30-day withdrawals against the common factor Z with available-liquidity and Basel-outflow lines" /><p class="exhibit__src">Source: GAFRC calculations. The Excel sheet '스트레스모형' (stress model) finds the same z* in cell formulas with 45 bisection steps (difference 6×10⁻¹⁴).</p></figure>
+
+<h2 id="5-empirical-results">5. Empirical results</h2>
+
+<h3 id="51-monte-carlo-with-lumpy-depositors">5.1 Monte Carlo with lumpy depositors</h3>
+
+<p class="tcap">Table 4: 30-day liquidity shortfall probability (200,000 paths)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Base book</th>
+      <th>Standard error</th>
+      <th>Variance reduction</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Pool approximation (exact)</td>
+      <td>0.0990%</td>
+      <td>–</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>Plain MC (lumpy)</td>
+      <td>0.1170%</td>
+      <td>0.0076pp</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>Importance sampling</td>
+      <td>0.1269%</td>
+      <td>0.0007pp</td>
+      <td>125×</td>
+    </tr>
+    <tr>
+      <td><strong>IS + control variate</strong></td>
+      <td><strong>0.1268%</strong></td>
+      <td><strong>0.0007pp</strong></td>
+      <td><strong>138×</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source: GAFRC calculations. β = 0.52. Matching the precision of IS+CV with plain MC would take about 27.6 million paths.</p>
+
+<p>Treating the top 20 as individual depositors raises the shortfall probability from 0.099% to 0.127%, <strong>up 28%</strong>, above the risk appetite. Average withdrawals ($388m) are unchanged; the tail got fatter. The departure of the largest company alone ($333m) wipes out 15% of available liquidity.</p>
+
+<h3 id="52-remedies">5.2 Remedies</h3>
+
+<figure class="exhibit"><figcaption>Exhibit 3: Shortfall probability by remedy — extra Treasuries barely meet the appetite, while extending large depositors' maturities is far more effective</figcaption><img src="/assets/img/reports/2027-01-01/en/bp-liq-remedy.svg" alt="Bars of shortfall probability for pool approximation, lumpy depositors, extra L1 purchase and top-5 term-out, with a 0.1% appetite line" /><p class="exhibit__src">Source: GAFRC calculations. Error bars = 95% interval (IS+CV).</p></figure>
+
+<p class="tcap">Table 5: Comparison of remedies</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Remedy</th>
+      <th>Content</th>
+      <th>LCR</th>
+      <th>Shortfall probability</th>
+      <th>Cost (annual, assumed)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Base</td>
+      <td>–</td>
+      <td>105.4%</td>
+      <td>0.127%</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>A. Buy more L1</td>
+      <td>Buy Treasuries with $73.6m of funding over one year</td>
+      <td>109.5%</td>
+      <td>0.099%</td>
+      <td>Funding spread × $73.6m</td>
+    </tr>
+    <tr>
+      <td>B. Extend maturities</td>
+      <td>Top 5, $762m → 1-year term deposits</td>
+      <td>127.2%</td>
+      <td>0.026%</td>
+      <td>Term-deposit premium × $762m</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The size of remedy A was found by bisection on ‘IS+CV estimate with the same random numbers = 0.1%’ (the pool approximation would give zero extra purchase and miss the lumpiness effect). Remedy B cuts outflows by 305 (= 762 × 40%), lifting the LCR sharply and lowering the concentration itself. If the term-deposit premium is less than a tenth of the funding spread, B is cheaper.</p>
+
+<h3 id="53-rate-sensitivity-and-the-h8-data">5.3 Rate sensitivity and the H.8 data</h3>
+
+<p>If rates rise 200bp (in 2022 the 10-year rose 2.40pp in 12 months), the market value of Treasuries (modified duration 4.5), MBS (6.0) and corporate bonds (5.0) falls, HQLA shrinks from 1,870 to 1,724 and <strong>the LCR drops to 97.1%, below the minimum</strong>. This is why HQLA is valued at market rather than book value, and it is the 2023 lesson in which unrealised losses on held-to-maturity (HTM) securities surfaced in a liquidity crisis.</p>
+
+<figure class="exhibit"><figcaption>Exhibit 4: 4-week change in US bank deposits — for the system as a whole, small banks fell only 4.1% even in March 2023</figcaption><img src="/assets/img/reports/2027-01-01/en/bp-liq-h8.svg" alt="Time series of 4-week deposit changes at small and large domestic banks, 2000–2026" /><p class="exhibit__src">Source: FRED H.8 (DPSSCBW027SBOG, DPSLCBW027SBOG), to 2026-12-23. The −7.6% at large banks in October 2001 was the reversal of deposits that surged right after 9/11.</p></figure>
+
+<p class="tcap">Table 6: H.8 4-week deposit change (2000-02 to 2026-12, 1,404 observations)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Bank group</th>
+      <th>Mean</th>
+      <th>SD</th>
+      <th>1% quantile</th>
+      <th>0.1% quantile</th>
+      <th>Minimum (date)</th>
+      <th>Min. Mar–Apr 2023</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>All commercial banks</td>
+      <td>+0.50%</td>
+      <td>0.76</td>
+      <td>−0.89%</td>
+      <td>−2.36%</td>
+      <td>−5.23% (2001-10-10)</td>
+      <td>−2.38%</td>
+    </tr>
+    <tr>
+      <td>Small domestic banks</td>
+      <td>+0.57%</td>
+      <td>0.76</td>
+      <td>−0.97%</td>
+      <td>−3.85%</td>
+      <td>−4.11% (2023-03-29)</td>
+      <td>−4.11%</td>
+    </tr>
+    <tr>
+      <td>Large domestic banks</td>
+      <td>+0.49%</td>
+      <td>0.99</td>
+      <td>−1.13%</td>
+      <td>−2.28%</td>
+      <td>−7.59% (2001-10-10)</td>
+      <td>−1.30%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The worst 4 weeks for small banks as a group in 2023 were −4.1%, but in this bank’s model the 99.9% run rate of less stable retail deposits alone is 10.9%, and the Basel-weighted deposit outflow rate is 27.2% (2,015 / 7,400). At the system level, deposits move between banks and diversify. According to the Fed’s review of the supervision of SVB (2023), SVB lost $42bn (about a quarter of its deposits) on 9 March in a single day, and about $100bn of withdrawal requests were queued for the next day. <strong>System data do not tell you about an individual bank’s tail.</strong></p>
+
+<h2 id="6-discussion-of-the-model-and-results">6. Discussion of the model and results</h2>
+
+<ol>
+  <li><strong>The ratios are a necessary condition.</strong> The LCR is a linear calculation with average outflow rates by category, so it gives the same value whether $2.5bn of uninsured deposits are spread over 1,000 depositors or concentrated in 20. Concentration is meant to be watched separately through the Basel ‘monitoring tools’ (concentration of funding); this case turns it into a probability.</li>
+  <li><strong>Correlation makes the tail.</strong> Lowering ρ from 0.20 to 0.10 cuts the 99.9% run rate of uninsured corporate deposits from 42% to 27%. Of all the parameters, ρ moves the result most, not p. Digital banking and social media synchronise depositor behaviour and raise ρ.</li>
+  <li><strong>Rates and liquidity are one risk.</strong> At +200bp the LCR falls by 8.2pp. The EVE losses of interest rate risk (case ⑥) pass straight into the liquidity ratio through the fall in HQLA market value.</li>
+  <li><strong>Remedies work on both numerator and denominator.</strong> Adding HQLA (A) is an ‘insurance premium’ that eats into earnings; lengthening deposit maturities (B) shrinks the source of the risk (concentration and short tenor).</li>
+  <li><strong>Variance reduction makes the decision possible.</strong> Telling 0.1% from 0.127% needs a standard error below 0.005pp. What would take 27 million plain-MC paths, IS+CV does with 200,000.</li>
+</ol>
+
+<h2 id="7-excel-and-python-implementation">7. Excel and Python implementation</h2>
+
+<p class="tcap">Table 7: Excel sheets (yellow = input; everything else = cell formulas; Python values for cross-checks)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Sheet</th>
+      <th>Content</th>
+      <th>Key formulas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>요약 (Summary)</td>
+      <td>LCR, NSFR, z*, shortfall probability, remedies, validation</td>
+      <td>References to other sheets</td>
+    </tr>
+    <tr>
+      <td>LCR</td>
+      <td>HQLA haircuts and 15%/40% caps, outflows, inflows, 75% cap, LCR, extra-L1 input</td>
+      <td><code>SUMIF</code>, <code>MAX</code>, <code>MIN</code>, <code>SUMPRODUCT</code></td>
+    </tr>
+    <tr>
+      <td>NSFR</td>
+      <td>ASF and RSF factors, 5% for off-balance-sheet commitments</td>
+      <td><code>SUMPRODUCT</code></td>
+    </tr>
+    <tr>
+      <td>예금자료 (Deposit data)</td>
+      <td>H.8, 1,408 weeks, 4-week changes, statistics, chart</td>
+      <td><code>AVERAGE</code>, <code>STDEV.S</code>, <code>PERCENTILE.INC</code>, <code>MIN</code></td>
+    </tr>
+    <tr>
+      <td>스트레스모형 (Stress model)</td>
+      <td>Vasicek run rate by category, 45 bisection steps for z*, exact probability, Z grid and chart</td>
+      <td><code>NORM.S.DIST</code>, <code>NORM.S.INV</code>, <code>SQRT</code>, <code>IF</code></td>
+    </tr>
+    <tr>
+      <td>몬테카를로 (Monte Carlo)</td>
+      <td>Zipf deposit sizes, MC results (plain, IS, IS+CV), recomputed exact probability, lumpiness effect</td>
+      <td><code>NORM.S.DIST</code></td>
+    </tr>
+    <tr>
+      <td>처방 (Remedies)</td>
+      <td>HQLA market value at +200bp, LCR after top-5 term-out, LCR after L1 remedy</td>
+      <td>Duration approximation</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>LibreOffice recalculation gives 0 error cells; the LCR, NSFR, remedy LCRs, H.8 statistics and Z grid match Python exactly, and z* to 6×10⁻¹⁴.</p>
+
+<pre><code class="language-python">def vas(p, rho, z):                                    # one-factor run rate
+    return norm.cdf((norm.ppf(p) + np.sqrt(rho) * z) / np.sqrt(1 - rho))
+z1 = rng.standard_normal(n) + theta                    # importance sampling: Z ~ N(z*, 1)
+w = np.exp(-theta * z1 + 0.5 * theta**2)
+lump = (rng.random((n, 20)) &lt; vas(0.06, 0.2, z1)[:, None]) @ TOPS   # top 20
+Y = w * (pool(z1) + lump &gt; H); X = w * (pool_all(z1) &gt; H)           # E[X] = 1 − Φ(z*)
+p_hat = Y.mean() - beta * (X.mean() - norm.sf(zstar))
+</code></pre>
+
+<h2 id="8-best-practice-checklist-supervisory-standards">8. Best-practice checklist (supervisory standards)</h2>
+
+<ol>
+  <li><strong>Ratios and internal stress together:</strong> the LCR and NSFR are minimums; bank-specific risks (concentration, product features) are measured with internal stress tests (BCBS 2008 Principles 5 and 10, ILAAP).</li>
+  <li><strong>Concentration monitoring:</strong> report the share of top depositors and funding sources regularly (Basel LCR monitoring tools) and model them individually in stress tests.</li>
+  <li><strong>HQLA at market value:</strong> look at HQLA market values and haircuts together under rate shocks. Check the pledgeability and saleability of held-to-maturity securities too.</li>
+  <li><strong>Conservative inflows:</strong> apply the 75% cap and reflect how far loans can really be called under stress.</li>
+  <li><strong>Link to risk appetite:</strong> set the appetite with a measurable metric such as ‘probability of surviving 30 days’, and agree in advance on actions when a limit is breached (remedies A and B) — early warning and contingency funding plans.</li>
+  <li><strong>Parameter sensitivity:</strong> results are more sensitive to ρ than to p, so report a range of ρ. Do not set individual-bank parameters from system data (H.8) alone.</li>
+  <li><strong>Monte Carlo governance:</strong> reduce variance for rare events with importance sampling and control variates, and report the multiple (138×) and the standard error.</li>
+</ol>
+
+<h2 id="references">References</h2>
+
+<ol>
+  <li>Basel Committee on Banking Supervision (2013). <em>Basel III: The Liquidity Coverage Ratio and liquidity risk monitoring tools</em>. BIS. (Basel Framework LCR30 and LCR40)</li>
+  <li>Basel Committee on Banking Supervision (2014). <em>Basel III: the net stable funding ratio</em>. BIS. (Basel Framework NSF)</li>
+  <li>Basel Committee on Banking Supervision (2008). <em>Principles for Sound Liquidity Risk Management and Supervision</em>. BIS.</li>
+  <li>Board of Governors of the Federal Reserve System (2023). <em>Review of the Federal Reserve’s Supervision and Regulation of Silicon Valley Bank</em> (April 28).</li>
+  <li>Vasicek, O. (2002). Loan Portfolio Value. <em>Risk</em>, 15(12), 160–162.</li>
+  <li>Glasserman, P. (2004). <em>Monte Carlo Methods in Financial Engineering</em>. Springer (importance sampling, control variates).</li>
+  <li>Glasserman, P., &amp; Li, J. (2005). Importance Sampling for Portfolio Credit Risk. <em>Management Science</em>, 51(11), 1643–1656.</li>
+  <li>Diamond, D. W., &amp; Dybvig, P. H. (1983). Bank Runs, Deposit Insurance, and Liquidity. <em>Journal of Political Economy</em>, 91(3), 401–419.</li>
+  <li>Data: Federal Reserve Board, H.8 Assets and Liabilities of Commercial Banks in the United States; Federal Reserve Bank of St. Louis, FRED (DPSACBW027SBOG, DPSSCBW027SBOG, DPSLCBW027SBOG, DGS10).</li>
+</ol>
+
+<div class="callout"><b>Same series</b><a href="/en/posts/2026-12-31-bp-04-credit-economic-capital.html">Case ④ Credit risk</a> · <a href="/en/posts/2026-12-31-bp-05-market-risk-frtb.html">Case ⑤ Market risk</a> · <a href="/en/posts/2026-12-31-bp-06-irrbb.html">Case ⑥ Interest rate risk</a> · <a href="/en/posts/2026-12-31-bp-08-structural-breaks.html">Case ⑧ Structural breaks</a> · Code and Excel: <a href="/downloads/gafrc-best-practice-liquidity-2027-01.zip">gafrc-best-practice-liquidity-2027-01.zip</a> (password protected)</div>
+
+<div class="disclosure">This material is a case analysis for research and educational purposes by the GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER (GAFRC) and does not recommend buying or selling any financial product. The bank's balance sheet and run parameters are assumptions; the deposit data are published FRED data.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Global AIQUANTUM Financial Research Center</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Director, Research Center</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Business name</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Address</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Business type</span> Professional, scientific and technical services · management consulting</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Research materials on this site are for information only and do not constitute investment advice.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798872351"></script>
+<script defer src="/assets/js/dl-return.js?v=1798872351"></script>
+
+
+
+</body>
+</html>

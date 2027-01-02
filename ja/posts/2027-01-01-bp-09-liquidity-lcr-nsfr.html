@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>グローバル・ベストプラクティス事例分析 ⑨ 流動性リスク — バーゼルLCR・NSFRを計算し、30日預金流出ストレスのモンテカルロで「比率は満たしても危うい銀行」を見つける | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="グローバル・ベストプラクティス事例分析 ⑨ 流動性リスク — バーゼルLCR・NSFRを計算し、30日預金流出ストレスのモンテカルロで「比率は満たしても危うい銀行」を見つける | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2027-01-01-bp-09-liquidity-lcr-nsfr">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798872351">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798872351">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html" aria-current="page">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="グローバル・ベストプラクティス事例分析 ⑨ 流動性リスク — バーゼルLCR・NSFRを計算し、30日預金流出ストレスのモンテカルロで「比率は満たしても危うい銀行」を見つける">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">グローバル・ベストプラクティス事例分析 ⑨ 流動性リスク — バーゼルLCR・NSFRを計算し、30日預金流出ストレスのモンテカルロで「比率は満たしても危うい銀行」を見つける</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html">週間レポート</a><a data-i="7" href="/ja/practice.html" aria-current="page">ベストプラクティス</a><a data-i="5" href="/ja/board.html">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"グローバル・ベストプラクティス事例分析 ⑨ 流動性リスク — バーゼルLCR・NSFRを計算し、30日預金流出ストレスのモンテカルロで「比率は満たしても危うい銀行」を見つける","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"グローバル・ベストプラクティス事例分析 ⑨ 流動性リスク — バーゼルLCR・NSFRを計算し、30日預金流出ストレスのモンテカルロで「比率は満たしても危うい銀行」を見つける","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"グローバル・ベストプラクティス事例分析 ⑨ 流動性リスク — バーゼルLCR・NSFRを計算し、30日預金流出ストレスのモンテカルロで「比率は満たしても危うい銀行」を見つける","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"グローバル・ベストプラクティス事例分析 ⑨ 流動性リスク — バーゼルLCR・NSFRを計算し、30日預金流出ストレスのモンテカルロで「比率は満たしても危うい銀行」を見つける","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--practice">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/practice.html">← ベストプラクティス 一覧</a>
+    <span>2027.01.01</span>
+    <span>リサーチセンター（GAFRC資金・流動性リスクチーム）</span>
+    <span class="badge">事例分析</span>
+    <a class="orig" href="/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html" lang="ko">韓国語原文</a>
+  </div><header class="rn rn--practice">
+    <div class="rn__bar"><span class="rn__series">GAFRC グローバル・ベストプラクティス</span><span class="rn__type">グローバル・ベストプラクティス事例分析 (Global Best Practice Case Analysis)</span></div>
+    <div class="rn__meta">
+      <span>2027-01-01</span>
+      <span>執筆: リサーチセンター（GAFRC資金・流動性リスクチーム）</span><span>文書番号: GAFRC-BP-2027-01-09</span><span>版 1.0 (2027-01-01)</span></div><p class="rn__call">この銀行のLCRは105.4%、NSFRは110.0%で、いずれも監督基準（100%）を上回る。しかし非付保の法人預金12億ドルが上位20社に集中しているため、平均流出率が同じでも、少数の大口預金者が同時に抜ける裾が厚くなる。30日流動性不足確率は大規模プール仮定の0.099%から0.127%へ28%上昇し、リスク選好0.1%を超える。国債を7,360万ドル買い増すか、上位5社を1年定期預金に移せば（不足確率0.026%、LCR 127%）解消する。</p><div class="rn__stats"><div class="tn-g"><b>105.4% / 110.0%</b><span>LCR / NSFR</span></div><div class="tn-h"><b>0.127%</b><span>30日不足確率（大口反映）</span></div><div class="tn-n"><b>97.1%</b><span>金利+200bp時のLCR</span></div><div class="tn-g"><b>138倍</b><span>MC分散減少（IS+CV）</span></div></div><div class="rn__kp">
+      <h2>要点</h2>
+      <ul><li><strong>課題：</strong> 銀行の資金部門（トレジャリー）がバーゼルLCR・NSFRを計算して監督報告を行い、内部流動性ストレステスト（ILAAP）で「30日以内に流動性が尽きる確率」をリスク選好（0.1%）と比べ、不足すれば処方を取締役会に提示する。</li><li><strong>解法：</strong> HQLAのヘアカットと15%・40%上限調整、流出率・流入75%上限をセル単位で解き（LCR）、ASF・RSF係数を掛けてNSFRを求める。流出は1因子Vasicekモデル（区分別の平時流出率pと相関ρ）で、上位20社の法人預金者は個別のベルヌーイでモデル化し、共通因子の平均をz*に移す重要度サンプリングと、大規模プール近似（厳密確率1 − Φ(z*)）を制御変量に使う。</li><li><strong>結果：</strong> HQLA 18.7億、純資金流出17.75億 → LCR 105.4%。ASF 66.45億、RSF 60.40億 → NSFR 110.0%。プール近似z* = 3.093（不足確率0.099%）、大口反映0.127% ± 0.0007%pt（単純MC比で分散138分の1）。処方：L1 +7,360万（LCR 109.5%）または上位5社7.6億の定期預金への転換（LCR 127.2%、0.026%）。</li><li><strong>示唆：</strong> LCRは区分別の「平均」流出率で計算するため、預金者の集中を捉えられない。2023年3月、米国小規模銀行全体の預金は4週間で4.1%減っただけだが、非付保預金が集中した個別銀行は1日で預金の4分の1を失った。比率の遵守とともに、集中度・金利感応度を反映した内部ストレスが必要だ。</li></ul>
+    </div></header><div class="prose">
+  <p><strong>一行要約。</strong> 流動性カバレッジ比率（LCR）は「深刻なストレスが30日続くとき、売って現金にできる高品質流動資産（HQLA）が純流出より多いか」を、安定調達比率（NSFR）は「1年を超えて残る資産を1年を超えて残る資金で調達しているか」を見ます。この事例は2つの比率を手計算で解いた後、比率が見落とす預金者の集中と金利リスクをモンテカルロで測定します。</p>
+
+<div class="callout"><b>事例の概要</b>対象モデル：バーゼルLCR・NSFR、1因子Vasicek預金流出モデル、大口預金者モンテカルロ・規制基準：バーゼルIII LCR（BCBS 2013、バーゼル・フレームワークLCR30・LCR40）、NSFR（BCBS 2014、NSF）、健全な流動性リスク管理の原則（BCBS 2008）、内部流動性適正性評価（ILAAP）・データ：FRED H.8週次預金（全体・小規模・大規模国内商業銀行、2000-01〜2026-12-23）、FRED 10年国債（DGS10）・成果物：Python <code>liquidity.py</code>、セル数式Excel 7シート</div>
+
+<h2 id="1-実務課題">1. 実務課題</h2>
+
+<p>仮想の米国地方銀行を想定します。資産100億ドル、Tier 1資本10億ドルで、非付保（預金保険の上限25万ドル超）の法人預金が25億ドルと多く、その半分（12億）が上位20社に集中しています。2023年3月の米国地方銀行危機の教訓をそのまま映した帳簿です。</p>
+
+<p class="tcap">表1：帳簿（百万ドル）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>資産</th>
+      <th>金額</th>
+      <th>負債・資本</th>
+      <th>金額</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>現金・中央銀行準備（L1）</td>
+      <td>400</td>
+      <td>リテール安定預金（付保）</td>
+      <td>1,500</td>
+    </tr>
+    <tr>
+      <td>米国債（L1）</td>
+      <td>800</td>
+      <td>リテール準安定預金</td>
+      <td>1,800</td>
+    </tr>
+    <tr>
+      <td>GSE政府機関MBS（L2A）</td>
+      <td>600</td>
+      <td>オペレーショナル預金（法人の決済・資金管理）</td>
+      <td>800</td>
+    </tr>
+    <tr>
+      <td>AA−以上の社債（L2A）</td>
+      <td>100</td>
+      <td>非オペレーショナル法人預金（付保）</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>BBB社債・株式（L2B）</td>
+      <td>150</td>
+      <td>非オペレーショナル法人預金（非付保、分散）</td>
+      <td>1,300</td>
+    </tr>
+    <tr>
+      <td>金融機関向け貸出（6か月未満）</td>
+      <td>200</td>
+      <td>非オペレーショナル法人預金（非付保、上位20社）</td>
+      <td>1,200</td>
+    </tr>
+    <tr>
+      <td>法人向け貸出（1年未満）</td>
+      <td>600</td>
+      <td>金融機関預金</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>住宅ローン（リスクウェイト35%以下）</td>
+      <td>3,500</td>
+      <td>L1担保レポ（30日以内）</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>法人向け貸出（1年超）</td>
+      <td>2,800</td>
+      <td>長期ホールセール調達（1年超）</td>
+      <td>800</td>
+    </tr>
+    <tr>
+      <td>非HQLA証券（地方債など）</td>
+      <td>500</td>
+      <td>その他負債</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>その他資産</td>
+      <td>350</td>
+      <td>自己資本（Tier 1）</td>
+      <td>1,000</td>
+    </tr>
+    <tr>
+      <td><strong>合計</strong></td>
+      <td><strong>10,000</strong></td>
+      <td><strong>合計</strong></td>
+      <td><strong>10,000</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRCの仮定。オフバランス：法人向けコミットメント信用枠の未使用分10億、流動性枠の未使用分2億。30日以内に満期の貸出：法人4億、金融機関2億。上位20社の預金はZipf分布（1位3.3億 → 20位0.17億）。</p>
+
+<p>資金部門の課題は3つです。</p>
+
+<ol>
+  <li><strong>監督比率：</strong> バーゼル基準でLCRとNSFRを計算する（最低100%）。</li>
+  <li><strong>内部ストレス：</strong> 30日流出シナリオの分布をモデル化し、「利用可能流動性 &lt; 流出額」となる確率をリスク選好0.1%（1,000年に1度）と比べる。</li>
+  <li><strong>処方と感応度：</strong> 不足すれば最もコストの小さい処方を探し、金利上昇で保有債券の時価が下がるとき比率がどう変わるかを示す。</li>
+</ol>
+
+<h2 id="2-理論的背景">2. 理論的背景</h2>
+
+<h3 id="21-lcr">2.1 LCR</h3>
+
+<p>\[ \text{LCR}=\frac{\text{HQLA残高}}{\text{30日純資金流出}}\ge 100\% ,\qquad \text{NCO}=\sum_i B_i r_i-\min\Big(\sum_j A_j s_j,\;0.75\sum_i B_i r_i\Big) \]</p>
+
+<p>\(B_i\)は負債・コミットメント残高、\(r_i\)はバーゼル流出率（リテール安定5%、準安定10%、オペレーショナル預金25%、付保法人20%、非付保法人40%、金融機関100%、L1担保レポ0%、法人信用枠10%、流動性枠30%）、\(A_j s_j\)は契約上の流入（法人貸出50%、金融機関貸出100%）です。流入は流出の75%までしか認めません。</p>
+
+<p>HQLAはヘアカット（L2A 15%、L2B 50%）の後に上限を適用します（バーゼルLCR附属書1、第28段落）。</p>
+
+<p>\[ \text{adj}_{15}=\max\Big(L2B-\tfrac{15}{85}(L1+L2A),\;L2B-\tfrac{15}{60}L1,\;0\Big),\qquad \text{adj}_{40}=\max\big(L2A+L2B-\text{adj}_{15}-\tfrac23L1,\;0\big) \]</p>
+
+<p>\[ \text{HQLA}=L1+L2A+L2B-\text{adj}_{15}-\text{adj}_{40} \]</p>
+
+<h3 id="22-nsfr">2.2 NSFR</h3>
+
+<p>\[ \text{NSFR}=\frac{\text{ASF}}{\text{RSF}}=\frac{\sum_k L_k a_k}{\sum_m A_m f_m+0.05\times\text{未使用コミットメント}}\ge100\% \]</p>
+
+<p>ASF係数 \(a_k\)：資本・1年超の調達100%、リテール安定95%、準安定90%、法人預金50%、金融機関1年未満0%。RSF係数 \(f_m\)：現金0%、L1国債5%、L2A 15%、L2B 50%、金融機関向け6か月未満貸出15%、1年未満の法人貸出50%、リスクウェイト35%以下の住宅ローン65%、1年超の貸出・非HQLA証券85%、その他100%。</p>
+
+<h3 id="23-1因子預金流出モデル">2.3 1因子預金流出モデル</h3>
+
+<p>預金者が30日以内に預金を引き出す事象を「潜在変数 \(\sqrt\rho\,Z+\sqrt{1-\rho}\,\varepsilon&lt;\Phi^{-1}(p)\)」とみなします（Vasicek 2002のデフォルト・モデルと同じ構造で、符号だけ流出方向）。\(Z\)はすべての預金者に共通の不安（市場の噂、他行の破綻）、\(\varepsilon\)は個別の事情です。預金者が非常に多ければ、区分\(i\)の流出比率は\(Z\)だけの関数になります。</p>
+
+<p>\[ \text{流出率}_i(Z)=\Phi\left(\frac{\Phi^{-1}(p_i)+\sqrt{\rho_i}\,Z}{\sqrt{1-\rho_i}}\right) \]</p>
+
+<p>総流出額 \(L(Z)=\sum_i B_i\,\text{流出率}_i(Z)\) は\(Z\)について単調増加なので、利用可能流動性\(H\)と等しくなる\(z^*\)を見つければ、<strong>不足確率はちょうど \(1-\Phi(z^*)\)</strong> です。これがモンテカルロの制御変量になります。</p>
+
+<h3 id="24-大口預金者と分散減少">2.4 大口預金者と分散減少</h3>
+
+<p>上位20社は「多数の預金者」ではありません。各企業\(k\)は、\(Z\)が与えられると確率\(\text{流出率}(Z)\)で預金\(D_k\)の全額を引き出します（条件付き独立ベルヌーイ）。平均はプール近似と同じですが、分散が大きく裾が厚くなります。0.1%近辺のまれな事象なので、単純MCは非効率です。</p>
+
+<ul>
+  <li><strong>重要度サンプリング（IS）：</strong> \(Z\sim N(\theta,1)\)、\(\theta=z^*\)から抽出し、重み \(w=e^{-\theta Z+\theta^2/2}\) を掛けます。</li>
+  <li><strong>制御変量（CV）：</strong> 同じ\(Z\)で計算したプール近似の指標 \(X=w\,\mathbf 1\{L(Z)&gt;H\}\) は期待値が \(1-\Phi(z^*)\) と厳密にわかっています。\(\hat p=\bar Y-\hat\beta(\bar X-(1-\Phi(z^*)))\)。</li>
+</ul>
+
+<h2 id="3-データと実証設計">3. データと実証設計</h2>
+
+<ul>
+  <li><strong>FRED H.8（週次、季節調整済み）：</strong> 全商業銀行（DPSACBW027SBOG）、小規模国内銀行（DPSSCBW027SBOG）、大規模国内銀行（DPSLCBW027SBOG）の預金、2000-01-05〜2026-12-23（1,408週）。4週間の変化率を30日流出のシステム水準の代理変数とします。</li>
+  <li><strong>FRED DGS10：</strong> 2000〜2026年の月平均10年債の12か月最大上昇幅（2.40%pt、2022年）で金利ショックの大きさを決めます。</li>
+  <li><strong>モデル・パラメータ（仮定）：</strong> 平時30日流出率pと相関ρは表3のとおりです。99.9%流出率がおおむねバーゼル流出率に近くなるように設定し（監督シナリオを「1,000年に1度」の水準と解釈）、オペレーショナル預金は決済目的のためバーゼルより低く、コミットメント枠はストレス時に引き出しが集中する点を反映して高くしました。</li>
+  <li><strong>モンテカルロ：</strong> パス20万本（単純MC 20万本と比較）、リスク選好0.1%。</li>
+</ul>
+
+<h2 id="4-解析的な解法">4. 解析的な解法</h2>
+
+<h3 id="ステップ1hqlaと上限">ステップ1：HQLAと上限</h3>
+
+<p>L1 = 400 + 800 = 1,200。L2A = (600 + 100) × 0.85 = 595。L2B = 150 × 0.5 = 75。</p>
+
+<p>15%上限：75 − (15/85) × 1,795 = −241.8、75 − (15/60) × 1,200 = −225 → ともに負なので調整0。40%上限：595 + 75 − 0 − (2/3) × 1,200 = −130 → 調整0。<strong>HQLA = 1,870。</strong></p>
+
+<h3 id="ステップ2純資金流出とlcr">ステップ2：純資金流出とLCR</h3>
+
+<p class="tcap">表2：30日流出（百万ドル）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>項目</th>
+      <th>残高</th>
+      <th>流出率</th>
+      <th>流出額</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>リテール安定／準安定</td>
+      <td>1,500 / 1,800</td>
+      <td>5% / 10%</td>
+      <td>75 / 180</td>
+    </tr>
+    <tr>
+      <td>オペレーショナル預金</td>
+      <td>800</td>
+      <td>25%</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>法人付保／非付保分散／非付保上位20</td>
+      <td>300 / 1,300 / 1,200</td>
+      <td>20% / 40% / 40%</td>
+      <td>60 / 520 / 480</td>
+    </tr>
+    <tr>
+      <td>金融機関預金</td>
+      <td>500</td>
+      <td>100%</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>L1担保レポ</td>
+      <td>300</td>
+      <td>0%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>信用枠／流動性枠</td>
+      <td>1,000 / 200</td>
+      <td>10% / 30%</td>
+      <td>100 / 60</td>
+    </tr>
+    <tr>
+      <td><strong>総流出</strong></td>
+      <td> </td>
+      <td> </td>
+      <td><strong>2,175</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>流入 = 400 × 50% + 200 × 100% = 400。75%上限は1,631なので400全額を認めます。NCO = 2,175 − 400 = 1,775。<strong>LCR = 1,870 / 1,775 = 105.4%。</strong></p>
+
+<h3 id="ステップ3nsfr">ステップ3：NSFR</h3>
+
+<p>ASF = 1,500×0.95 + 1,800×0.90 + (800 + 300 + 1,300 + 1,200)×0.50 + 800 + 1,000 = 1,425 + 1,620 + 1,800 + 1,800 = <strong>6,645</strong>。</p>
+
+<p>RSF = 800×0.05 + 700×0.15 + 150×0.50 + 200×0.15 + 600×0.50 + 3,500×0.65 + (2,800 + 500)×0.85 + 350 + 1,200×0.05 = 40 + 105 + 75 + 30 + 300 + 2,275 + 2,805 + 350 + 60 = <strong>6,040</strong>。<strong>NSFR = 110.0%。</strong></p>
+
+<h3 id="ステップ4ストレス流出率">ステップ4：ストレス流出率</h3>
+
+<p>非付保・分散の法人預金（p = 6%、ρ = 0.20）を\(Z=3.09\)（99.9%）で計算すると、\(\Phi^{-1}(0.06)=-1.555\)、\(\sqrt{0.2}\times3.09=1.382\)、\((-1.555+1.382)/\sqrt{0.8}=-0.193\)、\(\Phi(-0.193)=42.3\%\) → 550（バーゼル520）。</p>
+
+<p class="tcap">表3：区分別パラメータと99.9%流出額（百万ドル）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>項目</th>
+      <th>p</th>
+      <th>ρ</th>
+      <th>99.9%流出率</th>
+      <th>99.9%流出額</th>
+      <th>バーゼル流出額</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>リテール安定</td>
+      <td>1%</td>
+      <td>0.06</td>
+      <td>5.3%</td>
+      <td>79</td>
+      <td>75</td>
+    </tr>
+    <tr>
+      <td>リテール準安定</td>
+      <td>2%</td>
+      <td>0.08</td>
+      <td>10.9%</td>
+      <td>197</td>
+      <td>180</td>
+    </tr>
+    <tr>
+      <td>オペレーショナル預金</td>
+      <td>3%</td>
+      <td>0.10</td>
+      <td>17.0%</td>
+      <td>136</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>法人付保</td>
+      <td>4%</td>
+      <td>0.10</td>
+      <td>20.7%</td>
+      <td>62</td>
+      <td>60</td>
+    </tr>
+    <tr>
+      <td>法人非付保（分散・上位20）</td>
+      <td>6%</td>
+      <td>0.20</td>
+      <td>42.3%</td>
+      <td>550・508</td>
+      <td>520・480</td>
+    </tr>
+    <tr>
+      <td>金融機関預金</td>
+      <td>20%</td>
+      <td>0.25</td>
+      <td>79.2%</td>
+      <td>396</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>信用枠／流動性枠</td>
+      <td>3% / 10%</td>
+      <td>0.15 / 0.20</td>
+      <td>22.9% / 54.5%</td>
+      <td>229 / 109</td>
+      <td>100 / 60</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="exhibit"><figcaption>図表1：区分別のバーゼル流出額とモデル99.9%流出額 — コミットメント枠はバーゼルより大きく、金融機関・オペレーショナル預金は小さい</figcaption><img src="/assets/img/reports/2027-01-01/ja/bp-liq-categories.svg" alt="9区分のバーゼル30日流出額とモデル99.9%流出額を比較した棒グラフ" /><p class="exhibit__src">出所：BCBS（2013）、GAFRC計算。区分別99.9%を足した値（2,266）は実際の結合99.9%（2,324、大口反映）より小さい。共通因子が1つなので、すべての区分が同じZで一緒に大きくなるため。</p></figure>
+
+<h3 id="ステップ5zと厳密な不足確率">ステップ5：z*と厳密な不足確率</h3>
+
+<p>利用可能流動性H = HQLA 1,870 + 契約上の流入400 = 2,270。\(L(z)=2{,}270\)を二分法で解くと<strong>z* = 3.093</strong>、プール近似の不足確率は<strong>1 − Φ(3.093) = 0.099%</strong>。リスク選好0.1%にちょうどかかっています。</p>
+
+<figure class="exhibit"><figcaption>図表2：共通流出要因と30日流出額 — 流出額はZについて凸に増え、Z = 3.09で利用可能流動性を超える</figcaption><img src="/assets/img/reports/2027-01-01/ja/bp-liq-stress.svg" alt="共通因子Zに対する30日流出額の曲線と利用可能流動性・バーゼル流出の基準線" /><p class="exhibit__src">出所：GAFRC計算。Excelの「스트레스모형」（ストレスモデル）シートが45回の二分法で同じz*をセル数式で求める（差6×10⁻¹⁴）。</p></figure>
+
+<h2 id="5-実証結果">5. 実証結果</h2>
+
+<h3 id="51-大口預金者モンテカルロ">5.1 大口預金者モンテカルロ</h3>
+
+<p class="tcap">表4：30日流動性不足確率（パス20万本）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>方法</th>
+      <th>基準帳簿</th>
+      <th>標準誤差</th>
+      <th>分散減少</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>プール近似（厳密）</td>
+      <td>0.0990%</td>
+      <td>–</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>単純MC（大口反映）</td>
+      <td>0.1170%</td>
+      <td>0.0076%pt</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>重要度サンプリング</td>
+      <td>0.1269%</td>
+      <td>0.0007%pt</td>
+      <td>125倍</td>
+    </tr>
+    <tr>
+      <td><strong>IS＋制御変量</strong></td>
+      <td><strong>0.1268%</strong></td>
+      <td><strong>0.0007%pt</strong></td>
+      <td><strong>138倍</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。β = 0.52。単純MCでIS+CVと同じ精度を得るには約2,760万パスが必要。</p>
+
+<p>上位20社を個別の預金者として扱うと、不足確率は0.099%から0.127%へ<strong>28%上昇</strong>し、リスク選好を超えます。平均流出額（3.88億）は同じで、裾が厚くなった結果です。1位企業（3.3億）が抜けるだけで利用可能流動性の15%が消えます。</p>
+
+<h3 id="52-処方">5.2 処方</h3>
+
+<figure class="exhibit"><figcaption>図表3：処方別の30日不足確率 — 国債の追加購入はリスク選好をかろうじて満たし、大口預金者の満期延長のほうがはるかに効果的</figcaption><img src="/assets/img/reports/2027-01-01/ja/bp-liq-remedy.svg" alt="プール近似、大口反映、L1追加購入、上位5社定期預金転換の不足確率の棒と0.1%リスク選好線" /><p class="exhibit__src">出所：GAFRC計算。誤差棒＝95%区間（IS+CV）。</p></figure>
+
+<p class="tcap">表5：処方の比較</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>処方</th>
+      <th>内容</th>
+      <th>LCR</th>
+      <th>不足確率</th>
+      <th>コスト（年、仮定）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>基準</td>
+      <td>–</td>
+      <td>105.4%</td>
+      <td>0.127%</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>A. L1の追加購入</td>
+      <td>1年超の調達7,360万で国債を購入</td>
+      <td>109.5%</td>
+      <td>0.099%</td>
+      <td>調達スプレッド × 7,360万</td>
+    </tr>
+    <tr>
+      <td>B. 満期延長</td>
+      <td>上位5社7.62億 → 1年定期預金</td>
+      <td>127.2%</td>
+      <td>0.026%</td>
+      <td>定期預金の上乗せ金利 × 7.62億</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>処方Aの金額は「同じ乱数で計算したIS+CV推定値 = 0.1%」を二分法で解いて得ました（プール近似では追加購入が0となり、大口効果を見落とします）。処方Bは流出額が305（= 762 × 40%）減ってLCRが大きく上がり、集中度そのものも下がります。上乗せ金利が調達スプレッドの10分の1以下ならBのほうが安くなります。</p>
+
+<h3 id="53-金利感応度とh8データ">5.3 金利感応度とH.8データ</h3>
+
+<p>金利が200bp上がると（2022年に10年債は12か月で2.40%pt上昇）、国債（修正デュレーション4.5）、MBS（6.0）、社債（5.0）の時価が下がってHQLAは1,870から1,724に減り、<strong>LCRは97.1%と基準を下回ります</strong>。HQLAを簿価ではなく時価で評価する理由であり、満期保有（HTM）証券の評価損が流動性危機で表面化した2023年の教訓です。</p>
+
+<figure class="exhibit"><figcaption>図表4：米国の銀行預金の4週間変化率 — システム全体では2023年3月でも小規模銀行は−4.1%にとどまった</figcaption><img src="/assets/img/reports/2027-01-01/ja/bp-liq-h8.svg" alt="2000〜2026年の小規模・大規模国内銀行の預金4週間変化率の時系列" /><p class="exhibit__src">出所：FRED H.8（DPSSCBW027SBOG、DPSLCBW027SBOG）、2026-12-23まで。2001年10月の大規模銀行−7.6%は、9・11直後に急増した預金が戻ったもの。</p></figure>
+
+<p class="tcap">表6：H.8の4週間預金変化率（2000-02〜2026-12、1,404個）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>銀行群</th>
+      <th>平均</th>
+      <th>標準偏差</th>
+      <th>1%分位</th>
+      <th>0.1%分位</th>
+      <th>最低（日付）</th>
+      <th>2023年3〜4月の最低</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>全商業銀行</td>
+      <td>+0.50%</td>
+      <td>0.76</td>
+      <td>−0.89%</td>
+      <td>−2.36%</td>
+      <td>−5.23%（2001-10-10）</td>
+      <td>−2.38%</td>
+    </tr>
+    <tr>
+      <td>小規模国内銀行</td>
+      <td>+0.57%</td>
+      <td>0.76</td>
+      <td>−0.97%</td>
+      <td>−3.85%</td>
+      <td>−4.11%（2023-03-29）</td>
+      <td>−4.11%</td>
+    </tr>
+    <tr>
+      <td>大規模国内銀行</td>
+      <td>+0.49%</td>
+      <td>0.99</td>
+      <td>−1.13%</td>
+      <td>−2.28%</td>
+      <td>−7.59%（2001-10-10）</td>
+      <td>−1.30%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>小規模銀行全体の2023年の最悪の4週間は−4.1%でしたが、この銀行のモデルではリテール準安定預金の99.9%流出率だけでも10.9%で、バーゼル加重の預金流出率は27.2%（2,015 / 7,400）です。システム全体では預金が銀行間を移動して分散されるためです。FRBのSVB監督レビュー（2023）によれば、SVBは3月9日の1日で420億ドル（預金の約4分の1）が流出し、翌日には約1,000億ドルの引き出し要請が待っていました。<strong>システムのデータは個別銀行の裾を教えてくれません。</strong></p>
+
+<h2 id="6-研究モデルと分析結果の解説">6. 研究モデルと分析結果の解説</h2>
+
+<ol>
+  <li><strong>比率は必要条件である。</strong> LCRは区分別の平均流出率を使う線形計算なので、同じ25億の非付保預金が1,000先に分散していても20社に集中していても同じ値になります。集中度はバーゼルの「モニタリング・ツール」（資金調達の集中度）で別途見ることになっており、この事例はそれを確率に変えて示します。</li>
+  <li><strong>裾は相関がつくる。</strong> ρを0.20から0.10に下げると、非付保法人預金の99.9%流出率は42%から27%に下がります。パラメータのうち結果を最も大きく変えるのはpではなくρです。デジタルバンキングとSNSで預金者の行動が同調すればρは大きくなります。</li>
+  <li><strong>金利と流動性は一つのリスクである。</strong> +200bpでLCRは8.2%pt下がります。金利リスク（事例⑥）のEVE損失が、HQLAの時価下落を通じて流動性比率に直接移ります。</li>
+  <li><strong>処方は分母と分子の両方で。</strong> HQLAを増やす処方（A）は収益を削る「保険料」であり、預金の満期を延ばす処方（B）はリスクの源泉（集中・短期性）を減らします。</li>
+  <li><strong>分散減少が意思決定を可能にする。</strong> 0.1%と0.127%を区別するには標準誤差が0.005%pt未満でなければなりません。単純MCでは2,700万パスかかる作業を、IS+CVは20万パスでこなします。</li>
+</ol>
+
+<h2 id="7-excelpython実装">7. Excel・Python実装</h2>
+
+<p class="tcap">表7：Excelシート構成（黄色セル＝入力、その他＝セル数式、Pythonの値は照合用）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>シート</th>
+      <th>内容</th>
+      <th>主要な数式</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>요약（要約）</td>
+      <td>LCR、NSFR、z*、不足確率、処方、検証</td>
+      <td>他シート参照</td>
+    </tr>
+    <tr>
+      <td>LCR</td>
+      <td>HQLAヘアカット・15%・40%上限、流出・流入、75%上限、LCR、追加L1入力</td>
+      <td><code>SUMIF</code>, <code>MAX</code>, <code>MIN</code>, <code>SUMPRODUCT</code></td>
+    </tr>
+    <tr>
+      <td>NSFR</td>
+      <td>ASF・RSF係数、オフバランス・コミットメント5%</td>
+      <td><code>SUMPRODUCT</code></td>
+    </tr>
+    <tr>
+      <td>예금자료（預金データ）</td>
+      <td>H.8 1,408週、4週間変化率、統計、チャート</td>
+      <td><code>AVERAGE</code>, <code>STDEV.S</code>, <code>PERCENTILE.INC</code>, <code>MIN</code></td>
+    </tr>
+    <tr>
+      <td>스트레스모형（ストレスモデル）</td>
+      <td>区分別Vasicek流出率、z*の二分法45回、厳密確率、Zグリッドとチャート</td>
+      <td><code>NORM.S.DIST</code>, <code>NORM.S.INV</code>, <code>SQRT</code>, <code>IF</code></td>
+    </tr>
+    <tr>
+      <td>몬테카를로（モンテカルロ）</td>
+      <td>Zipf預金額、MC結果（単純・IS・IS+CV）、厳密確率の再計算、大口効果</td>
+      <td><code>NORM.S.DIST</code></td>
+    </tr>
+    <tr>
+      <td>처방（処方）</td>
+      <td>金利+200bpのHQLA時価、上位5社転換後のLCR、L1処方後のLCR</td>
+      <td>デュレーション近似</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>LibreOffice再計算の結果、エラーセル0個、LCR・NSFR・処方LCR・H.8統計・ZグリッドはPythonと差0、z*は6×10⁻¹⁴です。</p>
+
+<pre><code class="language-python">def vas(p, rho, z):                                    # 1因子流出率
+    return norm.cdf((norm.ppf(p) + np.sqrt(rho) * z) / np.sqrt(1 - rho))
+z1 = rng.standard_normal(n) + theta                    # 重要度サンプリング：Z ~ N(z*, 1)
+w = np.exp(-theta * z1 + 0.5 * theta**2)
+lump = (rng.random((n, 20)) &lt; vas(0.06, 0.2, z1)[:, None]) @ TOPS   # 上位20社
+Y = w * (pool(z1) + lump &gt; H); X = w * (pool_all(z1) &gt; H)           # Xの期待値 = 1 − Φ(z*)
+p_hat = Y.mean() - beta * (X.mean() - norm.sf(zstar))
+</code></pre>
+
+<h2 id="8-ベストプラクティスチェックリスト監督基準">8. ベストプラクティス・チェックリスト（監督基準）</h2>
+
+<ol>
+  <li><strong>比率と内部ストレスを併用：</strong> LCR・NSFRは最低基準であり、銀行固有のリスク（集中・商品特性）は内部ストレスで測定する（BCBS 2008原則5・10、ILAAP）。</li>
+  <li><strong>集中度のモニタリング：</strong> 上位預金者・調達先の比率を定期的に報告し（バーゼルLCRモニタリング・ツール）、ストレスモデルに個別に反映する。</li>
+  <li><strong>HQLAは時価で：</strong> 金利ショック時のHQLA時価とヘアカットの変化を併せて見る。満期保有証券も担保・売却可能性を点検する。</li>
+  <li><strong>流入は保守的に：</strong> 75%上限、ストレス時の貸出回収可能性を反映する。</li>
+  <li><strong>リスク選好と結びつける：</strong> 「30日生存確率」のような測定可能な指標でリスク選好を定め、限度超過時の措置（処方A・B）をあらかじめ決めておく（早期警戒・コンティンジェンシー・ファンディング・プラン）。</li>
+  <li><strong>パラメータ感応度：</strong> pよりρに敏感なので、ρの範囲を変えて報告する。システムのデータ（H.8）だけで個別銀行のパラメータを決めない。</li>
+  <li><strong>モンテカルロの管理：</strong> まれな事象は重要度サンプリング・制御変量で分散を減らし、倍率（138倍）と標準誤差を報告する。</li>
+</ol>
+
+<h2 id="参考文献">参考文献</h2>
+
+<ol>
+  <li>Basel Committee on Banking Supervision (2013). <em>Basel III: The Liquidity Coverage Ratio and liquidity risk monitoring tools</em>. BIS.（バーゼル・フレームワークLCR30・LCR40）</li>
+  <li>Basel Committee on Banking Supervision (2014). <em>Basel III: the net stable funding ratio</em>. BIS.（バーゼル・フレームワークNSF）</li>
+  <li>Basel Committee on Banking Supervision (2008). <em>Principles for Sound Liquidity Risk Management and Supervision</em>. BIS.</li>
+  <li>Board of Governors of the Federal Reserve System (2023). <em>Review of the Federal Reserve’s Supervision and Regulation of Silicon Valley Bank</em> (April 28).</li>
+  <li>Vasicek, O. (2002). Loan Portfolio Value. <em>Risk</em>, 15(12), 160–162.</li>
+  <li>Glasserman, P. (2004). <em>Monte Carlo Methods in Financial Engineering</em>. Springer（重要度サンプリング、制御変量）.</li>
+  <li>Glasserman, P., &amp; Li, J. (2005). Importance Sampling for Portfolio Credit Risk. <em>Management Science</em>, 51(11), 1643–1656.</li>
+  <li>Diamond, D. W., &amp; Dybvig, P. H. (1983). Bank Runs, Deposit Insurance, and Liquidity. <em>Journal of Political Economy</em>, 91(3), 401–419.</li>
+  <li>データ：Federal Reserve Board, H.8 Assets and Liabilities of Commercial Banks in the United States；Federal Reserve Bank of St. Louis, FRED（DPSACBW027SBOG、DPSSCBW027SBOG、DPSLCBW027SBOG、DGS10）。</li>
+</ol>
+
+<div class="callout"><b>同じシリーズ</b><a href="/ja/posts/2026-12-31-bp-04-credit-economic-capital.html">事例④ 信用リスク</a> · <a href="/ja/posts/2026-12-31-bp-05-market-risk-frtb.html">事例⑤ 市場リスク</a> · <a href="/ja/posts/2026-12-31-bp-06-irrbb.html">事例⑥ 金利リスク</a> · <a href="/ja/posts/2026-12-31-bp-08-structural-breaks.html">事例⑧ 構造変化</a> · コードとExcel：<a href="/downloads/gafrc-best-practice-liquidity-2027-01.zip">gafrc-best-practice-liquidity-2027-01.zip</a>（パスワード保護）</div>
+
+<div class="disclosure">本資料はGLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER（GAFRC）の研究・教育目的の事例分析であり、特定の金融商品の売買を推奨するものではありません。銀行の帳簿と流出パラメータは仮定であり、預金データはFREDの公表データです。</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798872351"></script>
+<script defer src="/assets/js/dl-return.js?v=1798872351"></script>
+
+
+
+</body>
+</html>

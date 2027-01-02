@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Document technique GAFRC-TD-2027-01-ERP — Système de prévision IA de la prime de risque et d’allocation Black-Litterman : spécification des données, modèles, Python et Excel (v1.5) | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:title" content="Document technique GAFRC-TD-2027-01-ERP — Système de prévision IA de la prime de risque et d’allocation Black-Litterman : spécification des données, modèles, Python et Excel (v1.5) | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/fr/posts/2027-01-01-techdoc-erp-bl">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798872351">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798872351">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/fr/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Accueil">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choisir la langue"><a href="/posts/2027-01-01-techdoc-erp-bl.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2027-01-01-techdoc-erp-bl.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2027-01-01-techdoc-erp-bl.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2027-01-01-techdoc-erp-bl.html" hreflang="fr" lang="fr" title="Français" aria-current="true">FR</a></nav>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Menu principal">
+  <button class="fmenu__close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/greeting.html">Le Centre</a></h2>
+      
+      <ul><li><a data-i="0" href="/fr/greeting.html">Mot du directeur</a></li><li><a data-i="1" href="/fr/about.html">Histoire & organisation</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/research.html">Nos recherches</a></h2>
+      
+      <ul><li><a data-i="2" href="/fr/research.html">Domaines de recherche</a></li><li><a data-i="3" href="/fr/methodology.html">Méthodologie</a></li><li><a data-i="4" href="/fr/systems.html">Outils & systèmes</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/weekly.html">Nos publications</a></h2>
+      
+      <ul><li><a data-i="6" href="/fr/weekly.html" aria-current="page">Rapports hebdo</a></li><li><a data-i="7" href="/fr/practice.html">Bonnes pratiques</a></li><li><a data-i="5" href="/fr/board.html">Actualités</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/library.html">Fichiers et médias</a></h2>
+      
+      <ul><li><a data-i="8" href="/fr/library.html">Documents</a></li><li><a data-i="9" href="/fr/media.html">Médias</a></li><li><a href="/fr/app.html">Application</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Document technique GAFRC-TD-2027-01-ERP — Système de prévision IA de la prime de risque et d’allocation Black-Litterman : spécification des données, modèles, Python et Excel (v1.5)">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Document technique GAFRC-TD-2027-01-ERP — Système de prévision IA de la prime de risque et d’allocation Black-Litterman : spécification des données, modèles, Python et Excel (v1.5)</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="Nos publications"><div><a data-i="6" href="/fr/weekly.html" aria-current="page">Rapports hebdo</a><a data-i="7" href="/fr/practice.html">Bonnes pratiques</a><a data-i="5" href="/fr/board.html">Actualités</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Document technique GAFRC-TD-2027-01-ERP — Système de prévision IA de la prime de risque et d’allocation Black-Litterman : spécification des données, modèles, Python et Excel (v1.5)","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Document technique GAFRC-TD-2027-01-ERP — Système de prévision IA de la prime de risque et d’allocation Black-Litterman : spécification des données, modèles, Python et Excel (v1.5)","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Document technique GAFRC-TD-2027-01-ERP — Système de prévision IA de la prime de risque et d’allocation Black-Litterman : spécification des données, modèles, Python et Excel (v1.5)","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Document technique GAFRC-TD-2027-01-ERP — Système de prévision IA de la prime de risque et d’allocation Black-Litterman : spécification des données, modèles, Python et Excel (v1.5)","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--techdoc">
+  <div class="post__meta">
+    <a class="post__back" href="/fr/weekly.html">← Rapports hebdo liste</a>
+    <span>2027.01.01</span>
+    <span>Centre de recherche (équipe quant d’allocation GAFRC)</span>
+    <span class="badge">Document technique</span>
+    <a class="orig" href="/posts/2027-01-01-techdoc-erp-bl.html" lang="ko">original coréen</a>
+  </div><header class="rn rn--techdoc">
+    <div class="rn__bar"><span class="rn__series">GAFRC Recherche macro mondiale et allocation d’actifs</span><span class="rn__type">Document technique (Technology Document)</span></div>
+    <div class="rn__meta">
+      <span>2027-01-01</span>
+      <span>Auteurs: Centre de recherche (équipe quant d’allocation GAFRC)</span><span>N° de document: GAFRC-TD-2027-01-ERP</span><span>Version 1.5 (2027-01-01)</span></div><p class="rn__call">Chaque chiffre de la note de recherche se reproduit à partir de huit fichiers de données brutes et de six modules Python, et 16 feuilles Excel recalculent les mêmes valeurs en formules.</p><div class="rn__stats"><div class="tn-h"><b>9,9×10⁻¹⁴</b><span>Écart max Excel vs Python</span></div><div class="tn-g"><b>0</b><span>Cellules en erreur</span></div><div class="tn-n"><b>16</b><span>Feuilles Excel</span></div><div class="tn-n"><b>4–36×</b><span>Réduction de variance MC (prob. de perte)</span></div></div><div class="rn__kp">
+      <h2>Points clés</h2>
+      <ul><li><strong>Périmètre :</strong> cinq modèles IA de prévision de la prime de risque actions américaine (rendement excédentaire du S&amp;P 500 à 12 mois), prévisions combinées et rétrécies, trois règles en temps réel, filtre décidant si une prévision devient une vue Black-Litterman, allocation sur trois actifs et mesure du risque.</li><li><strong>Reproductibilité :</strong> <code>python erp_bl_weekly.py</code> → <code>python realtime_0101.py</code> → <code>python build_excel.py</code> (environ 90 secondes). La clé FRED n’est lue que dans la variable d’environnement <code>FRED_API_KEY</code>.</li><li><strong>Excel = note de calcul :</strong> la nouvelle feuille « 실시간규칙 » (règles en temps réel) calcule en formules les coefficients MCO à un prédicteur pour quatre fenêtres (200 cellules de blocs INTERCEPT·SLOPE), les combinaisons mensuelles AveW et réinitialisées, le κ_t en temps réel (SUMPRODUCT) et le R²_OS. Écart maximal avec Python : 8,3×10⁻¹⁵.</li><li><strong>Nouveautés v1.5 :</strong> valeurs définitives de décembre (S&amp;P 500, 10 ans, 2 ans et 3 mois = moyennes quotidiennes FRED jusqu’au 30/12, <code>data/month_override.csv</code>), ajout de <code>realtime_0101.py</code> et <code>rt_sheets.py</code>, feuille des règles en temps réel.</li></ul>
+    </div><a class="rn__comp" href="/fr/posts/2027-01-01-weekly-erp-bl-realtime-rules.html">📘 La note de recherche appuyée par ce document →</a></header><div class="prose">
+  <p class="tcap">Tableau 0 : informations sur le document</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Élément</th>
+      <th>Détail</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>N° de document / version</td>
+      <td>GAFRC-TD-2027-01-ERP / v1.5 (2027-01-01)</td>
+    </tr>
+    <tr>
+      <td>Note de recherche associée</td>
+      <td><a href="/fr/posts/2027-01-01-weekly-erp-bl-realtime-rules.html">Allocation d’actifs mondiale — Corriger le modèle en temps réel le rend pire</a></td>
+    </tr>
+    <tr>
+      <td>Paquet</td>
+      <td><code>erp-bl-weekly-2027-01-01.zip</code> (AES-256, 22 fichiers, 4,9 Mo)</td>
+    </tr>
+    <tr>
+      <td>Environnement</td>
+      <td>Python 3.10+, numpy · pandas · scipy · scikit-learn · openpyxl (requirements.txt), Excel 2016+ ou LibreOffice 7+</td>
+    </tr>
+    <tr>
+      <td>Données arrêtées au</td>
+      <td>2026-12-30 (prix et taux de décembre = moyennes quotidiennes FRED ; bénéfices de décembre de Shiller estimés)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="objet-et-périmètre">Objet et périmètre</h2>
+
+<p>Ce document consigne <strong>à partir de quelles données, par quelles formules, dans quel code et quelles cellules</strong> chaque chiffre de la note de recherche hebdomadaire a été obtenu. Le but : qu’un lecteur puisse télécharger le paquet, reproduire les résultats et suivre le calcul cellule par cellule dans Excel. L’interprétation et le jugement d’investissement relèvent de la note de recherche.</p>
+
+<h2 id="architecture-du-système">Architecture du système</h2>
+
+<figure class="exhibit"><figcaption>Figure 1 : flux de traitement — des données brutes au rapport</figcaption><img src="/assets/img/reports/2026-12-25/fr/td-erp-flow.svg" alt="Données brutes → CSV → analyse Python → résultats → génération Excel → contrôle LibreOffice → rapport" /><p class="exhibit__src">Cases bleu marine = étapes de calcul. Python et Excel calculent indépendamment à partir des mêmes données brutes et sont rapprochés à la fin.</p></figure>
+
+<h2 id="spécification-des-données">Spécification des données</h2>
+
+<p class="tcap">Tableau 1 : données d’entrée</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Variable</th>
+      <th>Définition</th>
+      <th>Source (série)</th>
+      <th>Fréquence · transformation</th>
+      <th>Fichier</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>P, D, E</td>
+      <td>Indice S&amp;P 500, dividendes, bénéfices</td>
+      <td>Shiller (datasets/s-and-p-500) ; P de 2026-12 = moyenne quotidienne FRED SP500</td>
+      <td>Mensuelle</td>
+      <td>data/shiller_sp500.csv, data/month_override.csv</td>
+    </tr>
+    <tr>
+      <td>Y10</td>
+      <td>Rendement du Trésor à 10 ans</td>
+      <td>Shiller « Long Interest Rate » ; 2026-12 = moyenne quotidienne FRED DGS10</td>
+      <td>Mensuelle</td>
+      <td>même fichier, month_override.csv</td>
+    </tr>
+    <tr>
+      <td>CPI</td>
+      <td>Indice des prix (pour le CAPE)</td>
+      <td>Shiller</td>
+      <td>Mensuelle</td>
+      <td>même fichier</td>
+    </tr>
+    <tr>
+      <td>VIX</td>
+      <td>Indice de volatilité CBOE</td>
+      <td>datasets/finance-vix</td>
+      <td>Clôture quotidienne → moyenne mensuelle</td>
+      <td>data/vix_daily.csv</td>
+    </tr>
+    <tr>
+      <td>CS</td>
+      <td>Écart de crédit (Moody’s Baa − 10 ans)</td>
+      <td>FRED BAA10Y (API)</td>
+      <td>Quotidienne → moyenne mensuelle</td>
+      <td>data/baa10y_daily.csv</td>
+    </tr>
+    <tr>
+      <td>Y2</td>
+      <td>Rendement du Trésor à 2 ans</td>
+      <td>FRED DGS2</td>
+      <td>Moyenne mensuelle (mois en cours : moyenne quotidienne)</td>
+      <td>data/ust_2y_monthly.csv</td>
+    </tr>
+    <tr>
+      <td>B3</td>
+      <td>Rendement du Trésor à 3 mois (sans risque)</td>
+      <td>FRED <strong>DGS3MO</strong></td>
+      <td>Moyenne mensuelle (mois en cours : moyenne quotidienne)</td>
+      <td>data/ust_3m_monthly.csv</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Échantillon : 1990.01–2026.12 (444 mois). Les valeurs de décembre sont des moyennes des données quotidiennes FRED jusqu’au 30/12 (SP500 21 séances, DGS10·DGS2·DGS3MO 20–21 jours). Le prix de décembre du fichier Shiller (7 405,98) ne reflétait qu’une partie du mois et a été remplacé par la moyenne définitive (7 253,78).</p>
+
+<p class="tcap">Tableau 2 : variables dérivées</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Symbole</th>
+      <th>Définition</th>
+      <th>Remarque</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>EY</td>
+      <td>\(E_{t-3}/P_t\times100\)</td>
+      <td>Délai de publication des bénéfices 3 mois (E_LAG=3)</td>
+    </tr>
+    <tr>
+      <td>GAP (écart de rendement)</td>
+      <td>EY − Y10</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>CAPE</td>
+      <td>\((P_t/CPI_t)\,/\,\overline{(E/CPI)}_{t-120..t-1}\)</td>
+      <td>Calculé à partir des données brutes (pas une série observée)</td>
+    </tr>
+    <tr>
+      <td>CGAP (écart CAPE)</td>
+      <td>\((P/CAPE)_{t-3}/P_t\times100\) − Y10</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>SLP (pente des taux)</td>
+      <td>Y10 − Y2</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>RE (rendement excédentaire mensuel)</td>
+      <td>\((P_{t+1}+D_t/12)/P_t-1\) − B3/12 (%)</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>RB (rendement excédentaire obligataire)</td>
+      <td>Y10/12 − 7,5·ΔY10 − B3/12</td>
+      <td>Duration modifiée approx. 7,5</td>
+    </tr>
+    <tr>
+      <td>Cible \(y_t^{(h)}\)</td>
+      <td>\(\sum_{k=0}^{h-1} RE_{t+k}\), h = 1, 3, 12</td>
+      <td>12 mois par défaut</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="méthodologie">Méthodologie</h2>
+
+<h3 id="modèles-de-prévision-v0v4">Modèles de prévision (V0–V4)</h3>
+
+<p>Chaque variante utilise quatre variables (GAP ou CGAP, SLP, VIX, CS).</p>
+
+<p class="tcap">Tableau 3 : variantes de modèle</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Variante</th>
+      <th>Variables</th>
+      <th>Fenêtre d’apprentissage</th>
+      <th>Contrainte</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>V0 référence</td>
+      <td>GAP, SLP, VIX, CS</td>
+      <td>Croissante</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>V1 écart CAPE</td>
+      <td>CGAP, SLP, VIX, CS</td>
+      <td>Croissante</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>V2 glissante</td>
+      <td>GAP, SLP, VIX, CS</td>
+      <td>120 derniers mois</td>
+      <td>Aucune</td>
+    </tr>
+    <tr>
+      <td>V3 contrainte</td>
+      <td>GAP, SLP, VIX, CS</td>
+      <td>Croissante</td>
+      <td>Coefficients ≥ 0, monotone croissant</td>
+    </tr>
+    <tr>
+      <td>V4 combinée</td>
+      <td>CGAP, SLP, VIX, CS</td>
+      <td>120 derniers mois</td>
+      <td>Coefficients ≥ 0, monotone croissant</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>Ridge :</strong> après standardisation, \(\min_\beta \lVert y-Z\beta\rVert^2+\alpha\lVert\beta\rVert^2\), α=5. Les variantes contraintes utilisent un NNLS sur la matrice augmentée (<code>SignRidge</code>).</li>
+  <li><strong>GBM :</strong> <code>GradientBoostingRegressor</code> (150 arbres, profondeur 2, taux 0,05, subsample 0,8, 24 observations min. par feuille). Variantes contraintes : <code>HistGradientBoostingRegressor</code> (monotonic_cst=+1).</li>
+  <li><strong>Ensemble :</strong> \(\hat y=\tfrac12(\hat y_{\text{Ridge}}+\hat y_{\text{GBM}})\). Variantes contraintes : \(\max(\hat y,0)\) (Campbell–Thompson).</li>
+</ul>
+
+<h3 id="walk-forward-et-évaluation">Walk-forward et évaluation</h3>
+
+<ul>
+  <li>Début START=120 (2000.01), réapprentissage chaque janvier. L’échantillon d’apprentissage à la date t s’arrête à \(t-h\) (pas de fuite due aux cibles chevauchantes).</li>
+  <li>Référence : moyenne croissante des cibles réalisées, \(\bar y_t\).</li>
+  <li>\(R^2_{OS}=1-\sum(y-\hat y)^2/\sum(y-\bar y)^2\), 2000.01–2025.12 (312 mois). R² glissant : 60 dernières réalisations.</li>
+  <li>Clark–West : test t unilatéral sur la moyenne de \(f_t=(y-\bar y)^2-[(y-\hat y)^2-(\bar y-\hat y)^2]\), Newey–West retard h−1.</li>
+</ul>
+
+<h3 id="combinaison-et-rétrécissement-ajout-v14">Combinaison et rétrécissement (ajout v1.4)</h3>
+
+<ul>
+  <li>Prévisions simples : MCO \(y=a_i+b_ix_i\) pour chaque prédicteur \(x_i\), réestimées chaque janvier en fenêtre croissante.</li>
+  <li>Équipondération : \(\hat y^C_t=\frac15\sum_i\hat y_{i,t}\). DMSPE : \(w_{i,t}\propto\big[\sum_{s\le t-12}(y_s-\hat y_{i,s})^2\big]^{-1}\), θ=1, équipondération tant qu’il y a moins de 60 erreurs réalisées.</li>
+  <li>Combinaison IA : moyenne des ensembles V0–V4. Rétrécissement : \(\hat y^S_t=\bar y_t+\kappa(\hat y_t-\bar y_t)\), κ=0,5.</li>
+</ul>
+
+<h3 id="test-de-rupture-structurelle-ajout-v14">Test de rupture structurelle (ajout v1.4)</h3>
+
+<p>Dans \(y_t=a+bx_t+\mathbf 1\{t&gt;\tau\}(\delta_a+\delta_bx_t)+e_t\), la statistique de Wald de \(H_0:\delta_a=\delta_b=0\) est calculée pour chaque \(\tau\) (troncature de 15 % aux extrémités, Newey–West retard 12) ; son maximum est comparé aux valeurs critiques d’Andrews (1993) (q=2 : 10 % 10,01 ; 5 % 11,79 ; 1 % 15,73). Échantillon 1990.01–2025.12.</p>
+
+<h3 id="règles-en-temps-réel-ajout-v15">Règles en temps réel (ajout v1.5)</h3>
+
+<p>Chaque règle n’utilise que les données réalisées à la date t (\(s+12\le t\)).</p>
+
+<ul>
+  <li><strong>Règle de rupture :</strong> chaque janvier, calcul de la statistique sup-Wald de la régression prédictive simple \(y=a+bx\) (x ∈ {GAP, CGAP, CS}) sur les données disponibles (troncature 15 %, Newey–West 12). Si elle dépasse la valeur critique à 5 % à distance finie (cas ⑧ : GAP 52,88, CGAP 50,64, CS 49,94) et qu’au moins 60 mois suivent la rupture estimée, le début de la fenêtre d’estimation est déplacé à la rupture. V0 prend le plus tardif des débuts GAP et CS.</li>
+  <li><strong>Combinaison sur fenêtres (AveW) :</strong> pour chaque prédicteur \(\hat y^{AveW}_{i,t}=\frac14\sum_{w\in\{60,120,180,\infty\}}\hat y_{i,t}(w)\), puis équipondération des cinq prédicteurs (Pesaran &amp; Pick 2011).</li>
+  <li><strong>κ_t en temps réel :</strong> \(\kappa_t=\min\{1,\max[0,\sum_s(y_s-\bar y_s)(\hat y_s-\bar y_s)/\sum_s(\hat y_s-\bar y_s)^2]\}\), 0,5 tant qu’il y a moins de 60 erreurs réalisées. La prévision rétrécie \(\bar y_t+\kappa_t(\hat y_t-\bar y_t)\) s’applique à V4 et à AveW.</li>
+</ul>
+
+<h3 id="black-litterman-filtre-et-backtest">Black-Litterman, filtre et backtest</h3>
+
+<ul>
+  <li>Trois actifs (actions US, actions coréennes, Trésor US 10 ans), volatilités annuelles 16/22/8 %, corrélations [[1, .6, .1], [.6, 1, 0], [.1, 0, 1]], poids de marché 60/15/25, δ=2,5, τ=0,05. \(\Pi=\delta\Sigma w\).</li>
+  <li>Vue : actions US \(Q\) = prévision de l’ensemble, \(\Omega=\tau\hat\sigma_e^2\) (erreur de prévision glissante sur 60 mois). Poids par optimisation moyenne-variance dans une bande de ±15 pts autour des poids de marché (SLSQP).</li>
+  <li><strong>Filtre :</strong> la vue n’est intégrée que si le \(R^2_{OS}\) glissant &gt; 0 ; sinon poids de marché.</li>
+  <li>Backtest dynamique : deux actifs (actions US, Trésor US), 60/40 ±15 pts, 2006.01–2026.11 (251 mois).</li>
+</ul>
+
+<h3 id="monte-carlo-à-variance-réduite">Monte-Carlo à variance réduite</h3>
+
+<p>Log-normale multivariée à 12 mois, 40 000 trajectoires (20 000 paires antithétiques). Variable de contrôle \(X=\mathbf 1\{L&lt;\ln(1+c)\}\), avec \(L=\sum_iw_i\ln(1+R_i)\sim N(m_L,s_L^2)\), d’où \(E[X]=\Phi((\ln(1+c)-m_L)/s_L)\). Estimateur \(\hat p=\overline{Y}-\hat\beta(\overline X-E[X])\). Le MC simple est comparé sur le même nombre de trajectoires indépendantes, et le facteur de réduction \((se_{\text{plain}}/se_{\text{CV}})^2\) est publié.</p>
+
+<h2 id="implémentation-python">Implémentation Python</h2>
+
+<p class="tcap">Tableau 4 : modules et fonctions principales</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Fichier</th>
+      <th>Fonction · objet</th>
+      <th>Rôle</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>erp_bl_weekly.py</td>
+      <td><code>download()</code>, <code>fetch_baa()</code></td>
+      <td>Téléchargement des CSV Shiller et VIX et de FRED BAA10Y (<code>--download</code>)</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>load()</code>, <code>load_cs()</code></td>
+      <td>Données brutes → table mensuelle, variables dérivées</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>target(h)</code>, <code>train_idx(t,h,window)</code></td>
+      <td>Cible, échantillon d’apprentissage sans fuite</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>models(cons,k)</code>, <code>SignRidge</code></td>
+      <td>Construction Ridge et GBM (contraints ou non)</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>walk(v,h)</code>, <code>evaluate(P,h)</code>, <code>clark_west()</code></td>
+      <td>Prévisions walk-forward, évaluation</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>walk_single(f)</code>, <code>eval_series(p)</code></td>
+      <td>Prévisions simples, évaluation combinaison et rétrécissement (v1.4)</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>sup_wald(f)</code></td>
+      <td>Test de rupture structurelle (v1.4)</td>
+    </tr>
+    <tr>
+      <td>realtime_0101.py</td>
+      <td><code>sup_wald_xy()</code>, <code>single_reset()</code>, <code>single_win()</code>, <code>kappa_rt()</code></td>
+      <td>Règle de rupture en temps réel, MCO simples par fenêtre, κ_t en temps réel (v1.5)</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>bl()</code>, <code>banded()</code>, <code>backtest(v)</code>, <code>mc_loss()</code></td>
+      <td>Black-Litterman, optimisation en bande, backtest, MC</td>
+    </tr>
+    <tr>
+      <td>build_excel.py</td>
+      <td>–</td>
+      <td>Feuilles synthèse, données réelles, validation OOS, BL, backtest dynamique, variantes, expériences et Monte-Carlo</td>
+    </tr>
+    <tr>
+      <td>calc_sheets.py</td>
+      <td><code>add_calc_sheets()</code></td>
+      <td>Feuilles CAPE, écart de crédit, Ridge, arbres GBM et calcul des prévisions</td>
+    </tr>
+    <tr>
+      <td>comb_sheets.py</td>
+      <td><code>add_comb_sheets()</code></td>
+      <td>Feuilles combinaison et rupture structurelle (v1.4)</td>
+    </tr>
+    <tr>
+      <td>rt_sheets.py</td>
+      <td><code>add_rt_sheets()</code></td>
+      <td>Feuille des règles en temps réel (v1.5)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="tcap">Tableau 5 : paramètres principaux (en tête du code)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Valeur</th>
+      <th>Signification</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>H, START, ROLL, WIN</code></td>
+      <td>12, 120, 60, 120</td>
+      <td>Horizon, premier point hors échantillon, fenêtre d’évaluation glissante, fenêtre d’apprentissage glissante</td>
+    </tr>
+    <tr>
+      <td><code>E_LAG</code></td>
+      <td>3</td>
+      <td>Délai de publication des bénéfices (mois)</td>
+    </tr>
+    <tr>
+      <td><code>USE_CS</code></td>
+      <td>True</td>
+      <td>Utiliser l’écart de crédit</td>
+    </tr>
+    <tr>
+      <td><code>SHRINK</code>, <code>DMSPE_MIN</code></td>
+      <td>0,5, 60</td>
+      <td>Facteur de rétrécissement, nombre minimal d’erreurs pour DMSPE</td>
+    </tr>
+    <tr>
+      <td><code>DUR</code></td>
+      <td>7,5</td>
+      <td>Duration modifiée approx. du 10 ans</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Exécution</strong></p>
+
+<pre><code>pip install -r requirements.txt
+export FRED_API_KEY=...            # uniquement pour rafraîchir les données (jamais écrite dans un fichier)
+python erp_bl_weekly.py --download # rafraîchir les données brutes (facultatif)
+python erp_bl_weekly.py            # ~20 s → results.json, real_data_monthly.csv, backtest.csv
+python realtime_0101.py            # ~20 s → results_realtime.json, realtime_series.csv
+python build_excel.py              # ~60 s → ERP_BL_Weekly_2027-01-01.xlsx
+</code></pre>
+
+<h2 id="spécification-du-classeur-excel">Spécification du classeur Excel</h2>
+
+<p>Texte bleu et cellules jaunes = entrées (données brutes ou résultats Python), cellules vertes = formules des résultats clés, tout le reste = formules de cellule.</p>
+
+<p class="tcap">Tableau 6 : feuilles (16)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Feuille</th>
+      <th>Contenu</th>
+      <th>Formules typiques</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>요약 (Synthèse)</td>
+      <td>Chiffres clés</td>
+      <td>Références aux autres feuilles</td>
+    </tr>
+    <tr>
+      <td>실제데이터 (Données réelles)</td>
+      <td>444 mois de données brutes et dérivées</td>
+      <td>Formules GAP, SLP, RE ; colonne W = écart de crédit mensuel</td>
+    </tr>
+    <tr>
+      <td>OOS검증 (Validation OOS)</td>
+      <td>R²_OS, RMSE, taux de réussite, IC</td>
+      <td><code>SUMSQ</code>, <code>SUMPRODUCT</code>, <code>CORREL</code>, <code>SIGN</code></td>
+    </tr>
+    <tr>
+      <td>변형예측 (Variantes)</td>
+      <td>Prévisions mensuelles V0–V4, moyenne historique croissante</td>
+      <td><code>AVERAGE</code>, <code>ISNUMBER</code></td>
+    </tr>
+    <tr>
+      <td>개선실험 (Expériences)</td>
+      <td>R²_OS par variante et période</td>
+      <td><code>SUMXMY2</code></td>
+    </tr>
+    <tr>
+      <td>BL</td>
+      <td>Π, μ a posteriori, poids en bande, filtre</td>
+      <td><code>SUMSQ</code>, <code>IF</code> (μ et poids = valeurs Python)</td>
+    </tr>
+    <tr>
+      <td>동적백테스트 (Backtest dynamique)</td>
+      <td>Σ glissante mensuelle, poids, rendements, drawdown</td>
+      <td><code>COVARIANCE.S</code>, <code>VAR.S</code>, <code>MAX</code>·<code>MIN</code> (cellules δ, τ)</td>
+    </tr>
+    <tr>
+      <td>몬테카를로 (Monte-Carlo)</td>
+      <td>Probabilités de perte, réduction de variance</td>
+      <td><code>NORM.S.DIST</code> (probabilité exacte de la variable de contrôle)</td>
+    </tr>
+    <tr>
+      <td>CAPE계산 (CAPE)</td>
+      <td>Prix réel ÷ bénéfice réel moyen des 120 mois précédents</td>
+      <td><code>AVERAGE</code> (120 lignes précédentes), <code>IF</code></td>
+    </tr>
+    <tr>
+      <td>신용스프레드 (Écart de crédit)</td>
+      <td>BAA10Y quotidien → moyenne mensuelle</td>
+      <td><code>AVERAGEIFS</code></td>
+    </tr>
+    <tr>
+      <td>Ridge계산 (Ridge)</td>
+      <td>Moyennes, écarts-types, covariances à chaque réapprentissage → système 4×4</td>
+      <td>Règle de Cramer (déterminants de Leibniz) ; contrainte de signe = meilleur des 15 sous-ensembles</td>
+    </tr>
+    <tr>
+      <td>GBM트리 (Arbres GBM)</td>
+      <td>Seuils et valeurs des feuilles des arbres appris</td>
+      <td>Seuils aux bornes float32</td>
+    </tr>
+    <tr>
+      <td>예측계산 (Prévisions)</td>
+      <td>Ridge, GBM et ensemble mensuels</td>
+      <td>Colonne de contrôle Python ; T3 = écart max</td>
+    </tr>
+    <tr>
+      <td>예측결합 (Combinaison)</td>
+      <td>Coefficients simples, équipondération, DMSPE, rétrécissement, R²_OS</td>
+      <td><code>INTERCEPT</code>, <code>SLOPE</code>, <code>SUMXMY2</code>, <code>SUMPRODUCT</code></td>
+    </tr>
+    <tr>
+      <td>구조변화 (Rupture)</td>
+      <td>sup-Wald, date de rupture, graphique</td>
+      <td>Comparaison aux valeurs critiques avec <code>IF</code></td>
+    </tr>
+    <tr>
+      <td>실시간규칙 (Règles en temps réel)</td>
+      <td>Coefficients annuels pour 4 fenêtres × 5 prédicteurs + 3 réinitialisations, AveW mensuel, combinaison réinitialisée, κ_t et prévisions rétrécies, tableau d’évaluation, journal des ruptures, graphique de κ_t</td>
+      <td><code>INTERCEPT</code>, <code>SLOPE</code>, <code>SUMPRODUCT</code>, <code>SUMXMY2</code>, <code>MAX</code>·<code>MIN</code> (v1.5)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="validation">Validation</h2>
+
+<p class="tcap">Tableau 7 : contrôles croisés (v1.5, 2027-01-01)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Contrôle</th>
+      <th>Méthode</th>
+      <th>Résultat</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Calcul des prévisions (9 séries × mois)</td>
+      <td>Recalcul LibreOffice vs Python</td>
+      <td>Écart max 9,9×10⁻¹⁴</td>
+    </tr>
+    <tr>
+      <td>Moyenne mensuelle de l’écart de crédit</td>
+      <td>AVERAGEIFS vs pandas resample</td>
+      <td>Écart 0</td>
+    </tr>
+    <tr>
+      <td>Combinaison (équipondération, DMSPE, rétrécissement)</td>
+      <td>Formules vs Python</td>
+      <td>Écart max 1,1×10⁻¹⁴</td>
+    </tr>
+    <tr>
+      <td>Pentes des régressions simples</td>
+      <td>SLOPE vs MCO numpy</td>
+      <td>Écart 0</td>
+    </tr>
+    <tr>
+      <td>Règles en temps réel (AveW, combinaison réinitialisée, rétrécissement κ_t)</td>
+      <td>Formules vs Python</td>
+      <td>Écart max 8,3×10⁻¹⁵</td>
+    </tr>
+    <tr>
+      <td>Cellules en erreur</td>
+      <td>Balayage des 16 feuilles</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Estimations MC</td>
+      <td>Variable de contrôle vs MC simple</td>
+      <td>Dans les écarts-types (ex. 27,71 % vs 27,81 % ± 0,22 pt)</td>
+    </tr>
+    <tr>
+      <td>Fichiers distribués</td>
+      <td>Intégrité zip (testzip), comparaison octet à octet publié/original</td>
+      <td>Identiques</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="historique-des-versions">Historique des versions</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Version</th>
+      <th>Date</th>
+      <th>Modification</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1.0</td>
+      <td>2026-12-04</td>
+      <td>Procédure prévision IA de l’ERP → Black-Litterman sur données d’exemple</td>
+    </tr>
+    <tr>
+      <td>1.1</td>
+      <td>2026-12-11</td>
+      <td>Données réelles US (1990–2026), walk-forward, filtre, backtest dynamique</td>
+    </tr>
+    <tr>
+      <td>1.2</td>
+      <td>2026-12-18</td>
+      <td>Expériences V1–V4, cibles 1 et 3 mois, Clark–West, MC à variance réduite</td>
+    </tr>
+    <tr>
+      <td>1.3</td>
+      <td>2026-12-18</td>
+      <td>Écart de crédit (FRED BAA10Y) en 4e variable ; feuilles de calcul (CAPE, Ridge, GBM, prévisions)</td>
+    </tr>
+    <tr>
+      <td>1.4</td>
+      <td>2026-12-25</td>
+      <td>Combinaison, DMSPE, rétrécissement ; test sup-Wald ; feuilles combinaison et rupture ; libellé 3 mois DTB3 → DGS3MO corrigé</td>
+    </tr>
+    <tr>
+      <td><strong>1.5</strong></td>
+      <td><strong>2027-01-01</strong></td>
+      <td><strong>Données définitives de décembre (moyennes quotidiennes FRED), règle de rupture en temps réel, combinaison AveW et κ_t en temps réel, feuille des règles en temps réel, realtime_0101.py et rt_sheets.py</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="limites-et-problèmes-connus">Limites et problèmes connus</h2>
+
+<ul>
+  <li>La FRED n’a pas encore le 31 décembre (données au 30/12), et les bénéfices de décembre de Shiller sont estimés.</li>
+  <li>Les prévisions GBM sautent quand une entrée franchit un seuil (1/1 : GBM V0 +11,24 %).</li>
+  <li>La règle de rupture en temps réel utilise chaque année les valeurs critiques à distance finie calculées pour toute la longueur 1990–2025 (un peu conservatrices les premières années, à échantillon court).</li>
+  <li>Σ et poids de marché de Black-Litterman reprennent les hypothèses d’exemple du 04/12.</li>
+</ul>
+
+<h2 id="téléchargement">Téléchargement</h2>
+
+<p><a href="/downloads/erp-bl-weekly-2027-01-01.zip">📦 erp-bl-weekly-2027-01-01.zip (4,9 Mo)</a> — Excel, 6 fichiers Python, 8 CSV de données brutes, fichiers de résultats, README, requirements.txt. 🔒 Chiffré AES-256 ; le mot de passe est à demander au Centre de recherche (ouvrir avec 7-Zip, Bandizip ou Keka).</p>
+
+<p><strong>Sources des données :</strong> <a href="https://github.com/datasets/s-and-p-500">Shiller S&amp;P 500 (datasets/s-and-p-500)</a>, <a href="https://github.com/datasets/finance-vix">CBOE VIX (datasets/finance-vix)</a>, FRED <a href="https://fred.stlouisfed.org/series/BAA10Y">BAA10Y</a> · <a href="https://fred.stlouisfed.org/series/DGS2">DGS2</a> · <a href="https://fred.stlouisfed.org/series/DGS3MO">DGS3MO</a> · <a href="https://fred.stlouisfed.org/series/SP500">SP500</a> · <a href="https://fred.stlouisfed.org/series/DGS10">DGS10</a>.</p>
+
+<div class="disclosure">Ce document est un relevé méthodologique de la recherche GAFRC et ne constitue pas une recommandation d’investissement. Le code et les données sont fournis à des fins de recherche et d’enseignement.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Centre de recherche financière GLOBAL AIQUANTUM</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Directeur du centre de recherche</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Raison sociale</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Adresse</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Activité</span> Services professionnels, scientifiques et techniques · conseil en gestion</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Les documents de recherche de ce site sont fournis à titre d’information et ne constituent pas un conseil en investissement.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798872351"></script>
+<script defer src="/assets/js/dl-return.js?v=1798872351"></script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Technology Document GAFRC-TD-2027-01-FED — Policy-rate regimes and U-turn classification, block bootstrap and variance-reduced Monte Carlo: data, formulas, Python and Excel specification (v1.0) | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:title" content="Technology Document GAFRC-TD-2027-01-FED — Policy-rate regimes and U-turn classification, block bootstrap and variance-reduced Monte Carlo: data, formulas, Python and Excel specification (v1.0) | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — research on AI stock selection, asset allocation, market and credit risk, financial engineering, structured products, time series analysis, AI financial artifacts and AI assistant automation">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/en/posts/2027-01-01-techdoc-fed-uturn">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798872351">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798872351">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/en/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Home">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choose language"><a href="/posts/2027-01-01-techdoc-fed-uturn.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2027-01-01-techdoc-fed-uturn.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ja/posts/2027-01-01-techdoc-fed-uturn.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2027-01-01-techdoc-fed-uturn.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Main menu">
+  <button class="fmenu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/greeting.html">About the Center</a></h2>
+      
+      <ul><li><a data-i="0" href="/en/greeting.html">Director's Greeting</a></li><li><a data-i="1" href="/en/about.html">History & Organization</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/research.html">What we study</a></h2>
+      
+      <ul><li><a data-i="2" href="/en/research.html">Research Areas</a></li><li><a data-i="3" href="/en/methodology.html">Methodology</a></li><li><a data-i="4" href="/en/systems.html">Packages & Systems</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/weekly.html">What we publish</a></h2>
+      
+      <ul><li><a data-i="6" href="/en/weekly.html" aria-current="page">Weekly Reports</a></li><li><a data-i="7" href="/en/practice.html">Best Practice</a></li><li><a data-i="5" href="/en/board.html">Board</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/en/library.html">Files and media</a></h2>
+      
+      <ul><li><a data-i="8" href="/en/library.html">Library</a></li><li><a data-i="9" href="/en/media.html">Media</a></li><li><a href="/en/app.html">Get the app</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Technology Document GAFRC-TD-2027-01-FED — Policy-rate regimes and U-turn classification, block bootstrap and variance-reduced Monte Carlo: data, formulas, Python and Excel specification (v1.0)">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Technology Document GAFRC-TD-2027-01-FED — Policy-rate regimes and U-turn classification, block bootstrap and variance-reduced Monte Carlo: data, formulas, Python and Excel specification (v1.0)</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="What we publish"><div><a data-i="6" href="/en/weekly.html" aria-current="page">Weekly Reports</a><a data-i="7" href="/en/practice.html">Best Practice</a><a data-i="5" href="/en/board.html">Board</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Technology Document GAFRC-TD-2027-01-FED — Policy-rate regimes and U-turn classification, block bootstrap and variance-reduced Monte Carlo: data, formulas, Python and Excel specification (v1.0)","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Technology Document GAFRC-TD-2027-01-FED — Policy-rate regimes and U-turn classification, block bootstrap and variance-reduced Monte Carlo: data, formulas, Python and Excel specification (v1.0)","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Technology Document GAFRC-TD-2027-01-FED — Policy-rate regimes and U-turn classification, block bootstrap and variance-reduced Monte Carlo: data, formulas, Python and Excel specification (v1.0)","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Technology Document GAFRC-TD-2027-01-FED — Policy-rate regimes and U-turn classification, block bootstrap and variance-reduced Monte Carlo: data, formulas, Python and Excel specification (v1.0)","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--techdoc">
+  <div class="post__meta">
+    <a class="post__back" href="/en/weekly.html">← Weekly Reports list</a>
+    <span>2027.01.01</span>
+    <span>Research Center (GAFRC Cross-Asset Strategy)</span>
+    <span class="badge">Technology Document</span>
+    <a class="orig" href="/posts/2027-01-01-techdoc-fed-uturn.html" lang="ko">Korean original</a>
+  </div><header class="rn rn--techdoc">
+    <div class="rn__bar"><span class="rn__series">GAFRC Global Macro & Asset Allocation Research</span><span class="rn__type">Technology Document</span></div>
+    <div class="rn__meta">
+      <span>2027-01-01</span>
+      <span>Authors: Research Center (GAFRC Cross-Asset Strategy)</span><span>Document no.: GAFRC-TD-2027-01-FED</span><span>Version 1.0 (2027-01-01)</span></div><p class="rn__call">Eight FRED series and 531 months of Shiller data define the regimes, and six Excel sheets recompute regimes, returns, statistics and exact probabilities in cell formulas.</p><div class="rn__stats"><div class="tn-h"><b>0</b><span>Max Excel vs Python diff.</span></div><div class="tn-g"><b>0</b><span>Error cells</span></div><div class="tn-n"><b>531</b><span>Monthly sample</span></div><div class="tn-g"><b>2.2–4.6×</b><span>MC variance reduction</span></div></div><div class="rn__kp">
+      <h2>Key points</h2>
+      <ul><li><strong>Scope:</strong> next-12-month S&amp;P 500 excess returns by policy-rate regime (hiking, hold, cutting, U-turn) from October 1982 to December 2026, returns by 2-year minus policy-rate spread bin, and the 12-month −10% loss probability by regime.</li><li><strong>Data:</strong> FRED API (DFEDTAR, DFEDTARU, FEDFUNDS, TB3MS, GS2, DGS2, SP500, USREC) and Shiller S&amp;P 500 monthly data (price, dividends). The key is read only from the environment variable <code>FRED_API_KEY</code>.</li><li><strong>Variance reduction:</strong> the bootstrap uses the resample overall mean (whose expectation is exactly the sample mean) as a control variate, 1.3–2.8×; the Monte Carlo uses antithetic variates plus a control variate built from normal shocks on the same random numbers (exact probability), 2.2–4.6×.</li><li><strong>Validation:</strong> LibreOffice recalculation — regime counts, means and loss frequencies, spread-bin means, μ, σ and the normal-approximation probabilities match Python (difference 0); 0 error cells.</li></ul>
+    </div><a class="rn__comp" href="/en/posts/2027-01-01-weekly-issue-fed-uturn.html">📘 The research note this document supports →</a></header><div class="prose">
+  <p class="tcap">Table 0: Document information</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Detail</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Document no. / version</td>
+      <td>GAFRC-TD-2027-01-FED / v1.0 (2027-01-01)</td>
+    </tr>
+    <tr>
+      <td>Research note supported</td>
+      <td><a href="/en/posts/2027-01-01-weekly-issue-fed-uturn.html">The Fed’s U-turn — Was hiking again after cutting really bad for US stocks?</a></td>
+    </tr>
+    <tr>
+      <td>Package</td>
+      <td><code>weekly-issue-fed-uturn-2027-01-01.zip</code> (AES-256, 17 files, 0.2MB)</td>
+    </tr>
+    <tr>
+      <td>Environment</td>
+      <td>Python 3.10+, numpy · pandas · scipy · openpyxl, Excel 2016+ or LibreOffice 7+</td>
+    </tr>
+    <tr>
+      <td>Data as of</td>
+      <td>2026-12-30 (latest FRED daily date); monthly series to 2026-11</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="purpose-and-scope">Purpose and scope</h2>
+
+<p>This document records the data and rules behind the regime statistics, U-turn cases, spread bins and loss probabilities in the research note, so that the same values can be recomputed in Excel cell formulas.</p>
+
+<h2 id="data-specification">Data specification</h2>
+
+<p class="tcap">Table 1: Input data</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Series</th>
+      <th>Content</th>
+      <th>Frequency</th>
+      <th>Use</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>DFEDTAR</td>
+      <td>Federal funds target rate (1982.09–2008.12)</td>
+      <td>Daily</td>
+      <td>Month-end value → policy rate</td>
+    </tr>
+    <tr>
+      <td>DFEDTARU</td>
+      <td>Upper bound of the target range (2008.12–)</td>
+      <td>Daily</td>
+      <td>Month-end value → policy rate</td>
+    </tr>
+    <tr>
+      <td>FEDFUNDS</td>
+      <td>Effective federal funds rate, monthly average</td>
+      <td>Monthly</td>
+      <td>Auxiliary before 1982.09 (outside this sample)</td>
+    </tr>
+    <tr>
+      <td>TB3MS</td>
+      <td>3-month Treasury bill (discount basis)</td>
+      <td>Monthly</td>
+      <td>Risk-free rate</td>
+    </tr>
+    <tr>
+      <td>GS2 / DGS2</td>
+      <td>2-year Treasury, monthly average / daily</td>
+      <td>Monthly / daily</td>
+      <td>Spread (2026-12 = DGS2 average 4.81%)</td>
+    </tr>
+    <tr>
+      <td>SP500</td>
+      <td>S&amp;P 500 close</td>
+      <td>Daily</td>
+      <td>2026-12 monthly average (21 trading days to 12/30)</td>
+    </tr>
+    <tr>
+      <td>USREC</td>
+      <td>NBER recession indicator</td>
+      <td>Monthly</td>
+      <td>Recession within 24 months of a U-turn</td>
+    </tr>
+    <tr>
+      <td>Shiller</td>
+      <td>S&amp;P 500 monthly average price, annual dividends</td>
+      <td>Monthly</td>
+      <td>Excess returns</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Sample: 1982.10–2026.12 (531 months). The start months whose next 12 months are realised run to 2025.12, 519 months. The 2026-12 policy-rate upper bound is 4.25%; the 3-month rate carries the November value forward.</p>
+
+<h2 id="methodology">Methodology</h2>
+
+<h3 id="regime-classification">Regime classification</h3>
+
+<ul>
+  <li>Policy-rate change \(\Delta p_t=p_t-p_{t-1}\). A change = \(\lvert\Delta p_t\rvert&gt;0.001\).</li>
+  <li>The time of the last change \(\ell_t\) and its direction \(d_t\in\{+1,-1\}\) are updated recursively; if \(t-\ell_t&lt;6\) the month is hiking or cutting according to \(d_t\), otherwise hold.</li>
+  <li><strong>Cycle:</strong> a run of changes in the same direction. <strong>U-turn:</strong> a hiking cycle that starts within 24 months of the last cut of a cutting cycle with cumulative cuts of 0.75pp or more. The 12 months from the first hike are flagged as ‘U-turn hiking’.</li>
+</ul>
+
+<h3 id="returns-and-statistics">Returns and statistics</h3>
+
+<ul>
+  <li>Monthly excess return: \(RE_t=100\big[(P_{t+1}+D_t/12)/P_t-1\big]-TB3_t/12\) (%). Next 12 months: \(y_t=\sum_{k=0}^{11}RE_{t+k}\).</li>
+  <li>By regime: count, mean, median, \(P(y\le-10)\), \(P(y&lt;0)\). The t-statistic of the mean uses Newey–West (lag 11) to correct for overlap.</li>
+  <li>Spread \(s_t=GS2_t-p_t\) bins: (−∞, −0.5], (−0.5, 0], (0, 0.5], (0.5, ∞).</li>
+</ul>
+
+<h3 id="circular-block-bootstrap-control-variate">Circular block bootstrap (control variate)</h3>
+
+<p>The 519 realised \(y_t\) are resampled circularly in 12-month blocks (4,000 replications). For each resample we compute the regime mean \(m_g^\ast \) and the overall mean \(m^\ast \). Under circular block resampling \(E[m^\ast ]=\bar y\) (the sample mean) holds exactly, so \(m^\ast \) serves as a control variate: \(\hat m_g=\overline{m_g^\ast }-\hat\beta(\overline{m^\ast }-\bar y)\). Reported: the 5% and 95% quantiles of \(m_g^\ast -m^\ast \) (90% interval) and the variance reduction \(\mathrm{Var}(m_g^\ast )/\mathrm{Var}(m_g^\ast -\hat\beta m^\ast )\).</p>
+
+<h3 id="monte-carlo--12-month-10-loss-probability-by-regime">Monte Carlo — 12-month −10% loss probability by regime</h3>
+
+<ul>
+  <li>Monthly excess return \(r_k=\mu_g+\sigma_g\,\varepsilon_k\), \(\varepsilon_k=\sqrt{(\nu-2)/\nu}\;t_\nu^{-1}(U_k)\), ν = 5, k = 1..12. Cumulative \(S=\sum_k r_k\). \(\mu_g,\sigma_g\) = mean and SD of monthly excess returns in regime g.</li>
+  <li><strong>Antithetic:</strong> pairs \(U\) and \(1-U\) (20,000 pairs = 40,000 paths).</li>
+  <li><strong>Control variate:</strong> the cumulative normal shock \(G=12\mu_g+\sigma_g\sum z_k\) with \(z_k=\Phi^{-1}(U_k)\) from the same \(U_k\). \(E[\mathbf 1\{G\le c\}]=\Phi\big((c-12\mu_g)/(\sigma_g\sqrt{12})\big)\) is known exactly. Estimate \(\hat p=\bar Y-\hat\beta(\bar X-E[X])\).</li>
+  <li>The plain MC for comparison uses 40,000 independent paths. Variance reduction \((se_{\text{plain}}/se_{\text{CV}})^2\).</li>
+</ul>
+
+<h2 id="python-implementation">Python implementation</h2>
+
+<p class="tcap">Table 2: Modules</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>File</th>
+      <th>Function / object</th>
+      <th>Role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>fetch_fred.py</td>
+      <td>–</td>
+      <td>FRED API, 8 series → data/*.csv</td>
+    </tr>
+    <tr>
+      <td>fed_uturn.py</td>
+      <td><code>pol</code>, <code>df</code></td>
+      <td>Month-end policy target, monthly table, excess returns</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>reg</code>, <code>cycles</code>, <code>uturn</code></td>
+      <td>Regimes, cycles, U-turn classification</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>stats(mask)</code>, <code>nw_t(x)</code></td>
+      <td>Regime statistics, Newey–West t</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>boot(mask)</code></td>
+      <td>Circular block bootstrap + control variate</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>bins</code>, <code>SP</code></td>
+      <td>Spread-bin statistics</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>mc_t(mu, sd)</code></td>
+      <td>MC with t shocks (plain, antithetic + control variate)</td>
+    </tr>
+    <tr>
+      <td>build_excel.py</td>
+      <td>–</td>
+      <td>Six-sheet Excel workbook</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code>export FRED_API_KEY=...      # only when refreshing data
+python fetch_fred.py
+python fed_uturn.py          # ~30 s → results.json, monthly_calc.csv
+python build_excel.py        # → Fed_UTurn_Weekly_Issue_2027-01-01.xlsx
+</code></pre>
+
+<h2 id="excel-workbook-specification">Excel workbook specification</h2>
+
+<p class="tcap">Table 3: Sheets (6)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Sheet</th>
+      <th>Content</th>
+      <th>Key formulas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>요약 (Summary)</td>
+      <td>Key figures</td>
+      <td>References to other sheets</td>
+    </tr>
+    <tr>
+      <td>월별 (Monthly)</td>
+      <td>531 months of raw data, Δpolicy rate, row and direction of last change, regime, U-turn flag, monthly and 12-month excess returns, spread</td>
+      <td><code>IF</code>, <code>ROW</code>, <code>COUNTIFS</code>, <code>SUM</code></td>
+    </tr>
+    <tr>
+      <td>U턴 (U-turns)</td>
+      <td>12 cases, start and end rows, 12-month returns</td>
+      <td><code>INDEX</code>-type references, <code>AVERAGE</code>, <code>COUNTIF</code></td>
+    </tr>
+    <tr>
+      <td>국면통계 (Regime stats)</td>
+      <td>Counts, means, loss frequencies, Python cross-check</td>
+      <td><code>SUMPRODUCT</code>, <code>AVERAGEIFS</code>, <code>COUNTIFS</code></td>
+    </tr>
+    <tr>
+      <td>스프레드 (Spread)</td>
+      <td>Counts, means and loss frequencies by bin boundary (input)</td>
+      <td><code>COUNTIFS</code>, <code>AVERAGEIFS</code></td>
+    </tr>
+    <tr>
+      <td>몬테카를로 (Monte Carlo)</td>
+      <td>μ and σ by regime, exact normal-approximation probability, MC results, variance reduction</td>
+      <td><code>SUMPRODUCT</code>, <code>SQRT</code>, <code>NORM.S.DIST</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Changing the 6-month regime rule (월별 column K), the spread-bin boundaries (스프레드 columns B and C) or the loss threshold (몬테카를로!B3) recomputes the statistics and exact probabilities (MC results and the bootstrap are Python inputs).</p>
+
+<h2 id="validation">Validation</h2>
+
+<p class="tcap">Table 4: Cross-checks (2027-01-01)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Method</th>
+      <th>Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Regime counts, means, loss frequencies (5 regimes)</td>
+      <td>Cell formulas vs Python</td>
+      <td>Difference 0</td>
+    </tr>
+    <tr>
+      <td>Spread-bin means (4)</td>
+      <td>AVERAGEIFS vs pandas</td>
+      <td>Difference 0</td>
+    </tr>
+    <tr>
+      <td>μ and σ by regime, normal-approximation P(≤ −10%)</td>
+      <td>SUMPRODUCT · NORM.S.DIST vs numpy · scipy</td>
+      <td>Difference 0 (at displayed precision)</td>
+    </tr>
+    <tr>
+      <td>U-turn 12-month returns (11)</td>
+      <td>INDEX references vs Python</td>
+      <td>Match</td>
+    </tr>
+    <tr>
+      <td>MC estimates</td>
+      <td>Antithetic + control variate vs plain MC</td>
+      <td>Within standard errors (e.g. U-turn 8.85% vs 8.75% ± 0.14pp)</td>
+    </tr>
+    <tr>
+      <td>Error cells</td>
+      <td>Scan of 6 sheets</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="limitations">Limitations</h2>
+
+<ul>
+  <li>Overlapping 12-month returns give only about 43 independent observations, which is why the bootstrap intervals are wide.</li>
+  <li>The MC assumes independent monthly returns, so its loss probabilities are lower than in persistent bear markets (historical −10% frequency). It is meant for comparing regimes.</li>
+  <li>The 2026-12 3-month rate carries the November value, and the Shiller dividend carries the last value forward.</li>
+</ul>
+
+<h2 id="download">Download</h2>
+
+<p><a href="/downloads/weekly-issue-fed-uturn-2027-01-01.zip">📦 weekly-issue-fed-uturn-2027-01-01.zip (0.2MB)</a> — Excel, 3 Python files, 9 FRED and Shiller CSVs, result files, README. 🔒 AES-256 encrypted; please contact the Research Center for the password.</p>
+
+<p><strong>Data sources:</strong> FRED <a href="https://fred.stlouisfed.org/series/DFEDTAR">DFEDTAR</a> · <a href="https://fred.stlouisfed.org/series/DFEDTARU">DFEDTARU</a> · <a href="https://fred.stlouisfed.org/series/TB3MS">TB3MS</a> · <a href="https://fred.stlouisfed.org/series/GS2">GS2</a> · <a href="https://fred.stlouisfed.org/series/DGS2">DGS2</a> · <a href="https://fred.stlouisfed.org/series/SP500">SP500</a> · <a href="https://fred.stlouisfed.org/series/USREC">USREC</a>, <a href="https://github.com/datasets/s-and-p-500">Shiller S&amp;P 500 (datasets/s-and-p-500)</a>.</p>
+
+<div class="disclosure">This document is a methodology record of GAFRC research and is not investment advice.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Global AIQUANTUM Financial Research Center</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Director, Research Center</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Business name</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Address</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Business type</span> Professional, scientific and technical services · management consulting</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Research materials on this site are for information only and do not constitute investment advice.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798872351"></script>
+<script defer src="/assets/js/dl-return.js?v=1798872351"></script>
+
+
+
+</body>
+</html>

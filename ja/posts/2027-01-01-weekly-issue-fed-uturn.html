@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>FRBのUターン — 利下げ後に再び利上げするFRBは本当に米国株の悪材料だったか：1982〜2026年の政策金利局面分析 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="FRBのUターン — 利下げ後に再び利上げするFRBは本当に米国株の悪材料だったか：1982〜2026年の政策金利局面分析 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2027-01-01-weekly-issue-fed-uturn">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798872351">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798872351">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2027-01-01-weekly-issue-fed-uturn.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2027-01-01-weekly-issue-fed-uturn.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2027-01-01-weekly-issue-fed-uturn.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2027-01-01-weekly-issue-fed-uturn.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html" aria-current="page">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="FRBのUターン — 利下げ後に再び利上げするFRBは本当に米国株の悪材料だったか：1982〜2026年の政策金利局面分析">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">FRBのUターン — 利下げ後に再び利上げするFRBは本当に米国株の悪材料だったか：1982〜2026年の政策金利局面分析</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html" aria-current="page">週間レポート</a><a data-i="7" href="/ja/practice.html">ベストプラクティス</a><a data-i="5" href="/ja/board.html">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"FRBのUターン — 利下げ後に再び利上げするFRBは本当に米国株の悪材料だったか：1982〜2026年の政策金利局面分析","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"FRBのUターン — 利下げ後に再び利上げするFRBは本当に米国株の悪材料だったか：1982〜2026年の政策金利局面分析","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"FRBのUターン — 利下げ後に再び利上げするFRBは本当に米国株の悪材料だったか：1982〜2026年の政策金利局面分析","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"FRBのUターン — 利下げ後に再び利上げするFRBは本当に米国株の悪材料だったか：1982〜2026年の政策金利局面分析","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--note">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/weekly.html">← 週間レポート 一覧</a>
+    <span>2027.01.01</span>
+    <span>リサーチセンター（GAFRCクロスアセット戦略チーム）</span>
+    <span class="badge">週間レポート</span>
+    <a class="orig" href="/posts/2027-01-01-weekly-issue-fed-uturn.html" lang="ko">韓国語原文</a>
+  </div><header class="rn rn--note">
+    <div class="rn__bar"><span class="rn__series">GAFRC グローバル・マクロ／資産配分リサーチ</span><span class="rn__type">週間リサーチノート</span></div>
+    <div class="rn__meta">
+      <span>2027-01-01</span>
+      <span>執筆: リサーチセンター（GAFRCクロスアセット戦略チーム）</span></div><p class="rn__call">追加利上げのシグナル自体は株安のシグナルではなかった。警戒すべきは市場が急な利下げを織り込み始めるときであり、いまはその逆（2年債が政策金利より0.56%pt高い）だ。</p><div class="rn__stats"><div class="tn-n"><b>+8.6%</b><span>Uターン利上げ期の今後12か月平均</span></div><div class="tn-g"><b>+10.1%</b><span>据え置き期の平均</span></div><div class="tn-b"><b>17.8%</b><span>利下げ期の−10%損失頻度</span></div><div class="tn-h"><b>+0.56%pt</b><span>2年債 − 政策金利（12月）</span></div></div><div class="rn__kp">
+      <h2>要点</h2>
+      <ul><li><strong>今週のイシュー：FRBのUターン。</strong> 2024年9月〜2025年12月に1.75%pt利下げしたFRBは、2026年9月と12月に再び利上げして上限4.25%となり、12月の議事要旨では「ほぼすべての参加者」が追加利上げを適切と判断しました（ドットチャートは2027年に2〜3回、1月利上げ確率85%）。S&amp;P 500は年末に3日続落しました。</li><li><strong>利上げ期は平均的な年だった。</strong> 1982年10月以降の519か月を政策金利局面で分けると、今後12か月のS&amp;P 500超過収益の平均は利上げ期<strong>8.6%</strong>、全体8.5%で差はありませんでした（ブロック・ブートストラップ90%区間−3.4〜+3.5%pt）。最も良かったのは据え置き期（10.1%）、最も悪かったのは利下げ期（6.8%）でした。</li><li><strong>11回のUターンの成績はまちまち。</strong> 利下げ後24か月以内に再び利上げした11回のうち8回は初回利上げ後12か月の収益がプラス（平均+8.2%）で、1983年（−0.5%）・1987年（−5.8%）・2022年（−10.1%）は損失でした。違いを生んだのは利上げ幅とインフレでした。</li><li><strong>本当の警告灯は「利下げ期待」。</strong> 2年債が政策金利より0.5%pt以上低いとき（市場が急な利下げを織り込む）、今後12か月の平均は<strong>+0.6%</strong>、−10%損失頻度29%でした。いまは逆に+0.56%pt（追加利上げを織り込み）で、その区間の平均は+8.1%でした。</li></ul>
+    </div><a class="rn__comp" href="/ja/posts/2027-01-01-techdoc-fed-uturn.html">📘 本ノートの方法論・コード：技術文書 →</a></header><div class="prose">
+  <p><strong>「FRBが再び利上げする」という言葉に市場はたじろぎました。</strong> 12月30日（米国時間）に公表された12月FOMC議事要旨は、「ほぼすべての参加者」が基本見通しの下で追加利上げが「適切となる可能性が高い」と判断したと伝え、委員はドットチャートに2027年2〜3回の利上げを示しました（<a href="/ja/posts/2026-12-31-hot-news.html">12/31ホットニュース</a>）。S&amp;P 500はその日0.84%下落し、3日続落となりました。FRBは2024年9月から2025年12月まで政策金利を1.75%pt引き下げた後、<strong>2026年9月から方向を転じました</strong>（上限3.75% → 4.00% → 4.25%）。利下げから利上げへ転じるこの「Uターン」が株式にとってどれほど悪かったのか、1982年以降のデータで確かめました。</p>
+
+<h2 id="1-局面別に見ると--利上げ期は平均的な年利下げ期が最悪">1. 局面別に見ると — 利上げ期は平均的な年、利下げ期が最悪</h2>
+
+<p>政策金利目標（上限）が公表された1982年10月から2026年12月まで、毎月末を<strong>直前6か月以内の最後の変更の方向</strong>で利上げ期・利下げ期・据え置き期に分け、その時点から12か月間のS&amp;P 500超過収益（配当込み、3か月物を控除）を比較しました。</p>
+
+<figure class="exhibit"><figcaption>図表1：利上げ期の今後12か月収益は全体平均と同じで、利下げ期は収益が低く大きな損失が多かった</figcaption><img src="/assets/img/reports/2027-01-01/ja/iss-ex1-regimes.svg" alt="政策金利局面別の今後12か月S&amp;P 500超過収益の平均と損失頻度" /><p class="exhibit__src">出所：FRED（DFEDTAR、DFEDTARU、TB3MS）、Shiller S&amp;P 500、GAFRC計算。開始月1982.10〜2025.12（519か月）、12か月重複。</p></figure>
+
+<p class="tcap">図表2：局面別の今後12か月S&amp;P 500超過収益</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>局面</th>
+      <th>月数</th>
+      <th>平均</th>
+      <th>中央値</th>
+      <th>NW t</th>
+      <th>−10%以下の頻度</th>
+      <th>マイナスの頻度</th>
+      <th>平均 − 全体（ブートストラップ90%区間）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>全体</td>
+      <td>519</td>
+      <td>8.5%</td>
+      <td>10.6%</td>
+      <td>4.6</td>
+      <td>11.8%</td>
+      <td>20.4%</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>利上げ期</td>
+      <td>173</td>
+      <td>8.6%</td>
+      <td>10.1%</td>
+      <td>3.6</td>
+      <td>11.6%</td>
+      <td>19.1%</td>
+      <td>+0.1%pt（−3.4 〜 +3.5）</td>
+    </tr>
+    <tr>
+      <td>据え置き期</td>
+      <td>172</td>
+      <td><strong>10.1%</strong></td>
+      <td>12.6%</td>
+      <td>5.2</td>
+      <td><strong>5.8%</strong></td>
+      <td>16.9%</td>
+      <td>+1.6%pt（−1.4 〜 +4.6）</td>
+    </tr>
+    <tr>
+      <td>利下げ期</td>
+      <td>174</td>
+      <td><strong>6.8%</strong></td>
+      <td>10.3%</td>
+      <td>1.8</td>
+      <td><strong>17.8%</strong></td>
+      <td>25.3%</td>
+      <td>−1.6%pt（−6.1 〜 +2.3）</td>
+    </tr>
+    <tr>
+      <td>Uターン利上げ期</td>
+      <td>120</td>
+      <td>8.6%</td>
+      <td>10.4%</td>
+      <td>2.9</td>
+      <td>13.3%</td>
+      <td>26.7%</td>
+      <td>+0.1%pt（−4.4 〜 +4.5）</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。NW t＝Newey–West（ラグ11）のt値。ブートストラップ：12か月の循環ブロック、4,000回、制御変量（再標本の全体平均）による分散減少1.3〜2.8倍。</p>
+
+<ul>
+  <li><strong>利上げ期と全体平均の差は0.1%pt</strong>で、統計的に意味はありません。FRBが利上げするのはたいてい景気が良いときで、企業利益の増加が割引率の上昇を相殺してきました。</li>
+  <li><strong>利下げ期は平均が1.7%pt低く、−10%以下の損失が3倍多く発生しました</strong>（17.8% vs 据え置き期5.8%）。2001年、2008年のように景気後退に対応した利下げが多かったためです。「利下げ＝好材料」という通念とは逆です。</li>
+  <li>ただし、どの差もブートストラップ90%区間が0を含みます。局面だけで株式比率を変える根拠は弱いといえます。</li>
+</ul>
+
+<h2 id="2-11回のuターン--大半は問題なかったが2回は痛手">2. 11回のUターン — 大半は問題なかったが、2回は痛手</h2>
+
+<p><strong>Uターン</strong>は、累計0.75%pt以上の利下げサイクルが終わった後24か月以内に始まった利上げサイクルと定義しました。1982年以降12回（進行中の2026年9月を含む）あります。</p>
+
+<figure class="exhibit"><figcaption>図表3：Uターン初回利上げ後12か月 — 8回はプラス、1983・1987・2022年はマイナス</figcaption><img src="/assets/img/reports/2027-01-01/ja/iss-ex2-uturns.svg" alt="Uターン事例別の初回利上げ後12か月S&amp;P 500超過収益" /><p class="exhibit__src">出所：FRED、Shiller、GAFRC計算。2026年9月の事例はまだ12か月を経過していない。</p></figure>
+
+<p class="tcap">図表4：主なUターン事例</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>初回利上げ</th>
+      <th>直前の利下げ</th>
+      <th>利下げ後の月数</th>
+      <th>その後の利上げ幅</th>
+      <th>12か月超過収益</th>
+      <th>備考</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1987.01</td>
+      <td>1986.07〜08（−1.0%pt）</td>
+      <td>5</td>
+      <td>+0.88%pt</td>
+      <td>−5.8%</td>
+      <td>10月ブラックマンデー</td>
+    </tr>
+    <tr>
+      <td>1994.02</td>
+      <td>1989.06〜1992.09（−6.8%pt）</td>
+      <td>17</td>
+      <td>+3.00%pt</td>
+      <td>+0.7%</td>
+      <td>債券大虐殺</td>
+    </tr>
+    <tr>
+      <td>1999.06</td>
+      <td>1998.09〜11（−0.75%pt）</td>
+      <td>7</td>
+      <td>+1.75%pt</td>
+      <td>+6.7%</td>
+      <td>その後24か月以内に景気後退</td>
+    </tr>
+    <tr>
+      <td>2004.06</td>
+      <td>2001.01〜2003.06（−5.5%pt）</td>
+      <td>12</td>
+      <td>+4.25%pt</td>
+      <td>+5.9%</td>
+      <td>段階的利上げ</td>
+    </tr>
+    <tr>
+      <td>2022.03</td>
+      <td>2019.08〜2020.03（−2.25%pt）</td>
+      <td>24</td>
+      <td>+5.25%pt</td>
+      <td><strong>−10.1%</strong></td>
+      <td>インフレ9%</td>
+    </tr>
+    <tr>
+      <td><strong>2026.09</strong></td>
+      <td>2024.09〜2025.12（−1.75%pt）</td>
+      <td>9</td>
+      <td>+0.50%pt（進行中）</td>
+      <td>–</td>
+      <td>コアPCE 3.4%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。完了した11事例の平均+8.2%、マイナス3件（27%）。</p>
+
+<ul>
+  <li><strong>損失が出た年の共通点はインフレと大きな利上げ幅</strong>です。2022年は5.25%pt、1994年は3%pt引き上げました。逆に1985・1986・1997年のように1〜2回上げて止めたUターンは収益が良好でした。</li>
+  <li>今回のUターンはこれまで0.50%ptで、ドットチャートが示す2027年の利上げは0.50〜0.75%ptです。規模では「短いUターン」に近いものの、<strong>コアPCE 3.4%というインフレ条件は2022年に似ています。</strong></li>
+</ul>
+
+<h2 id="3-本当の警告灯--市場が急な利下げを織り込むとき">3. 本当の警告灯 — 市場が急な利下げを織り込むとき</h2>
+
+<p>政策金利に対して2年債利回りがどれだけ高いかは、市場が今後2年間に予想する政策経路を示します。</p>
+
+<figure class="exhibit"><figcaption>図表5：2年債が政策金利より0.5%pt以上低いとき — 今後12か月平均+0.6%</figcaption><img src="/assets/img/reports/2027-01-01/ja/iss-ex3-spread.svg" alt="2年債と政策金利の差の区間別の今後12か月超過収益" /><p class="exhibit__src">出所：FRED（GS2、DGS2）、GAFRC計算。2年債月平均 − 月末の政策金利上限。1982.10〜2025.12。</p></figure>
+
+<ul>
+  <li>市場が急な利下げを織り込んだ区間（≤ −0.5%pt、55か月）は、1989年、2000〜2001年、2007〜2008年、2019年のような<strong>景気ショックを控えた時期</strong>と、2023〜2025年の長い逆イールド期間で、今後12か月の平均は+0.6%、−10%以下の損失頻度は29%でした。</li>
+  <li>いまは正反対の<strong>+0.56%pt</strong>（12月の2年債平均4.81% − 4.25%）で、市場は追加利上げを織り込んでいます。この区間（&gt; +0.5%pt、207か月）の平均は+8.1%と全体に近い水準でした。</li>
+</ul>
+
+<h2 id="4-投資への示唆--数字で見る今後12か月">4. 投資への示唆 — 数字で見る今後12か月</h2>
+
+<p class="tcap">図表6：局面別の月次収益分布から見た12か月−10%以下の損失確率（モンテカルロ）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>局面</th>
+      <th>月平均</th>
+      <th>月次ボラティリティ</th>
+      <th>P(12か月 ≤ −10%)</th>
+      <th>分散減少倍率</th>
+      <th>歴史的頻度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>据え置き期</td>
+      <td>1.09%</td>
+      <td>2.88%</td>
+      <td>1.2%</td>
+      <td>2.2</td>
+      <td>5.8%</td>
+    </tr>
+    <tr>
+      <td>利上げ期</td>
+      <td>0.59%</td>
+      <td>3.25%</td>
+      <td>6.2%</td>
+      <td>3.6</td>
+      <td>11.6%</td>
+    </tr>
+    <tr>
+      <td>Uターン利上げ期</td>
+      <td>0.52%</td>
+      <td>3.54%</td>
+      <td>8.9%</td>
+      <td>3.8</td>
+      <td>13.3%</td>
+    </tr>
+    <tr>
+      <td>利下げ期</td>
+      <td>0.47%</td>
+      <td>4.26%</td>
+      <td>13.8%</td>
+      <td>4.6</td>
+      <td>17.8%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。月次ショックはt分布（自由度5）、パス40,000本、対称変量＋制御変量（同じ乱数による正規ショック → 厳密確率）。月の独立を仮定するため、下落が続く実際の弱気相場（歴史的頻度）より損失確率は低く出ます。</p>
+
+<ol>
+  <li><strong>追加利上げそのものを理由に株式比率を下げる必要はありません。</strong> 利上げ期の平均収益は全体と同じで、市場はすでに1月利上げ（85%）と2027年の追加利上げを織り込んでいます。センターの週間ERPレポートも<a href="/ja/posts/2027-01-01-weekly-erp-bl-realtime-rules.html">市場ウェイト60/15/25を維持</a>しています。</li>
+  <li><strong>ただしUターン利上げ期は裾が厚い。</strong> 平均は同じでも、マイナス収益の頻度（26.7%）と−10%損失の頻度（13.3%）は利上げ期全体より高くなっています。2022年型（インフレ主導）になれば株式と債券がともに損失を出し得ます（<a href="/ja/posts/2026-12-25-weekly-issue-rates-5pct-stocks.html">先週のイシュー</a>参照）。</li>
+  <li><strong>注視すべき警告灯は「利下げ期待への急反転」です。</strong> 2年債が政策金利を0.5%pt以上下回ると、歴史的に最悪の12か月が続きました。現在+0.56%ptのこの指標を毎週追跡します。</li>
+</ol>
+
+<h2 id="5-リスクと限界">5. リスクと限界</h2>
+
+<ul>
+  <li>局面分類は単純なルール（直前6か月以内の最後の変更）で、1982年以前（目標金利非公表）は除外しました。標本は519か月ですが、12か月重複のため独立した観測値は約43個です。</li>
+  <li>Uターン事例は11件しかなく、平均の信頼区間は広くなっています（ブートストラップ−4.4〜+4.5%pt）。</li>
+  <li>2026年12月のS&amp;P 500月平均はFRED日次（12/30まで）、3か月物は11月の値を使いました。</li>
+</ul>
+
+<div class="callout"><b>方法論とデータ</b>局面分類のルール、ブートストラップ・モンテカルロの分散減少の数式、Python（fed_uturn.py）とセル数式Excelの構造と検証結果は<a href="/ja/posts/2027-01-01-techdoc-fed-uturn.html">技術文書 GAFRC-TD-2027-01-FED（v1.0）</a>にまとめました。コードとExcel（AES-256 zip）もその文書からダウンロードできます。</div>
+
+<p><strong>参考文献：</strong> Jensen, Mercer &amp; Johnson (1996), <em>Business Conditions, Monetary Policy, and Expected Security Returns</em>; Bernanke &amp; Kuttner (2005), <em>What Explains the Stock Market’s Reaction to Federal Reserve Policy?</em>; Thorbecke (1997); Politis &amp; Romano (1994), <em>The Stationary Bootstrap</em>; Newey &amp; West (1987).</p>
+
+<div class="disclosure">本レポートはGLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER（GAFRC）の研究目的の情報提供資料であり、特定の金融商品の売買を推奨するものではありません。過去データで計算した統計とシミュレーションは将来の成果を保証しません。数値は2026年12月30日までのデータに基づきます。</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798872351"></script>
+<script defer src="/assets/js/dl-return.js?v=1798872351"></script>
+
+
+
+</body>
+</html>

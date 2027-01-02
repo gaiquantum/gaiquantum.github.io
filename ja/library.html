@@ -29,8 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798869394">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798869394">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798872351">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798872351">
 
 </head>
 <body class=" has-deck">
@@ -110,6 +110,24 @@
     <table class="board lib">
       <thead><tr><th class="c-cat">分類</th><th>タイトル</th><th class="c-date">登録日</th><th class="c-dl">ダウンロード</th></tr></thead>
       <tbody>
+        <tr data-item data-cat="password">
+          <td class="c-cat"><span class="lib-badge lib-badge--password">🔒 パスワード必要</span></td>
+          <td><strong>グローバル・ベストプラクティス事例分析 ⑨ 流動性リスク — バーゼルLCR・NSFRと30日預金流出ストレス（2027年1月）</strong><br><span class="muted small">仮想地方銀行（資産100億ドル）のLCR（ヘアカット・15%・40%上限）・NSFR計算、FRED H.8週次預金統計、1因子Vasicek流出モデルと上位20預金者のモンテカルロ（重要度サンプリング＋制御変量、分散減少138倍）、処方と金利感応度 — Pythonコードとセル数式Excel 7シート</span><br><a class="small" href="/ja/posts/2027-01-01-bp-09-liquidity-lcr-nsfr.html">関連ページ →</a></td>
+          <td class="c-date">2027.01.01</td>
+          <td class="c-dl"><a class="btn btn--gold btn--sm" href="/downloads/gafrc-best-practice-liquidity-2027-01.zip" download>⬇ ダウンロード</a><br><span class="muted small">zip · 0.2MB</span></td>
+        </tr>
+        <tr data-item data-cat="password">
+          <td class="c-cat"><span class="lib-badge lib-badge--password">🔒 パスワード必要</span></td>
+          <td><strong>FRBのUターン — 利下げ後の再利上げと米国株（週間イシュー1.1）</strong><br><span class="muted small">1982〜2026年の政策金利局面・Uターン分類、今後12か月のS&P 500超過収益とNewey–West t、制御変量ブロック・ブートストラップ、2年債−政策金利スプレッド区間、t分布の分散減少モンテカルロ — PythonコードとセルExcel</span><br><a class="small" href="/ja/posts/2027-01-01-techdoc-fed-uturn.html">関連ページ →</a></td>
+          <td class="c-date">2027.01.01</td>
+          <td class="c-dl"><a class="btn btn--gold btn--sm" href="/downloads/weekly-issue-fed-uturn-2027-01-01.zip" download>⬇ ダウンロード</a><br><span class="muted small">zip · 0.2MB</span></td>
+        </tr>
+        <tr data-item data-cat="password">
+          <td class="c-cat"><span class="lib-badge lib-badge--password">🔒 パスワード必要</span></td>
+          <td><strong>AIによるERP予測のリアルタイム・ルール — 構造変化リセット・学習窓結合・リアルタイム縮小（週間レポート1.1）</strong><br><span class="muted small">12月確定データ、年次sup-Waldリアルタイム構造変化ルール（有限標本臨界値）、学習窓平均結合（AveW）、リアルタイムκ_t、ブラック・リターマン、分散減少モンテカルロ — Python 6ファイルとセル数式Excel 16シート</span><br><a class="small" href="/ja/posts/2027-01-01-techdoc-erp-bl.html">関連ページ →</a></td>
+          <td class="c-date">2027.01.01</td>
+          <td class="c-dl"><a class="btn btn--gold btn--sm" href="/downloads/erp-bl-weekly-2027-01-01.zip" download>⬇ ダウンロード</a><br><span class="muted small">zip · 4.9MB</span></td>
+        </tr>
         <tr data-item data-cat="book">
           <td class="c-cat"><span class="lib-badge lib-badge--book">📚 出版図書</span></td>
           <td><div class="lib-book"><img src="/assets/img/reports/2026-12/book-practice-ko.png?v=2" alt="" loading="lazy"><div><strong>グローバルAIクオンタム・ベストプラクティス実証分析月報 2026年12月（冊子、韓国語）</strong><br><span class="muted small">12月のグローバル・ベストプラクティス事例分析8本（リッジ・GBM・アンサンブル、CreditMetrics経済資本、FRTB ES、IRRBB、SR 11-7モデル検証、構造変化）と実証分析週報第1号を表紙・目次・頁番号付きのPDF冊子にまとめました。</span><br><a class="small" href="/ja/posts/2026-12-31-bp-monthly-2026-12.html">関連ページ →</a></div></div></td>
@@ -196,27 +214,27 @@
         </tr>
         <tr data-item data-cat="book">
           <td class="c-cat"><span class="lib-badge lib-badge--book">📚 出版図書</span></td>
-          <td><div class="lib-book"><img src="/assets/img/reports/2026-12/book-techdoc-ko.png" alt="" loading="lazy"><div><strong>グローバルAIクオンタム・リサーチ月報 · 技術文書編 2026年12月（冊子、韓国語）</strong><br><span class="muted small">12月の技術文書3本（ERP・BLシステムv1.4、半導体ショック例題、金利・株式例題）のデータ・数式・Python・Excel仕様と検証記録をPDF冊子にまとめました。</span><br><a class="small" href="/ja/posts/2026-12-29-monthly-booklet-2026-12.html">関連ページ →</a></div></div></td>
+          <td><div class="lib-book"><img src="/assets/img/reports/2026-12/book-techdoc-ko.png?v=2" alt="" loading="lazy"><div><strong>グローバルAIクオンタム・リサーチ月報 · 技術文書編 2026年12月（冊子、韓国語）</strong><br><span class="muted small">12月の技術文書3本（ERP・BLシステムv1.4、半導体ショック例題、金利・株式例題）のデータ・数式・Python・Excel仕様と検証記録をPDF冊子にまとめました。</span><br><a class="small" href="/ja/posts/2026-12-29-monthly-booklet-2026-12.html">関連ページ →</a></div></div></td>
           <td class="c-date">2026.12.29</td>
-          <td class="c-dl"><a class="btn btn--sm lib-view" href="/viewer.html?file=/downloads/gfrc-monthly-techdoc-2026-12-ko.pdf&lang=ja">🔍 表示</a><br><a class="btn btn--gold btn--sm" href="/downloads/gfrc-monthly-techdoc-2026-12-ko.pdf" download>⬇ ダウンロード</a><br><span class="muted small">pdf · 4.9MB</span></td>
+          <td class="c-dl"><a class="btn btn--sm lib-view" href="/viewer.html?file=/downloads/gfrc-monthly-techdoc-2026-12-ko.pdf?v=2&lang=ja">🔍 表示</a><br><a class="btn btn--gold btn--sm" href="/downloads/gfrc-monthly-techdoc-2026-12-ko.pdf?v=2" download>⬇ ダウンロード</a><br><span class="muted small">pdf · 5.7MB</span></td>
         </tr>
         <tr data-item data-cat="book">
           <td class="c-cat"><span class="lib-badge lib-badge--book">📚 出版図書</span></td>
-          <td><div class="lib-book"><img src="/assets/img/reports/2026-12/book-techdoc-en.png" alt="" loading="lazy"><div><strong>グローバルAIクオンタム・リサーチ月報 · 技術文書編 2026年12月（冊子、英語）</strong><br><span class="muted small">12月の技術文書3本（ERP・BLシステムv1.4、半導体ショック例題、金利・株式例題）のデータ・数式・Python・Excel仕様と検証記録をPDF冊子にまとめました。</span><br><a class="small" href="/ja/posts/2026-12-29-monthly-booklet-2026-12.html">関連ページ →</a></div></div></td>
+          <td><div class="lib-book"><img src="/assets/img/reports/2026-12/book-techdoc-en.png?v=2" alt="" loading="lazy"><div><strong>グローバルAIクオンタム・リサーチ月報 · 技術文書編 2026年12月（冊子、英語）</strong><br><span class="muted small">12月の技術文書3本（ERP・BLシステムv1.4、半導体ショック例題、金利・株式例題）のデータ・数式・Python・Excel仕様と検証記録をPDF冊子にまとめました。</span><br><a class="small" href="/ja/posts/2026-12-29-monthly-booklet-2026-12.html">関連ページ →</a></div></div></td>
           <td class="c-date">2026.12.29</td>
-          <td class="c-dl"><a class="btn btn--sm lib-view" href="/viewer.html?file=/downloads/gfrc-monthly-techdoc-2026-12-en.pdf&lang=ja">🔍 表示</a><br><a class="btn btn--gold btn--sm" href="/downloads/gfrc-monthly-techdoc-2026-12-en.pdf" download>⬇ ダウンロード</a><br><span class="muted small">pdf · 3.3MB</span></td>
+          <td class="c-dl"><a class="btn btn--sm lib-view" href="/viewer.html?file=/downloads/gfrc-monthly-techdoc-2026-12-en.pdf?v=2&lang=ja">🔍 表示</a><br><a class="btn btn--gold btn--sm" href="/downloads/gfrc-monthly-techdoc-2026-12-en.pdf?v=2" download>⬇ ダウンロード</a><br><span class="muted small">pdf · 4.0MB</span></td>
         </tr>
         <tr data-item data-cat="book">
           <td class="c-cat"><span class="lib-badge lib-badge--book">📚 出版図書</span></td>
-          <td><div class="lib-book"><img src="/assets/img/reports/2026-12/book-techdoc-ja.png" alt="" loading="lazy"><div><strong>グローバルAIクオンタム・リサーチ月報 · 技術文書編 2026年12月（冊子、日本語）</strong><br><span class="muted small">12月の技術文書3本（ERP・BLシステムv1.4、半導体ショック例題、金利・株式例題）のデータ・数式・Python・Excel仕様と検証記録をPDF冊子にまとめました。</span><br><a class="small" href="/ja/posts/2026-12-29-monthly-booklet-2026-12.html">関連ページ →</a></div></div></td>
+          <td><div class="lib-book"><img src="/assets/img/reports/2026-12/book-techdoc-ja.png?v=2" alt="" loading="lazy"><div><strong>グローバルAIクオンタム・リサーチ月報 · 技術文書編 2026年12月（冊子、日本語）</strong><br><span class="muted small">12月の技術文書3本（ERP・BLシステムv1.4、半導体ショック例題、金利・株式例題）のデータ・数式・Python・Excel仕様と検証記録をPDF冊子にまとめました。</span><br><a class="small" href="/ja/posts/2026-12-29-monthly-booklet-2026-12.html">関連ページ →</a></div></div></td>
           <td class="c-date">2026.12.29</td>
-          <td class="c-dl"><a class="btn btn--sm lib-view" href="/viewer.html?file=/downloads/gfrc-monthly-techdoc-2026-12-ja.pdf&lang=ja">🔍 表示</a><br><a class="btn btn--gold btn--sm" href="/downloads/gfrc-monthly-techdoc-2026-12-ja.pdf" download>⬇ ダウンロード</a><br><span class="muted small">pdf · 5.5MB</span></td>
+          <td class="c-dl"><a class="btn btn--sm lib-view" href="/viewer.html?file=/downloads/gfrc-monthly-techdoc-2026-12-ja.pdf?v=2&lang=ja">🔍 表示</a><br><a class="btn btn--gold btn--sm" href="/downloads/gfrc-monthly-techdoc-2026-12-ja.pdf?v=2" download>⬇ ダウンロード</a><br><span class="muted small">pdf · 6.3MB</span></td>
         </tr>
         <tr data-item data-cat="book">
           <td class="c-cat"><span class="lib-badge lib-badge--book">📚 出版図書</span></td>
-          <td><div class="lib-book"><img src="/assets/img/reports/2026-12/book-techdoc-fr.png" alt="" loading="lazy"><div><strong>グローバルAIクオンタム・リサーチ月報 · 技術文書編 2026年12月（冊子、フランス語）</strong><br><span class="muted small">12月の技術文書3本（ERP・BLシステムv1.4、半導体ショック例題、金利・株式例題）のデータ・数式・Python・Excel仕様と検証記録をPDF冊子にまとめました。</span><br><a class="small" href="/ja/posts/2026-12-29-monthly-booklet-2026-12.html">関連ページ →</a></div></div></td>
+          <td><div class="lib-book"><img src="/assets/img/reports/2026-12/book-techdoc-fr.png?v=2" alt="" loading="lazy"><div><strong>グローバルAIクオンタム・リサーチ月報 · 技術文書編 2026年12月（冊子、フランス語）</strong><br><span class="muted small">12月の技術文書3本（ERP・BLシステムv1.4、半導体ショック例題、金利・株式例題）のデータ・数式・Python・Excel仕様と検証記録をPDF冊子にまとめました。</span><br><a class="small" href="/ja/posts/2026-12-29-monthly-booklet-2026-12.html">関連ページ →</a></div></div></td>
           <td class="c-date">2026.12.29</td>
-          <td class="c-dl"><a class="btn btn--sm lib-view" href="/viewer.html?file=/downloads/gfrc-monthly-techdoc-2026-12-fr.pdf&lang=ja">🔍 表示</a><br><a class="btn btn--gold btn--sm" href="/downloads/gfrc-monthly-techdoc-2026-12-fr.pdf" download>⬇ ダウンロード</a><br><span class="muted small">pdf · 3.5MB</span></td>
+          <td class="c-dl"><a class="btn btn--sm lib-view" href="/viewer.html?file=/downloads/gfrc-monthly-techdoc-2026-12-fr.pdf?v=2&lang=ja">🔍 表示</a><br><a class="btn btn--gold btn--sm" href="/downloads/gfrc-monthly-techdoc-2026-12-fr.pdf?v=2" download>⬇ ダウンロード</a><br><span class="muted small">pdf · 4.2MB</span></td>
         </tr>
         <tr data-item data-cat="password">
           <td class="c-cat"><span class="lib-badge lib-badge--password">🔒 パスワード必要</span></td>
@@ -303,10 +321,10 @@
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798869394"></script>
-<script defer src="/assets/js/dl-return.js?v=1798869394"></script>
+<script defer src="/assets/js/main.js?v=1798872351"></script>
+<script defer src="/assets/js/dl-return.js?v=1798872351"></script>
 
-<script type="module" src="/assets/js/intro.js?v=1798869394"></script>
+<script type="module" src="/assets/js/intro.js?v=1798872351"></script>
 
 </body>
 </html>

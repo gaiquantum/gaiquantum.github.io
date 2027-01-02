@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Allocation d’actifs mondiale — Corriger en temps réel aggrave les choses : règle de rupture, combinaison à fenêtres glissantes et facteur de rétrécissement en temps réel pour la prévision IA de la prime de risque | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:title" content="Allocation d’actifs mondiale — Corriger en temps réel aggrave les choses : règle de rupture, combinaison à fenêtres glissantes et facteur de rétrécissement en temps réel pour la prévision IA de la prime de risque | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER — recherche sur la sélection de titres par l’IA, l’allocation d’actifs, les risques de marché et de crédit, l’ingénierie financière, les produits structurés, les séries temporelles, les artefacts financiers IA et l’automatisation par assistant IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/fr/posts/2027-01-01-weekly-erp-bl-realtime-rules">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798872351">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798872351">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/fr/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER Accueil">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="Choisir la langue"><a href="/posts/2027-01-01-weekly-erp-bl-realtime-rules.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2027-01-01-weekly-erp-bl-realtime-rules.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2027-01-01-weekly-erp-bl-realtime-rules.html" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/fr/posts/2027-01-01-weekly-erp-bl-realtime-rules.html" hreflang="fr" lang="fr" title="Français" aria-current="true">FR</a></nav>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="Menu principal">
+  <button class="fmenu__close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/greeting.html">Le Centre</a></h2>
+      
+      <ul><li><a data-i="0" href="/fr/greeting.html">Mot du directeur</a></li><li><a data-i="1" href="/fr/about.html">Histoire & organisation</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/research.html">Nos recherches</a></h2>
+      
+      <ul><li><a data-i="2" href="/fr/research.html">Domaines de recherche</a></li><li><a data-i="3" href="/fr/methodology.html">Méthodologie</a></li><li><a data-i="4" href="/fr/systems.html">Outils & systèmes</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/weekly.html">Nos publications</a></h2>
+      
+      <ul><li><a data-i="6" href="/fr/weekly.html" aria-current="page">Rapports hebdo</a></li><li><a data-i="7" href="/fr/practice.html">Bonnes pratiques</a></li><li><a data-i="5" href="/fr/board.html">Actualités</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/fr/library.html">Fichiers et médias</a></h2>
+      
+      <ul><li><a data-i="8" href="/fr/library.html">Documents</a></li><li><a data-i="9" href="/fr/media.html">Médias</a></li><li><a href="/fr/app.html">Application</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="Allocation d’actifs mondiale — Corriger en temps réel aggrave les choses : règle de rupture, combinaison à fenêtres glissantes et facteur de rétrécissement en temps réel pour la prévision IA de la prime de risque">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">Allocation d’actifs mondiale — Corriger en temps réel aggrave les choses : règle de rupture, combinaison à fenêtres glissantes et facteur de rétrécissement en temps réel pour la prévision IA de la prime de risque</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="Nos publications"><div><a data-i="6" href="/fr/weekly.html" aria-current="page">Rapports hebdo</a><a data-i="7" href="/fr/practice.html">Bonnes pratiques</a><a data-i="5" href="/fr/board.html">Actualités</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"Allocation d’actifs mondiale — Corriger en temps réel aggrave les choses : règle de rupture, combinaison à fenêtres glissantes et facteur de rétrécissement en temps réel pour la prévision IA de la prime de risque","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Allocation d’actifs mondiale — Corriger en temps réel aggrave les choses : règle de rupture, combinaison à fenêtres glissantes et facteur de rétrécissement en temps réel pour la prévision IA de la prime de risque","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"Allocation d’actifs mondiale — Corriger en temps réel aggrave les choses : règle de rupture, combinaison à fenêtres glissantes et facteur de rétrécissement en temps réel pour la prévision IA de la prime de risque","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Allocation d’actifs mondiale — Corriger en temps réel aggrave les choses : règle de rupture, combinaison à fenêtres glissantes et facteur de rétrécissement en temps réel pour la prévision IA de la prime de risque","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--note">
+  <div class="post__meta">
+    <a class="post__back" href="/fr/weekly.html">← Rapports hebdo liste</a>
+    <span>2027.01.01</span>
+    <span>Centre de recherche (équipe quant d’allocation GAFRC)</span>
+    <span class="badge">Rapport hebdo</span>
+    <a class="orig" href="/posts/2027-01-01-weekly-erp-bl-realtime-rules.html" lang="ko">original coréen</a>
+  </div><header class="rn rn--note">
+    <div class="rn__bar"><span class="rn__series">GAFRC Recherche macro mondiale et allocation d’actifs</span><span class="rn__type">Note de recherche hebdomadaire</span></div>
+    <div class="rn__meta">
+      <span>2027-01-01</span>
+      <span>Auteurs: Centre de recherche (équipe quant d’allocation GAFRC)</span></div><p class="rn__call">Les règles en temps réel ne reproduisent pas la performance des remèdes choisis a posteriori. Les erreurs passées répondent « la moyenne historique plutôt que le modèle », et l’allocation reste aux poids de marché 60/15/25.</p><div class="rn__stats"><div class="tn-b"><b>−51,3 %</b><span>V0 + règle de rupture en temps réel</span></div><div class="tn-n"><b>−5,6 %</b><span>V4 rétréci, κ_t en temps réel</span></div><div class="tn-g"><b>0,14</b><span>κ_t actuel en temps réel (V4)</span></div><div class="tn-h"><b>60/15/25</b><span>Allocation (actions US · Corée · obligations)</span></div></div><div class="rn__kp">
+      <h2>Points clés</h2>
+      <ul><li><strong>La règle de rupture se retourne contre nous.</strong> Chaque janvier, nous avons fait un test sup-Wald sur les données disponibles et, au-delà de la valeur critique à distance finie (≈ 50), redémarré la fenêtre d’apprentissage à la date de rupture. Le R²_OS du modèle IA de base passe de −40,4 % à <strong>−51,3 %</strong>, celui de la combinaison équipondérée de −6,4 % à −7,6 %. Les alertes se concentrent sur 2001–2008 et laissent trop peu de données d’apprentissage.</li><li><strong>Mélanger les fenêtres n’aide pas.</strong> La combinaison AveW, moyenne des prévisions sur fenêtres de 60, 120 et 180 mois et croissante, obtient −9,2 %, moins bien que la combinaison à fenêtre croissante (−6,4 %). Une seule fenêtre de 120 mois (−5,4 %) fait le mieux, mais elle est choisie a posteriori.</li><li><strong>Le κ_t en temps réel répond « ne vous y fiez pas ».</strong> Le facteur de rétrécissement réestimé chaque mois à partir des erreurs passées est presque nul depuis 2006 et vaut aujourd’hui <strong>0,14</strong> (l’optimum a posteriori du cas ⑦). Résultat : le V4 rétréci passe de −1,5 % (κ fixé à 0,5) à −5,6 %. Le 0,5 fixe a eu de la chance a posteriori.</li><li><strong>Allocation : poids de marché 60/15/25.</strong> Avec les données définitives de décembre, la prévision de base monte à +10,0 %, mais le R² glissant sur 60 mois est nul ou négatif pour tous les candidats. Pas de vue Black-Litterman pour la sixième semaine.</li></ul>
+    </div><a class="rn__comp" href="/fr/posts/2027-01-01-techdoc-erp-bl.html">📘 Méthodologie et code de cette note : document technique →</a></header><div class="prose">
+  <p><strong>Combien les actions américaines rapporteront-elles de plus que les bons du Trésor sur l’année à venir ?</strong> Chaque semaine, le Centre prévoit cette grandeur (la prime de risque actions, ERP) avec des modèles d’IA et vérifie si la prévision peut servir de « vue » dans une allocation Black-Litterman. <a href="/fr/posts/2026-12-25-weekly-erp-bl-forecast-combination.html">La semaine dernière</a>, la combinaison de prévisions et le rétrécissement vers la moyenne historique ont fortement réduit l’erreur, mais ces remèdes (facteur 0,5, dates de rupture) <strong>avaient été choisis en regardant tout l’échantillon</strong>. Cette semaine, nous les avons appliqués à nouveau <strong>avec la seule information disponible à chaque date</strong>. Le résultat est net : corriger en temps réel aggrave les choses.</p>
+
+<h2 id="1-données-définitives-de-décembre--la-prévision-monte-la-conclusion-ne-change-pas">1. Données définitives de décembre — la prévision monte, la conclusion ne change pas</h2>
+
+<p>Avec la moyenne de décembre du S&amp;P 500 arrêtée sur les données quotidiennes FRED (21 séances jusqu’au 30/12), l’indice moyen ressort à 7 254, sous le chiffre provisoire de la semaine dernière, et l’écart de rendement s’améliore de 0,17 pt à −0,91 pt (rendement bénéficiaire 4,07 % − 10 ans 4,99 %). La prévision du modèle de base (V0) passe de <strong>+9,49 % à +10,02 %</strong> (Ridge +8,80 %, GBM +11,24 %). Mais son R² glissant sur 60 mois est de −69,5 % : il ne passe pas le filtre. Les R² hors échantillon de la semaine dernière sont identiques à deux décimales (les données définitives de décembre n’entrent encore dans aucune cible réalisée).</p>
+
+<h2 id="2-trois-remèdes-en-temps-réel--tous-moins-bons-que-les-remèdes-a-posteriori">2. Trois remèdes en temps réel — tous moins bons que les remèdes a posteriori</h2>
+
+<figure class="exhibit"><figcaption>Graphique 1 : aucune règle en temps réel (barres foncées) ne bat les prévisions existantes</figcaption><img src="/assets/img/reports/2027-01-01/fr/erp-ex1-r2.svg" alt="Histogramme des R² hors échantillon par modèle" /><p class="exhibit__src">Source : Shiller, CBOE, FRED, calculs GAFRC. Rendement excédentaire à 12 mois, 2000.01–2025.12 (312 mois). Au-dessus de zéro = plus précis que la moyenne historique.</p></figure>
+
+<p class="tcap">Tableau 2 : performance hors échantillon des remèdes en temps réel et a posteriori</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Prévision</th>
+      <th>R²_OS</th>
+      <th>CW p</th>
+      <th>2000–07</th>
+      <th>2008–12</th>
+      <th>2013–19</th>
+      <th>2020–26</th>
+      <th>Glissant 60 mois</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>V0, IA de base</td>
+      <td>−40,4 %</td>
+      <td>0,84</td>
+      <td>−17,3 %</td>
+      <td>−75,5 %</td>
+      <td>−104,8 %</td>
+      <td>−18,6 %</td>
+      <td>−69,5 %</td>
+    </tr>
+    <tr>
+      <td>V0 + règle de rupture en temps réel</td>
+      <td>−51,3 %</td>
+      <td>0,95</td>
+      <td>−26,1 %</td>
+      <td>−104,6 %</td>
+      <td>−82,6 %</td>
+      <td>−17,7 %</td>
+      <td>−38,3 %</td>
+    </tr>
+    <tr>
+      <td>Combinaison équipondérée (croissante)</td>
+      <td>−6,4 %</td>
+      <td>0,86</td>
+      <td>−7,1 %</td>
+      <td>−13,4 %</td>
+      <td>+9,4 %</td>
+      <td>+1,6 %</td>
+      <td>−9,0 %</td>
+    </tr>
+    <tr>
+      <td>Combinaison + règle de rupture</td>
+      <td>−7,6 %</td>
+      <td>0,86</td>
+      <td>−10,0 %</td>
+      <td>−13,1 %</td>
+      <td>+10,2 %</td>
+      <td>+1,8 %</td>
+      <td>−11,4 %</td>
+    </tr>
+    <tr>
+      <td>Combinaison, fenêtre de 120 mois</td>
+      <td>−5,4 %</td>
+      <td>0,50</td>
+      <td>−8,3 %</td>
+      <td>−4,6 %</td>
+      <td>−8,6 %</td>
+      <td>+3,5 %</td>
+      <td>−43,1 %</td>
+    </tr>
+    <tr>
+      <td>Combinaison AveW (quatre fenêtres)</td>
+      <td>−9,2 %</td>
+      <td>0,95</td>
+      <td>−11,9 %</td>
+      <td>−9,7 %</td>
+      <td>−1,4 %</td>
+      <td>−3,5 %</td>
+      <td>−35,8 %</td>
+    </tr>
+    <tr>
+      <td><strong>V4 rétréci, κ fixé à 0,5</strong></td>
+      <td><strong>−1,5 %</strong></td>
+      <td><strong>0,38</strong></td>
+      <td>−9,8 %</td>
+      <td>+6,5 %</td>
+      <td>+6,8 %</td>
+      <td>+5,6 %</td>
+      <td>−28,4 %</td>
+    </tr>
+    <tr>
+      <td>V4 rétréci, κ_t en temps réel</td>
+      <td>−5,6 %</td>
+      <td>0,95</td>
+      <td>−9,5 %</td>
+      <td>0,0 %</td>
+      <td>0,0 %</td>
+      <td>−6,7 %</td>
+      <td>−14,4 %</td>
+    </tr>
+    <tr>
+      <td>AveW rétréci, κ_t en temps réel</td>
+      <td>−2,6 %</td>
+      <td>0,96</td>
+      <td>−5,4 %</td>
+      <td>0,0 %</td>
+      <td>0,0 %</td>
+      <td>0,0 %</td>
+      <td>0,0 %</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. CW p = p-valeur unilatérale de Clark–West (Newey–West retard 11). 0,0 % = la prévision égale la moyenne historique sur la période (κ_t = 0).</p>
+
+<h3 id="-règle-de-rupture--lalerte-était-juste-le-remède-faux">① Règle de rupture — l’alerte était juste, le remède faux</h3>
+
+<p>Chaque janvier, nous avons calculé la statistique sup-Wald de la régression prédictive sur les données réalisées et, au-delà de la <strong>valeur critique à 5 % à distance finie</strong> du <a href="/fr/posts/2026-12-31-bp-08-structural-breaks.html">cas de bonnes pratiques ⑧</a> (écart de rendement 52,9, écart CAPE 50,6, écart de crédit 49,9), redémarré la fenêtre d’apprentissage à la rupture estimée (seulement si au moins 60 mois la suivent).</p>
+
+<figure class="exhibit"><figcaption>Graphique 3 : les alertes se concentrent au début des années 2000, et l’écart de crédit est en alerte chaque année depuis 2011</figcaption><img src="/assets/img/reports/2027-01-01/fr/erp-ex3-breakrule.svg" alt="Statistiques sup-Wald annuelles et valeurs critiques" /><p class="exhibit__src">Source : calculs GAFRC. Calcul sur les rendements à 12 mois réalisés en janvier de chaque année (troncature 15 %, Newey–West retard 12). Avec la valeur critique asymptotique (11,79), l’alerte aurait sonné presque chaque année.</p></figure>
+
+<ul>
+  <li>À partir de 2011, l’écart de crédit signale chaque année que « la relation a changé en juillet 2002 », et la fenêtre est coupée pour commencer en juillet 2002. <strong>L’alerte elle-même concorde avec le test a posteriori de la semaine dernière.</strong></li>
+  <li>Le problème, c’est le remède. Moins de données signifie plus d’erreur d’estimation, et l’information de la période écartée est perdue. Le R² 2008–2012 du modèle de base passe de −75,5 % à −104,6 %. L’après-2013 s’améliore un peu, sans compenser la perte.</li>
+  <li>Leçon : <strong>le diagnostic « la relation a changé » et le remède « jetez les anciennes données » sont deux questions différentes.</strong> Cela va dans le même sens que le résultat à un prédicteur du cas ⑧ (utile pour l’écart de crédit, nuisible pour les écarts de rendement et CAPE).</li>
+</ul>
+
+<h3 id="-combinaison-à-fenêtres-glissantes--mélanger-les-fenêtres-cest-aussi-mélanger-la-pire">② Combinaison à fenêtres glissantes — mélanger les fenêtres, c’est aussi mélanger la pire</h3>
+
+<p>Comme dans l’AveW de Pesaran &amp; Pick (2011), nous avons moyenné les prévisions estimées sur quatre fenêtres (60, 120 et 180 mois et croissante), puis équipondéré les cinq prédicteurs. Le résultat (−9,2 %) est moins bon que la seule fenêtre croissante (−6,4 %). La fenêtre de 60 mois (−35,7 %), trop bruitée, tire la moyenne vers le bas. La fenêtre de 120 mois (−5,4 %) fait le mieux, mais <strong>choisir a posteriori la meilleure de quatre fenêtres, c’est du surapprentissage.</strong></p>
+
+<h3 id="-κ_t-en-temps-réel--les-erreurs-passées-disent--ne-vous-fiez-pas-au-modèle-">③ κ_t en temps réel — les erreurs passées disent « ne vous fiez pas au modèle »</h3>
+
+<p>Nous avons réestimé chaque mois le κ de la prévision rétrécie \(\bar y_t+\kappa(\hat y_t-\bar y_t)\) à partir des erreurs réalisées. L’optimum d’englobement \(\kappa_t=\sum(y-\bar y)(\hat y-\bar y)/\sum(\hat y-\bar y)^2\) est borné entre 0 et 1, avec 0,5 tant que 60 erreurs ne sont pas réalisées.</p>
+
+<figure class="exhibit"><figcaption>Graphique 4 : le κ_t en temps réel est proche de zéro depuis 2006 — le 0,14 actuel égale l’optimum a posteriori du cas ⑦</figcaption><img src="/assets/img/reports/2027-01-01/fr/erp-ex2-kappa.svg" alt="Trajectoire du facteur de rétrécissement en temps réel" /><p class="exhibit__src">Source : calculs GAFRC. κ = 1 : modèle tel quel ; 0 : moyenne historique. 2000–2005 utilisent 0,5 faute de 60 erreurs réalisées.</p></figure>
+
+<ul>
+  <li>Le κ_t de V4 tombe à zéro en 2006, remonte à 0,35 quand V4 voit juste en 2021–2022, puis redescend à <strong>0,14 aujourd’hui</strong> — exactement l’optimum a posteriori (≈ 0,14) que le cas ⑦ trouvait sur tout l’échantillon.</li>
+  <li>Pourtant, sa performance (−5,6 %) est moins bonne que celle du κ fixe de 0,5 (−1,5 %). 2000–2005 utilisent 0,5, et V4 se trompe de nouveau juste après la remontée de κ en 2022. <strong>Le 0,5 fixe paraissait bon a posteriori parce qu’il coïncidait avec 2008–2019, quand V4 tombait juste par chance.</strong></li>
+  <li>Le κ_t de la combinaison AveW est nul depuis 2006 : l’AveW rétréci en temps réel n’est autre que la moyenne historique depuis 2006, et son R² de −2,6 % vient presque entièrement de la période à 0,5 de 2000–2005.</li>
+</ul>
+
+<h2 id="3-les-chiffres-de-la-semaine--prévisions-et-allocation">3. Les chiffres de la semaine — prévisions et allocation</h2>
+
+<figure class="exhibit"><figcaption>Graphique 5 : les prévisions candidates vont de +7,4 % à +10,1 %, de part et d’autre de la moyenne historique (+8,57 %)</figcaption><img src="/assets/img/reports/2027-01-01/fr/erp-ex4-forecast.svg" alt="Prévisions du rendement excédentaire à 12 mois par modèle" /><p class="exhibit__src">Source : calculs GAFRC. Entrées définitives de décembre 2026 : écart de rendement −0,91 pt, 10 ans−2 ans +0,18 pt, VIX 19,9, écart de crédit 1,58 pt, 3 mois 4,40 %.</p></figure>
+
+<p class="tcap">Tableau 6 : quelle que soit la prévision, les actions US montent jusqu’à la limite de 75 %, mais aucune ne passe le filtre</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Actif</th>
+      <th>Rendement d’équilibre Π</th>
+      <th>μ a posteriori (V0)</th>
+      <th>μ a posteriori (V4 rétréci, κ_t)</th>
+      <th>Poids avec vue</th>
+      <th><strong>Poids de la règle</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Actions US</td>
+      <td>4,71 %</td>
+      <td>7,56 %</td>
+      <td>7,03 %</td>
+      <td>75 %</td>
+      <td><strong>60 %</strong></td>
+    </tr>
+    <tr>
+      <td>Actions coréennes</td>
+      <td>4,98 %</td>
+      <td>7,33 %</td>
+      <td>–</td>
+      <td>15 %</td>
+      <td><strong>15 %</strong></td>
+    </tr>
+    <tr>
+      <td>Trésor US 10 ans</td>
+      <td>0,59 %</td>
+      <td>0,73 %</td>
+      <td>–</td>
+      <td>10 %</td>
+      <td><strong>25 %</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. δ = 2,5, τ = 0,05, bande de ±15 pts autour des poids de marché. Filtre : la vue n’entre que si le R²_OS glissant sur 60 mois &gt; 0 (le κ_t de l’AveW rétréci vaut exactement 0 et échoue).</p>
+
+<h2 id="4-implications-dinvestissement">4. Implications d’investissement</h2>
+
+<ol>
+  <li><strong>L’allocation reste aux poids de marché 60/15/25 (sixième semaine).</strong> Aucune des trois règles en temps réel testées ne passe le filtre.</li>
+  <li><strong>Les modèles d’observation restent.</strong> Nous continuons à publier V1 (écart CAPE) et le V4 rétréci (κ = 0,5), en ajoutant pour ce dernier la prévision avec le κ_t en temps réel (0,14 aujourd’hui) : +8,39 %. La bonne performance du κ fixe tient probablement à un choix a posteriori.</li>
+  <li><strong>Une règle qui décide s’il faut croire le modèle compte plus qu’une règle qui le corrige.</strong> Le filtre de R² glissant vérifié chaque semaine est précisément cette règle, et les résultats de cette semaine confortent sa décision (pas de vue) des six dernières semaines.</li>
+</ol>
+
+<h2 id="5-risque--si-nous-avions-utilisé-la-vue">5. Risque — si nous avions utilisé la vue</h2>
+
+<p class="tcap">Tableau 7 : avec la vue, le rendement attendu gagne 3,4 pts, mais la probabilité de perdre 20 % ou plus est 1,7 fois plus élevée</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Portefeuille</th>
+      <th>Rendement moyen 12 mois</th>
+      <th>P(perte)</th>
+      <th>P(≤ −10 %)</th>
+      <th>P(≤ −20 %)</th>
+      <th>VaR 95 %</th>
+      <th>ES 95 %</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Règle 60/15/25</td>
+      <td>8,46 %</td>
+      <td>27,71 %</td>
+      <td>6,96 %</td>
+      <td>0,63 %</td>
+      <td>11,6 %</td>
+      <td>15,7 %</td>
+    </tr>
+    <tr>
+      <td>Avec vue 75/15/10</td>
+      <td>11,90 %</td>
+      <td>23,96 %</td>
+      <td>7,32 %</td>
+      <td>1,08 %</td>
+      <td>12,3 %</td>
+      <td>17,0 %</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">Source : calculs GAFRC. Lognormale multivariée, 40 000 trajectoires, réduction de variance antithétique + variable de contrôle (25–36× au seuil de 0 %, 11–20× à −10 % : la précision d’un MC simple d’environ 430 000 à 1 430 000 trajectoires).</p>
+
+<p><strong>Risques pour notre opinion :</strong> ① le 31 décembre n’est pas encore dans la FRED et les bénéfices de décembre de Shiller sont estimés. ② La performance des règles en temps réel peut dépendre de leurs détails (valeur critique, minimum de 60 mois, fréquence de réestimation). ③ Le filtre dépend lui-même de sa fenêtre de 60 mois.</p>
+
+<h2 id="6-à-surveiller-la-semaine-prochaine">6. À surveiller la semaine prochaine</h2>
+
+<ul>
+  <li><strong>Données de la première semaine de janvier :</strong> clôture du 31 décembre, VIX et taux la semaine du rapport sur l’emploi de janvier</li>
+  <li><strong>Valider le filtre lui-même :</strong> combien ses décisions et les ratios de Sharpe du backtest sur 26 ans changent selon la fenêtre glissante (36, 60 ou 120 mois)</li>
+  <li><strong>Intervalles de prévision :</strong> publier directement l’incertitude par des prévisions de quantiles (régression quantile, GBM à perte quantile) plutôt que des prévisions ponctuelles</li>
+</ul>
+
+<div class="callout"><b>Méthodologie et données</b>Les définitions et formules des règles en temps réel, le module Python (realtime_0101.py), les formules de la nouvelle feuille Excel (실시간규칙, règles en temps réel) et les résultats de validation figurent dans le <a href="/fr/posts/2027-01-01-techdoc-erp-bl.html">document technique GAFRC-TD-2027-01-ERP (v1.5)</a>. Le code Python et l’Excel à formules (zip AES-256) se téléchargent depuis ce document.</div>
+
+<p><strong>Références :</strong> Pesaran &amp; Pick (2011), <em>Forecast Combination Across Estimation Windows</em> ; Pesaran &amp; Timmermann (2007), <em>Selection of Estimation Window in the Presence of Breaks</em> ; Andrews (1993) ; Rapach, Strauss &amp; Zhou (2010) ; Clark &amp; West (2007) ; Goyal &amp; Welch (2008) ; Black &amp; Litterman (1992).</p>
+
+<div class="disclosure">Ce rapport est une information de recherche du GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER (GAFRC) et ne recommande l’achat ni la vente d’aucun produit financier. Les backtests et simulations calculés sur données passées ne garantissent pas les performances futures. Les chiffres reposent sur les données au 30 décembre 2026.</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>Centre de recherche financière GLOBAL AIQUANTUM</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">Directeur du centre de recherche</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재</p><p><span class="muted">Raison sociale</span> GLOBAL AIQUANTUM RESEARCH (글로벌에이아이퀀텀연구소)</p>
+      <p><span class="muted">Adresse</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">Activité</span> Services professionnels, scientifiques et techniques · conseil en gestion</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. Les documents de recherche de ce site sont fournis à titre d’information et ne constituent pas un conseil en investissement.<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798872351"></script>
+<script defer src="/assets/js/dl-return.js?v=1798872351"></script>
+
+
+
+</body>
+</html>

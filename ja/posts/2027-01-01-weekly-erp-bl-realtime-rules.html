@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>グローバル資産配分 — リアルタイムで直すと悪化する：AI ERP予測の構造変化ルール・ローリング窓結合・リアルタイム縮小係数 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="グローバル資産配分 — リアルタイムで直すと悪化する：AI ERP予測の構造変化ルール・ローリング窓結合・リアルタイム縮小係数 | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2027-01-01-weekly-erp-bl-realtime-rules">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798872351">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798872351">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2027-01-01-weekly-erp-bl-realtime-rules.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2027-01-01-weekly-erp-bl-realtime-rules.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2027-01-01-weekly-erp-bl-realtime-rules.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2027-01-01-weekly-erp-bl-realtime-rules.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html" aria-current="page">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="グローバル資産配分 — リアルタイムで直すと悪化する：AI ERP予測の構造変化ルール・ローリング窓結合・リアルタイム縮小係数">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">グローバル資産配分 — リアルタイムで直すと悪化する：AI ERP予測の構造変化ルール・ローリング窓結合・リアルタイム縮小係数</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html" aria-current="page">週間レポート</a><a data-i="7" href="/ja/practice.html">ベストプラクティス</a><a data-i="5" href="/ja/board.html">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"グローバル資産配分 — リアルタイムで直すと悪化する：AI ERP予測の構造変化ルール・ローリング窓結合・リアルタイム縮小係数","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"グローバル資産配分 — リアルタイムで直すと悪化する：AI ERP予測の構造変化ルール・ローリング窓結合・リアルタイム縮小係数","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"グローバル資産配分 — リアルタイムで直すと悪化する：AI ERP予測の構造変化ルール・ローリング窓結合・リアルタイム縮小係数","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"グローバル資産配分 — リアルタイムで直すと悪化する：AI ERP予測の構造変化ルール・ローリング窓結合・リアルタイム縮小係数","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--note">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/weekly.html">← 週間レポート 一覧</a>
+    <span>2027.01.01</span>
+    <span>リサーチセンター（GAFRCクオンツ資産配分チーム）</span>
+    <span class="badge">週間レポート</span>
+    <a class="orig" href="/posts/2027-01-01-weekly-erp-bl-realtime-rules.html" lang="ko">韓国語原文</a>
+  </div><header class="rn rn--note">
+    <div class="rn__bar"><span class="rn__series">GAFRC グローバル・マクロ／資産配分リサーチ</span><span class="rn__type">週間リサーチノート</span></div>
+    <div class="rn__meta">
+      <span>2027-01-01</span>
+      <span>執筆: リサーチセンター（GAFRCクオンツ資産配分チーム）</span></div><p class="rn__call">リアルタイム・ルールは、事後に選んだ処方の成績を再現できなかった。過去の誤差が示す答えは「モデルより過去平均」であり、配分は市場ウェイト60/15/25を維持する。</p><div class="rn__stats"><div class="tn-b"><b>−51.3%</b><span>V0＋リアルタイム構造変化ルール</span></div><div class="tn-n"><b>−5.6%</b><span>縮小V4、リアルタイムκ_t</span></div><div class="tn-g"><b>0.14</b><span>現在のリアルタイムκ_t（V4）</span></div><div class="tn-h"><b>60/15/25</b><span>配分（米株・韓国株・債券）</span></div></div><div class="rn__kp">
+      <h2>要点</h2>
+      <ul><li><strong>構造変化ルールは逆効果。</strong> 毎年1月にその時点までのデータでsup-Wald検定を行い、有限標本臨界値（≈50）を超えたら学習窓を変化時点から始め直したところ、基準AIモデルのR²_OSは−40.4%から<strong>−51.3%</strong>に、等ウェイト結合は−6.4%から−7.6%に悪化しました。警報が2001〜2008年に集中し、学習データが短くなりすぎたためです。</li><li><strong>学習窓を混ぜても効果なし。</strong> 60・120・180か月・拡大窓の予測を平均したAveW結合は−9.2%で、拡大窓結合（−6.4%）に及びませんでした。120か月窓単独（−5.4%）が最良でしたが、これは事後に選んだ窓です。</li><li><strong>リアルタイムκ_tは「信じるな」と答えた。</strong> 過去の誤差で毎月推定し直した縮小係数は2006年以降ほぼ0で、現在は<strong>0.14</strong>（事例⑦の事後最適値と同じ）です。その結果、縮小V4は−1.5%（κ=0.5固定）から−5.6%に悪化しました。0.5という固定値は事後的に運が良かったことになります。</li><li><strong>配分：市場ウェイト60/15/25を維持。</strong> 12月確定値で基準モデルの予測は+10.0%に上がりましたが、直近60か月のローリングR²はすべての候補で0以下です。6週連続でブラック・リッターマンのビューなし。</li></ul>
+    </div><a class="rn__comp" href="/ja/posts/2027-01-01-techdoc-erp-bl.html">📘 本ノートの方法論・コード：技術文書 →</a></header><div class="prose">
+  <p><strong>米国株は今後1年間に国債よりどれだけ多く稼ぐのか？</strong> センターはこの問い（株式リスクプレミアム、ERP）をAIモデルで予測し、ブラック・リッターマン資産配分の「ビュー」として使えるかを毎週検証しています。<a href="/ja/posts/2026-12-25-weekly-erp-bl-forecast-combination.html">先週</a>は予測結合と過去平均への縮小が誤差を大きく減らしましたが、その処方（縮小係数0.5、構造変化時点）は<strong>全標本を見て決めたもの</strong>という限界がありました。今週は同じ処方を<strong>その時点で知り得た情報だけで</strong>適用し直しました。結果は明白です。リアルタイムで直すと悪化します。</p>
+
+<h2 id="1-12月確定値--予測は上がり結論は変わらない">1. 12月確定値 — 予測は上がり、結論は変わらない</h2>
+
+<p>12月のS&amp;P 500月平均をFRED日次データ（12/30までの21営業日）で確定すると、指数平均は7,254と先週の暫定値より低くなり、イールドギャップは−0.91%pt（益回り4.07% − 10年債4.99%）と0.17%pt改善しました。基準モデル（V0）の予測は<strong>+9.49% → +10.02%</strong>に上昇しました（Ridge +8.80%、GBM +11.24%）。しかし直近60か月のローリングR²は−69.5%でゲートを通過しません。先週の結果表のサンプル外R²は小数第2位まで同じでした（12月確定値はまだ実現目的変数に入らないため）。</p>
+
+<h2 id="2-3つのリアルタイム処方--いずれも事後の処方に及ばない">2. 3つのリアルタイム処方 — いずれも事後の処方に及ばない</h2>
+
+<figure class="exhibit"><figcaption>図表1：リアルタイム・ルール（濃い色）は一つも既存の予測に勝てなかった</figcaption><img src="/assets/img/reports/2027-01-01/ja/erp-ex1-r2.svg" alt="モデル別サンプル外R²の棒グラフ" /><p class="exhibit__src">出所：Shiller、CBOE、FRED、GAFRC計算。12か月超過リターン、2000.01〜2025.12（312か月）。0より大きければ過去平均より正確。</p></figure>
+
+<p class="tcap">図表2：リアルタイム処方と事後処方のサンプル外成績</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>予測</th>
+      <th>R²_OS</th>
+      <th>CW p</th>
+      <th>2000–07</th>
+      <th>2008–12</th>
+      <th>2013–19</th>
+      <th>2020–26</th>
+      <th>ローリング60か月</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>V0 基準AI</td>
+      <td>−40.4%</td>
+      <td>0.84</td>
+      <td>−17.3%</td>
+      <td>−75.5%</td>
+      <td>−104.8%</td>
+      <td>−18.6%</td>
+      <td>−69.5%</td>
+    </tr>
+    <tr>
+      <td>V0＋リアルタイム構造変化ルール</td>
+      <td>−51.3%</td>
+      <td>0.95</td>
+      <td>−26.1%</td>
+      <td>−104.6%</td>
+      <td>−82.6%</td>
+      <td>−17.7%</td>
+      <td>−38.3%</td>
+    </tr>
+    <tr>
+      <td>等ウェイト結合（拡大窓）</td>
+      <td>−6.4%</td>
+      <td>0.86</td>
+      <td>−7.1%</td>
+      <td>−13.4%</td>
+      <td>+9.4%</td>
+      <td>+1.6%</td>
+      <td>−9.0%</td>
+    </tr>
+    <tr>
+      <td>結合＋リアルタイム構造変化ルール</td>
+      <td>−7.6%</td>
+      <td>0.86</td>
+      <td>−10.0%</td>
+      <td>−13.1%</td>
+      <td>+10.2%</td>
+      <td>+1.8%</td>
+      <td>−11.4%</td>
+    </tr>
+    <tr>
+      <td>結合、120か月窓</td>
+      <td>−5.4%</td>
+      <td>0.50</td>
+      <td>−8.3%</td>
+      <td>−4.6%</td>
+      <td>−8.6%</td>
+      <td>+3.5%</td>
+      <td>−43.1%</td>
+    </tr>
+    <tr>
+      <td>結合AveW（4窓平均）</td>
+      <td>−9.2%</td>
+      <td>0.95</td>
+      <td>−11.9%</td>
+      <td>−9.7%</td>
+      <td>−1.4%</td>
+      <td>−3.5%</td>
+      <td>−35.8%</td>
+    </tr>
+    <tr>
+      <td><strong>縮小V4、κ=0.5固定</strong></td>
+      <td><strong>−1.5%</strong></td>
+      <td><strong>0.38</strong></td>
+      <td>−9.8%</td>
+      <td>+6.5%</td>
+      <td>+6.8%</td>
+      <td>+5.6%</td>
+      <td>−28.4%</td>
+    </tr>
+    <tr>
+      <td>縮小V4、リアルタイムκ_t</td>
+      <td>−5.6%</td>
+      <td>0.95</td>
+      <td>−9.5%</td>
+      <td>0.0%</td>
+      <td>0.0%</td>
+      <td>−6.7%</td>
+      <td>−14.4%</td>
+    </tr>
+    <tr>
+      <td>縮小AveW、リアルタイムκ_t</td>
+      <td>−2.6%</td>
+      <td>0.96</td>
+      <td>−5.4%</td>
+      <td>0.0%</td>
+      <td>0.0%</td>
+      <td>0.0%</td>
+      <td>0.0%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。CW p＝Clark–West片側p値（Newey–Westラグ11）。0.0%＝その期間の予測が過去平均と同じ（κ_t＝0）。</p>
+
+<h3 id="-構造変化ルール--警報は正しく処方が誤っていた">① 構造変化ルール — 警報は正しく、処方が誤っていた</h3>
+
+<p>毎年1月、その時点までに実現したデータで予測回帰のsup-Wald統計量を求め、<a href="/ja/posts/2026-12-31-bp-08-structural-breaks.html">ベストプラクティス事例⑧</a>の<strong>有限標本5%臨界値</strong>（イールドギャップ52.9、CAPEギャップ50.6、信用スプレッド49.9）を超えたら、学習窓を推定変化時点から始め直しました（変化後60か月以上ある場合のみ）。</p>
+
+<figure class="exhibit"><figcaption>図表3：警報は2000年代初めに集中し、信用スプレッドは2011年以降ずっと警報状態</figcaption><img src="/assets/img/reports/2027-01-01/ja/erp-ex3-breakrule.svg" alt="年次sup-Wald統計量と臨界値" /><p class="exhibit__src">出所：GAFRC計算。各年1月までに実現した12か月リターンで計算（両端15%トリミング、Newey–Westラグ12）。漸近臨界値（11.79）を使っていればほぼ毎年警報が鳴っていた。</p></figure>
+
+<ul>
+  <li>信用スプレッドは2011年から毎年「2002年7月に関係が変わった」という警報を出し、それに従って学習窓が2002年7月からに切られました。<strong>警報自体は先週の事後検定と一致します。</strong></li>
+  <li>問題は処方です。学習データが減ると推定誤差が大きくなり、切り捨てた期間の情報も失います。基準AIモデルの2008〜2012年R²は−75.5%から−104.6%へとさらに悪化しました。2013年以降は一部改善しましたが、損失を埋めるには至りませんでした。</li>
+  <li>教訓：<strong>「関係が変わった」という診断と「古いデータを捨てよ」という処方は別の問題</strong>です。事例⑧の単変数の結果（信用スプレッドには有効、イールド・CAPEギャップには逆効果）と同じ方向です。</li>
+</ul>
+
+<h3 id="-ローリング窓結合--窓を混ぜると最悪の窓も混ざる">② ローリング窓結合 — 窓を混ぜると最悪の窓も混ざる</h3>
+
+<p>Pesaran &amp; Pick（2011）のAveWのように、60・120・180か月・拡大窓の4つで推定した予測を平均し、5変数を等ウェイトにしました。結果（−9.2%）は拡大窓単独（−6.4%）より悪くなりました。60か月窓（−35.7%）のノイズが大きすぎて平均を押し下げました。120か月窓（−5.4%）が最良でしたが、<strong>4つの窓から事後に最良を選ぶのは過剰適合</strong>です。</p>
+
+<h3 id="-リアルタイムκ_t--過去の誤差はモデルを信じるなと言う">③ リアルタイムκ_t — 過去の誤差は「モデルを信じるな」と言う</h3>
+
+<p>縮小予測 \(\bar y_t+\kappa(\hat y_t-\bar y_t)\) のκを、毎月その時点までに実現した誤差で推定し直しました。包含（encompassing）最適値 \(\kappa_t=\sum(y-\bar y)(\hat y-\bar y)/\sum(\hat y-\bar y)^2\) を0〜1に制限し、実現誤差が60個たまるまでは0.5を使いました。</p>
+
+<figure class="exhibit"><figcaption>図表4：リアルタイムκ_tは2006年以降ほぼ0 — 現在の0.14は事例⑦の事後最適値と同じ</figcaption><img src="/assets/img/reports/2027-01-01/ja/erp-ex2-kappa.svg" alt="リアルタイム縮小係数の推移" /><p class="exhibit__src">出所：GAFRC計算。κ＝1ならモデルそのまま、0なら過去平均。2000〜2005年は実現誤差が60個未満のため0.5。</p></figure>
+
+<ul>
+  <li>V4のκ_tは2006年に0へ落ち、2021〜2022年にV4が一時的に当たると0.35まで上がった後、再び下がって<strong>現在0.14</strong>です。事例⑦が全標本で求めた事後最適値（≈0.14）とちょうど同じです。</li>
+  <li>ところが成績は固定κ=0.5（−1.5%）より悪くなりました（−5.6%）。2000〜2005年は0.5を使い、2022年にκが上がった直後にV4が再び外れたためです。<strong>0.5という固定値は、2008〜2019年にV4がたまたま当たった期間と重なって、事後的に良く見えていた</strong>のです。</li>
+  <li>結合AveWのκ_tは2006年から0です。つまりリアルタイム縮小AveWは2006年以降、実質的に過去平均そのものであり、R² −2.6%はほぼすべて2000〜2005年の0.5の期間から来ています。</li>
+</ul>
+
+<h2 id="3-今週の数字--予測と配分">3. 今週の数字 — 予測と配分</h2>
+
+<figure class="exhibit"><figcaption>図表5：候補予測は+7.4〜+10.1%に散らばり、過去平均（+8.57%）を中心に分かれる</figcaption><img src="/assets/img/reports/2027-01-01/ja/erp-ex4-forecast.svg" alt="モデル別の今後12か月超過リターン予測" /><p class="exhibit__src">出所：GAFRC計算。2026年12月確定入力：イールドギャップ−0.91%pt、10年−2年+0.18%pt、VIX 19.9、信用スプレッド1.58%pt、3か月物4.40%。</p></figure>
+
+<p class="tcap">図表6：どの予測を入れても米国株は上限（75%）まで増えるが、ゲートを通過した予測はない</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>資産</th>
+      <th>均衡期待リターンΠ</th>
+      <th>事後μ（V0反映）</th>
+      <th>事後μ（縮小V4 κ_t反映）</th>
+      <th>ビュー反映時のウェイト</th>
+      <th><strong>ルール適用ウェイト</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>米国株</td>
+      <td>4.71%</td>
+      <td>7.56%</td>
+      <td>7.03%</td>
+      <td>75%</td>
+      <td><strong>60%</strong></td>
+    </tr>
+    <tr>
+      <td>韓国株</td>
+      <td>4.98%</td>
+      <td>7.33%</td>
+      <td>–</td>
+      <td>15%</td>
+      <td><strong>15%</strong></td>
+    </tr>
+    <tr>
+      <td>米国債10年</td>
+      <td>0.59%</td>
+      <td>0.73%</td>
+      <td>–</td>
+      <td>10%</td>
+      <td><strong>25%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。δ=2.5、τ=0.05、市場ウェイト±15%ptのバンド。ゲート：直近60か月のローリングR²_OS &gt; 0のときのみビューを反映（縮小AveWのκ_tはちょうど0で通過せず）。</p>
+
+<h2 id="4-投資への示唆">4. 投資への示唆</h2>
+
+<ol>
+  <li><strong>配分は市場ウェイト60/15/25を維持します（6週目）。</strong> 今週試したリアルタイム・ルール3つはいずれもゲートを通過しませんでした。</li>
+  <li><strong>観察モデルはそのまま。</strong> V1（CAPEギャップ）と縮小V4（κ=0.5）の報告を続け、縮小V4にはリアルタイムκ_t（現在0.14）による予測+8.39%を併記します。固定κの良い成績は事後選択の結果である可能性が高いと考えます。</li>
+  <li><strong>「モデルを直すルール」より「モデルを信じるかを決めるルール」が重要です。</strong> 毎週確認するローリングR²ゲートがまさにそのルールで、今回の結果は、ゲートが過去6週間正しい判断（ビュー除外）をしてきたことを裏付けます。</li>
+</ol>
+
+<h2 id="5-リスク--ビューを入れていたら">5. リスク — ビューを入れていたら</h2>
+
+<p class="tcap">図表7：ビューを入れると期待リターンは3.4%pt上がるが、−20%以下の損失確率は1.7倍</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>ポートフォリオ</th>
+      <th>平均12か月リターン</th>
+      <th>P(損失)</th>
+      <th>P(≤ −10%)</th>
+      <th>P(≤ −20%)</th>
+      <th>VaR 95%</th>
+      <th>ES 95%</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ルール 60/15/25</td>
+      <td>8.46%</td>
+      <td>27.71%</td>
+      <td>6.96%</td>
+      <td>0.63%</td>
+      <td>11.6%</td>
+      <td>15.7%</td>
+    </tr>
+    <tr>
+      <td>ビュー反映 75/15/10</td>
+      <td>11.90%</td>
+      <td>23.96%</td>
+      <td>7.32%</td>
+      <td>1.08%</td>
+      <td>12.3%</td>
+      <td>17.0%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="exhibit__src">出所：GAFRC計算。多変量対数正規、パス40,000本、対称変量＋制御変量の分散減少（損失確率0%基準で25〜36倍、−10%基準で11〜20倍：単純MC約43万〜143万パスと同じ精度）。</p>
+
+<p><strong>私たちの見解へのリスク：</strong> ①12月31日分はまだFREDに反映されておらず、Shillerの12月利益は推計値です。②リアルタイム・ルールの成績はルールの細部（臨界値、最低60か月、再推定の頻度）によって変わり得ます。③ゲートも60か月という窓に依存しています。</p>
+
+<h2 id="6-来週の注目点">6. 来週の注目点</h2>
+
+<ul>
+  <li><strong>1月第1週のデータ：</strong> 12月31日終値、1月雇用統計週のVIX・金利</li>
+  <li><strong>ゲート自体の検証：</strong> ローリング窓（36・60・120か月）によって過去26年のゲート判定とバックテストのシャープレシオがどれだけ変わるか</li>
+  <li><strong>予測区間：</strong> 点予測の代わりに分位予測（分位回帰・GBMの分位損失）で不確実性を直接報告</li>
+</ul>
+
+<div class="callout"><b>方法論とデータ</b>リアルタイム・ルールの定義と数式、Pythonモジュール（realtime_0101.py）、新しいExcelシート（실시간규칙＝リアルタイムルール）のセル数式と検証結果は<a href="/ja/posts/2027-01-01-techdoc-erp-bl.html">技術文書 GAFRC-TD-2027-01-ERP（v1.5）</a>にまとめました。Pythonコードとセル数式Excel（AES-256 zip）もその文書からダウンロードできます。</div>
+
+<p><strong>参考文献：</strong> Pesaran &amp; Pick (2011), <em>Forecast Combination Across Estimation Windows</em>; Pesaran &amp; Timmermann (2007), <em>Selection of Estimation Window in the Presence of Breaks</em>; Andrews (1993); Rapach, Strauss &amp; Zhou (2010); Clark &amp; West (2007); Goyal &amp; Welch (2008); Black &amp; Litterman (1992).</p>
+
+<div class="disclosure">本レポートはGLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER（GAFRC）の研究目的の情報提供資料であり、特定の金融商品の売買を推奨するものではありません。過去データで計算したバックテストとシミュレーションの結果は将来の成果を保証しません。数値は2026年12月30日までのデータに基づきます。</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798872351"></script>
+<script defer src="/assets/js/dl-return.js?v=1798872351"></script>
+
+
+
+</body>
+</html>

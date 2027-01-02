@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>技術文書 GAFRC-TD-2027-01-ERP — AIによるERP予測・ブラック・リターマン資産配分システム：データ・モデル・Python・Excel仕様（v1.5） | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</title>
+<meta name="description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:title" content="技術文書 GAFRC-TD-2027-01-ERP — AIによるERP予測・ブラック・リターマン資産配分システム：データ・モデル・Python・Excel仕様（v1.5） | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER">
+<meta property="og:description" content="グローバルAIQUANTUM金融研究センター（GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER）— AIによる銘柄選択、資産配分、市場・信用リスク、金融工学、仕組商品、時系列分析、AI金融アーティファクト、AIアシスタント業務自動化の研究">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaiquantum.github.io/ja/posts/2027-01-01-techdoc-erp-bl">
+<meta name="theme-color" content="#0A1430">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AIQUANTUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798872351">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798872351">
+
+</head>
+<body class=" has-deck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" id="top">
+  <canvas class="mist" data-bar aria-hidden="true"></canvas>
+  <div class="topbar__inner">
+    <a class="brand" href="/ja/" aria-label="GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER ホーム">
+      <img src="/assets/img/emblem-medal.svg" alt="" width="68" height="68">
+      <span class="brand__text"><strong>GLOBAL AIQUANTUM FINANCIAL</strong><em>RESEARCH CENTER</em></span>
+      <img class="brand__bull" src="/assets/img/bull-gold.webp" alt="" width="90" height="65">
+    </a>
+    <nav class="langs" aria-label="言語を選択"><a href="/posts/2027-01-01-techdoc-erp-bl.html" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/posts/2027-01-01-techdoc-erp-bl.html" hreflang="en" lang="en" title="English">EN</a><a href="/ja/posts/2027-01-01-techdoc-erp-bl.html" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a><a href="/fr/posts/2027-01-01-techdoc-erp-bl.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-haspopup="dialog" aria-controls="full-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<dialog class="fmenu" id="full-menu" aria-label="メインメニュー">
+  <button class="fmenu__close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-911619-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/greeting.html">研究センター</a></h2>
+      <p lang="en">Center</p>
+      <ul><li><a data-i="0" href="/ja/greeting.html">センター長挨拶</a></li><li><a data-i="1" href="/ja/about.html">沿革・組織</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-5475664-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/research.html">研究</a></h2>
+      <p lang="en">Research</p>
+      <ul><li><a data-i="2" href="/ja/research.html">主要研究分野</a></li><li><a data-i="3" href="/ja/methodology.html">分析方法論</a></li><li><a data-i="4" href="/ja/systems.html">パッケージ＆システム</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-1905225-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/weekly.html">インサイト</a></h2>
+      <p lang="en">Insight</p>
+      <ul><li><a data-i="6" href="/ja/weekly.html" aria-current="page">週間レポート</a></li><li><a data-i="7" href="/ja/practice.html">ベストプラクティス</a></li><li><a data-i="5" href="/ja/board.html">掲示板</a></li></ul>
+    </div>
+  </div>
+  <div class="fmenu__col">
+    <img src="/assets/img/pixabay/px-767776-1600.jpg" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2><a href="/ja/library.html">資料・メディア</a></h2>
+      <p lang="en">Library</p>
+      <ul><li><a data-i="8" href="/ja/library.html">資料室</a></li><li><a data-i="9" href="/ja/media.html">音楽・動画</a></li><li><a href="/ja/app.html">アプリ</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="deck deck--page" aria-label="技術文書 GAFRC-TD-2027-01-ERP — AIによるERP予測・ブラック・リターマン資産配分システム：データ・モデル・Python・Excel仕様（v1.5）">
+  <canvas class="mist" aria-hidden="true"></canvas>
+  <div class="pb">
+    <h1 class="hero__title--page">技術文書 GAFRC-TD-2027-01-ERP — AIによるERP予測・ブラック・リターマン資産配分システム：データ・モデル・Python・Excel仕様（v1.5）</h1>
+    
+  </div>
+</section>
+<nav class="pb__tabs" aria-label="インサイト"><div><a data-i="6" href="/ja/weekly.html" aria-current="page">週間レポート</a><a data-i="7" href="/ja/practice.html">ベストプラクティス</a><a data-i="5" href="/ja/board.html">掲示板</a></div></nav>
+
+
+<main id="main">
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+</aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"技術文書 GAFRC-TD-2027-01-ERP — AIによるERP予測・ブラック・リターマン資産配分システム：データ・モデル・Python・Excel仕様（v1.5）","back":"주간 리포팅 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"技術文書 GAFRC-TD-2027-01-ERP — AIによるERP予測・ブラック・リターマン資産配分システム：データ・モデル・Python・Excel仕様（v1.5）","back":"Weekly Reports list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"技術文書 GAFRC-TD-2027-01-ERP — AIによるERP予測・ブラック・リターマン資産配分システム：データ・モデル・Python・Excel仕様（v1.5）","back":"週間レポート 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"技術文書 GAFRC-TD-2027-01-ERP — AIによるERP予測・ブラック・リターマン資産配分システム：データ・モデル・Python・Excel仕様（v1.5）","back":"Rapports hebdo liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
+
+<article class="container post post--report post--techdoc">
+  <div class="post__meta">
+    <a class="post__back" href="/ja/weekly.html">← 週間レポート 一覧</a>
+    <span>2027.01.01</span>
+    <span>リサーチセンター（GAFRCクオンツ資産配分チーム）</span>
+    <span class="badge">技術文書</span>
+    <a class="orig" href="/posts/2027-01-01-techdoc-erp-bl.html" lang="ko">韓国語原文</a>
+  </div><header class="rn rn--techdoc">
+    <div class="rn__bar"><span class="rn__series">GAFRC グローバル・マクロ／資産配分リサーチ</span><span class="rn__type">技術文書（Technology Document）</span></div>
+    <div class="rn__meta">
+      <span>2027-01-01</span>
+      <span>執筆: リサーチセンター（GAFRCクオンツ資産配分チーム）</span><span>文書番号: GAFRC-TD-2027-01-ERP</span><span>版 1.5 (2027-01-01)</span></div><p class="rn__call">リサーチノートのすべての数値は元データ8ファイルとPython 6モジュールで再現でき、Excel 16シートが同じ値をセル数式で再計算する。</p><div class="rn__stats"><div class="tn-h"><b>9.9×10⁻¹⁴</b><span>Excel vs Python最大差</span></div><div class="tn-g"><b>0</b><span>エラーセル</span></div><div class="tn-n"><b>16</b><span>Excelシート</span></div><div class="tn-n"><b>4–36×</b><span>MC分散減少（損失確率）</span></div></div><div class="rn__kp">
+      <h2>要点</h2>
+      <ul><li><strong>範囲：</strong> 米国株式リスクプレミアム（今後12か月のS&amp;P 500超過リターン）を予測するAIモデル5種と結合・縮小予測、3つのリアルタイムルール、その予測をブラック・リッターマンのビューとして使うかを決めるゲート、3資産配分とリスク測定。</li><li><strong>再現性：</strong> <code>python erp_bl_weekly.py</code> → <code>python realtime_0101.py</code> → <code>python build_excel.py</code>（約90秒）。FREDキーは環境変数<code>FRED_API_KEY</code>からのみ読み込みます。</li><li><strong>Excel＝計算書：</strong> 新しい「실시간규칙」（リアルタイムルール）シートは、4つの学習窓の単回帰OLS係数（INTERCEPT・SLOPEのブロックセル200個）、毎月のAveW・リセット結合、リアルタイムκ_t（SUMPRODUCT）とR²_OSをセル数式で計算します。Pythonとの最大差8.3×10⁻¹⁵。</li><li><strong>v1.5の変更：</strong> 12月確定値（S&amp;P 500・10年債・2年債・3か月物＝FRED日次の12/30までの平均、<code>data/month_override.csv</code>）、<code>realtime_0101.py</code>・<code>rt_sheets.py</code>を追加、リアルタイムルールのシート。</li></ul>
+    </div><a class="rn__comp" href="/ja/posts/2027-01-01-weekly-erp-bl-realtime-rules.html">📘 本文書が裏付けるリサーチノート →</a></header><div class="prose">
+  <p class="tcap">表0：文書情報</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>項目</th>
+      <th>内容</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>文書番号／版</td>
+      <td>GAFRC-TD-2027-01-ERP / v1.5（2027-01-01）</td>
+    </tr>
+    <tr>
+      <td>対象リサーチノート</td>
+      <td><a href="/ja/posts/2027-01-01-weekly-erp-bl-realtime-rules.html">グローバル資産配分 — リアルタイムで直すと、かえって悪くなる</a></td>
+    </tr>
+    <tr>
+      <td>パッケージ</td>
+      <td><code>erp-bl-weekly-2027-01-01.zip</code>（AES-256、22ファイル、4.9MB）</td>
+    </tr>
+    <tr>
+      <td>実行環境</td>
+      <td>Python 3.10+、numpy · pandas · scipy · scikit-learn · openpyxl（requirements.txt）、Excel 2016+またはLibreOffice 7+</td>
+    </tr>
+    <tr>
+      <td>データ基準日</td>
+      <td>2026-12-30（12月の価格・金利＝FRED日次平均、Shillerの12月利益は推計値）</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="目的と範囲">目的と範囲</h2>
+
+<p>本文書は、週間リサーチノートのすべての数字が<strong>どのデータから、どの式で、どのコードとセルで</strong>得られたかを記録します。読者がパッケージをダウンロードして同じ結果を再現し、Excelで計算過程を1セルずつ追えるようにすることが目的です。リサーチノートの解釈・投資判断は扱いません。</p>
+
+<h2 id="システム構成">システム構成</h2>
+
+<figure class="exhibit"><figcaption>図1：処理フロー — 元データからレポートまで</figcaption><img src="/assets/img/reports/2026-12-25/ja/td-erp-flow.svg" alt="元データ → CSV → Python分析 → 結果 → Excel作成 → LibreOffice検証 → レポート" /><p class="exhibit__src">紺色の箱＝計算が行われる段階。PythonとExcelは同じ元データから独立に計算し、最後に互いに照合します。</p></figure>
+
+<h2 id="データ仕様">データ仕様</h2>
+
+<p class="tcap">表1：入力データ</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>変数</th>
+      <th>定義</th>
+      <th>出所（系列）</th>
+      <th>頻度・変換</th>
+      <th>ファイル</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>P, D, E</td>
+      <td>S&amp;P 500指数、配当、利益</td>
+      <td>Shiller（datasets/s-and-p-500）、2026-12のPはFRED SP500日次平均</td>
+      <td>月次</td>
+      <td>data/shiller_sp500.csv, data/month_override.csv</td>
+    </tr>
+    <tr>
+      <td>Y10</td>
+      <td>10年国債利回り</td>
+      <td>Shiller “Long Interest Rate”、2026-12はFRED DGS10日次平均</td>
+      <td>月次</td>
+      <td>同上、month_override.csv</td>
+    </tr>
+    <tr>
+      <td>CPI</td>
+      <td>消費者物価指数（CAPE計算用）</td>
+      <td>Shiller</td>
+      <td>月次</td>
+      <td>同上</td>
+    </tr>
+    <tr>
+      <td>VIX</td>
+      <td>CBOEボラティリティ指数</td>
+      <td>datasets/finance-vix</td>
+      <td>日次終値 → 月平均</td>
+      <td>data/vix_daily.csv</td>
+    </tr>
+    <tr>
+      <td>CS</td>
+      <td>信用スプレッド（Moody’s Baa − 10年債）</td>
+      <td>FRED BAA10Y（API）</td>
+      <td>日次 → 月平均</td>
+      <td>data/baa10y_daily.csv</td>
+    </tr>
+    <tr>
+      <td>Y2</td>
+      <td>2年国債利回り</td>
+      <td>FRED DGS2</td>
+      <td>月平均（当月は日次平均）</td>
+      <td>data/ust_2y_monthly.csv</td>
+    </tr>
+    <tr>
+      <td>B3</td>
+      <td>3か月国債利回り（無リスク金利）</td>
+      <td>FRED <strong>DGS3MO</strong></td>
+      <td>月平均（当月は日次平均）</td>
+      <td>data/ust_3m_monthly.csv</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>標本：1990.01〜2026.12（444か月）。12月の値はFRED日次データの12/30までの平均（SP500 21営業日、DGS10・DGS2・DGS3MO 20〜21日）です。Shillerファイルの12月価格（7,405.98）は月の一部しか反映していないため、確定値（7,253.78）に置き換えました。</p>
+
+<p class="tcap">表2：派生変数</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>記号</th>
+      <th>定義</th>
+      <th>備考</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>EY</td>
+      <td>\(E_{t-3}/P_t\times100\)</td>
+      <td>利益公表の遅れ3か月（E_LAG=3）</td>
+    </tr>
+    <tr>
+      <td>GAP（イールドギャップ）</td>
+      <td>EY − Y10</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>CAPE</td>
+      <td>\((P_t/CPI_t)\,/\,\overline{(E/CPI)}_{t-120..t-1}\)</td>
+      <td>元データから直接計算（観測値ではない）</td>
+    </tr>
+    <tr>
+      <td>CGAP（CAPEギャップ）</td>
+      <td>\((P/CAPE)_{t-3}/P_t\times100\) − Y10</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>SLP（金利の傾き）</td>
+      <td>Y10 − Y2</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>RE（月次超過リターン）</td>
+      <td>\((P_{t+1}+D_t/12)/P_t-1\) − B3/12（%）</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>RB（債券超過リターン）</td>
+      <td>Y10/12 − 7.5·ΔY10 − B3/12</td>
+      <td>修正デュレーション近似7.5</td>
+    </tr>
+    <tr>
+      <td>目的変数 \(y_t^{(h)}\)</td>
+      <td>\(\sum_{k=0}^{h-1} RE_{t+k}\)、h = 1, 3, 12</td>
+      <td>12か月が基本</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="方法論">方法論</h2>
+
+<h3 id="予測モデルv0v4">予測モデル（V0〜V4）</h3>
+
+<p>各変形は特徴量4つ（GAPまたはCGAP、SLP、VIX、CS）を使います。</p>
+
+<p class="tcap">表3：モデルの変形</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>変形</th>
+      <th>特徴量</th>
+      <th>学習ウィンドウ</th>
+      <th>制約</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>V0 基準</td>
+      <td>GAP, SLP, VIX, CS</td>
+      <td>拡大ウィンドウ</td>
+      <td>なし</td>
+    </tr>
+    <tr>
+      <td>V1 CAPEギャップ</td>
+      <td>CGAP, SLP, VIX, CS</td>
+      <td>拡大ウィンドウ</td>
+      <td>なし</td>
+    </tr>
+    <tr>
+      <td>V2 ローリング</td>
+      <td>GAP, SLP, VIX, CS</td>
+      <td>直近120か月</td>
+      <td>なし</td>
+    </tr>
+    <tr>
+      <td>V3 制約</td>
+      <td>GAP, SLP, VIX, CS</td>
+      <td>拡大ウィンドウ</td>
+      <td>係数 ≥ 0、単調増加</td>
+    </tr>
+    <tr>
+      <td>V4 結合</td>
+      <td>CGAP, SLP, VIX, CS</td>
+      <td>直近120か月</td>
+      <td>係数 ≥ 0、単調増加</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>Ridge：</strong> 標準化後に \(\min_\beta \lVert y-Z\beta\rVert^2+\alpha\lVert\beta\rVert^2\)、α=5。制約変形は拡張行列に対するNNLS（<code>SignRidge</code>）。</li>
+  <li><strong>GBM：</strong> <code>GradientBoostingRegressor</code>（150本、深さ2、学習率0.05、subsample 0.8、葉の最小24）。制約変形は<code>HistGradientBoostingRegressor</code>（monotonic_cst=+1）。</li>
+  <li><strong>アンサンブル：</strong> \(\hat y=\tfrac12(\hat y_{\text{Ridge}}+\hat y_{\text{GBM}})\)。制約変形は \(\max(\hat y,0)\)（Campbell–Thompson）。</li>
+</ul>
+
+<h3 id="ウォークフォワードと評価">ウォークフォワードと評価</h3>
+
+<ul>
+  <li>開始START=120（2000.01）、毎年1月に再学習。時点tの学習標本は \(t-h\) まで（重複する目的変数による情報漏れを防止）。</li>
+  <li>基準予測：その時点までに実現した目的変数の拡大ウィンドウ平均 \(\bar y_t\)。</li>
+  <li>\(R^2_{OS}=1-\sum(y-\hat y)^2/\sum(y-\bar y)^2\)、2000.01〜2025.12（312か月）。ローリングR²：直近の実現値60個。</li>
+  <li>Clark–West：\(f_t=(y-\bar y)^2-[(y-\hat y)^2-(\bar y-\hat y)^2]\) の平均に対する片側t検定、Newey–Westラグh−1。</li>
+</ul>
+
+<h3 id="予測結合と縮小v14追加">予測結合と縮小（v1.4追加）</h3>
+
+<ul>
+  <li>単一予測：変数 \(x_i\) ごとに \(y=a_i+b_ix_i\) をOLS、毎年1月に拡大ウィンドウで再推定。</li>
+  <li>等ウェイト：\(\hat y^C_t=\frac15\sum_i\hat y_{i,t}\)。DMSPE：\(w_{i,t}\propto\big[\sum_{s\le t-12}(y_s-\hat y_{i,s})^2\big]^{-1}\)、θ=1、実現誤差が60個未満なら等ウェイト。</li>
+  <li>AI結合：V0〜V4アンサンブルの平均。縮小：\(\hat y^S_t=\bar y_t+\kappa(\hat y_t-\bar y_t)\)、κ=0.5。</li>
+</ul>
+
+<h3 id="構造変化検定v14追加">構造変化検定（v1.4追加）</h3>
+
+<p>\(y_t=a+bx_t+\mathbf 1\{t&gt;\tau\}(\delta_a+\delta_bx_t)+e_t\) において \(H_0:\delta_a=\delta_b=0\) のWald統計量を \(\tau\) ごとに計算し（両端15%トリミング、Newey–Westラグ12）、最大値をAndrews（1993）の臨界値（q=2：10% 10.01、5% 11.79、1% 15.73）と比較。標本1990.01〜2025.12。</p>
+
+<h3 id="リアルタイムルールv15追加">リアルタイムルール（v1.5追加）</h3>
+
+<p>すべてのルールは時点tに実現したデータ（\(s+12\le t\)）のみを使います。</p>
+
+<ul>
+  <li><strong>構造変化ルール：</strong> 毎年1月、単回帰予測 \(y=a+bx\)（x ∈ {GAP, CGAP, CS}）のsup-Waldをその時点までのデータで計算（両端15%トリミング、Newey–West 12）。有限標本5%臨界値（ベストプラクティス事例⑧：GAP 52.88、CGAP 50.64、CS 49.94）を超え、推定変化時点の後のデータが60か月以上あれば、学習窓の開始をその時点に移します。V0にはGAP・CSのうち遅い開始点を適用します。</li>
+  <li><strong>学習窓平均結合（AveW）：</strong> 変数ごとに \(\hat y^{AveW}_{i,t}=\frac14\sum_{w\in\{60,120,180,\infty\}}\hat y_{i,t}(w)\)、5変数を等ウェイト（Pesaran &amp; Pick 2011）。</li>
+  <li><strong>リアルタイムκ_t：</strong> \(\kappa_t=\min\{1,\max[0,\sum_s(y_s-\bar y_s)(\hat y_s-\bar y_s)/\sum_s(\hat y_s-\bar y_s)^2]\}\)、実現誤差60個未満なら0.5。縮小予測 \(\bar y_t+\kappa_t(\hat y_t-\bar y_t)\) をV4とAveWに適用。</li>
+</ul>
+
+<h3 id="ブラックリッターマンゲートバックテスト">ブラック・リッターマン、ゲート、バックテスト</h3>
+
+<ul>
+  <li>3資産（米国株・韓国株・米国債10年）、年率ボラティリティ16/22/8%、相関 [[1, .6, .1], [.6, 1, 0], [.1, 0, 1]]、市場ウェイト60/15/25、δ=2.5、τ=0.05。\(\Pi=\delta\Sigma w\)。</li>
+  <li>ビュー：米国株 \(Q\)＝アンサンブル予測、\(\Omega=\tau\hat\sigma_e^2\)（ローリング60か月の予測誤差）。ウェイトは市場ウェイト±15%pバンド内で平均分散最適化（SLSQP）。</li>
+  <li><strong>ゲート：</strong> ローリング \(R^2_{OS}&gt;0\) のときのみビューを反映、そうでなければ市場ウェイト。</li>
+  <li>動的バックテスト：米国株・米国債の2資産、60/40 ±15%p、2006.01〜2026.11（251か月）。</li>
+</ul>
+
+<h3 id="分散減少モンテカルロ">分散減少モンテカルロ</h3>
+
+<p>12か月多変量対数正規、パス40,000本（対称ペア20,000）。制御変量 \(X=\mathbf 1\{L&lt;\ln(1+c)\}\)、\(L=\sum_iw_i\ln(1+R_i)\sim N(m_L,s_L^2)\) なので \(E[X]=\Phi((\ln(1+c)-m_L)/s_L)\)。推定量 \(\hat p=\overline{Y}-\hat\beta(\overline X-E[X])\)。単純MCは同じパス数の独立パスで比較し、分散減少倍率 \((se_{\text{plain}}/se_{\text{CV}})^2\) を報告します。</p>
+
+<h2 id="python実装">Python実装</h2>
+
+<p class="tcap">表4：モジュールと主な関数</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>ファイル</th>
+      <th>関数・オブジェクト</th>
+      <th>役割</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>erp_bl_weekly.py</td>
+      <td><code>download()</code>, <code>fetch_baa()</code></td>
+      <td>Shiller・VIXのCSVとFRED BAA10Yのダウンロード（<code>--download</code>）</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>load()</code>, <code>load_cs()</code></td>
+      <td>元データ → 月次表、派生変数の計算</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>target(h)</code>, <code>train_idx(t,h,window)</code></td>
+      <td>目的変数、漏れのない学習標本</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>models(cons,k)</code>, <code>SignRidge</code></td>
+      <td>Ridge・GBMの生成（制約の有無）</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>walk(v,h)</code>, <code>evaluate(P,h)</code>, <code>clark_west()</code></td>
+      <td>ウォークフォワード予測、評価</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>walk_single(f)</code>, <code>eval_series(p)</code></td>
+      <td>単一予測と結合・縮小の評価（v1.4）</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>sup_wald(f)</code></td>
+      <td>構造変化検定（v1.4）</td>
+    </tr>
+    <tr>
+      <td>realtime_0101.py</td>
+      <td><code>sup_wald_xy()</code>, <code>single_reset()</code>, <code>single_win()</code>, <code>kappa_rt()</code></td>
+      <td>リアルタイム構造変化ルール、学習窓別の単回帰OLS、リアルタイムκ_t（v1.5）</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><code>bl()</code>, <code>banded()</code>, <code>backtest(v)</code>, <code>mc_loss()</code></td>
+      <td>ブラック・リッターマン、バンド最適化、バックテスト、MC</td>
+    </tr>
+    <tr>
+      <td>build_excel.py</td>
+      <td>–</td>
+      <td>要約・実データ・OOS検証・BL・動的バックテスト・変形予測・改善実験・モンテカルロのシート</td>
+    </tr>
+    <tr>
+      <td>calc_sheets.py</td>
+      <td><code>add_calc_sheets()</code></td>
+      <td>CAPE計算・信用スプレッド・Ridge計算・GBMツリー・予測計算のシート</td>
+    </tr>
+    <tr>
+      <td>comb_sheets.py</td>
+      <td><code>add_comb_sheets()</code></td>
+      <td>予測結合・構造変化のシート（v1.4）</td>
+    </tr>
+    <tr>
+      <td>rt_sheets.py</td>
+      <td><code>add_rt_sheets()</code></td>
+      <td>リアルタイムルールのシート（v1.5）</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="tcap">表5：主なパラメータ（コード冒頭）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>名前</th>
+      <th>値</th>
+      <th>意味</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>H, START, ROLL, WIN</code></td>
+      <td>12, 120, 60, 120</td>
+      <td>予測期間、最初のサンプル外時点、ローリング評価ウィンドウ、ローリング学習ウィンドウ</td>
+    </tr>
+    <tr>
+      <td><code>E_LAG</code></td>
+      <td>3</td>
+      <td>利益公表の遅れ（か月）</td>
+    </tr>
+    <tr>
+      <td><code>USE_CS</code></td>
+      <td>True</td>
+      <td>信用スプレッド特徴量を使用</td>
+    </tr>
+    <tr>
+      <td><code>SHRINK</code>, <code>DMSPE_MIN</code></td>
+      <td>0.5, 60</td>
+      <td>縮小係数、DMSPEの最小実現誤差数</td>
+    </tr>
+    <tr>
+      <td><code>DUR</code></td>
+      <td>7.5</td>
+      <td>10年債の修正デュレーション近似</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>実行</strong></p>
+
+<pre><code>pip install -r requirements.txt
+export FRED_API_KEY=...            # データを新たに取得するときのみ（ファイルには書かない）
+python erp_bl_weekly.py --download # 元データの更新（任意）
+python erp_bl_weekly.py            # 約20秒 → results.json, real_data_monthly.csv, backtest.csv
+python realtime_0101.py            # 約20秒 → results_realtime.json, realtime_series.csv
+python build_excel.py              # 約60秒 → ERP_BL_Weekly_2027-01-01.xlsx
+</code></pre>
+
+<h2 id="excelブック仕様">Excelブック仕様</h2>
+
+<p>青字・黄色のセルは入力値（元データまたはPythonの結果）、緑のセルは主要結果の数式、それ以外はセル数式です。</p>
+
+<p class="tcap">表6：シート構成（16）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>シート</th>
+      <th>内容</th>
+      <th>代表的な数式</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>요약（要約）</td>
+      <td>主要数値</td>
+      <td>他シート参照</td>
+    </tr>
+    <tr>
+      <td>실제데이터（実データ）</td>
+      <td>444か月の元データ・派生変数</td>
+      <td>GAP・SLP・REの数式、W列＝信用スプレッド月平均</td>
+    </tr>
+    <tr>
+      <td>OOS검증（OOS検証）</td>
+      <td>R²_OS・RMSE・的中率・IC</td>
+      <td><code>SUMSQ</code>, <code>SUMPRODUCT</code>, <code>CORREL</code>, <code>SIGN</code></td>
+    </tr>
+    <tr>
+      <td>변형예측（変形予測）</td>
+      <td>V0〜V4の月次予測、拡大ウィンドウの過去平均</td>
+      <td><code>AVERAGE</code>, <code>ISNUMBER</code></td>
+    </tr>
+    <tr>
+      <td>개선실험（改善実験）</td>
+      <td>変形・期間別R²_OS比較</td>
+      <td><code>SUMXMY2</code></td>
+    </tr>
+    <tr>
+      <td>BL</td>
+      <td>Π、事後μ、バンドウェイト、ゲート判定</td>
+      <td><code>SUMSQ</code>, <code>IF</code>（事後μ・ウェイトはPythonの値）</td>
+    </tr>
+    <tr>
+      <td>동적백테스트（動的バックテスト）</td>
+      <td>月次ローリングΣ・ウェイト・リターン・ドローダウン</td>
+      <td><code>COVARIANCE.S</code>, <code>VAR.S</code>, <code>MAX</code>·<code>MIN</code>（δ・τ入力セル）</td>
+    </tr>
+    <tr>
+      <td>몬테카를로（モンテカルロ）</td>
+      <td>損失確率・分散減少</td>
+      <td><code>NORM.S.DIST</code>（制御変量の厳密確率）</td>
+    </tr>
+    <tr>
+      <td>CAPE계산（CAPE計算）</td>
+      <td>実質価格 ÷ 直前120か月の実質利益平均</td>
+      <td><code>AVERAGE</code>（直前120行の範囲）, <code>IF</code></td>
+    </tr>
+    <tr>
+      <td>신용스프레드（信用スプレッド）</td>
+      <td>BAA10Y日次 → 月平均</td>
+      <td><code>AVERAGEIFS</code></td>
+    </tr>
+    <tr>
+      <td>Ridge계산（Ridge計算）</td>
+      <td>再学習時点ごとの平均・標準偏差・共分散 → 4×4連立方程式</td>
+      <td>クラメルの公式（ライプニッツ行列式）、符号制約＝部分集合15個中の最適</td>
+    </tr>
+    <tr>
+      <td>GBM트리（GBMツリー）</td>
+      <td>学習済みの木の分割・葉の値</td>
+      <td>閾値はfloat32の境界値</td>
+    </tr>
+    <tr>
+      <td>예측계산（予測計算）</td>
+      <td>毎月のRidge・GBM・アンサンブル</td>
+      <td>Python照合列、T3＝最大差</td>
+    </tr>
+    <tr>
+      <td>예측결합（予測結合）</td>
+      <td>単回帰係数、等ウェイト・DMSPE・縮小、R²_OS</td>
+      <td><code>INTERCEPT</code>, <code>SLOPE</code>, <code>SUMXMY2</code>, <code>SUMPRODUCT</code></td>
+    </tr>
+    <tr>
+      <td>구조변화（構造変化）</td>
+      <td>sup-Wald、変化時点、経路チャート</td>
+      <td>臨界値比較 <code>IF</code></td>
+    </tr>
+    <tr>
+      <td>실시간규칙（リアルタイムルール）</td>
+      <td>学習窓4個×変数5個＋リセット3個の年次係数、毎月のAveW・リセット結合・κ_t・縮小予測、評価表、構造変化ログ、κ_tチャート</td>
+      <td><code>INTERCEPT</code>, <code>SLOPE</code>, <code>SUMPRODUCT</code>, <code>SUMXMY2</code>, <code>MAX</code>・<code>MIN</code>（v1.5）</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="検証結果">検証結果</h2>
+
+<p class="tcap">表7：照合検証（v1.5、2027-01-01）</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>検証項目</th>
+      <th>方法</th>
+      <th>結果</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>予測計算（9系列×月次）</td>
+      <td>LibreOffice再計算値 vs Python</td>
+      <td>最大差9.9×10⁻¹⁴</td>
+    </tr>
+    <tr>
+      <td>信用スプレッド月平均</td>
+      <td>AVERAGEIFS vs pandas resample</td>
+      <td>差0</td>
+    </tr>
+    <tr>
+      <td>予測結合（等ウェイト・DMSPE・縮小）</td>
+      <td>セル数式 vs Python</td>
+      <td>最大差1.1×10⁻¹⁴</td>
+    </tr>
+    <tr>
+      <td>単回帰の傾き</td>
+      <td>SLOPE vs numpy OLS</td>
+      <td>差0</td>
+    </tr>
+    <tr>
+      <td>リアルタイムルール（AveW・リセット結合・κ_t縮小）</td>
+      <td>セル数式 vs Python</td>
+      <td>最大差8.3×10⁻¹⁵</td>
+    </tr>
+    <tr>
+      <td>エラーセル</td>
+      <td>16シート全体をスキャン</td>
+      <td>0個</td>
+    </tr>
+    <tr>
+      <td>MC推定</td>
+      <td>制御変量推定 vs 単純MC</td>
+      <td>標準誤差の範囲内（例：27.71% vs 27.81%±0.22%p）</td>
+    </tr>
+    <tr>
+      <td>配布ファイル</td>
+      <td>zip整合性（testzip）、公開版と原本のバイト比較</td>
+      <td>一致</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="変更履歴">変更履歴</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>版</th>
+      <th>日付</th>
+      <th>変更</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1.0</td>
+      <td>2026-12-04</td>
+      <td>例題データでAI ERP予測 → ブラック・リッターマンの手順を構築</td>
+    </tr>
+    <tr>
+      <td>1.1</td>
+      <td>2026-12-11</td>
+      <td>米国実データ（1990〜2026）、ウォークフォワード、ゲート、動的バックテスト</td>
+    </tr>
+    <tr>
+      <td>1.2</td>
+      <td>2026-12-18</td>
+      <td>改善実験V1〜V4、1・3か月目的変数、Clark–West、分散減少MC</td>
+    </tr>
+    <tr>
+      <td>1.3</td>
+      <td>2026-12-18</td>
+      <td>信用スプレッド（FRED BAA10Y）を4番目の特徴量に、計算シート（CAPE・Ridge・GBM・予測）</td>
+    </tr>
+    <tr>
+      <td>1.4</td>
+      <td>2026-12-25</td>
+      <td>予測結合・DMSPE・縮小、sup-Wald構造変化検定、予測結合・構造変化シート；3か月物系列の表記DTB3 → DGS3MOを訂正</td>
+    </tr>
+    <tr>
+      <td><strong>1.5</strong></td>
+      <td><strong>2027-01-01</strong></td>
+      <td><strong>12月確定値（FRED日次平均）、リアルタイム構造変化ルール・AveW結合・リアルタイムκ_t、リアルタイムルールのシート、realtime_0101.py・rt_sheets.py</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="限界と既知の問題">限界と既知の問題</h2>
+
+<ul>
+  <li>12月31日分はまだFREDにありません（12/30まで）。Shillerの12月利益は推計値です。</li>
+  <li>GBMは入力が分割点を越えると予測が階段状に変わります（1/1 V0 GBM +11.24%）。</li>
+  <li>リアルタイム構造変化ルールの臨界値は、1990〜2025年の全標本長で求めた有限標本値をすべての年に使いました（標本が短い初期の年にはやや保守的）。</li>
+  <li>ブラック・リッターマンのΣ・市場ウェイトは12/04の例題の仮定を維持しています。</li>
+</ul>
+
+<h2 id="ダウンロード">ダウンロード</h2>
+
+<p><a href="/downloads/erp-bl-weekly-2027-01-01.zip">📦 erp-bl-weekly-2027-01-01.zip（4.9MB）</a> — Excel、Pythonファイル6個、元データCSV 8個、結果ファイル、README、requirements.txt。🔒 AES-256暗号化ファイルです。パスワードは研究センターにお問い合わせください（7-Zip・Bandizip・Kekaで開けます）。</p>
+
+<p><strong>データ出所：</strong> <a href="https://github.com/datasets/s-and-p-500">Shiller S&amp;P 500 (datasets/s-and-p-500)</a>、<a href="https://github.com/datasets/finance-vix">CBOE VIX (datasets/finance-vix)</a>、FRED <a href="https://fred.stlouisfed.org/series/BAA10Y">BAA10Y</a> · <a href="https://fred.stlouisfed.org/series/DGS2">DGS2</a> · <a href="https://fred.stlouisfed.org/series/DGS3MO">DGS3MO</a> · <a href="https://fred.stlouisfed.org/series/SP500">SP500</a> · <a href="https://fred.stlouisfed.org/series/DGS10">DGS10</a>。</p>
+
+<div class="disclosure">本文書はGAFRCリサーチの方法論の記録であり、投資勧誘ではありません。コードとデータは研究・教育目的で提供されます。</div>
+
+  </div>
+</article>
+<script>
+(function () {
+  var m = location.search.match(/[?&]lang=(en|ja|fr)(?:&|$)/); if (!m) return;
+  var l = m[1], D = JSON.parse(document.getElementById('post-i18n').textContent)[l]; if (!D) return;
+  document.querySelectorAll('.mt-wrap[data-lang="' + l + '"]').forEach(function (e) { e.hidden = false; });
+  var fix = function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) === '/' && !/^\/(en|ja|fr)(\/|$)/.test(h) && !/^\/(posts|assets|downloads)\//.test(h)) a.setAttribute('href', D.prefix + h); };
+  document.querySelectorAll('.fmenu a, .pb__tabs a').forEach(function (a) { var i = a.getAttribute('data-i'); fix(a); if (i && D.nav[i]) a.textContent = D.nav[i]; });
+  document.querySelectorAll('a.brand, a.post__back').forEach(fix);
+  var b = document.querySelector('a.post__back'); if (b) b.textContent = '← ' + D.back;
+  document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('hreflang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  var h = document.querySelector('.hero__title--page'); if (h) { h.textContent = D.title; h.setAttribute('lang', l); }
+  document.title = D.title + ' | GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER';
+})();
+</script>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/assets/img/emblem.svg" alt="" width="52" height="52">
+      <div>
+        <strong>GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER</strong>
+        <span>グローバルAIQUANTUM金融研究センター</span>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <p><span class="muted">リサーチセンター長</span> Ph.D. Lee Hong Jae (Charles) · Ph.D. 이홍재（イ・ホンジェ）</p><p><span class="muted">商号</span> GLOBAL AIQUANTUM RESEARCH（글로벌에이아이퀀텀연구소）</p>
+      <p><span class="muted">所在地</span> 402-C65, H Tower, 12 Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea</p>
+      <p><span class="muted">業種</span> 専門・科学・技術サービス業／経営コンサルティング業</p>
+      <p><span class="muted">Mobile</span> <a href="tel:+821058384938">+82 10-5838-4938</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2027 GLOBAL AIQUANTUM FINANCIAL RESEARCH CENTER. All rights reserved. 本サイトの研究資料は情報提供を目的としたものであり、投資勧誘ではありません。<br>© 2026 Lee Hong Jae. Unauthorized copying, modification or distribution is prohibited.</div>
+</footer>
+
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798872351"></script>
+<script defer src="/assets/js/dl-return.js?v=1798872351"></script>
+
+
+
+</body>
+</html>
