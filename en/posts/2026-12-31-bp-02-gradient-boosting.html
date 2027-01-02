@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798893218">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798893218">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798893820">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798893820">
 
 </head>
 <body class=" has-deck">
@@ -329,7 +329,63 @@
 
 <p>The regression example above used squared-error loss. In credit risk the target is default (0 or 1), so the loss is <strong>log loss</strong> and each tree adjusts the <strong>log-odds</strong>, not the probability. We work through the PD of one example firm (construction) with the gradient boosting method based on three decision trees. <strong>The tree outputs below are illustrative, hypothetical values, not the result of training.</strong></p>
 
-<h3 id="71-model">7.1 Model</h3>
+<h3 id="71-concept-and-naming">7.1 Concept and naming</h3>
+
+<p>Read literally, a ‘Three-tree Gradient Boosting Measure’ is a gradient boosting method that trains three decision trees in sequence to produce a forecast or a risk measure. It is not, however, the name of a standard risk measure used in the literature, as VaR, CVaR, the Gini coefficient or AUC are. <strong>Three-tree Gradient Boosting Model</strong> or <strong>Gradient Boosting with Three Decision Trees</strong> is the more accurate term. For research reports we suggest the names in Table 4.</p>
+
+<p class="tcap">Table 4: Names to use in research reports</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>English name</th>
+      <th>Korean name</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Three-Tree Gradient Boosting Model</td>
+      <td>3개 의사결정 나무 기반 그래디언트 부스팅 모형</td>
+    </tr>
+    <tr>
+      <td>Gradient Boosting-Based Credit Risk Estimation</td>
+      <td>그래디언트 부스팅 기반 신용위험 추정</td>
+    </tr>
+    <tr>
+      <td>Gradient Boosting-Based PD Estimation</td>
+      <td>그래디언트 부스팅 기반 부도확률 추정</td>
+    </tr>
+    <tr>
+      <td>Gradient Boosting-Based Risk Measure</td>
+      <td>그래디언트 부스팅 기반 위험측정치</td>
+    </tr>
+    <tr>
+      <td>Gradient Boosting-Based Early Warning System</td>
+      <td>그래디언트 부스팅 기반 조기경보시스템</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Gradient boosting is an ensemble technique that combines relatively simple decision trees in sequence to improve forecasts. Its core idea is that <strong>each new tree learns and corrects the error the earlier model could not explain</strong>. Exhibit 2 shows the flow.</p>
+
+<figure class="exhibit"><figcaption>Exhibit 2: Three-tree gradient boosting — each tree learns the remaining error and moves risk up or down</figcaption><img src="/assets/img/reports/2026-12-31/en/bp-gbm-flow.svg" alt="Flow from input data and the initial model F0 through tree 1 (debt ratio above 200%), tree 2 (interest cover below 1x) and tree 3 (negative order growth) to the final model F3 and the PD" /><p class="exhibit__src">Source: GAFRC. Hypothetical tree structure for illustration, not a trained result.</p></figure>
+
+<h3 id="72-model">7.2 Model</h3>
+
+<p>The <strong>general gradient boosting model</strong> is defined as follows; the three-tree model sets \(M=3\).</p>
+
+\[F_M(x)=F_0(x)+\sum_{m=1}^{M}\eta\,h_m(x)\]
+
+<ul>
+  <li>\(x\): the firm’s financial and non-financial characteristics, \(F_0(x)\): initial prediction, \(M\): number of trees</li>
+  <li>\(h_m(x)\): the m-th decision tree, \(\eta\): learning rate, \(F_M(x)\): final score</li>
+</ul>
+
+<p>The model learns in the direction that minimises the total loss \(\min_F\sum_{i=1}^{N}L(y_i,F(x_i))\). At each step it computes the negative gradient of the loss,</p>
+
+\[r_{im}=-\left[\frac{\partial L(y_i,F(x_i))}{\partial F(x_i)}\right]_{F=F_{m-1}}\]
+
+<p>fits a new tree \(h_m\) to it and updates \(F_m(x)=F_{m-1}(x)+\eta\,h_m(x)\). In ordinary regression this means explaining residuals; in a binary PD model it means learning the negative gradient of the log loss. For the default example:</p>
 
 \[F_3(x)=F_0+\eta\,h_1(x)+\eta\,h_2(x)+\eta\,h_3(x),\qquad PD(x)=\frac{1}{1+e^{-F_3(x)}}\]
 
@@ -339,9 +395,9 @@
 
 <p>For example, if the “debt ratio above 200%” leaf holds 200 firms, 4 defaults are expected at the initial 2% but 8 occur, then \(\gamma=(8-4)/(200\times0.02\times0.98)=1.02\). This is how each tree decides how far to raise (+) or lower (−) the log-odds.</p>
 
-<h3 id="72-step-by-step-solution">7.2 Step-by-step solution</h3>
+<h3 id="73-step-by-step-solution">7.3 Step-by-step solution</h3>
 
-<p class="tcap">Table 4: Risk adjustments of the three decision trees and PD after each step (η = 0.3)</p>
+<p class="tcap">Table 5: Risk adjustments of the three decision trees and PD after each step (η = 0.3)</p>
 
 <table>
   <thead>
@@ -394,16 +450,239 @@
   <li><strong>Expected loss (EL):</strong> with a guarantee exposure (EAD) of KRW 10bn and LGD 45%, \(EL=PD\times LGD\times EAD=0.0551\times0.45\times100=2.48\) (KRW 100m), i.e. KRW 248m.</li>
 </ul>
 
-<figure class="exhibit"><figcaption>Exhibit 2: PD rises with each tree, and the learning rate changes the answer a lot</figcaption><img src="/assets/img/reports/2026-12-31/en/bp-gbm-pd.svg" alt="Bars rising from an initial PD of 2% to 5.51% after trees 1, 2 and 3, and final PD of 2.81%, 5.51% and 10.51% at learning rates 0.1, 0.3 and 0.5" /><p class="exhibit__src">Source: GAFRC calculations (hypothetical tree outputs).</p></figure>
+<figure class="exhibit"><figcaption>Exhibit 3: PD rises with each tree, and the learning rate changes the answer a lot</figcaption><img src="/assets/img/reports/2026-12-31/en/bp-gbm-pd.svg" alt="Bars rising from an initial PD of 2% to 5.51% after trees 1, 2 and 3, and final PD of 2.81%, 5.51% and 10.51% at learning rates 0.1, 0.3 and 0.5" /><p class="exhibit__src">Source: GAFRC calculations (hypothetical tree outputs).</p></figure>
 
-<h3 id="73-interpretation-and-practical-notes">7.3 Interpretation and practical notes</h3>
+<h3 id="74-sensitivity-simulator">7.4 Sensitivity simulator</h3>
+
+<p>On the case ② page of the site you can change the learning rate and each tree’s risk score and watch the PD and expected loss move. The starting values are those of Table 5 (initial PD 2%, η = 0.3, trees +1.20, +0.80, +1.50, EAD KRW 10bn, LGD 45%).</p>
+
+<div class="gbm-sim web-only" data-lang="en" data-bars="Initial PD|Tree 1|Tree 2|Tree 3" data-unit="KRW 100m" data-pp="pp">
+<p class="gbm-sim__title">Three-tree gradient boosting PD simulator</p>
+<div class="gbm-sim__out">
+<div><span>Initial PD</span><b data-o="pd0">2.00%</b></div>
+<div><span>Final PD</span><b data-o="pd3" class="gbm-sim__hot">5.51%</b></div>
+<div><span>PD change</span><b data-o="dpd">+3.51%p</b></div>
+<div><span>Expected loss (EL)</span><b data-o="el">2.48</b></div>
+</div>
+<div class="gbm-sim__bars" aria-hidden="true"></div>
+<div class="gbm-sim__ctl">
+<label>Initial PD <output data-v="pd0"></output><input type="range" data-k="pd0" min="0.5" max="10" step="0.1" value="2" /></label>
+<label>Learning rate η <output data-v="eta"></output><input type="range" data-k="eta" min="0.05" max="1" step="0.05" value="0.3" /></label>
+<label>Tree 1: financial leverage <output data-v="h1"></output><input type="range" data-k="h1" min="-2" max="3" step="0.05" value="1.2" /></label>
+<label>Tree 2: debt service capacity <output data-v="h2"></output><input type="range" data-k="h2" min="-2" max="3" step="0.05" value="0.8" /></label>
+<label>Tree 3: construction cycle <output data-v="h3"></output><input type="range" data-k="h3" min="-2" max="3" step="0.05" value="1.5" /></label>
+<label>Guarantee exposure (EAD, KRW 100m) <output data-v="ead"></output><input type="range" data-k="ead" min="10" max="500" step="10" value="100" /></label>
+<label>Loss given default (LGD) <output data-v="lgd"></output><input type="range" data-k="lgd" min="5" max="100" step="1" value="45" /></label>
+</div>
+<button type="button" class="gbm-sim__reset">Reset</button>
+<p class="gbm-sim__note">Sensitivity analysis with hypothetical tree outputs, not a trained machine-learning result.</p>
+</div>
+<style>
+.gbm-sim{border:1px solid #C9D1DE;border-radius:10px;background:#F7F9FC;padding:18px 20px;margin:1.4em 0}
+.gbm-sim__title{font-weight:700;color:#1B2A4A;margin:0 0 12px}
+.gbm-sim__out{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.gbm-sim__out div{background:#fff;border:1px solid #E1E6EE;border-radius:8px;padding:8px 10px}
+.gbm-sim__out span{display:block;font-size:.78em;color:#5A6478}
+.gbm-sim__out b{font-size:1.35em;color:#1F2430}
+.gbm-sim__out b.gbm-sim__hot{color:#B03A2E}
+.gbm-sim__bars{display:flex;align-items:flex-end;gap:14px;height:150px;padding:6px 4px 0;border-bottom:1px solid #C9D1DE;margin-bottom:6px}
+.gbm-sim__bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.8em;color:#1F2430}
+.gbm-sim__bar i{display:block;width:70%;background:#2457C5;border-radius:4px 4px 0 0;min-height:2px}
+.gbm-sim__bar:first-child i{background:#8A93A6}.gbm-sim__bar:last-child i{background:#B8892B}
+.gbm-sim__lbl{display:flex;gap:14px;font-size:.78em;color:#5A6478;margin-bottom:12px}.gbm-sim__lbl span{flex:1;text-align:center}
+.gbm-sim__ctl{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+.gbm-sim__ctl label{font-size:.85em;color:#2A3142}
+.gbm-sim__ctl output{float:right;font-weight:700}
+.gbm-sim__ctl input{width:100%;accent-color:#2457C5}
+.gbm-sim__reset{margin-top:12px;border:1px solid #9DB4E3;background:#fff;border-radius:18px;padding:6px 16px;cursor:pointer}
+.gbm-sim__note{font-size:.78em;color:#5A6478;margin:10px 0 0}
+@media (max-width:640px){.gbm-sim__out{grid-template-columns:1fr 1fr}.gbm-sim__ctl{grid-template-columns:1fr}}
+@media print{.web-only{display:none!important}}
+</style>
+
+<script>
+(function(){
+  var root=document.currentScript.previousElementSibling.previousElementSibling;
+  var L=root.dataset.lang, fr=L==='fr', unit=root.dataset.unit, pp=root.dataset.pp, names=root.dataset.bars.split('|');
+  var def={}; root.querySelectorAll('input').forEach(function(i){def[i.dataset.k]=i.value;});
+  var bars=root.querySelector('.gbm-sim__bars'); var lbl=document.createElement('div'); lbl.className='gbm-sim__lbl';
+  names.forEach(function(n){var b=document.createElement('div');b.className='gbm-sim__bar';b.innerHTML='<em></em><i></i>';bars.appendChild(b);var s=document.createElement('span');s.textContent=n;lbl.appendChild(s);});
+  bars.after(lbl);
+  function f(x,d){var s=x.toFixed(d);return fr?s.replace('.',','):s;}
+  function run(){
+    var v={}; root.querySelectorAll('input').forEach(function(i){v[i.dataset.k]=parseFloat(i.value);});
+    var p0=v.pd0/100, F=[Math.log(p0/(1-p0))]; [v.h1,v.h2,v.h3].forEach(function(h){F.push(F[F.length-1]+v.eta*h);});
+    var P=F.map(function(x){return 1/(1+Math.exp(-x));}), el=P[3]*v.lgd/100*v.ead, mx=Math.max.apply(null,P)*1.15;
+    root.querySelector('[data-o=pd0]').textContent=f(100*P[0],2)+'%';
+    root.querySelector('[data-o=pd3]').textContent=f(100*P[3],2)+'%';
+    var d=100*(P[3]-P[0]); root.querySelector('[data-o=dpd]').textContent=(d>=0?'+':'')+f(d,2)+pp;
+    root.querySelector('[data-o=el]').textContent=f(el,2)+' '+unit;
+    bars.querySelectorAll('.gbm-sim__bar').forEach(function(b,k){b.querySelector('i').style.height=(100*P[k]/mx)+'%';b.querySelector('em').textContent=f(100*P[k],2)+'%';b.querySelector('em').style.fontStyle='normal';});
+    root.querySelectorAll('output').forEach(function(o){var k=o.dataset.v,x=v[k];o.textContent=k==='pd0'||k==='lgd'?f(x,k==='lgd'?0:1)+'%':(k==='ead'?f(x,0):f(x,2));});
+  }
+  root.addEventListener('input',run);
+  root.querySelector('.gbm-sim__reset').addEventListener('click',function(){root.querySelectorAll('input').forEach(function(i){i.value=def[i.dataset.k];});run();});
+  run();
+})();
+</script>
+
+<h3 id="75-use-in-credit-risk-management">7.5 Use in credit risk management</h3>
+
+<p>Gradient boosting links existing credit scoring to CreditMetrics, Vasicek and asset–liability management (ALM) models. Table 6 lists the uses; Exhibit 4 shows the flow from risk parameters to capital adequacy.</p>
+
+<p class="tcap">Table 6: Where gradient boosting is used</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Area</th>
+      <th>Target</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Credit risk</td>
+      <td>PD</td>
+      <td>Firm-level probability of default</td>
+    </tr>
+    <tr>
+      <td>Recovery risk</td>
+      <td>LGD</td>
+      <td>Recovery rate after default</td>
+    </tr>
+    <tr>
+      <td>Exposure risk</td>
+      <td>EAD</td>
+      <td>Guarantee exposure at the time of a claim</td>
+    </tr>
+    <tr>
+      <td>Rating migration</td>
+      <td>Migration probability</td>
+      <td>CreditMetrics transition matrix</td>
+    </tr>
+    <tr>
+      <td>Claim risk</td>
+      <td>Claim probability</td>
+      <td>Claims by guarantee product</td>
+    </tr>
+    <tr>
+      <td>Guarantee demand</td>
+      <td>Guarantee demand</td>
+      <td>Future guarantee issuance</td>
+    </tr>
+    <tr>
+      <td>Early warning</td>
+      <td>Early warning score</td>
+      <td>Identifying firms likely to fail</td>
+    </tr>
+    <tr>
+      <td>Capital adequacy</td>
+      <td>Economic capital</td>
+      <td>Inputs to risk capital</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="exhibit"><figcaption>Exhibit 4: Gradient boosting estimates the risk parameters; CreditMetrics and Vasicek produce the loss distribution and capital</figcaption><img src="/assets/img/reports/2026-12-31/en/bp-gbm-risk.svg" alt="Firm financial and macro data feed a gradient boosting engine that estimates PD, LGD and EAD; CreditMetrics/Vasicek turn them into a portfolio loss distribution, EL, VaR and CVaR, which feed stochastic ALM and capital adequacy" /><p class="exhibit__src">Source: GAFRC.</p></figure>
+
+<h3 id="76-how-it-differs-from-a-random-forest">7.6 How it differs from a random forest</h3>
+
+<p class="tcap">Table 7: Random forest versus gradient boosting</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Random forest</th>
+      <th>Gradient boosting</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Learning structure</td>
+      <td>Parallel, independent</td>
+      <td>Sequential</td>
+    </tr>
+    <tr>
+      <td>Combination</td>
+      <td>Average or majority vote</td>
+      <td>Adds step-by-step predictions</td>
+    </tr>
+    <tr>
+      <td>Main aim</td>
+      <td>Lower variance</td>
+      <td>Lower forecast error (bias)</td>
+    </tr>
+    <tr>
+      <td>Overfitting control</td>
+      <td>Row and feature sampling</td>
+      <td>Learning rate, depth, early stopping</td>
+    </tr>
+    <tr>
+      <td>Typical algorithms</td>
+      <td>Random Forest</td>
+      <td>GBM, XGBoost, LightGBM, CatBoost</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="77-a-practical-number-of-trees-and-validation">7.7 A practical number of trees and validation</h3>
+
+<p>Real credit models do not have to use only three trees. Three trees are useful for explanation or a simple model, but may not capture a complex non-linear risk structure. Table 8 gives example starting ranges for a production model; the actual optimum must be chosen by time-based out-of-time validation.</p>
+
+<p class="tcap">Table 8: Example starting ranges for hyperparameters</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Hyperparameter</th>
+      <th>Example range</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Number of trees</td>
+      <td>50–1,000</td>
+    </tr>
+    <tr>
+      <td>Maximum depth</td>
+      <td>2–6</td>
+    </tr>
+    <tr>
+      <td>Learning rate</td>
+      <td>0.01–0.1</td>
+    </tr>
+    <tr>
+      <td>Subsample</td>
+      <td>0.6–1.0</td>
+    </tr>
+    <tr>
+      <td>Column sampling</td>
+      <td>0.6–1.0</td>
+    </tr>
+    <tr>
+      <td>Early stopping rounds</td>
+      <td>20–50</td>
+    </tr>
+    <tr>
+      <td>Objective function</td>
+      <td>Binary logistic</td>
+    </tr>
+    <tr>
+      <td>Evaluation metric</td>
+      <td>AUC, log loss, Brier score</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="78-interpretation-and-practical-notes">7.8 Interpretation and practical notes</h3>
 
 <ul>
   <li><strong>Log-odds add up; probabilities do not.</strong> In probability terms the three trees add +0.84pp, +0.74pp and +1.92pp: an adjustment of similar size moves PD more where risk is already higher, because of the sigmoid’s nonlinearity.</li>
   <li><strong>The learning rate matters a great deal.</strong> With the same trees, η = 0.1 gives PD 2.81% (EL KRW 127m) and 0.5 gives 10.51% (KRW 473m). In practice η is kept small (0.01–0.1), more trees are added, and early stopping picks the number of trees.</li>
   <li><strong>Number of trees and depth are different things.</strong> In Python’s <code>GradientBoostingClassifier</code>, <code>n_estimators=3</code> means three trees and <code>max_depth</code> is the depth of each tree. Production PD models typically search 50–1,000 trees of depth 2–6 with out-of-time validation.</li>
   <li><strong>Validate ranking and level.</strong> Besides discrimination (AUC, KS), check calibration (estimated PD against realised default rates) and the Brier score. PD, LGD and EAD estimated this way are the inputs to the CreditMetrics economic capital of case ④.</li>
-  <li><strong>Gradient boosting is not a risk measure but a method for estimating risk measures.</strong> A sound design estimates PD, LGD and EAD and feeds them into CreditMetrics or Vasicek to produce EL, unexpected loss, VaR and capital.</li>
 </ul>
 
 <pre><code class="language-python">from sklearn.ensemble import GradientBoostingClassifier
@@ -412,9 +691,11 @@ model.fit(X_train, y_train)                       # y: default (0/1)
 pd_hat = model.predict_proba(X_test)[:, 1]        # PD per firm
 </code></pre>
 
+<p><strong>In short, gradient boosting is not a risk measure in itself but a machine-learning method for estimating risk measures.</strong> For a guarantee portfolio of construction firms, a sound design estimates PD, LGD and EAD with gradient boosting and feeds them into CreditMetrics and Vasicek models to produce expected loss, unexpected loss, VaR, CVaR and capital.</p>
+
 <h2 id="8-excel-and-python-implementation">8. Excel and Python implementation</h2>
 
-<p class="tcap">Table 3: Layout of the Excel sheet <code>2_GBM</code></p>
+<p class="tcap">Table 9: Layout of the Excel sheet <code>2_GBM</code></p>
 
 <table>
   <thead>
@@ -535,8 +816,8 @@ for m in range(M):
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798893218"></script>
-<script defer src="/assets/js/dl-return.js?v=1798893218"></script>
+<script defer src="/assets/js/main.js?v=1798893820"></script>
+<script defer src="/assets/js/dl-return.js?v=1798893820"></script>
 
 
 

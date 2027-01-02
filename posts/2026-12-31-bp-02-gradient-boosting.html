@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798893218">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798893218">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798893820">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798893820">
 
 </head>
 <body class=" has-deck">
@@ -329,7 +329,63 @@
 
 <p>앞의 회귀 예제는 제곱오차 손실을 썼습니다. 신용위험(Credit Risk)에서는 목표가 부도 여부(0 또는 1)이므로 <strong>로그손실(Log Loss)</strong> 을 쓰고, 나무는 확률이 아니라 <strong>로그오즈(Log-odds)</strong> 를 조정합니다. 예시 기업(건설) 한 곳의 부도확률(Probability of Default, PD)을 3개 의사결정 나무 기반 그래디언트 부스팅 방법으로 풀어 봅니다. <strong>아래 나무 출력값은 설명을 위한 가상의 값이며 실제 학습 결과가 아닙니다.</strong></p>
 
-<h3 id="71-모형">7.1 모형</h3>
+<h3 id="71-개념과-명칭">7.1 개념과 명칭</h3>
+
+<p>‘Three-tree Gradient Boosting Measure’를 글자 그대로 옮기면 세 개의 의사결정 나무(Decision Tree)를 순차적으로 학습시켜 예측값이나 위험측정치를 산출하는 그래디언트 부스팅 방법입니다. 다만 이는 VaR, CVaR, 지니계수(Gini Coefficient), AUC처럼 학계에서 통용되는 표준 위험측정지표의 이름은 아닙니다. 일반적으로는 <strong>Three-tree Gradient Boosting Model</strong> 또는 <strong>Gradient Boosting with Three Decision Trees</strong>라고 쓰는 것이 더 정확합니다. 연구보고서에서는 표 4의 명칭을 권합니다.</p>
+
+<p class="tcap">표 4: 연구보고서에서 쓸 영문·한글 명칭</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>영문 명칭</th>
+      <th>한글 명칭</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Three-Tree Gradient Boosting Model</td>
+      <td>3개 의사결정 나무 기반 그래디언트 부스팅 모형</td>
+    </tr>
+    <tr>
+      <td>Gradient Boosting-Based Credit Risk Estimation</td>
+      <td>그래디언트 부스팅 기반 신용위험 추정</td>
+    </tr>
+    <tr>
+      <td>Gradient Boosting-Based PD Estimation</td>
+      <td>그래디언트 부스팅 기반 부도확률 추정</td>
+    </tr>
+    <tr>
+      <td>Gradient Boosting-Based Risk Measure</td>
+      <td>그래디언트 부스팅 기반 위험측정치</td>
+    </tr>
+    <tr>
+      <td>Gradient Boosting-Based Early Warning System</td>
+      <td>그래디언트 부스팅 기반 조기경보시스템</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>그래디언트 부스팅은 비교적 단순한 의사결정 나무를 순차적으로 결합해 예측 성능을 높이는 앙상블(Ensemble) 기법입니다. 핵심은 <strong>앞선 모형이 설명하지 못한 오차를 다음 나무가 학습해 보완한다</strong>는 것입니다. 도표 2는 그 흐름을 나타냅니다.</p>
+
+<figure class="exhibit"><figcaption>도표 2: 3개 의사결정 나무 기반 그래디언트 부스팅의 흐름 — 나무마다 남은 오차를 배워 위험을 올리거나 내린다</figcaption><img src="/assets/img/reports/2026-12-31/ko/bp-gbm-flow.svg" alt="입력 데이터와 초기 예측모형 F0에서 시작해 나무 1(부채비율 200% 초과), 나무 2(이자보상배율 1배 미만), 나무 3(건설수주 증가율 음수)이 차례로 위험을 조정하고 최종 예측모형 F3에서 부도확률을 산출하는 흐름도" /><p class="exhibit__src">자료: GAFRC. 설명을 위한 가상의 나무 구조이며 실제 학습 결과가 아님.</p></figure>
+
+<h3 id="72-모형">7.2 모형</h3>
+
+<p><strong>일반적인 그래디언트 부스팅 모형</strong>은 다음과 같이 정의됩니다. 3개 나무 모형은 여기서 \(M=3\)으로 둔 것입니다.</p>
+
+\[F_M(x)=F_0(x)+\sum_{m=1}^{M}\eta\,h_m(x)\]
+
+<ul>
+  <li>\(x\): 기업의 재무·비재무 특성, \(F_0(x)\): 초기 예측값, \(M\): 의사결정 나무의 개수</li>
+  <li>\(h_m(x)\): m번째 의사결정 나무, \(\eta\): 학습률(Learning Rate), \(F_M(x)\): 최종 예측점수</li>
+</ul>
+
+<p>모형은 손실함수의 합 \(\min_F\sum_{i=1}^{N}L(y_i,F(x_i))\)을 최소화하는 방향으로 학습합니다. 각 단계에서 손실함수의 음의 기울기(Negative Gradient)를 계산하고,</p>
+
+\[r_{im}=-\left[\frac{\partial L(y_i,F(x_i))}{\partial F(x_i)}\right]_{F=F_{m-1}}\]
+
+<p>새 나무 \(h_m\)이 이 값을 설명하도록 학습한 뒤 \(F_m(x)=F_{m-1}(x)+\eta\,h_m(x)\)로 갱신합니다. 일반 회귀모형에서는 잔차를 설명하는 방식이고, 부도확률을 추정하는 이항분류 모형에서는 로그손실의 음의 기울기를 학습하는 방식입니다. 부도 예제에서는 다음과 같이 씁니다.</p>
 
 \[F_3(x)=F_0+\eta\,h_1(x)+\eta\,h_2(x)+\eta\,h_3(x),\qquad PD(x)=\frac{1}{1+e^{-F_3(x)}}\]
 
@@ -339,9 +395,9 @@
 
 <p>예를 들어 ‘부채비율 200% 초과’ 잎에 기업 200곳이 있고 초기 확률 2%에서 기대 부도는 4건인데 실제로 8건이 났다면 \(\gamma=(8-4)/(200\times0.02\times0.98)=1.02\)입니다. 이런 식으로 각 나무가 로그오즈를 얼마나 올릴지(+) 내릴지(−)가 정해집니다.</p>
 
-<h3 id="72-단계별-풀이">7.2 단계별 풀이</h3>
+<h3 id="73-단계별-풀이">7.3 단계별 풀이</h3>
 
-<p class="tcap">표 4: 3개 의사결정 나무의 위험 조정값과 단계별 부도확률 (η = 0.3)</p>
+<p class="tcap">표 5: 3개 의사결정 나무의 위험 조정값과 단계별 부도확률 (η = 0.3)</p>
 
 <table>
   <thead>
@@ -394,16 +450,239 @@
   <li><strong>예상손실(Expected Loss, EL):</strong> 보증 익스포저(EAD) 100억원, 부도시 손실률(LGD) 45%이면 \(EL=PD\times LGD\times EAD=0.0551\times0.45\times100=2.48\)억원입니다.</li>
 </ul>
 
-<figure class="exhibit"><figcaption>도표 2: 나무를 더할 때마다 부도확률이 오르고, 학습률이 결과를 크게 바꾼다</figcaption><img src="/assets/img/reports/2026-12-31/ko/bp-gbm-pd.svg" alt="초기 PD 2%에서 나무 1·2·3을 더해 5.51%로 오르는 막대그래프와, 학습률 0.1·0.3·0.5별 최종 PD 2.81%·5.51%·10.51%" /><p class="exhibit__src">자료: GAFRC 계산(가상의 나무 출력값).</p></figure>
+<figure class="exhibit"><figcaption>도표 3: 나무를 더할 때마다 부도확률이 오르고, 학습률이 결과를 크게 바꾼다</figcaption><img src="/assets/img/reports/2026-12-31/ko/bp-gbm-pd.svg" alt="초기 PD 2%에서 나무 1·2·3을 더해 5.51%로 오르는 막대그래프와, 학습률 0.1·0.3·0.5별 최종 PD 2.81%·5.51%·10.51%" /><p class="exhibit__src">자료: GAFRC 계산(가상의 나무 출력값).</p></figure>
 
-<h3 id="73-해석과-실무-유의점">7.3 해석과 실무 유의점</h3>
+<h3 id="74-민감도-시뮬레이터">7.4 민감도 시뮬레이터</h3>
+
+<p>학습률과 각 나무의 위험 점수를 바꾸면 부도확률과 예상손실이 어떻게 변하는지 사이트의 사례 ② 페이지에서 직접 확인할 수 있습니다. 출발값은 표 5와 같습니다(초기 PD 2%, η = 0.3, 나무 +1.20·+0.80·+1.50, EAD 100억원, LGD 45%).</p>
+
+<div class="gbm-sim web-only" data-lang="ko" data-bars="초기 PD|나무 1|나무 2|나무 3" data-unit="억원" data-pp="%p">
+<p class="gbm-sim__title">3개 의사결정 나무 기반 그래디언트 부스팅 부도확률 시뮬레이터</p>
+<div class="gbm-sim__out">
+<div><span>초기 부도확률</span><b data-o="pd0">2.00%</b></div>
+<div><span>최종 부도확률</span><b data-o="pd3" class="gbm-sim__hot">5.51%</b></div>
+<div><span>부도확률 변화</span><b data-o="dpd">+3.51%p</b></div>
+<div><span>예상손실(EL)</span><b data-o="el">2.48</b></div>
+</div>
+<div class="gbm-sim__bars" aria-hidden="true"></div>
+<div class="gbm-sim__ctl">
+<label>초기 부도확률 <output data-v="pd0"></output><input type="range" data-k="pd0" min="0.5" max="10" step="0.1" value="2" /></label>
+<label>학습률(Learning Rate) η <output data-v="eta"></output><input type="range" data-k="eta" min="0.05" max="1" step="0.05" value="0.3" /></label>
+<label>나무 1: 재무 레버리지 <output data-v="h1"></output><input type="range" data-k="h1" min="-2" max="3" step="0.05" value="1.2" /></label>
+<label>나무 2: 채무상환능력 <output data-v="h2"></output><input type="range" data-k="h2" min="-2" max="3" step="0.05" value="0.8" /></label>
+<label>나무 3: 건설경기 <output data-v="h3"></output><input type="range" data-k="h3" min="-2" max="3" step="0.05" value="1.5" /></label>
+<label>보증 익스포저(EAD, 억원) <output data-v="ead"></output><input type="range" data-k="ead" min="10" max="500" step="10" value="100" /></label>
+<label>부도시 손실률(LGD) <output data-v="lgd"></output><input type="range" data-k="lgd" min="5" max="100" step="1" value="45" /></label>
+</div>
+<button type="button" class="gbm-sim__reset">초기값으로 재설정</button>
+<p class="gbm-sim__note">가상의 나무 출력값을 이용한 민감도 분석이며 실제 머신러닝 학습 결과가 아닙니다.</p>
+</div>
+<style>
+.gbm-sim{border:1px solid #C9D1DE;border-radius:10px;background:#F7F9FC;padding:18px 20px;margin:1.4em 0}
+.gbm-sim__title{font-weight:700;color:#1B2A4A;margin:0 0 12px}
+.gbm-sim__out{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.gbm-sim__out div{background:#fff;border:1px solid #E1E6EE;border-radius:8px;padding:8px 10px}
+.gbm-sim__out span{display:block;font-size:.78em;color:#5A6478}
+.gbm-sim__out b{font-size:1.35em;color:#1F2430}
+.gbm-sim__out b.gbm-sim__hot{color:#B03A2E}
+.gbm-sim__bars{display:flex;align-items:flex-end;gap:14px;height:150px;padding:6px 4px 0;border-bottom:1px solid #C9D1DE;margin-bottom:6px}
+.gbm-sim__bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.8em;color:#1F2430}
+.gbm-sim__bar i{display:block;width:70%;background:#2457C5;border-radius:4px 4px 0 0;min-height:2px}
+.gbm-sim__bar:first-child i{background:#8A93A6}.gbm-sim__bar:last-child i{background:#B8892B}
+.gbm-sim__lbl{display:flex;gap:14px;font-size:.78em;color:#5A6478;margin-bottom:12px}.gbm-sim__lbl span{flex:1;text-align:center}
+.gbm-sim__ctl{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+.gbm-sim__ctl label{font-size:.85em;color:#2A3142}
+.gbm-sim__ctl output{float:right;font-weight:700}
+.gbm-sim__ctl input{width:100%;accent-color:#2457C5}
+.gbm-sim__reset{margin-top:12px;border:1px solid #9DB4E3;background:#fff;border-radius:18px;padding:6px 16px;cursor:pointer}
+.gbm-sim__note{font-size:.78em;color:#5A6478;margin:10px 0 0}
+@media (max-width:640px){.gbm-sim__out{grid-template-columns:1fr 1fr}.gbm-sim__ctl{grid-template-columns:1fr}}
+@media print{.web-only{display:none!important}}
+</style>
+
+<script>
+(function(){
+  var root=document.currentScript.previousElementSibling.previousElementSibling;
+  var L=root.dataset.lang, fr=L==='fr', unit=root.dataset.unit, pp=root.dataset.pp, names=root.dataset.bars.split('|');
+  var def={}; root.querySelectorAll('input').forEach(function(i){def[i.dataset.k]=i.value;});
+  var bars=root.querySelector('.gbm-sim__bars'); var lbl=document.createElement('div'); lbl.className='gbm-sim__lbl';
+  names.forEach(function(n){var b=document.createElement('div');b.className='gbm-sim__bar';b.innerHTML='<em></em><i></i>';bars.appendChild(b);var s=document.createElement('span');s.textContent=n;lbl.appendChild(s);});
+  bars.after(lbl);
+  function f(x,d){var s=x.toFixed(d);return fr?s.replace('.',','):s;}
+  function run(){
+    var v={}; root.querySelectorAll('input').forEach(function(i){v[i.dataset.k]=parseFloat(i.value);});
+    var p0=v.pd0/100, F=[Math.log(p0/(1-p0))]; [v.h1,v.h2,v.h3].forEach(function(h){F.push(F[F.length-1]+v.eta*h);});
+    var P=F.map(function(x){return 1/(1+Math.exp(-x));}), el=P[3]*v.lgd/100*v.ead, mx=Math.max.apply(null,P)*1.15;
+    root.querySelector('[data-o=pd0]').textContent=f(100*P[0],2)+'%';
+    root.querySelector('[data-o=pd3]').textContent=f(100*P[3],2)+'%';
+    var d=100*(P[3]-P[0]); root.querySelector('[data-o=dpd]').textContent=(d>=0?'+':'')+f(d,2)+pp;
+    root.querySelector('[data-o=el]').textContent=f(el,2)+' '+unit;
+    bars.querySelectorAll('.gbm-sim__bar').forEach(function(b,k){b.querySelector('i').style.height=(100*P[k]/mx)+'%';b.querySelector('em').textContent=f(100*P[k],2)+'%';b.querySelector('em').style.fontStyle='normal';});
+    root.querySelectorAll('output').forEach(function(o){var k=o.dataset.v,x=v[k];o.textContent=k==='pd0'||k==='lgd'?f(x,k==='lgd'?0:1)+'%':(k==='ead'?f(x,0):f(x,2));});
+  }
+  root.addEventListener('input',run);
+  root.querySelector('.gbm-sim__reset').addEventListener('click',function(){root.querySelectorAll('input').forEach(function(i){i.value=def[i.dataset.k];});run();});
+  run();
+})();
+</script>
+
+<h3 id="75-신용위험-관리에의-적용">7.5 신용위험 관리에의 적용</h3>
+
+<p>그래디언트 부스팅을 쓰면 기존 신용평가모형을 CreditMetrics, Vasicek, 자산부채관리(Asset-Liability Management, ALM) 모형과 연계할 수 있습니다. 표 6은 적용 분야, 도표 4는 위험모수 추정에서 자본적정성까지의 흐름입니다.</p>
+
+<p class="tcap">표 6: 그래디언트 부스팅의 적용 분야</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>적용 분야</th>
+      <th>예측 대상</th>
+      <th>활용 목적</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>신용위험</td>
+      <td>PD</td>
+      <td>기업별 부도확률 추정</td>
+    </tr>
+    <tr>
+      <td>회수위험</td>
+      <td>LGD</td>
+      <td>부도 후 회수율 예측</td>
+    </tr>
+    <tr>
+      <td>익스포저 위험</td>
+      <td>EAD</td>
+      <td>사고 발생 시 보증 익스포저 추정</td>
+    </tr>
+    <tr>
+      <td>신용등급 전이</td>
+      <td>전이확률(Migration Probability)</td>
+      <td>CreditMetrics 전이행렬 추정</td>
+    </tr>
+    <tr>
+      <td>보증사고 위험</td>
+      <td>사고확률(Claim Probability)</td>
+      <td>상품별 보증사고 발생 예측</td>
+    </tr>
+    <tr>
+      <td>보증수요</td>
+      <td>보증수요(Guarantee Demand)</td>
+      <td>미래 보증발급액 예측</td>
+    </tr>
+    <tr>
+      <td>조기경보</td>
+      <td>조기경보 점수(Early Warning Score)</td>
+      <td>부실 가능 기업 식별</td>
+    </tr>
+    <tr>
+      <td>자본적정성</td>
+      <td>경제적 자본(Economic Capital)</td>
+      <td>위험자본 산출의 입력모수 제공</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="exhibit"><figcaption>도표 4: 그래디언트 부스팅은 위험모수를 추정하고, 손실분포와 자본은 CreditMetrics·Vasicek이 만든다</figcaption><img src="/assets/img/reports/2026-12-31/ko/bp-gbm-risk.svg" alt="기업 재무정보·거시경제 데이터가 그래디언트 부스팅 엔진을 거쳐 PD·LGD·EAD를 추정하고, CreditMetrics·Vasicek 포트폴리오 신용손실분포에서 EL·VaR·CVaR을 산출해 확률적 ALM·자본적정성(적정자본, 보증한도, 보증료율, 지급불능확률, 스트레스 테스트)으로 이어지는 흐름도" /><p class="exhibit__src">자료: GAFRC.</p></figure>
+
+<h3 id="76-랜덤-포레스트와의-차이">7.6 랜덤 포레스트와의 차이</h3>
+
+<p class="tcap">표 7: 랜덤 포레스트와 그래디언트 부스팅의 비교</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>비교 항목</th>
+      <th>랜덤 포레스트(Random Forest)</th>
+      <th>그래디언트 부스팅(Gradient Boosting)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>학습 구조</td>
+      <td>병렬적·독립적</td>
+      <td>순차적</td>
+    </tr>
+    <tr>
+      <td>결합 방식</td>
+      <td>평균 또는 다수결</td>
+      <td>단계별 예측값 가산</td>
+    </tr>
+    <tr>
+      <td>주요 개선 목적</td>
+      <td>분산 감소</td>
+      <td>예측오차(편의) 감소</td>
+    </tr>
+    <tr>
+      <td>과적합 관리</td>
+      <td>표본추출, 변수추출</td>
+      <td>학습률, 깊이, 조기종료</td>
+    </tr>
+    <tr>
+      <td>대표 알고리즘</td>
+      <td>Random Forest</td>
+      <td>GBM, XGBoost, LightGBM, CatBoost</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="77-실무적으로-적절한-나무-개수와-검증">7.7 실무적으로 적절한 나무 개수와 검증</h3>
+
+<p>실제 신용평가모형에서 반드시 나무 세 개만 쓰는 것은 아닙니다. 세 개의 나무는 설명이나 단순한 모형을 만들 때 유용하지만, 복잡한 비선형 위험구조를 충분히 설명하지 못할 수 있습니다. 표 8은 실무 모형 개발을 위한 초기 탐색 범위의 예시입니다. 실제 최적값은 시계열 기반 표본 외 검증(Out-of-Time Validation)으로 정해야 합니다.</p>
+
+<p class="tcap">표 8: 하이퍼파라미터(Hyperparameter) 초기 탐색 범위 예시</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>하이퍼파라미터</th>
+      <th>탐색 범위 예시</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>나무 개수(Number of Trees)</td>
+      <td>50~1,000</td>
+    </tr>
+    <tr>
+      <td>최대 깊이(Maximum Depth)</td>
+      <td>2~6</td>
+    </tr>
+    <tr>
+      <td>학습률(Learning Rate)</td>
+      <td>0.01~0.1</td>
+    </tr>
+    <tr>
+      <td>표본추출 비율(Subsample)</td>
+      <td>0.6~1.0</td>
+    </tr>
+    <tr>
+      <td>변수추출 비율(Column Sampling)</td>
+      <td>0.6~1.0</td>
+    </tr>
+    <tr>
+      <td>조기종료 라운드(Early Stopping Rounds)</td>
+      <td>20~50</td>
+    </tr>
+    <tr>
+      <td>목적함수(Objective Function)</td>
+      <td>이항 로지스틱(Binary Logistic)</td>
+    </tr>
+    <tr>
+      <td>평가지표(Evaluation Metric)</td>
+      <td>AUC, 로그손실(Log Loss), Brier 점수</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="78-해석과-실무-유의점">7.8 해석과 실무 유의점</h3>
 
 <ul>
   <li><strong>로그오즈는 더해지지만 확률은 더해지지 않는다.</strong> 세 나무의 기여를 확률로 나누면 +0.84%p, +0.74%p, +1.92%p로, 같은 크기의 조정도 위험이 높은 쪽에서 PD를 더 많이 올립니다. 시그모이드(Sigmoid) 변환의 비선형성 때문입니다.</li>
   <li><strong>학습률은 결과를 크게 바꾼다.</strong> 같은 나무에서 η = 0.1이면 PD 2.81%(EL 1.27억원), 0.5이면 10.51%(4.73억원)입니다. 실전에서는 η를 0.01~0.1로 작게 두고 나무 수를 늘린 뒤, 조기종료(Early Stopping)로 나무 수를 정합니다.</li>
   <li><strong>나무 수와 깊이는 다른 개념이다.</strong> 파이썬 <code>GradientBoostingClassifier</code>에서 <code>n_estimators=3</code>이 나무 3개이고, <code>max_depth</code>는 나무 한 개의 깊이입니다. 실전 PD 모형은 보통 나무 50~1,000개, 깊이 2~6을 시간 순서 표본 외 검증(Out-of-Time Validation)으로 고릅니다.</li>
   <li><strong>검증은 순위와 수준을 함께 본다.</strong> 판별력(AUC, KS)만이 아니라 추정 PD와 실제 부도율이 맞는지 보는 보정(Calibration) 검증과 Brier 점수를 봅니다. 사례 ④의 CreditMetrics 경제적 자본(Economic Capital, EC)에는 이렇게 추정한 PD·LGD·EAD가 입력으로 들어갑니다.</li>
-  <li><strong>그래디언트 부스팅은 위험측정치 자체가 아니라 위험측정치를 추정하는 방법이다.</strong> PD·LGD·EAD를 추정하고, 이를 CreditMetrics나 Vasicek 모형에 넣어 EL, 비예상손실(Unexpected Loss, UL), VaR, 적정자본을 산출하는 구조가 적절합니다.</li>
 </ul>
 
 <pre><code class="language-python">from sklearn.ensemble import GradientBoostingClassifier
@@ -412,9 +691,11 @@ model.fit(X_train, y_train)                       # y: 부도 여부(0/1)
 pd_hat = model.predict_proba(X_test)[:, 1]        # 기업별 부도확률
 </code></pre>
 
+<p><strong>결론적으로 그래디언트 부스팅은 위험측정치 자체라기보다 위험측정치를 추정하기 위한 머신러닝 방법론입니다.</strong> 건설 기업의 보증 포트폴리오라면 그래디언트 부스팅으로 PD, LGD, EAD 등을 추정하고, 이를 CreditMetrics와 Vasicek 모형에 넣어 예상손실, 비예상손실(Unexpected Loss, UL), VaR, CVaR과 적정자본을 산출하는 구조가 적절합니다.</p>
+
 <h2 id="8-엑셀파이썬-구현">8. 엑셀·파이썬 구현</h2>
 
-<p class="tcap">표 3: 엑셀 <code>2_GBM</code> 시트 구성</p>
+<p class="tcap">표 9: 엑셀 <code>2_GBM</code> 시트 구성</p>
 
 <table>
   <thead>
@@ -535,8 +816,8 @@ for m in range(M):
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798893218"></script>
-<script defer src="/assets/js/dl-return.js?v=1798893218"></script>
+<script defer src="/assets/js/main.js?v=1798893820"></script>
+<script defer src="/assets/js/dl-return.js?v=1798893820"></script>
 
 
 

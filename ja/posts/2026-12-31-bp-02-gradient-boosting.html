@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798893218">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798893218">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798893820">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798893820">
 
 </head>
 <body class=" has-deck">
@@ -329,7 +329,63 @@
 
 <p>上の回帰例題は二乗誤差損失を使いました。信用リスクでは目標がデフォルトの有無（0か1）なので<strong>対数損失（Log Loss）</strong>を使い、木は確率ではなく<strong>対数オッズ（Log-odds）</strong>を調整します。例示企業（建設）1社のデフォルト確率を、3つの決定木に基づく勾配ブースティング法で解きます。<strong>以下の木の出力値は説明のための架空の値であり、実際の学習結果ではありません。</strong></p>
 
-<h3 id="71-モデル">7.1 モデル</h3>
+<h3 id="71-概念と名称">7.1 概念と名称</h3>
+
+<p>「Three-tree Gradient Boosting Measure」を文字どおり訳すと、3本の決定木を順に学習させて予測値やリスク尺度を算出する勾配ブースティング法です。ただし、VaR、CVaR、ジニ係数、AUCのように学界で通用する標準的なリスク尺度の名称ではありません。一般には <strong>Three-tree Gradient Boosting Model</strong> または <strong>Gradient Boosting with Three Decision Trees</strong> と表現するほうが正確です。研究報告書では表4の名称を推奨します。</p>
+
+<p class="tcap">表4：研究報告書で用いる英語・韓国語の名称</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>英語名称</th>
+      <th>韓国語名称（日本語訳）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Three-Tree Gradient Boosting Model</td>
+      <td>3개 의사결정 나무 기반 그래디언트 부스팅 모형（3本の決定木に基づく勾配ブースティング・モデル）</td>
+    </tr>
+    <tr>
+      <td>Gradient Boosting-Based Credit Risk Estimation</td>
+      <td>그래디언트 부스팅 기반 신용위험 추정（勾配ブースティングによる信用リスク推定）</td>
+    </tr>
+    <tr>
+      <td>Gradient Boosting-Based PD Estimation</td>
+      <td>그래디언트 부스팅 기반 부도확률 추정（勾配ブースティングによるPD推定）</td>
+    </tr>
+    <tr>
+      <td>Gradient Boosting-Based Risk Measure</td>
+      <td>그래디언트 부스팅 기반 위험측정치（勾配ブースティングによるリスク尺度）</td>
+    </tr>
+    <tr>
+      <td>Gradient Boosting-Based Early Warning System</td>
+      <td>그래디언트 부스팅 기반 조기경보시스템（勾配ブースティングによる早期警戒システム）</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>勾配ブースティングは、比較的単純な決定木を順に組み合わせて予測性能を高めるアンサンブル手法です。要点は、<strong>前のモデルが説明できなかった誤差を次の木が学習して補う</strong>ことです。図表2がその流れです。</p>
+
+<figure class="exhibit"><figcaption>図表2：3本の決定木による勾配ブースティングの流れ — 木ごとに残りの誤差を学び、リスクを上げ下げする</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-gbm-flow.svg" alt="入力データと初期モデルF0から、木1（負債比率200%超）、木2（インタレスト・カバレッジ1倍未満）、木3（建設受注増加率マイナス）が順にリスクを調整し、最終モデルF3でデフォルト確率を算出する流れ図" /><p class="exhibit__src">出所：GAFRC。説明用の架空の木構造であり、実際の学習結果ではない。</p></figure>
+
+<h3 id="72-モデル">7.2 モデル</h3>
+
+<p><strong>一般的な勾配ブースティング・モデル</strong>は次のように定義されます。3本の木のモデルは \(M=3\) とおいたものです。</p>
+
+\[F_M(x)=F_0(x)+\sum_{m=1}^{M}\eta\,h_m(x)\]
+
+<ul>
+  <li>\(x\)：企業の財務・非財務特性、\(F_0(x)\)：初期予測値、\(M\)：決定木の本数</li>
+  <li>\(h_m(x)\)：m番目の決定木、\(\eta\)：学習率、\(F_M(x)\)：最終予測スコア</li>
+</ul>
+
+<p>モデルは損失の合計 \(\min_F\sum_{i=1}^{N}L(y_i,F(x_i))\) を最小化する方向に学習します。各段階で損失関数の負の勾配を計算し、</p>
+
+\[r_{im}=-\left[\frac{\partial L(y_i,F(x_i))}{\partial F(x_i)}\right]_{F=F_{m-1}}\]
+
+<p>新しい木 \(h_m\) にこれを説明させ、\(F_m(x)=F_{m-1}(x)+\eta\,h_m(x)\) と更新します。通常の回帰では残差を説明する方式、デフォルト確率を推定する二値分類では対数損失の負の勾配を学習する方式です。デフォルトの例では次のとおりです。</p>
 
 \[F_3(x)=F_0+\eta\,h_1(x)+\eta\,h_2(x)+\eta\,h_3(x),\qquad PD(x)=\frac{1}{1+e^{-F_3(x)}}\]
 
@@ -339,9 +395,9 @@
 
 <p>例えば「負債比率200%超」の葉に企業が200社あり、初期確率2%なら期待デフォルトは4件ですが実際は8件だった場合、\(\gamma=(8-4)/(200\times0.02\times0.98)=1.02\) です。こうして各木が対数オッズをどれだけ上げるか（+）下げるか（−）が決まります。</p>
 
-<h3 id="72-段階別の解">7.2 段階別の解</h3>
+<h3 id="73-段階別の解">7.3 段階別の解</h3>
 
-<p class="tcap">表4：3つの決定木のリスク調整値と段階別デフォルト確率（η = 0.3）</p>
+<p class="tcap">表5：3つの決定木のリスク調整値と段階別デフォルト確率（η = 0.3）</p>
 
 <table>
   <thead>
@@ -394,16 +450,239 @@
   <li><strong>期待損失（EL）：</strong> 保証エクスポージャー（EAD）100億ウォン、デフォルト時損失率（LGD）45%なら \(EL=PD\times LGD\times EAD=0.0551\times0.45\times100=2.48\) 億ウォンです。</li>
 </ul>
 
-<figure class="exhibit"><figcaption>図表2：木を加えるごとにPDが上がり、学習率が結果を大きく変える</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-gbm-pd.svg" alt="初期PD 2%から木1・2・3を加えて5.51%に上がる棒グラフと、学習率0.1・0.3・0.5別の最終PD 2.81%・5.51%・10.51%" /><p class="exhibit__src">出所：GAFRC計算（架空の木の出力値）。</p></figure>
+<figure class="exhibit"><figcaption>図表3：木を加えるごとにPDが上がり、学習率が結果を大きく変える</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-gbm-pd.svg" alt="初期PD 2%から木1・2・3を加えて5.51%に上がる棒グラフと、学習率0.1・0.3・0.5別の最終PD 2.81%・5.51%・10.51%" /><p class="exhibit__src">出所：GAFRC計算（架空の木の出力値）。</p></figure>
 
-<h3 id="73-解釈と実務上の留意点">7.3 解釈と実務上の留意点</h3>
+<h3 id="74-感応度シミュレーター">7.4 感応度シミュレーター</h3>
+
+<p>サイトの事例②のページでは、学習率と各木のリスクスコアを変えると、デフォルト確率と期待損失がどう変わるかを直接確認できます。初期値は表5のとおりです（初期PD 2%、η = 0.3、木 +1.20・+0.80・+1.50、EAD 100億ウォン、LGD 45%）。</p>
+
+<div class="gbm-sim web-only" data-lang="ja" data-bars="初期PD|木1|木2|木3" data-unit="億ウォン" data-pp="%p">
+<p class="gbm-sim__title">3本の決定木による勾配ブースティングPDシミュレーター</p>
+<div class="gbm-sim__out">
+<div><span>初期デフォルト確率</span><b data-o="pd0">2.00%</b></div>
+<div><span>最終PD</span><b data-o="pd3" class="gbm-sim__hot">5.51%</b></div>
+<div><span>PDの変化</span><b data-o="dpd">+3.51%p</b></div>
+<div><span>期待損失（EL）</span><b data-o="el">2.48</b></div>
+</div>
+<div class="gbm-sim__bars" aria-hidden="true"></div>
+<div class="gbm-sim__ctl">
+<label>初期デフォルト確率 <output data-v="pd0"></output><input type="range" data-k="pd0" min="0.5" max="10" step="0.1" value="2" /></label>
+<label>学習率 η <output data-v="eta"></output><input type="range" data-k="eta" min="0.05" max="1" step="0.05" value="0.3" /></label>
+<label>木1：財務レバレッジ <output data-v="h1"></output><input type="range" data-k="h1" min="-2" max="3" step="0.05" value="1.2" /></label>
+<label>木2：債務返済能力 <output data-v="h2"></output><input type="range" data-k="h2" min="-2" max="3" step="0.05" value="0.8" /></label>
+<label>木3：建設景気 <output data-v="h3"></output><input type="range" data-k="h3" min="-2" max="3" step="0.05" value="1.5" /></label>
+<label>保証エクスポージャー（EAD、億ウォン） <output data-v="ead"></output><input type="range" data-k="ead" min="10" max="500" step="10" value="100" /></label>
+<label>デフォルト時損失率（LGD） <output data-v="lgd"></output><input type="range" data-k="lgd" min="5" max="100" step="1" value="45" /></label>
+</div>
+<button type="button" class="gbm-sim__reset">初期値に戻す</button>
+<p class="gbm-sim__note">架空の木の出力値による感応度分析であり、実際の機械学習の結果ではありません。</p>
+</div>
+<style>
+.gbm-sim{border:1px solid #C9D1DE;border-radius:10px;background:#F7F9FC;padding:18px 20px;margin:1.4em 0}
+.gbm-sim__title{font-weight:700;color:#1B2A4A;margin:0 0 12px}
+.gbm-sim__out{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.gbm-sim__out div{background:#fff;border:1px solid #E1E6EE;border-radius:8px;padding:8px 10px}
+.gbm-sim__out span{display:block;font-size:.78em;color:#5A6478}
+.gbm-sim__out b{font-size:1.35em;color:#1F2430}
+.gbm-sim__out b.gbm-sim__hot{color:#B03A2E}
+.gbm-sim__bars{display:flex;align-items:flex-end;gap:14px;height:150px;padding:6px 4px 0;border-bottom:1px solid #C9D1DE;margin-bottom:6px}
+.gbm-sim__bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.8em;color:#1F2430}
+.gbm-sim__bar i{display:block;width:70%;background:#2457C5;border-radius:4px 4px 0 0;min-height:2px}
+.gbm-sim__bar:first-child i{background:#8A93A6}.gbm-sim__bar:last-child i{background:#B8892B}
+.gbm-sim__lbl{display:flex;gap:14px;font-size:.78em;color:#5A6478;margin-bottom:12px}.gbm-sim__lbl span{flex:1;text-align:center}
+.gbm-sim__ctl{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+.gbm-sim__ctl label{font-size:.85em;color:#2A3142}
+.gbm-sim__ctl output{float:right;font-weight:700}
+.gbm-sim__ctl input{width:100%;accent-color:#2457C5}
+.gbm-sim__reset{margin-top:12px;border:1px solid #9DB4E3;background:#fff;border-radius:18px;padding:6px 16px;cursor:pointer}
+.gbm-sim__note{font-size:.78em;color:#5A6478;margin:10px 0 0}
+@media (max-width:640px){.gbm-sim__out{grid-template-columns:1fr 1fr}.gbm-sim__ctl{grid-template-columns:1fr}}
+@media print{.web-only{display:none!important}}
+</style>
+
+<script>
+(function(){
+  var root=document.currentScript.previousElementSibling.previousElementSibling;
+  var L=root.dataset.lang, fr=L==='fr', unit=root.dataset.unit, pp=root.dataset.pp, names=root.dataset.bars.split('|');
+  var def={}; root.querySelectorAll('input').forEach(function(i){def[i.dataset.k]=i.value;});
+  var bars=root.querySelector('.gbm-sim__bars'); var lbl=document.createElement('div'); lbl.className='gbm-sim__lbl';
+  names.forEach(function(n){var b=document.createElement('div');b.className='gbm-sim__bar';b.innerHTML='<em></em><i></i>';bars.appendChild(b);var s=document.createElement('span');s.textContent=n;lbl.appendChild(s);});
+  bars.after(lbl);
+  function f(x,d){var s=x.toFixed(d);return fr?s.replace('.',','):s;}
+  function run(){
+    var v={}; root.querySelectorAll('input').forEach(function(i){v[i.dataset.k]=parseFloat(i.value);});
+    var p0=v.pd0/100, F=[Math.log(p0/(1-p0))]; [v.h1,v.h2,v.h3].forEach(function(h){F.push(F[F.length-1]+v.eta*h);});
+    var P=F.map(function(x){return 1/(1+Math.exp(-x));}), el=P[3]*v.lgd/100*v.ead, mx=Math.max.apply(null,P)*1.15;
+    root.querySelector('[data-o=pd0]').textContent=f(100*P[0],2)+'%';
+    root.querySelector('[data-o=pd3]').textContent=f(100*P[3],2)+'%';
+    var d=100*(P[3]-P[0]); root.querySelector('[data-o=dpd]').textContent=(d>=0?'+':'')+f(d,2)+pp;
+    root.querySelector('[data-o=el]').textContent=f(el,2)+' '+unit;
+    bars.querySelectorAll('.gbm-sim__bar').forEach(function(b,k){b.querySelector('i').style.height=(100*P[k]/mx)+'%';b.querySelector('em').textContent=f(100*P[k],2)+'%';b.querySelector('em').style.fontStyle='normal';});
+    root.querySelectorAll('output').forEach(function(o){var k=o.dataset.v,x=v[k];o.textContent=k==='pd0'||k==='lgd'?f(x,k==='lgd'?0:1)+'%':(k==='ead'?f(x,0):f(x,2));});
+  }
+  root.addEventListener('input',run);
+  root.querySelector('.gbm-sim__reset').addEventListener('click',function(){root.querySelectorAll('input').forEach(function(i){i.value=def[i.dataset.k];});run();});
+  run();
+})();
+</script>
+
+<h3 id="75-信用リスク管理への適用">7.5 信用リスク管理への適用</h3>
+
+<p>勾配ブースティングを使うと、既存の信用評価モデルをCreditMetrics、Vasicek、資産負債管理（ALM）モデルと連携できます。表6は適用分野、図表4はリスクパラメータの推定から自己資本充実度までの流れです。</p>
+
+<p class="tcap">表6：勾配ブースティングの適用分野</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>適用分野</th>
+      <th>予測対象</th>
+      <th>活用目的</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>信用リスク</td>
+      <td>PD</td>
+      <td>企業別デフォルト確率の推定</td>
+    </tr>
+    <tr>
+      <td>回収リスク</td>
+      <td>LGD</td>
+      <td>デフォルト後の回収率の予測</td>
+    </tr>
+    <tr>
+      <td>エクスポージャー・リスク</td>
+      <td>EAD</td>
+      <td>事故発生時の保証エクスポージャーの推定</td>
+    </tr>
+    <tr>
+      <td>格付遷移</td>
+      <td>遷移確率（Migration Probability）</td>
+      <td>CreditMetrics遷移行列の推定</td>
+    </tr>
+    <tr>
+      <td>保証事故リスク</td>
+      <td>事故確率（Claim Probability）</td>
+      <td>商品別の保証事故発生の予測</td>
+    </tr>
+    <tr>
+      <td>保証需要</td>
+      <td>保証需要（Guarantee Demand）</td>
+      <td>将来の保証発行額の予測</td>
+    </tr>
+    <tr>
+      <td>早期警戒</td>
+      <td>早期警戒スコア</td>
+      <td>破綻の可能性がある企業の識別</td>
+    </tr>
+    <tr>
+      <td>自己資本充実度</td>
+      <td>経済資本</td>
+      <td>リスク資本算出の入力パラメータ</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="exhibit"><figcaption>図表4：勾配ブースティングはリスクパラメータを推定し、損失分布と資本はCreditMetrics・Vasicekが作る</figcaption><img src="/assets/img/reports/2026-12-31/ja/bp-gbm-risk.svg" alt="企業財務・マクロ経済データが勾配ブースティングでPD・LGD・EADに推定され、CreditMetrics・Vasicekのポートフォリオ信用損失分布からEL・VaR・CVaRを算出し、確率的ALM・自己資本充実度へつながる流れ図" /><p class="exhibit__src">出所：GAFRC。</p></figure>
+
+<h3 id="76-ランダムフォレストとの違い">7.6 ランダムフォレストとの違い</h3>
+
+<p class="tcap">表7：ランダムフォレストと勾配ブースティングの比較</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>比較項目</th>
+      <th>ランダムフォレスト</th>
+      <th>勾配ブースティング</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>学習構造</td>
+      <td>並列・独立</td>
+      <td>逐次</td>
+    </tr>
+    <tr>
+      <td>結合方式</td>
+      <td>平均または多数決</td>
+      <td>段階ごとの予測値を加算</td>
+    </tr>
+    <tr>
+      <td>主な改善目的</td>
+      <td>分散の削減</td>
+      <td>予測誤差（バイアス）の削減</td>
+    </tr>
+    <tr>
+      <td>過学習の管理</td>
+      <td>標本抽出・変数抽出</td>
+      <td>学習率・深さ・早期終了</td>
+    </tr>
+    <tr>
+      <td>代表的アルゴリズム</td>
+      <td>Random Forest</td>
+      <td>GBM、XGBoost、LightGBM、CatBoost</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="77-実務的に適切な木の本数と検証">7.7 実務的に適切な木の本数と検証</h3>
+
+<p>実際の信用評価モデルで木を3本だけ使うとは限りません。3本の木は説明や単純なモデルには有用ですが、複雑な非線形のリスク構造を十分に説明できないことがあります。表8は実務モデル開発の初期探索範囲の例です。実際の最適値は時系列に基づく標本外検証（Out-of-Time Validation）で決める必要があります。</p>
+
+<p class="tcap">表8：ハイパーパラメータの初期探索範囲の例</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>ハイパーパラメータ</th>
+      <th>探索範囲の例</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>木の本数（Number of Trees）</td>
+      <td>50～1,000</td>
+    </tr>
+    <tr>
+      <td>最大深さ（Maximum Depth）</td>
+      <td>2～6</td>
+    </tr>
+    <tr>
+      <td>学習率（Learning Rate）</td>
+      <td>0.01～0.1</td>
+    </tr>
+    <tr>
+      <td>標本抽出率（Subsample）</td>
+      <td>0.6～1.0</td>
+    </tr>
+    <tr>
+      <td>変数抽出率（Column Sampling）</td>
+      <td>0.6～1.0</td>
+    </tr>
+    <tr>
+      <td>早期終了ラウンド（Early Stopping Rounds）</td>
+      <td>20～50</td>
+    </tr>
+    <tr>
+      <td>目的関数</td>
+      <td>二値ロジスティック</td>
+    </tr>
+    <tr>
+      <td>評価指標</td>
+      <td>AUC、対数損失、Brierスコア</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="78-解釈と実務上の留意点">7.8 解釈と実務上の留意点</h3>
 
 <ul>
   <li><strong>対数オッズは足し算できるが、確率は足し算できない。</strong> 3本の木の寄与を確率で見ると+0.84%pt、+0.74%pt、+1.92%ptで、同程度の調整でもリスクが高い側ほどPDを大きく押し上げます。シグモイド変換の非線形性のためです。</li>
   <li><strong>学習率は結果を大きく変える。</strong> 同じ木でもη = 0.1ならPD 2.81%（EL 1.27億ウォン）、0.5なら10.51%（4.73億ウォン）です。実務ではηを0.01〜0.1と小さくして木を増やし、早期終了（Early Stopping）で木の数を決めます。</li>
   <li><strong>木の数と深さは別の概念。</strong> Pythonの <code>GradientBoostingClassifier</code> では <code>n_estimators=3</code> が木3本、<code>max_depth</code> は木1本の深さです。実務のPDモデルは通常、木50〜1,000本・深さ2〜6を時系列のサンプル外検証（Out-of-Time Validation）で選びます。</li>
   <li><strong>検証は順位と水準の両方を見る。</strong> 判別力（AUC、KS）だけでなく、推定PDと実際のデフォルト率の一致を見るキャリブレーション検証とBrierスコアも確認します。こうして推定したPD・LGD・EADが事例④のCreditMetrics経済資本の入力になります。</li>
-  <li><strong>勾配ブースティングはリスク尺度そのものではなく、リスク尺度を推定する方法である。</strong> PD・LGD・EADを推定し、それをCreditMetricsやVasicekモデルに入れてEL、非期待損失、VaR、必要資本を算出する構成が適切です。</li>
 </ul>
 
 <pre><code class="language-python">from sklearn.ensemble import GradientBoostingClassifier
@@ -412,9 +691,11 @@ model.fit(X_train, y_train)                       # y: デフォルトの有無�
 pd_hat = model.predict_proba(X_test)[:, 1]        # 企業別のPD
 </code></pre>
 
+<p><strong>結論として、勾配ブースティングはリスク尺度そのものというより、リスク尺度を推定するための機械学習の方法論です。</strong> 建設企業の保証ポートフォリオであれば、勾配ブースティングでPD、LGD、EADなどを推定し、それをCreditMetricsとVasicekモデルに入れて期待損失、非期待損失、VaR、CVaR、所要資本を算出する構造が適切です。</p>
+
 <h2 id="8-excelpythonによる実装">8. Excel・Pythonによる実装</h2>
 
-<p class="tcap">表3：Excel <code>2_GBM</code> シートの構成</p>
+<p class="tcap">表9：Excel <code>2_GBM</code> シートの構成</p>
 
 <table>
   <thead>
@@ -535,8 +816,8 @@ for m in range(M):
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798893218"></script>
-<script defer src="/assets/js/dl-return.js?v=1798893218"></script>
+<script defer src="/assets/js/main.js?v=1798893820"></script>
+<script defer src="/assets/js/dl-return.js?v=1798893820"></script>
 
 
 

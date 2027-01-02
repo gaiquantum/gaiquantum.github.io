@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798893218">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798893218">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798893820">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798893820">
 
 </head>
 <body class=" has-deck">
@@ -329,7 +329,63 @@
 
 <p>L’exemple de régression ci-dessus utilisait la perte quadratique. En risque de crédit, la cible est le défaut (0 ou 1) : la perte est la <strong>log-vraisemblance négative (log loss)</strong> et chaque arbre ajuste le <strong>log-odds</strong>, pas la probabilité. Nous calculons la PD d’une entreprise exemple (BTP) par la méthode de gradient boosting fondée sur trois arbres de décision. <strong>Les sorties d’arbres ci-dessous sont des valeurs hypothétiques à but pédagogique, pas le résultat d’un apprentissage.</strong></p>
 
-<h3 id="71-modèle">7.1 Modèle</h3>
+<h3 id="71-concept-et-terminologie">7.1 Concept et terminologie</h3>
+
+<p>Pris à la lettre, un « Three-tree Gradient Boosting Measure » est une méthode de gradient boosting qui entraîne trois arbres de décision successifs pour produire une prévision ou une mesure de risque. Ce n’est toutefois pas le nom d’une mesure de risque standard de la littérature, comme la VaR, la CVaR, le coefficient de Gini ou l’AUC. <strong>Three-tree Gradient Boosting Model</strong> ou <strong>Gradient Boosting with Three Decision Trees</strong> est plus exact. Pour les rapports de recherche, nous proposons les noms du tableau 4.</p>
+
+<p class="tcap">Tableau 4 : noms à utiliser dans les rapports de recherche</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nom anglais</th>
+      <th>Nom coréen (traduction)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Three-Tree Gradient Boosting Model</td>
+      <td>3개 의사결정 나무 기반 그래디언트 부스팅 모형 (modèle de gradient boosting à trois arbres de décision)</td>
+    </tr>
+    <tr>
+      <td>Gradient Boosting-Based Credit Risk Estimation</td>
+      <td>그래디언트 부스팅 기반 신용위험 추정 (estimation du risque de crédit par gradient boosting)</td>
+    </tr>
+    <tr>
+      <td>Gradient Boosting-Based PD Estimation</td>
+      <td>그래디언트 부스팅 기반 부도확률 추정 (estimation de la PD par gradient boosting)</td>
+    </tr>
+    <tr>
+      <td>Gradient Boosting-Based Risk Measure</td>
+      <td>그래디언트 부스팅 기반 위험측정치 (mesure de risque par gradient boosting)</td>
+    </tr>
+    <tr>
+      <td>Gradient Boosting-Based Early Warning System</td>
+      <td>그래디언트 부스팅 기반 조기경보시스템 (système d’alerte précoce par gradient boosting)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Le gradient boosting est une technique d’ensemble qui combine successivement des arbres de décision assez simples pour améliorer la prévision. L’idée centrale : <strong>chaque nouvel arbre apprend et corrige l’erreur que le modèle précédent n’expliquait pas</strong>. Le graphique 2 en montre le déroulement.</p>
+
+<figure class="exhibit"><figcaption>Graphique 2 : gradient boosting à trois arbres — chaque arbre apprend l’erreur restante et relève ou abaisse le risque</figcaption><img src="/assets/img/reports/2026-12-31/fr/bp-gbm-flow.svg" alt="Schéma : des données d’entrée et du modèle initial F0, l’arbre 1 (endettement supérieur à 200 %), l’arbre 2 (couverture des intérêts inférieure à 1x) et l’arbre 3 (commandes en baisse) ajustent le risque jusqu’au modèle final F3 et à la PD" /><p class="exhibit__src">Source : GAFRC. Structure d’arbres hypothétique, à titre d’illustration, et non un résultat d’apprentissage.</p></figure>
+
+<h3 id="72-modèle">7.2 Modèle</h3>
+
+<p>Le <strong>modèle général de gradient boosting</strong> s’écrit ainsi ; le modèle à trois arbres pose \(M=3\).</p>
+
+\[F_M(x)=F_0(x)+\sum_{m=1}^{M}\eta\,h_m(x)\]
+
+<ul>
+  <li>\(x\) : caractéristiques financières et non financières de l’entreprise, \(F_0(x)\) : prévision initiale, \(M\) : nombre d’arbres</li>
+  <li>\(h_m(x)\) : m-ième arbre de décision, \(\eta\) : taux d’apprentissage, \(F_M(x)\) : score final</li>
+</ul>
+
+<p>Le modèle apprend dans la direction qui minimise la perte totale \(\min_F\sum_{i=1}^{N}L(y_i,F(x_i))\). À chaque étape, il calcule le gradient négatif de la perte,</p>
+
+\[r_{im}=-\left[\frac{\partial L(y_i,F(x_i))}{\partial F(x_i)}\right]_{F=F_{m-1}}\]
+
+<p>ajuste un nouvel arbre \(h_m\) à ces valeurs et met à jour \(F_m(x)=F_{m-1}(x)+\eta\,h_m(x)\). En régression ordinaire, on explique les résidus ; dans un modèle binaire de PD, on apprend le gradient négatif de la perte logarithmique. Pour l’exemple de défaut :</p>
 
 \[F_3(x)=F_0+\eta\,h_1(x)+\eta\,h_2(x)+\eta\,h_3(x),\qquad PD(x)=\frac{1}{1+e^{-F_3(x)}}\]
 
@@ -339,9 +395,9 @@
 
 <p>Par exemple, si la feuille « taux d’endettement supérieur à 200 % » compte 200 entreprises, 4 défauts attendus à 2 % mais 8 observés, alors \(\gamma=(8-4)/(200\times0.02\times0.98)=1.02\). C’est ainsi que chaque arbre décide de relever (+) ou d’abaisser (−) le log-odds.</p>
 
-<h3 id="72-résolution-pas-à-pas">7.2 Résolution pas à pas</h3>
+<h3 id="73-résolution-pas-à-pas">7.3 Résolution pas à pas</h3>
 
-<p class="tcap">Tableau 4 : Ajustements de risque des trois arbres et PD après chaque étape (η = 0,3)</p>
+<p class="tcap">Tableau 5 : Ajustements de risque des trois arbres et PD après chaque étape (η = 0,3)</p>
 
 <table>
   <thead>
@@ -394,16 +450,239 @@
   <li><strong>Perte attendue (EL) :</strong> avec une exposition garantie (EAD) de 10 Md KRW et une LGD de 45 %, \(EL=PD\times LGD\times EAD=0.0551\times0.45\times100=2.48\) (centaines de millions de KRW), soit 248 M KRW.</li>
 </ul>
 
-<figure class="exhibit"><figcaption>Graphique 2 : La PD monte à chaque arbre, et le taux d’apprentissage change fortement le résultat</figcaption><img src="/assets/img/reports/2026-12-31/fr/bp-gbm-pd.svg" alt="Barres passant d’une PD initiale de 2 % à 5,51 % après les arbres 1, 2 et 3, et PD finale de 2,81 %, 5,51 % et 10,51 % pour des taux de 0,1, 0,3 et 0,5" /><p class="exhibit__src">Source : calculs GAFRC (sorties d’arbres hypothétiques).</p></figure>
+<figure class="exhibit"><figcaption>Graphique 3 : La PD monte à chaque arbre, et le taux d’apprentissage change fortement le résultat</figcaption><img src="/assets/img/reports/2026-12-31/fr/bp-gbm-pd.svg" alt="Barres passant d’une PD initiale de 2 % à 5,51 % après les arbres 1, 2 et 3, et PD finale de 2,81 %, 5,51 % et 10,51 % pour des taux de 0,1, 0,3 et 0,5" /><p class="exhibit__src">Source : calculs GAFRC (sorties d’arbres hypothétiques).</p></figure>
 
-<h3 id="73-interprétation-et-points-dattention">7.3 Interprétation et points d’attention</h3>
+<h3 id="74-simulateur-de-sensibilité">7.4 Simulateur de sensibilité</h3>
+
+<p>Sur la page du cas ② du site, vous pouvez modifier le taux d’apprentissage et le score de risque de chaque arbre et voir évoluer la PD et la perte attendue. Les valeurs de départ sont celles du tableau 5 (PD initiale 2 %, η = 0,3, arbres +1,20, +0,80, +1,50, EAD 10 Md KRW, LGD 45 %).</p>
+
+<div class="gbm-sim web-only" data-lang="fr" data-bars="PD initiale|Arbre 1|Arbre 2|Arbre 3" data-unit="× 100 M KRW" data-pp="pt">
+<p class="gbm-sim__title">Simulateur de PD : gradient boosting à trois arbres</p>
+<div class="gbm-sim__out">
+<div><span>PD initiale</span><b data-o="pd0">2.00%</b></div>
+<div><span>PD finale</span><b data-o="pd3" class="gbm-sim__hot">5.51%</b></div>
+<div><span>Variation de PD</span><b data-o="dpd">+3.51%p</b></div>
+<div><span>Perte attendue (EL)</span><b data-o="el">2.48</b></div>
+</div>
+<div class="gbm-sim__bars" aria-hidden="true"></div>
+<div class="gbm-sim__ctl">
+<label>PD initiale <output data-v="pd0"></output><input type="range" data-k="pd0" min="0.5" max="10" step="0.1" value="2" /></label>
+<label>Taux d’apprentissage η <output data-v="eta"></output><input type="range" data-k="eta" min="0.05" max="1" step="0.05" value="0.3" /></label>
+<label>Arbre 1 : levier financier <output data-v="h1"></output><input type="range" data-k="h1" min="-2" max="3" step="0.05" value="1.2" /></label>
+<label>Arbre 2 : capacité de remboursement <output data-v="h2"></output><input type="range" data-k="h2" min="-2" max="3" step="0.05" value="0.8" /></label>
+<label>Arbre 3 : cycle du BTP <output data-v="h3"></output><input type="range" data-k="h3" min="-2" max="3" step="0.05" value="1.5" /></label>
+<label>Exposition garantie (EAD, centaines de M KRW) <output data-v="ead"></output><input type="range" data-k="ead" min="10" max="500" step="10" value="100" /></label>
+<label>Perte en cas de défaut (LGD) <output data-v="lgd"></output><input type="range" data-k="lgd" min="5" max="100" step="1" value="45" /></label>
+</div>
+<button type="button" class="gbm-sim__reset">Réinitialiser</button>
+<p class="gbm-sim__note">Analyse de sensibilité avec des sorties d’arbres hypothétiques, pas un résultat d’apprentissage réel.</p>
+</div>
+<style>
+.gbm-sim{border:1px solid #C9D1DE;border-radius:10px;background:#F7F9FC;padding:18px 20px;margin:1.4em 0}
+.gbm-sim__title{font-weight:700;color:#1B2A4A;margin:0 0 12px}
+.gbm-sim__out{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.gbm-sim__out div{background:#fff;border:1px solid #E1E6EE;border-radius:8px;padding:8px 10px}
+.gbm-sim__out span{display:block;font-size:.78em;color:#5A6478}
+.gbm-sim__out b{font-size:1.35em;color:#1F2430}
+.gbm-sim__out b.gbm-sim__hot{color:#B03A2E}
+.gbm-sim__bars{display:flex;align-items:flex-end;gap:14px;height:150px;padding:6px 4px 0;border-bottom:1px solid #C9D1DE;margin-bottom:6px}
+.gbm-sim__bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.8em;color:#1F2430}
+.gbm-sim__bar i{display:block;width:70%;background:#2457C5;border-radius:4px 4px 0 0;min-height:2px}
+.gbm-sim__bar:first-child i{background:#8A93A6}.gbm-sim__bar:last-child i{background:#B8892B}
+.gbm-sim__lbl{display:flex;gap:14px;font-size:.78em;color:#5A6478;margin-bottom:12px}.gbm-sim__lbl span{flex:1;text-align:center}
+.gbm-sim__ctl{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+.gbm-sim__ctl label{font-size:.85em;color:#2A3142}
+.gbm-sim__ctl output{float:right;font-weight:700}
+.gbm-sim__ctl input{width:100%;accent-color:#2457C5}
+.gbm-sim__reset{margin-top:12px;border:1px solid #9DB4E3;background:#fff;border-radius:18px;padding:6px 16px;cursor:pointer}
+.gbm-sim__note{font-size:.78em;color:#5A6478;margin:10px 0 0}
+@media (max-width:640px){.gbm-sim__out{grid-template-columns:1fr 1fr}.gbm-sim__ctl{grid-template-columns:1fr}}
+@media print{.web-only{display:none!important}}
+</style>
+
+<script>
+(function(){
+  var root=document.currentScript.previousElementSibling.previousElementSibling;
+  var L=root.dataset.lang, fr=L==='fr', unit=root.dataset.unit, pp=root.dataset.pp, names=root.dataset.bars.split('|');
+  var def={}; root.querySelectorAll('input').forEach(function(i){def[i.dataset.k]=i.value;});
+  var bars=root.querySelector('.gbm-sim__bars'); var lbl=document.createElement('div'); lbl.className='gbm-sim__lbl';
+  names.forEach(function(n){var b=document.createElement('div');b.className='gbm-sim__bar';b.innerHTML='<em></em><i></i>';bars.appendChild(b);var s=document.createElement('span');s.textContent=n;lbl.appendChild(s);});
+  bars.after(lbl);
+  function f(x,d){var s=x.toFixed(d);return fr?s.replace('.',','):s;}
+  function run(){
+    var v={}; root.querySelectorAll('input').forEach(function(i){v[i.dataset.k]=parseFloat(i.value);});
+    var p0=v.pd0/100, F=[Math.log(p0/(1-p0))]; [v.h1,v.h2,v.h3].forEach(function(h){F.push(F[F.length-1]+v.eta*h);});
+    var P=F.map(function(x){return 1/(1+Math.exp(-x));}), el=P[3]*v.lgd/100*v.ead, mx=Math.max.apply(null,P)*1.15;
+    root.querySelector('[data-o=pd0]').textContent=f(100*P[0],2)+'%';
+    root.querySelector('[data-o=pd3]').textContent=f(100*P[3],2)+'%';
+    var d=100*(P[3]-P[0]); root.querySelector('[data-o=dpd]').textContent=(d>=0?'+':'')+f(d,2)+pp;
+    root.querySelector('[data-o=el]').textContent=f(el,2)+' '+unit;
+    bars.querySelectorAll('.gbm-sim__bar').forEach(function(b,k){b.querySelector('i').style.height=(100*P[k]/mx)+'%';b.querySelector('em').textContent=f(100*P[k],2)+'%';b.querySelector('em').style.fontStyle='normal';});
+    root.querySelectorAll('output').forEach(function(o){var k=o.dataset.v,x=v[k];o.textContent=k==='pd0'||k==='lgd'?f(x,k==='lgd'?0:1)+'%':(k==='ead'?f(x,0):f(x,2));});
+  }
+  root.addEventListener('input',run);
+  root.querySelector('.gbm-sim__reset').addEventListener('click',function(){root.querySelectorAll('input').forEach(function(i){i.value=def[i.dataset.k];});run();});
+  run();
+})();
+</script>
+
+<h3 id="75-application-à-la-gestion-du-risque-de-crédit">7.5 Application à la gestion du risque de crédit</h3>
+
+<p>Le gradient boosting relie les modèles de notation existants aux modèles CreditMetrics, Vasicek et de gestion actif-passif (ALM). Le tableau 6 en donne les usages ; le graphique 4 montre la chaîne qui va des paramètres de risque à l’adéquation des fonds propres.</p>
+
+<p class="tcap">Tableau 6 : usages du gradient boosting</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Domaine</th>
+      <th>Cible</th>
+      <th>Objectif</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Risque de crédit</td>
+      <td>PD</td>
+      <td>Probabilité de défaut par entreprise</td>
+    </tr>
+    <tr>
+      <td>Risque de recouvrement</td>
+      <td>LGD</td>
+      <td>Taux de recouvrement après défaut</td>
+    </tr>
+    <tr>
+      <td>Risque d’exposition</td>
+      <td>EAD</td>
+      <td>Exposition garantie au moment du sinistre</td>
+    </tr>
+    <tr>
+      <td>Migration de notation</td>
+      <td>Probabilité de migration</td>
+      <td>Matrice de transition CreditMetrics</td>
+    </tr>
+    <tr>
+      <td>Risque de sinistre</td>
+      <td>Probabilité de sinistre</td>
+      <td>Sinistres par produit de garantie</td>
+    </tr>
+    <tr>
+      <td>Demande de garanties</td>
+      <td>Demande de garanties</td>
+      <td>Émissions futures de garanties</td>
+    </tr>
+    <tr>
+      <td>Alerte précoce</td>
+      <td>Score d’alerte précoce</td>
+      <td>Repérer les entreprises fragiles</td>
+    </tr>
+    <tr>
+      <td>Adéquation des fonds propres</td>
+      <td>Capital économique</td>
+      <td>Paramètres du capital de risque</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="exhibit"><figcaption>Graphique 4 : le gradient boosting estime les paramètres de risque ; CreditMetrics et Vasicek produisent la distribution des pertes et le capital</figcaption><img src="/assets/img/reports/2026-12-31/fr/bp-gbm-risk.svg" alt="Schéma : données financières et macroéconomiques, moteur de gradient boosting estimant PD, LGD et EAD, distribution des pertes CreditMetrics/Vasicek, EL, VaR et CVaR, puis ALM stochastique et adéquation des fonds propres" /><p class="exhibit__src">Source : GAFRC.</p></figure>
+
+<h3 id="76-différences-avec-la-forêt-aléatoire">7.6 Différences avec la forêt aléatoire</h3>
+
+<p class="tcap">Tableau 7 : forêt aléatoire et gradient boosting</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Critère</th>
+      <th>Forêt aléatoire (Random Forest)</th>
+      <th>Gradient boosting</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Structure d’apprentissage</td>
+      <td>Parallèle, indépendante</td>
+      <td>Séquentielle</td>
+    </tr>
+    <tr>
+      <td>Combinaison</td>
+      <td>Moyenne ou vote majoritaire</td>
+      <td>Somme des prévisions par étape</td>
+    </tr>
+    <tr>
+      <td>Objectif principal</td>
+      <td>Réduire la variance</td>
+      <td>Réduire l’erreur de prévision (biais)</td>
+    </tr>
+    <tr>
+      <td>Contrôle du surapprentissage</td>
+      <td>Échantillonnage des lignes et des variables</td>
+      <td>Taux d’apprentissage, profondeur, arrêt précoce</td>
+    </tr>
+    <tr>
+      <td>Algorithmes types</td>
+      <td>Random Forest</td>
+      <td>GBM, XGBoost, LightGBM, CatBoost</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="77-un-nombre-darbres-réaliste-et-la-validation">7.7 Un nombre d’arbres réaliste et la validation</h3>
+
+<p>Un vrai modèle de crédit n’utilise pas forcément trois arbres seulement. Trois arbres suffisent pour expliquer ou pour un modèle simple, mais peuvent ne pas saisir une structure de risque non linéaire complexe. Le tableau 8 donne des plages de départ pour un modèle de production ; l’optimum réel se choisit par une validation hors période (out-of-time) fondée sur le temps.</p>
+
+<p class="tcap">Tableau 8 : plages de départ des hyperparamètres (exemple)</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Hyperparamètre</th>
+      <th>Plage (exemple)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Nombre d’arbres</td>
+      <td>50–1 000</td>
+    </tr>
+    <tr>
+      <td>Profondeur maximale</td>
+      <td>2–6</td>
+    </tr>
+    <tr>
+      <td>Taux d’apprentissage</td>
+      <td>0,01–0,1</td>
+    </tr>
+    <tr>
+      <td>Sous-échantillonnage (subsample)</td>
+      <td>0,6–1,0</td>
+    </tr>
+    <tr>
+      <td>Échantillonnage des variables</td>
+      <td>0,6–1,0</td>
+    </tr>
+    <tr>
+      <td>Arrêt précoce (rounds)</td>
+      <td>20–50</td>
+    </tr>
+    <tr>
+      <td>Fonction objectif</td>
+      <td>Logistique binaire</td>
+    </tr>
+    <tr>
+      <td>Métrique d’évaluation</td>
+      <td>AUC, perte logarithmique, score de Brier</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="78-interprétation-et-points-dattention">7.8 Interprétation et points d’attention</h3>
 
 <ul>
   <li><strong>Les log-odds s’additionnent, pas les probabilités.</strong> En probabilité, les trois arbres ajoutent +0,84 pt, +0,74 pt et +1,92 pt : un ajustement de même taille déplace davantage la PD quand le risque est déjà élevé, à cause de la non-linéarité de la sigmoïde.</li>
   <li><strong>Le taux d’apprentissage compte beaucoup.</strong> Avec les mêmes arbres, η = 0,1 donne une PD de 2,81 % (EL 127 M KRW) et 0,5 donne 10,51 % (473 M KRW). En pratique, on garde η petit (0,01–0,1), on ajoute des arbres et l’arrêt précoce (early stopping) fixe leur nombre.</li>
   <li><strong>Nombre d’arbres et profondeur sont deux choses distinctes.</strong> Dans <code>GradientBoostingClassifier</code> de Python, <code>n_estimators=3</code> signifie trois arbres et <code>max_depth</code> la profondeur de chaque arbre. Les modèles de PD en production explorent en général 50 à 1 000 arbres de profondeur 2 à 6, choisis par validation hors période (out-of-time).</li>
   <li><strong>Valider le classement et le niveau.</strong> Outre la discrimination (AUC, KS), vérifier la calibration (PD estimée contre taux de défaut observés) et le score de Brier. Les PD, LGD et EAD ainsi estimées alimentent le capital économique CreditMetrics du cas ④.</li>
-  <li><strong>Le gradient boosting n’est pas une mesure de risque mais une méthode pour estimer des mesures de risque.</strong> Une architecture saine estime PD, LGD et EAD puis les injecte dans CreditMetrics ou Vasicek pour produire EL, perte inattendue, VaR et capital.</li>
 </ul>
 
 <pre><code class="language-python">from sklearn.ensemble import GradientBoostingClassifier
@@ -412,9 +691,11 @@ model.fit(X_train, y_train)                       # y : défaut (0/1)
 pd_hat = model.predict_proba(X_test)[:, 1]        # PD par entreprise
 </code></pre>
 
+<p><strong>En somme, le gradient boosting n’est pas une mesure de risque en soi, mais une méthode d’apprentissage automatique pour estimer des mesures de risque.</strong> Pour un portefeuille de garanties d’entreprises du BTP, une architecture saine estime PD, LGD et EAD par gradient boosting, puis les injecte dans les modèles CreditMetrics et Vasicek pour produire perte attendue, perte inattendue, VaR, CVaR et capital.</p>
+
 <h2 id="8-mise-en-œuvre-excel-et-python">8. Mise en œuvre Excel et Python</h2>
 
-<p class="tcap">Tableau 3 : Organisation de la feuille Excel <code>2_GBM</code></p>
+<p class="tcap">Tableau 9 : Organisation de la feuille Excel <code>2_GBM</code></p>
 
 <table>
   <thead>
@@ -535,8 +816,8 @@ for m in range(M):
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798893218"></script>
-<script defer src="/assets/js/dl-return.js?v=1798893218"></script>
+<script defer src="/assets/js/main.js?v=1798893820"></script>
+<script defer src="/assets/js/dl-return.js?v=1798893820"></script>
 
 
 

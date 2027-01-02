@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="237.6pt" viewBox="0 0 720 237.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2027-01-02T12:35:44.752967</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 237.6 
+L 720 237.6 
+L 720 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 7.056 109.44 
+L 128.304 109.44 
+Q 129.6 109.44 129.6 108.144 
+L 129.6 11.376 
+Q 129.6 10.08 128.304 10.08 
+L 7.056 10.08 
+Q 5.76 10.08 5.76 11.376 
+L 5.76 108.144 
+Q 5.76 109.44 7.056 109.44 
+z
+" clip-path="url(#p367ffd8dfb)" style="fill: #f4f6fa; stroke: #c9d1de; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 7.056 224.64 
+L 128.304 224.64 
+Q 129.6 224.64 129.6 223.344 
+L 129.6 132.336 
+Q 129.6 131.04 128.304 131.04 
+L 7.056 131.04 
+Q 5.76 131.04 5.76 132.336 
+L 5.76 223.344 
+Q 5.76 224.64 7.056 224.64 
+z
+" clip-path="url(#p367ffd8dfb)" style="fill: #eaf0fb; stroke: #9db4e3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 67.68 112.877227 
+Q 67.68 120.240391 67.68 126.373718 
+" clip-path="url(#p367ffd8dfb)" style="fill: none; stroke: #8a93a6; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 69.68 122.373718 
+L 67.68 126.373718 
+L 65.68 122.373718 
+z
+" clip-path="url(#p367ffd8dfb)" style="fill: #8a93a6; stroke: #8a93a6; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 133.037051 177.84 
+Q 138.597324 177.84 142.927759 177.84 
+" clip-path="url(#p367ffd8dfb)" style="fill: none; stroke: #8a93a6; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 138.927759 175.84 
+L 142.927759 177.84 
+L 138.927759 179.84 
+z
+" clip-path="url(#p367ffd8dfb)" style="fill: #8a93a6; stroke: #8a93a6; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 148.896 224.64 
+L 283.104 224.64 
+Q 284.4 224.64 284.4 223.344 
+L 284.4 11.376 
+Q 284.4 10.08 283.104 10.08 
+L 148.896 10.08 
+Q 147.6 10.08 147.6 11.376 
+L 147.6 223.344 
+Q 147.6 224.64 148.896 224.64 
+z
+" clip-path="url(#p367ffd8dfb)" style="fill: #ffffff; stroke: #c9d1de; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 161.136 89.28 
+L 270.864 89.28 
+Q 272.16 89.28 272.16 87.984 
+L 272.16 60.336 
+Q 272.16 59.04 270.864 59.04 
+L 161.136 59.04 
+Q 159.84 59.04 159.84 60.336 
+L 159.84 87.984 
+Q 159.84 89.28 161.136 89.28 
+z
+" clip-path="url(#p367ffd8dfb)" style="fill: #eef1f6; stroke: #7d889c; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 152.496 171.36 
+L 207.504 171.36 
+Q 208.8 171.36 208.8 170.064 
+L 208.8 145.296 
+Q 208.8 144 207.504 144 
+L 152.496 144 
+Q 151.2 144 151.2 145.296 
+L 151.2 170.064 
+Q 151.2 171.36 152.496 171.36 
+z
+" clip-path="url(#p367ffd8dfb)" style="fill: #ffffff; stroke: #2e7d4f; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 224.496 171.36 
+L 279.504 171.36 
+Q 280.8 171.36 280.8 170.064 
+L 280.8 145.296 
+Q 280.8 144 279.504 144 
+L 224.496 144 
+Q 223.2 144 223.2 145.296 
+L 223.2 170.064 
+Q 223.2 171.36 224.496 171.36 
+z
+" clip-path="url(#p367ffd8dfb)" style="fill: #ffffff; stroke: #b03a2e; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 287.839336 117.36 
+Q 289.800845 117.36 290.532517 117.36 
+" clip-path="url(#p367ffd8dfb)" style="fill: none; stroke: #8a93a6; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 286.532517 115.36 
+L 290.532517 117.36 
+L 286.532517 119.36 
+z
+" clip-path="url(#p367ffd8dfb)" style="fill: #8a93a6; stroke: #8a93a6; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 296.496 224.64 
+L 430.704 224.64 
+Q 432 224.64 432 223.344 
+L 432 11.376 
+Q 432 10.08 430.704 10.08 
+L 296.496 10.08 
+Q 295.2 10.08 295.2 11.376 
+L 295.2 223.344 
+Q 295.2 224.64 296.496 224.64 
+z
+" clip-path="url(#p367ffd8dfb)" style="fill: #ffffff; stroke: #c9d1de; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 308.736 89.28 
+L 418.464 89.28 
+Q 419.76 89.28 419.76 87.984 
+L 419.76 60.336 
+Q 419.76 59.04 418.464 59.04 
+L 308.736 59.04 
+Q 307.44 59.04 307.44 60.336 
+L 307.44 87.984 
+Q 307.44 89.28 308.736 89.28 
+z
+" clip-path="url(#p367ffd8dfb)" style="fill: #eef1f6; stroke: #7d889c; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 300.096 171.36 
+L 355.104 171.36 
+Q 356.4 171.36 356.4 170.064 
+L 356.4 145.296 
+Q 356.4 144 355.104 144 
+L 300.096 144 
+Q 298.8 144 298.8 145.296 
+L 298.8 170.064 
+Q 298.8 171.36 300.096 171.36 
+z
+" clip-path="url(#p367ffd8dfb)" style="fill: #ffffff; stroke: #2e7d4f; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 372.096 171.36 
+L 427.104 171.36 
+Q 428.4 171.36 428.4 170.064 
+L 428.4 145.296 
+Q 428.4 144 427.104 144 
+L 372.096 144 
+Q 370.8 144 370.8 145.296 
+L 370.8 170.064 
+Q 370.8 171.36 372.096 171.36 
+z
+" clip-path="url(#p367ffd8dfb)" style="fill: #ffffff; stroke: #b03a2e; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 435.439336 117.36 
+Q 437.400845 117.36 438.132517 117.36 
+" clip-path="url(#p367ffd8dfb)" style="fill: none; stroke: #8a93a6; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 434.132517 115.36 
+L 438.132517 117.36 
+L 434.132517 119.36 
+z
+" clip-path="url(#p367ffd8dfb)" style="fill: #8a93a6; stroke: #8a93a6; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 444.096 224.64 
+L 578.304 224.64 
+Q 579.6 224.64 579.6 223.344 
+L 579.6 11.376 
+Q 579.6 10.08 578.304 10.08 
+L 444.096 10.08 
+Q 442.8 10.08 442.8 11.376 
+L 442.8 223.344 
+Q 442.8 224.64 444.096 224.64 
+z
+" clip-path="url(#p367ffd8dfb)" style="fill: #ffffff; stroke: #c9d1de; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 456.336 89.28 
+L 566.064 89.28 
+Q 567.36 89.28 567.36 87.984 
+L 567.36 60.336 
+Q 567.36 59.04 566.064 59.04 
+L 456.336 59.04 
+Q 455.04 59.04 455.04 60.336 
+L 455.04 87.984 
+Q 455.04 89.28 456.336 89.28 
+z
+" clip-path="url(#p367ffd8dfb)" style="fill: #eef1f6; stroke: #7d889c; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 447.696 171.36 
+L 502.704 171.36 
+Q 504 171.36 504 170.064 
+L 504 145.296 
+Q 504 144 502.704 144 
+L 447.696 144 
+Q 446.4 144 446.4 145.296 
+L 446.4 170.064 
+Q 446.4 171.36 447.696 171.36 
+z
+" clip-path="url(#p367ffd8dfb)" style="fill: #ffffff; stroke: #2e7d4f; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 519.696 171.36 
+L 574.704 171.36 
+Q 576 171.36 576 170.064 
+L 576 145.296 
+Q 576 144 574.704 144 
+L 519.696 144 
+Q 518.4 144 518.4 145.296 
+L 518.4 170.064 
+Q 518.4 171.36 519.696 171.36 
+z
+" clip-path="url(#p367ffd8dfb)" style="fill: #ffffff; stroke: #b03a2e; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 583.039336 117.36 
+Q 585.000845 117.36 585.732517 117.36 
+" clip-path="url(#p367ffd8dfb)" style="fill: none; stroke: #8a93a6; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 581.732517 115.36 
+L 585.732517 117.36 
+L 581.732517 119.36 
+z
+" clip-path="url(#p367ffd8dfb)" style="fill: #8a93a6; stroke: #8a93a6; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 591.696 224.64 
+L 712.944 224.64 
+Q 714.24 224.64 714.24 223.344 
+L 714.24 11.376 
+Q 714.24 10.08 712.944 10.08 
+L 591.696 10.08 
+Q 590.4 10.08 590.4 11.376 
+L 590.4 223.344 
+Q 590.4 224.64 591.696 224.64 
+z
+" clip-path="url(#p367ffd8dfb)" style="fill: #1b2a4a; stroke: #1b2a4a; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 216 89.28 
+L 180 144 
+" clip-path="url(#p367ffd8dfb)" style="fill: none; stroke: #8a93a6; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 216 89.28 
+L 252 144 
+" clip-path="url(#p367ffd8dfb)" style="fill: none; stroke: #8a93a6; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 363.6 89.28 
+L 327.6 144 
+" clip-path="url(#p367ffd8dfb)" style="fill: none; stroke: #8a93a6; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 363.6 89.28 
+L 399.6 144 
+" clip-path="url(#p367ffd8dfb)" style="fill: none; stroke: #8a93a6; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 511.2 89.28 
+L 475.2 144 
+" clip-path="url(#p367ffd8dfb)" style="fill: none; stroke: #8a93a6; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 511.2 89.28 
+L 547.2 144 
+" clip-path="url(#p367ffd8dfb)" style="fill: none; stroke: #8a93a6; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #1f2430" x="67.68" y="32.41" transform="rotate(-0 67.68 32.41)">入力データ</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7.2px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; fill: #4a5366" transform="translate(53.28 66.434625)">負債比率</text>
+    <text style="font-size: 7.2px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; fill: #4a5366" transform="translate(24.48 76.118625)">インタレスト・カバレッジ</text>
+    <text style="font-size: 7.2px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; fill: #4a5366" transform="translate(10.08 85.906688)">売上高成長率・建設景気・保証残高</text>
+   </g>
+   <g id="text_3">
+    <!-- 初期予測モデル $F_0(x)$ -->
+    <g style="fill: #1b2a4a" transform="translate(23.29 164.592)">
+     <text>
+      <tspan x="0" y="-0.015625" style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans KR'; fill: #1b2a4a">初</tspan>
+      <tspan x="9.187454" y="-0.015625" style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans KR'; fill: #1b2a4a">期</tspan>
+      <tspan x="18.374908" y="-0.015625" style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans KR'; fill: #1b2a4a">予</tspan>
+      <tspan x="27.562363" y="-0.015625" style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans KR'; fill: #1b2a4a">測</tspan>
+      <tspan x="36.749817" y="-0.015625" style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans KR'; fill: #1b2a4a">モ</tspan>
+      <tspan x="45.937271" y="-0.015625" style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans KR'; fill: #1b2a4a">デ</tspan>
+      <tspan x="55.124725" y="-0.015625" style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans KR'; fill: #1b2a4a">ル</tspan>
+      <tspan x="64.31218" y="-0.015625" style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans KR'; fill: #1b2a4a"> </tspan>
+      <tspan x="66.397736" y="-0.015625" style="font-style: oblique; font-size: 9.2px; font-family: 'DejaVu Sans'; fill: #1b2a4a">F</tspan>
+      <tspan x="79.610043" y="-0.015625" style="font-style: oblique; font-size: 9.2px; font-family: 'DejaVu Sans'; fill: #1b2a4a">x</tspan>
+      <tspan x="71.682343" y="1.364371" style="font-size: 6.44px; font-family: 'DejaVu Sans'; fill: #1b2a4a">0</tspan>
+      <tspan x="76.025662" y="-0.015625" style="font-size: 9.2px; font-family: 'DejaVu Sans'; fill: #1b2a4a">(</tspan>
+      <tspan x="85.047177" y="-0.015625" style="font-size: 9.2px; font-family: 'DejaVu Sans'; fill: #1b2a4a">)</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7.2px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #4a5366" x="67.68" y="197.143313" transform="rotate(-0 67.68 197.143313)">全企業の平均リスク水準</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 8.1px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #1f2430" x="216" y="39.086227" transform="rotate(-0 216 39.086227)">木1：最初の誤差を学習</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7.3px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #1f2430" x="216" y="76.934" transform="rotate(-0 216 76.934)">負債比率200%超？</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 6.8px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #59627a" x="186.48" y="110.584" transform="rotate(-0 186.48 110.584)">いいえ</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #2e7d4f" x="180" y="160.34" transform="rotate(-0 180 160.34)">リスク下方</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 6.8px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #59627a" x="245.52" y="110.584" transform="rotate(-0 245.52 110.584)">はい</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #b03a2e" x="252" y="160.34" transform="rotate(-0 252 160.34)">リスク上方</text>
+   </g>
+   <g id="text_11">
+    <!-- $+\eta h_1(x)$ -->
+    <g style="fill: #2457c5" transform="translate(198.18 204.615)">
+     <text>
+      <tspan x="0" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #2457c5">+</tspan>
+      <tspan x="23.203564" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #2457c5">(</tspan>
+      <tspan x="32.040967" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #2457c5">)</tspan>
+      <tspan x="7.541016" y="-0.15625" style="font-style: oblique; font-size: 9px; font-family: 'DejaVu Sans'; fill: #2457c5">η</tspan>
+      <tspan x="13.245117" y="-0.15625" style="font-style: oblique; font-size: 9px; font-family: 'DejaVu Sans'; fill: #2457c5">h</tspan>
+      <tspan x="26.714795" y="-0.15625" style="font-style: oblique; font-size: 9px; font-family: 'DejaVu Sans'; fill: #2457c5">x</tspan>
+      <tspan x="18.949219" y="1.193746" style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2457c5">1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 8.1px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #1f2430" x="363.6" y="39.086227" transform="rotate(-0 363.6 39.086227)">木2：残った誤差を学習</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7.3px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #1f2430" x="363.6" y="76.934" transform="rotate(-0 363.6 76.934)">利払い能力1倍未満？</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 6.8px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #59627a" x="334.08" y="110.584" transform="rotate(-0 334.08 110.584)">いいえ</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #2e7d4f" x="327.6" y="160.34" transform="rotate(-0 327.6 160.34)">リスク下方</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 6.8px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #59627a" x="393.12" y="110.584" transform="rotate(-0 393.12 110.584)">はい</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #b03a2e" x="399.6" y="160.34" transform="rotate(-0 399.6 160.34)">リスク上方</text>
+   </g>
+   <g id="text_18">
+    <!-- $+\eta h_2(x)$ -->
+    <g style="fill: #2457c5" transform="translate(345.78 204.615)">
+     <text>
+      <tspan x="0" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #2457c5">+</tspan>
+      <tspan x="23.203564" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #2457c5">(</tspan>
+      <tspan x="32.040967" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #2457c5">)</tspan>
+      <tspan x="7.541016" y="-0.15625" style="font-style: oblique; font-size: 9px; font-family: 'DejaVu Sans'; fill: #2457c5">η</tspan>
+      <tspan x="13.245117" y="-0.15625" style="font-style: oblique; font-size: 9px; font-family: 'DejaVu Sans'; fill: #2457c5">h</tspan>
+      <tspan x="26.714795" y="-0.15625" style="font-style: oblique; font-size: 9px; font-family: 'DejaVu Sans'; fill: #2457c5">x</tspan>
+      <tspan x="18.949219" y="1.193746" style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2457c5">2</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 8.1px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #1f2430" x="511.2" y="39.086227" transform="rotate(-0 511.2 39.086227)">木3：追加の誤差を学習</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7.3px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #1f2430" x="511.2" y="76.934" transform="rotate(-0 511.2 76.934)">建設受注増加率がマイナス？</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 6.8px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #59627a" x="481.68" y="110.584" transform="rotate(-0 481.68 110.584)">いいえ</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #2e7d4f" x="475.2" y="160.34" transform="rotate(-0 475.2 160.34)">リスク下方</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 6.8px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #59627a" x="540.72" y="110.584" transform="rotate(-0 540.72 110.584)">はい</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 7px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #b03a2e" x="547.2" y="160.34" transform="rotate(-0 547.2 160.34)">リスク上方</text>
+   </g>
+   <g id="text_25">
+    <!-- $+\eta h_3(x)$ -->
+    <g style="fill: #2457c5" transform="translate(493.38 204.615)">
+     <text>
+      <tspan x="0" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #2457c5">+</tspan>
+      <tspan x="23.203564" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #2457c5">(</tspan>
+      <tspan x="32.040967" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #2457c5">)</tspan>
+      <tspan x="7.541016" y="-0.15625" style="font-style: oblique; font-size: 9px; font-family: 'DejaVu Sans'; fill: #2457c5">η</tspan>
+      <tspan x="13.245117" y="-0.15625" style="font-style: oblique; font-size: 9px; font-family: 'DejaVu Sans'; fill: #2457c5">h</tspan>
+      <tspan x="26.714795" y="-0.15625" style="font-style: oblique; font-size: 9px; font-family: 'DejaVu Sans'; fill: #2457c5">x</tspan>
+      <tspan x="18.949219" y="1.193746" style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2457c5">3</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_26">
+    <!-- 最終予測モデル $F_3(x)$ -->
+    <g style="fill: #ffffff" transform="translate(607.93 57.312)">
+     <text>
+      <tspan x="0" y="-0.015625" style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans KR'; fill: #ffffff">最</tspan>
+      <tspan x="9.187454" y="-0.015625" style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans KR'; fill: #ffffff">終</tspan>
+      <tspan x="18.374908" y="-0.015625" style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans KR'; fill: #ffffff">予</tspan>
+      <tspan x="27.562363" y="-0.015625" style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans KR'; fill: #ffffff">測</tspan>
+      <tspan x="36.749817" y="-0.015625" style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans KR'; fill: #ffffff">モ</tspan>
+      <tspan x="45.937271" y="-0.015625" style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans KR'; fill: #ffffff">デ</tspan>
+      <tspan x="55.124725" y="-0.015625" style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans KR'; fill: #ffffff">ル</tspan>
+      <tspan x="64.31218" y="-0.015625" style="font-weight: 700; font-size: 9.2px; font-family: 'Noto Sans KR'; fill: #ffffff"> </tspan>
+      <tspan x="66.397736" y="-0.015625" style="font-style: oblique; font-size: 9.2px; font-family: 'DejaVu Sans'; fill: #ffffff">F</tspan>
+      <tspan x="79.610043" y="-0.015625" style="font-style: oblique; font-size: 9.2px; font-family: 'DejaVu Sans'; fill: #ffffff">x</tspan>
+      <tspan x="71.682343" y="1.364371" style="font-size: 6.44px; font-family: 'DejaVu Sans'; fill: #ffffff">3</tspan>
+      <tspan x="76.025662" y="-0.015625" style="font-size: 9.2px; font-family: 'DejaVu Sans'; fill: #ffffff">(</tspan>
+      <tspan x="85.047177" y="-0.015625" style="font-size: 9.2px; font-family: 'DejaVu Sans'; fill: #ffffff">)</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_27">
+    <!-- $F_0+\eta h_1+\eta h_2+\eta h_3$ -->
+    <g style="fill: #dde6f7" transform="translate(612.48 114.28)">
+     <text>
+      <tspan x="0" y="-0.921875" style="font-style: oblique; font-size: 8px; font-family: 'DejaVu Sans'; fill: #dde6f7">F</tspan>
+      <tspan x="18.203516" y="-0.921875" style="font-style: oblique; font-size: 8px; font-family: 'DejaVu Sans'; fill: #dde6f7">η</tspan>
+      <tspan x="23.273828" y="-0.921875" style="font-style: oblique; font-size: 8px; font-family: 'DejaVu Sans'; fill: #dde6f7">h</tspan>
+      <tspan x="41.946094" y="-0.921875" style="font-style: oblique; font-size: 8px; font-family: 'DejaVu Sans'; fill: #dde6f7">η</tspan>
+      <tspan x="47.016406" y="-0.921875" style="font-style: oblique; font-size: 8px; font-family: 'DejaVu Sans'; fill: #dde6f7">h</tspan>
+      <tspan x="65.688672" y="-0.921875" style="font-style: oblique; font-size: 8px; font-family: 'DejaVu Sans'; fill: #dde6f7">η</tspan>
+      <tspan x="70.758984" y="-0.921875" style="font-style: oblique; font-size: 8px; font-family: 'DejaVu Sans'; fill: #dde6f7">h</tspan>
+      <tspan x="4.601562" y="0.278121" style="font-size: 5.6px; font-family: 'DejaVu Sans'; fill: #dde6f7">0</tspan>
+      <tspan x="28.344141" y="0.278121" style="font-size: 5.6px; font-family: 'DejaVu Sans'; fill: #dde6f7">1</tspan>
+      <tspan x="52.086719" y="0.278121" style="font-size: 5.6px; font-family: 'DejaVu Sans'; fill: #dde6f7">2</tspan>
+      <tspan x="75.829297" y="0.278121" style="font-size: 5.6px; font-family: 'DejaVu Sans'; fill: #dde6f7">3</tspan>
+      <tspan x="9.941797" y="-0.921875" style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #dde6f7">+</tspan>
+      <tspan x="33.684375" y="-0.921875" style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #dde6f7">+</tspan>
+      <tspan x="57.426953" y="-0.921875" style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #dde6f7">+</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Noto Sans KR', 'Noto Sans JP', 'DejaVu Sans'; text-anchor: middle; fill: #b8892b" x="652.32" y="168.488" transform="rotate(-0 652.32 168.488)">信用リスクスコア → PD</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p367ffd8dfb">
+   <rect x="0" y="0" width="720" height="237.6"/>
+  </clipPath>
+ </defs>
+</svg>
