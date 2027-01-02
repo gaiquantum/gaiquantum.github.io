@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798892610">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798892610">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798893218">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798893218">
 
 </head>
 <body class=" has-deck">
@@ -110,7 +110,7 @@
       <h2>要点</h2>
       <ul><li><strong>課題:</strong> 年金基金の資産配分委員会が「来年、米国株は国債をどれだけ上回るか」を数値で求める。観測値は年末基準で25個しかなく、2つの予測変数の相関は0.59。</li><li><strong>解法:</strong> 標準化した2変数でリッジの解析解 β=(Z′Z+λI)⁻¹Z′(y−ȳ) を2×2逆行列で計算する。λはhᵢᵢ（ハット行列の対角）を使うLOOCVの解析式で選ぶ。25回推定し直す必要はない。</li><li><strong>結果:</strong> λ=5でLOOCV誤差270.4と、OLS（277.2）や過去平均（325.3）より小さい。β = (7.73, −1.17)、2026年末の予測は−6.2%（符号制約時−6.3%）。</li><li><strong>示唆:</strong> 罰則は2変数が食い違う方向（固有値10.3）を最も大きく縮める。その方向に信用スプレッドの「誤った符号」が潜んでおり、λ≈15で符号が変わる。</li></ul>
     </div></header><div class="prose">
-  <p><strong>一行要約。</strong> 観測値が少なく予測変数どうしが相関する実務予測において、リッジ回帰は「正解に近い基本」です。本事例では、月報第1章のAI予測モデルの最初の構成要素であるリッジ回帰を実際の米国データで最初から最後まで手で解き、同じ計算をExcelのセル数式とPythonで再現します。</p>
+  <p><strong>一行要約。</strong> 観測値が少なく予測変数どうしが相関する実務予測において、リッジ回帰は「正解に近い基本」です。本事例では、月報第1章のAI予測モデルの最初の構成要素であるリッジ回帰を実際の米国データで最初から最後まで解析的に解き、同じ計算をExcelのセル数式とPythonで再現します。</p>
 
 <div class="callout"><b>事例の概要</b>対象モデル：リッジ回帰（Hoerl &amp; Kennard 1970）・活用業務：株式リスクプレミアム（ERP）予測と資産配分のビュー・データ：Shiller S&amp;P 500・CAPE、FRED BAA10Y・DGS10、2000〜2024年の年末25個・成果物：Python `bp_models.py`、Excelシート <code>1_릿지</code>（リッジ）、<code>1b_λ격자</code>（λグリッド）</div>
 
@@ -481,8 +481,8 @@ def ridge_loocv(Z, y, lam):
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798892610"></script>
-<script defer src="/assets/js/dl-return.js?v=1798892610"></script>
+<script defer src="/assets/js/main.js?v=1798893218"></script>
+<script defer src="/assets/js/dl-return.js?v=1798893218"></script>
 
 
 

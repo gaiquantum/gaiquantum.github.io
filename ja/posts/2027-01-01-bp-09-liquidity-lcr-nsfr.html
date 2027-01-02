@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798892610">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798892610">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798893218">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798893218">
 
 </head>
 <body class=" has-deck">
@@ -110,7 +110,7 @@
       <h2>要点</h2>
       <ul><li><strong>課題：</strong> 銀行の資金部門（トレジャリー）がバーゼルLCR・NSFRを計算して監督報告を行い、内部流動性ストレステスト（ILAAP）で「30日以内に流動性が尽きる確率」をリスク選好（0.1%）と比べ、不足すれば処方を取締役会に提示する。</li><li><strong>解法：</strong> HQLAのヘアカットと15%・40%上限調整、流出率・流入75%上限をセル単位で解き（LCR）、ASF・RSF係数を掛けてNSFRを求める。流出は1因子Vasicekモデル（区分別の平時流出率pと相関ρ）で、上位20社の法人預金者は個別のベルヌーイでモデル化し、共通因子の平均をz*に移す重要度サンプリングと、大規模プール近似（厳密確率1 − Φ(z*)）を制御変量に使う。</li><li><strong>結果：</strong> HQLA 18.7億、純資金流出17.75億 → LCR 105.4%。ASF 66.45億、RSF 60.40億 → NSFR 110.0%。プール近似z* = 3.093（不足確率0.099%）、大口反映0.127% ± 0.0007%pt（単純MC比で分散138分の1）。処方：L1 +7,360万（LCR 109.5%）または上位5社7.6億の定期預金への転換（LCR 127.2%、0.026%）。</li><li><strong>示唆：</strong> LCRは区分別の「平均」流出率で計算するため、預金者の集中を捉えられない。2023年3月、米国小規模銀行全体の預金は4週間で4.1%減っただけだが、非付保預金が集中した個別銀行は1日で預金の4分の1を失った。比率の遵守とともに、集中度・金利感応度を反映した内部ストレスが必要だ。</li></ul>
     </div></header><div class="prose">
-  <p><strong>一行要約。</strong> 流動性カバレッジ比率（LCR）は「深刻なストレスが30日続くとき、売って現金にできる高品質流動資産（HQLA）が純流出より多いか」を、安定調達比率（NSFR）は「1年を超えて残る資産を1年を超えて残る資金で調達しているか」を見ます。この事例は2つの比率を手計算で解いた後、比率が見落とす預金者の集中と金利リスクをモンテカルロで測定します。</p>
+  <p><strong>一行要約。</strong> 流動性カバレッジ比率（LCR）は「深刻なストレスが30日続くとき、売って現金にできる高品質流動資産（HQLA）が純流出より多いか」を、安定調達比率（NSFR）は「1年を超えて残る資産を1年を超えて残る資金で調達しているか」を見ます。この事例は2つの比率を解析的に解いた後、比率が見落とす預金者の集中と金利リスクをモンテカルロで測定します。</p>
 
 <div class="callout"><b>事例の概要</b>対象モデル：バーゼルLCR・NSFR、1因子Vasicek預金流出モデル、大口預金者モンテカルロ・規制基準：バーゼルIII LCR（BCBS 2013、バーゼル・フレームワークLCR30・LCR40）、NSFR（BCBS 2014、NSF）、健全な流動性リスク管理の原則（BCBS 2008）、内部流動性適正性評価（ILAAP）・データ：FRED H.8週次預金（全体・小規模・大規模国内商業銀行、2000-01〜2026-12-23）、FRED 10年国債（DGS10）・成果物：Python <code>liquidity.py</code>、セル数式Excel 7シート</div>
 
@@ -707,8 +707,8 @@ p_hat = Y.mean() - beta * (X.mean() - norm.sf(zstar))
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798892610"></script>
-<script defer src="/assets/js/dl-return.js?v=1798892610"></script>
+<script defer src="/assets/js/main.js?v=1798893218"></script>
+<script defer src="/assets/js/dl-return.js?v=1798893218"></script>
 
 
 

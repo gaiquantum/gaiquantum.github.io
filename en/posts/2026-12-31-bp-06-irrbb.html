@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798892610">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798892610">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798893218">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798893218">
 
 </head>
 <body class=" has-deck">
@@ -110,7 +110,7 @@
       <h2>Key points</h2>
       <ul><li><strong>Problem:</strong> A bank’s ALM team must measure the sensitivity of banking-book economic value (EVE) and net interest income (NII) to the six standard shocks of the supervisory standard (SRP31), and present a hedge to the board depending on the outlier test (worst ΔEVE &gt; 15% of Tier 1).</li><li><strong>Solution:</strong> Bootstrap a zero curve from Treasury yields and slot every cash flow (non-maturity deposits split into core and non-core, mortgages with prepayment) into 19 buckets. Apply the USD shocks (parallel 200, short 300, long 225bp; 2024 recalibration), compute ΔEVE = Σ CF·(DF shocked − DF base), and solve the hedge notional in closed form from the ΔEVE per dollar of swap.</li><li><strong>Result:</strong> ΔEVE parallel up −$20.0m (−21.1%), steepener −$17.1m (−18.0%), parallel down +$25.8m. The loss comes from mortgages (−$20.0m) and Treasuries and fixed loans, partly offset by the core part of demand and savings deposits (+$21.9m). After the hedge the worst loss is −$12.6m (steepener, −13.2%). One-year EVE-at-Risk 99% is $19.1m.</li><li><strong>Takeaway:</strong> A bank that looks ‘rate neutral’ on NII can be an outlier on EVE, which is why supervisors require both. A payer swap cuts the EVE loss and raises NII when rates rise, but lowers NII when they fall, so its size must balance the two measures.</li></ul>
     </div></header><div class="prose">
-  <p><strong>In one line.</strong> Interest rate risk in the banking book (IRRBB) is seen through two lenses: ‘how much does the value of today’s assets and liabilities change under a rate shock (EVE)’ and ‘how much does interest income over the next year change (NII)’. This case applies the Basel standard shocks to a real Treasury curve and a hypothetical bank book, shows why the two lenses give different answers, and solves by hand for a hedge that meets the supervisory outlier threshold.</p>
+  <p><strong>In one line.</strong> Interest rate risk in the banking book (IRRBB) is seen through two lenses: ‘how much does the value of today’s assets and liabilities change under a rate shock (EVE)’ and ‘how much does interest income over the next year change (NII)’. This case applies the Basel standard shocks to a real Treasury curve and a hypothetical bank book, shows why the two lenses give different answers, and solves analytically for a hedge that meets the supervisory outlier threshold.</p>
 
 <div class="callout"><b>Case overview</b>Models: standard-shock EVE and NII sensitivity, cash-flow bucketing (repricing gap), principal-component EVE-at-Risk · Supervisory standards: Basel Framework SRP31 (IRRBB; shocks recalibrated July 2024, effective January 2026), outlier test (ΔEVE &gt; 15% of Tier 1), model risk management SR 11-7 · Data: FRED Treasury yields (1 month to 30 years, 2026-12-29), month-end Treasury yields (2000–2026) · Outputs: Python <code>irrbb.py</code>, 9-sheet live-formula Excel</div>
 
@@ -617,8 +617,8 @@ N_hedge = (-0.12 * TIER1 - dEVE['parallel up']) / swap_dEVE_per_unit['parallel u
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798892610"></script>
-<script defer src="/assets/js/dl-return.js?v=1798892610"></script>
+<script defer src="/assets/js/main.js?v=1798893218"></script>
+<script defer src="/assets/js/dl-return.js?v=1798893218"></script>
 
 
 

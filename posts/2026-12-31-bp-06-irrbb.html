@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798892610">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798892610">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798893218">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798893218">
 
 </head>
 <body class=" has-deck">
@@ -110,7 +110,7 @@
       <h2>핵심 요약</h2>
       <ul><li><strong>과제:</strong> 은행 ALM 부서가 감독기관 기준(SRP31)의 6개 표준 금리 충격으로 은행계정의 경제가치(EVE)와 순이자이익(NII) 민감도를 측정하고, 이상치 검정(최대 ΔEVE &gt; Tier 1의 15%) 결과에 따라 헤지 방안을 이사회에 제시한다.</li><li><strong>해법:</strong> 국채 수익률을 부트스트래핑해 제로 곡선을 만들고, 모든 현금흐름(요구불예금은 핵심·비핵심 분리, 주택담보대출은 조기상환 반영)을 19개 버킷에 배정한다. USD 충격(평행 200, 단기 300, 장기 225bp; 2024년 재보정)을 적용해 ΔEVE = Σ CF·(DF충격 − DF기준)을 계산하고, 스왑 1달러당 ΔEVE로 헤지 명목금액을 닫힌 식으로 푼다.</li><li><strong>결과:</strong> ΔEVE 평행 상승 −2,001만(−21.1%), 스티프너 −1,713만(−18.0%), 평행 하락 +2,584만. 손실의 주범은 주택담보대출(−1,996만)과 국채·고정 대출이며, 요구불·저축성 예금의 핵심 부분(+2,190만)이 일부 상쇄한다. 헤지 후 최대 손실 −1,257만(스티프너, −13.2%). 1년 EVE-at-Risk 99%는 1,909만 달러.</li><li><strong>시사점:</strong> NII만 보면 ‘금리 중립’인 은행도 EVE로는 이상치일 수 있다. 감독기관이 두 지표를 함께 요구하는 이유다. 지급 고정 스왑은 EVE 손실을 줄이고 금리 상승 시 NII를 늘리지만, 금리 하락 시 NII를 줄이므로 두 지표의 균형으로 규모를 정해야 한다.</li></ul>
     </div></header><div class="prose">
-  <p><strong>한 줄 요약.</strong> 은행계정 금리리스크(IRRBB)는 ‘지금 가진 자산·부채의 가치가 금리 충격에 얼마나 변하는가(EVE)’와 ‘앞으로 1년 이자이익이 얼마나 변하는가(NII)’의 두 렌즈로 봅니다. 이 사례는 바젤 표준 충격을 실제 국채(Treasury Bond) 곡선과 가상의 은행 장부에 적용해 두 렌즈가 왜 다른 답을 내는지 보여 주고, 감독기관의 이상치 기준을 맞추는 헤지(Hedge)를 손으로 풉니다.</p>
+  <p><strong>한 줄 요약.</strong> 은행계정 금리리스크(IRRBB)는 ‘지금 가진 자산·부채의 가치가 금리 충격에 얼마나 변하는가(EVE)’와 ‘앞으로 1년 이자이익이 얼마나 변하는가(NII)’의 두 렌즈로 봅니다. 이 사례는 바젤 표준 충격을 실제 국채(Treasury Bond) 곡선과 가상의 은행 장부에 적용해 두 렌즈가 왜 다른 답을 내는지 보여 주고, 감독기관의 이상치 기준을 맞추는 헤지(Hedge)를 분석적으로 풉니다.</p>
 
 <div class="callout"><b>사례 개요</b>대상 모형: 표준 충격 기반 EVE·NII 민감도, 현금흐름 버킷 배정(repricing gap), 주성분 기반 EVE-at-Risk · 규제 기준: 바젤 프레임워크 SRP31(은행계정 금리리스크, 2024년 7월 충격 재보정·2026년 1월 시행), 이상치 검정(ΔEVE &gt; Tier 1의 15%), 모형리스크 관리 SR 11-7 · 자료: FRED 국채 수익률(1개월~30년, 2026-12-29), 월말 국채 수익률(2000~2026) · 산출물: 파이썬 <code>irrbb.py</code>, 셀 수식 엑셀 9개 시트</div>
 
@@ -617,8 +617,8 @@ N_hedge = (-0.12 * TIER1 - dEVE['평행 상승']) / swap_dEVE_per_unit['평행 �
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798892610"></script>
-<script defer src="/assets/js/dl-return.js?v=1798892610"></script>
+<script defer src="/assets/js/main.js?v=1798893218"></script>
+<script defer src="/assets/js/dl-return.js?v=1798893218"></script>
 
 
 

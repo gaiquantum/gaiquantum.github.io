@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798892610">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798892610">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798893218">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798893218">
 
 </head>
 <body class=" has-deck">
@@ -110,7 +110,7 @@
       <h2>Points clés</h2>
       <ul><li><strong>Problème :</strong> la trésorerie de la banque calcule le LCR et le NSFR de Bâle pour le reporting prudentiel, compare grâce à un stress test interne de liquidité (ILAAP) « la probabilité de manquer de liquidité sous 30 jours » à l’appétit pour le risque (0,1 %) et, en cas d’insuffisance, propose des remèdes au conseil.</li><li><strong>Solution :</strong> dérouler cellule par cellule les décotes des HQLA et les ajustements des plafonds de 15 % et 40 %, les taux de sortie et le plafond de 75 % des entrées (LCR), puis appliquer les coefficients ASF et RSF (NSFR). Modéliser les retraits par un modèle de Vasicek à un facteur (taux de retrait en temps calme p et corrélation ρ par catégorie) et les 20 plus gros déposants entreprises par des tirages de Bernoulli individuels ; utiliser un échantillonnage préférentiel qui déplace la moyenne du facteur commun en z*, avec l’approximation de grand portefeuille (probabilité exacte 1 − Φ(z*)) comme variable de contrôle.</li><li><strong>Résultat :</strong> HQLA 1,87 Md$, sorties nettes 1,775 Md$ → LCR 105,4 %. ASF 6,645 Md$, RSF 6,040 Md$ → NSFR 110,0 %. z* du grand portefeuille = 3,093 (probabilité 0,099 %) ; avec les gros déposants 0,127 % ± 0,0007 pt (variance divisée par 138 par rapport au MC simple). Remèdes : +73,6 M$ de L1 (LCR 109,5 %) ou 762 M$ des 5 premiers en dépôts à terme (LCR 127,2 %, 0,026 %).</li><li><strong>Enseignement :</strong> le LCR utilise des taux de sortie « moyens » par catégorie et ne voit pas la concentration des déposants. En mars 2023, les dépôts totaux des petites banques américaines n’ont reculé que de 4,1 % en quatre semaines, mais des banques à dépôts non assurés concentrés ont perdu un quart de leurs dépôts en une journée. Outre le respect des ratios, il faut un stress interne qui intègre la concentration et la sensibilité aux taux.</li></ul>
     </div></header><div class="prose">
-  <p><strong>En une ligne.</strong> Le ratio de liquidité à court terme (LCR) demande si les actifs liquides de haute qualité (HQLA) qu’une banque peut vendre contre du cash dépassent ses sorties nettes sur 30 jours de stress sévère ; le ratio de financement stable net (NSFR) demande si les actifs qui restent plus d’un an sont financés par des ressources qui restent plus d’un an. Ce cas déroule les deux ratios à la main, puis mesure par Monte-Carlo la concentration des déposants et le risque de taux que les ratios ne voient pas.</p>
+  <p><strong>En une ligne.</strong> Le ratio de liquidité à court terme (LCR) demande si les actifs liquides de haute qualité (HQLA) qu’une banque peut vendre contre du cash dépassent ses sorties nettes sur 30 jours de stress sévère ; le ratio de financement stable net (NSFR) demande si les actifs qui restent plus d’un an sont financés par des ressources qui restent plus d’un an. Ce cas calcule analytiquement les deux ratios, puis mesure par Monte-Carlo la concentration des déposants et le risque de taux que les ratios ne voient pas.</p>
 
 <div class="callout"><b>Aperçu du cas</b>Modèles : LCR et NSFR de Bâle, modèle de retraits de Vasicek à un facteur, Monte-Carlo avec gros déposants · Normes : LCR de Bâle III (BCBS 2013, cadre de Bâle LCR30 et LCR40), NSFR (BCBS 2014, NSF), Principes de saine gestion du risque de liquidité (BCBS 2008), évaluation interne de l’adéquation de la liquidité (ILAAP) · Données : dépôts hebdomadaires H.8 de la FRED (toutes banques commerciales, petites et grandes banques domestiques, 2000-01 au 2026-12-23), Trésor à 10 ans FRED (DGS10) · Livrables : Python <code>liquidity.py</code>, Excel à formules de 7 feuilles</div>
 
@@ -707,8 +707,8 @@ p_hat = Y.mean() - beta * (X.mean() - norm.sf(zstar))
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798892610"></script>
-<script defer src="/assets/js/dl-return.js?v=1798892610"></script>
+<script defer src="/assets/js/main.js?v=1798893218"></script>
+<script defer src="/assets/js/dl-return.js?v=1798893218"></script>
 
 
 

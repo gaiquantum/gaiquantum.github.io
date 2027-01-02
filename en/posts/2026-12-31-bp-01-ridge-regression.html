@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798892610">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798892610">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798893218">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798893218">
 
 </head>
 <body class=" has-deck">
@@ -110,7 +110,7 @@
       <h2>Key points</h2>
       <ul><li><strong>Problem:</strong> A pension fund’s asset allocation committee wants a number for how much US equities will beat Treasuries next year. There are only 25 year-end observations, and the two predictors are correlated at 0.59.</li><li><strong>Solution:</strong> With both predictors standardised, compute the ridge closed form β=(Z′Z+λI)⁻¹Z′(y−ȳ) through a 2×2 inverse. Choose λ with the LOOCV formula based on hᵢᵢ (the hat-matrix diagonal); no need to refit 25 times.</li><li><strong>Result:</strong> At λ=5 the LOOCV error is 270.4, below OLS (277.2) and the historical mean (325.3). β = (7.73, −1.17); end-2026 forecast −6.2% (−6.3% with the sign constraint).</li><li><strong>Takeaway:</strong> The penalty shrinks most the direction in which the two predictors disagree (eigenvalue 10.3). The credit spread’s ‘wrong sign’ lives in that direction, and it flips at λ≈15.</li></ul>
     </div></header><div class="prose">
-  <p><strong>In one line.</strong> In practical forecasting with few observations and correlated predictors, ridge regression is the ‘close-to-right fundamental’. This case solves ridge regression, the first building block of the AI forecasting model in chapter 1 of the monthly, by hand from start to finish on real US data, and reproduces the same calculation in live Excel formulas and in Python.</p>
+  <p><strong>In one line.</strong> In practical forecasting with few observations and correlated predictors, ridge regression is the ‘close-to-right fundamental’. This case solves ridge regression, the first building block of the AI forecasting model in chapter 1 of the monthly, analytically from start to finish on real US data, and reproduces the same calculation in live Excel formulas and in Python.</p>
 
 <div class="callout"><b>Case overview</b>Model: ridge regression (Hoerl &amp; Kennard 1970) · Use: equity risk premium (ERP) forecasting and asset allocation views · Data: Shiller S&amp;P 500 and CAPE, FRED BAA10Y and DGS10, 25 year-ends 2000–2024 · Outputs: Python `bp_models.py`, Excel sheets <code>1_릿지</code> (ridge) and <code>1b_λ격자</code> (λ grid)</div>
 
@@ -481,8 +481,8 @@ def ridge_loocv(Z, y, lam):
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798892610"></script>
-<script defer src="/assets/js/dl-return.js?v=1798892610"></script>
+<script defer src="/assets/js/main.js?v=1798893218"></script>
+<script defer src="/assets/js/dl-return.js?v=1798893218"></script>
 
 
 

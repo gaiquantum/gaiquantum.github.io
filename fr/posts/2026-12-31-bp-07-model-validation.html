@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798892610">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798892610">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798893218">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798893218">
 
 </head>
 <body class=" has-deck">
@@ -110,7 +110,7 @@
       <h2>Points clés</h2>
       <ul><li><strong>Problème :</strong> une équipe indépendante de validation doit valider la prévision IA de la prime de risque actions du rapport hebdomadaire (V0 officiel ; challengers V1, V4 et S4) en se concentrant sur l’analyse des résultats parmi les trois éléments de SR 11-7 (solidité conceptuelle, suivi continu, analyse des résultats), et décider si elle peut servir de vue Black–Litterman.</li><li><strong>Solution :</strong> calculer le R²_OS par rapport à la moyenne historique sur 312 prévisions hors échantillon en temps réel (2000-01 à 2025-12), puis les statistiques t de Diebold–Mariano et de Clark–West avec une variance de long terme de Newey–West (retard 11), car les rendements à 12 mois se chevauchent. Vérifier la distorsion en petit échantillon par la correction HLN et un Monte-Carlo à variance réduite, et diagnostiquer « comment le modèle se trompe » par le poids d’englobement λ et Mincer–Zarnowitz.</li><li><strong>Résultat :</strong> V0 R²_OS −40,4 %, t DM −2,26 (p bilatéral à distance finie 0,047), p CW 0,84, pente MZ −0,40 (p Wald &lt; 0,001). V4 −9,8 % (p CW 0,38), S4 −1,5 %. Le poids optimal de combinaison sur V4 issu du test d’englobement est 0,14, bien en dessous du coefficient de réduction κ = 0,5 du rapport hebdomadaire. Les quatre modèles sont au rouge sur le signal global.</li><li><strong>Enseignement :</strong> avec des rendements qui se chevauchent, un t naïf est gonflé d’un facteur trois, et même le t HAC a des queues épaisses à distance finie : il faut lire les p-valeurs comme environ doublées. Le caractère « utilisable » d’un modèle se juge par un feu tricolore qui couvre le biais, la pente et la stabilité autant que la précision, et la décision (restriction d’usage) est documentée : c’est ce qu’attendent les superviseurs.</li></ul>
     </div></header><div class="prose">
-  <p><strong>En une ligne.</strong> Valider un modèle, c’est se demander de façon indépendante « ce modèle fait-il vraiment mieux qu’une alternative simple, et sinon, jusqu’où peut-on l’utiliser ? ». Ce cas valide la prévision IA de la prime de risque actions que GAFRC publie chaque semaine selon la procédure d’analyse des résultats des lignes directrices prudentielles, et mène le calcul à la main jusqu’à la conclusion (une restriction d’usage).</p>
+  <p><strong>En une ligne.</strong> Valider un modèle, c’est se demander de façon indépendante « ce modèle fait-il vraiment mieux qu’une alternative simple, et sinon, jusqu’où peut-on l’utiliser ? ». Ce cas valide la prévision IA de la prime de risque actions que GAFRC publie chaque semaine selon la procédure d’analyse des résultats des lignes directrices prudentielles, et mène le calcul analytique jusqu’à la conclusion (une restriction d’usage).</p>
 
 <div class="callout"><b>Aperçu du cas</b>Modèles : prévision par ensemble Ridge + GBM du rendement excédentaire à 12 mois du S&amp;P 500 dans le rapport hebdomadaire de GAFRC (V0 officiel, V1 écart CAPE, V4 combiné, S4 réduit) · Normes prudentielles : lignes directrices SR 11-7 (2011) de la Fed et de l’OCC sur la gestion du risque de modèle, principes de gestion du risque de modèle de la PRA SS1/23 (en vigueur depuis le 17 mai 2024), manuel de l’OCC « Model Risk Management » (2021) · Données : prévisions hors échantillon en temps réel du rapport hebdomadaire de GAFRC du 2026-12-25 (2000-01 à 2025-12, 312 mois ; S&amp;P 500 de Shiller, taux et écart de crédit FRED, VIX du CBOE) · Livrables : Python <code>validation.py</code>, Excel à formules de 8 feuilles</div>
 
@@ -675,8 +675,8 @@ lam = (e0 @ (e0 - e1)) / ((e0 - e1) @ (e0 - e1))     # englobement : poids optim
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798892610"></script>
-<script defer src="/assets/js/dl-return.js?v=1798892610"></script>
+<script defer src="/assets/js/main.js?v=1798893218"></script>
+<script defer src="/assets/js/dl-return.js?v=1798893218"></script>
 
 
 

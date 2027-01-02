@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798892610">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798892610">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798893218">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798893218">
 
 </head>
 <body class=" has-deck">
@@ -110,7 +110,7 @@
       <h2>要点</h2>
       <ul><li><strong>課題：</strong> 独立したモデル検証チームが、週報のAI株式リスクプレミアム予測モデル（公式V0、挑戦モデルV1・V4・S4）を、SR 11-7の3要素（概念的健全性、継続的モニタリング、成果分析）のうち成果分析を中心に検証し、ブラック・リッターマンのビューとして使ってよいかを決める。</li><li><strong>解法：</strong> リアルタイム標本外予測312個（2000-01〜2025-12）で過去平均に対するR²_OSを求め、12か月リターンの重なりのためNewey–West（ラグ11）長期分散でDiebold–Mariano・Clark–West tを計算する。小標本の歪みはHLN補正と分散削減モンテカルロで確認し、包含ウェイトλとMincer–Zarnowitzで「どう外れるか」を診断する。</li><li><strong>結果：</strong> V0 R²_OS −40.4%、DM t −2.26（有限標本両側p 0.047）、CW p 0.84、MZ傾き −0.40（Wald p &lt; 0.001）。V4 −9.8%（CW p 0.38）、S4 −1.5%。包含検定によるV4の最適結合ウェイトは0.14で、週報の縮小係数κ = 0.5よりはるかに小さい。4モデルともKPI総合信号は赤。</li><li><strong>示唆：</strong> 重なるリターンでは単純なtが3倍に誇張され、HAC tでさえ有限標本で裾が厚いため、p値はおよそ2倍と読むべきである。モデルが「使えるか」は精度だけでなくバイアス・傾き・安定性を含む信号で判断し、その判断（使用制限）を文書に残すことが監督当局の期待である。</li></ul>
     </div></header><div class="prose">
-  <p><strong>一行要約。</strong> モデル検証とは「このモデルは本当に単純な代替より優れているか、そうでなければどこまで使ってよいか」を独立に問うことです。本事例はGAFRCが毎週公表するAI株式リスクプレミアム予測を監督指針の成果分析手順で検証し、結論（使用範囲の制限）まで手計算で示します。</p>
+  <p><strong>一行要約。</strong> モデル検証とは「このモデルは本当に単純な代替より優れているか、そうでなければどこまで使ってよいか」を独立に問うことです。本事例はGAFRCが毎週公表するAI株式リスクプレミアム予測を監督指針の成果分析手順で検証し、結論（使用範囲の制限）まで解析的に示します。</p>
 
 <div class="callout"><b>事例概要</b>対象モデル：GAFRC週報のRidge＋GBMアンサンブルによる12か月S&amp;P 500超過リターン予測（V0 公式、V1 CAPEギャップ、V4 結合、S4 縮小） ・ 規制基準：米連銀・OCC SR 11-7（2011）モデルリスク管理指針、英PRA SS1/23（2024年5月17日施行）モデルリスク管理原則、OCC監督ハンドブック「Model Risk Management」（2021） ・ データ：GAFRC週報2026-12-25のリアルタイム標本外予測（2000-01〜2025-12、312か月；Shiller S&amp;P 500、FRED金利・信用スプレッド、CBOE VIX） ・ 成果物：Python <code>validation.py</code>、セル数式入りExcel 8シート</div>
 
@@ -675,8 +675,8 @@ lam = (e0 @ (e0 - e1)) / ((e0 - e1) @ (e0 - e1))     # 予測包含：最適結�
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798892610"></script>
-<script defer src="/assets/js/dl-return.js?v=1798892610"></script>
+<script defer src="/assets/js/main.js?v=1798893218"></script>
+<script defer src="/assets/js/dl-return.js?v=1798893218"></script>
 
 
 

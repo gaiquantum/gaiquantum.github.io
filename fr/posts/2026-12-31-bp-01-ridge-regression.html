@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798892610">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798892610">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798893218">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798893218">
 
 </head>
 <body class=" has-deck">
@@ -110,7 +110,7 @@
       <h2>Points clés</h2>
       <ul><li><strong>Problème :</strong> Le comité d’allocation d’un fonds de pension veut un chiffre : de combien les actions américaines battront-elles les Treasuries l’an prochain ? Il n’y a que 25 observations de fin d’année et les deux prédicteurs sont corrélés à 0,59.</li><li><strong>Solution :</strong> Avec les deux prédicteurs standardisés, calculer la forme fermée ridge β=(Z′Z+λI)⁻¹Z′(y−ȳ) par une inverse 2×2. Choisir λ par la formule LOOCV fondée sur hᵢᵢ (diagonale de la matrice chapeau) ; inutile de réestimer 25 fois.</li><li><strong>Résultat :</strong> À λ=5, l’erreur LOOCV vaut 270,4, sous celle des MCO (277,2) et de la moyenne historique (325,3). β = (7,73 ; −1,17) ; prévision fin 2026 −6,2 % (−6,3 % sous contrainte de signe).</li><li><strong>Enseignement :</strong> La pénalité réduit surtout la direction où les deux prédicteurs divergent (valeur propre 10,3). Le « mauvais signe » du spread de crédit loge dans cette direction et s’inverse vers λ≈15.</li></ul>
     </div></header><div class="prose">
-  <p><strong>En une ligne.</strong> Dans la prévision pratique avec peu d’observations et des prédicteurs corrélés, la régression ridge est « le fondamental proche de la bonne réponse ». Ce cas résout à la main, du début à la fin et sur des données américaines réelles, la régression ridge, première brique du modèle de prévision IA du chapitre 1 du bulletin, puis reproduit le même calcul en formules Excel et en Python.</p>
+  <p><strong>En une ligne.</strong> Dans la prévision pratique avec peu d’observations et des prédicteurs corrélés, la régression ridge est « le fondamental proche de la bonne réponse ». Ce cas résout analytiquement, du début à la fin et sur des données américaines réelles, la régression ridge, première brique du modèle de prévision IA du chapitre 1 du bulletin, puis reproduit le même calcul en formules Excel et en Python.</p>
 
 <div class="callout"><b>Aperçu du cas</b>Modèle : régression ridge (Hoerl &amp; Kennard 1970) · Usage : prévision de la prime de risque actions (ERP) et vues d’allocation · Données : Shiller S&amp;P 500 et CAPE, FRED BAA10Y et DGS10, 25 fins d’année 2000–2024 · Livrables : Python `bp_models.py`, feuilles Excel <code>1_릿지</code> (ridge) et <code>1b_λ격자</code> (grille de λ)</div>
 
@@ -481,8 +481,8 @@ def ridge_loocv(Z, y, lam):
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798892610"></script>
-<script defer src="/assets/js/dl-return.js?v=1798892610"></script>
+<script defer src="/assets/js/main.js?v=1798893218"></script>
+<script defer src="/assets/js/dl-return.js?v=1798893218"></script>
 
 
 

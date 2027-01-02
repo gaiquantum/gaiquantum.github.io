@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798892610">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798892610">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798893218">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798893218">
 
 </head>
 <body class=" has-deck">
@@ -110,7 +110,7 @@
       <h2>Points clés</h2>
       <ul><li><strong>Problème :</strong> l’équipe ALM d’une banque doit mesurer la sensibilité de la valeur économique (EVE) et de la marge d’intérêt (NII) du portefeuille bancaire aux six chocs standard de la norme prudentielle (SRP31) et présenter au conseil une couverture selon le résultat du test des valeurs aberrantes (pire ΔEVE &gt; 15 % du Tier 1).</li><li><strong>Solution :</strong> bootstrapper une courbe zéro à partir des taux du Trésor et répartir chaque flux (dépôts sans échéance scindés en part stable et non stable, prêts immobiliers avec remboursements anticipés) dans 19 tranches. Appliquer les chocs USD (parallèle 200, court 300, long 225 pb ; recalibrage 2024), calculer ΔEVE = Σ CF·(DF choqué − DF de base), et résoudre en forme fermée le notionnel de couverture à partir du ΔEVE par dollar de swap.</li><li><strong>Résultat :</strong> ΔEVE hausse parallèle −20,0 M$ (−21,1 %), pentification −17,1 M$ (−18,0 %), baisse parallèle +25,8 M$. La perte vient des prêts immobiliers (−20,0 M$), des titres du Trésor et des prêts à taux fixe, en partie compensée par la part stable des dépôts à vue et d’épargne (+21,9 M$). Après couverture, la pire perte est −12,6 M$ (pentification, −13,2 %). L’EVE-at-Risk 99 % à un an est de 19,1 M$.</li><li><strong>À retenir :</strong> une banque « neutre aux taux » en NII peut être aberrante en EVE : c’est pourquoi les superviseurs exigent les deux. Un swap payeur réduit la perte d’EVE et accroît la NII quand les taux montent, mais la réduit quand ils baissent ; sa taille doit équilibrer les deux mesures.</li></ul>
     </div></header><div class="prose">
-  <p><strong>En une ligne.</strong> Le risque de taux du portefeuille bancaire (IRRBB) se lit à travers deux prismes : « de combien la valeur des actifs et passifs actuels varie-t-elle sous un choc de taux (EVE) » et « de combien la marge d’intérêt de l’année à venir varie-t-elle (NII) ». Ce cas applique les chocs standard de Bâle à une vraie courbe du Trésor et à un bilan bancaire fictif, montre pourquoi les deux prismes donnent des réponses différentes, et résout à la main une couverture qui respecte le seuil prudentiel.</p>
+  <p><strong>En une ligne.</strong> Le risque de taux du portefeuille bancaire (IRRBB) se lit à travers deux prismes : « de combien la valeur des actifs et passifs actuels varie-t-elle sous un choc de taux (EVE) » et « de combien la marge d’intérêt de l’année à venir varie-t-elle (NII) ». Ce cas applique les chocs standard de Bâle à une vraie courbe du Trésor et à un bilan bancaire fictif, montre pourquoi les deux prismes donnent des réponses différentes, et résout analytiquement une couverture qui respecte le seuil prudentiel.</p>
 
 <div class="callout"><b>Aperçu du cas</b>Modèles : sensibilité EVE et NII aux chocs standard, répartition des flux en tranches (gap de refixation), EVE-at-Risk en composantes principales · Normes prudentielles : cadre de Bâle SRP31 (IRRBB ; chocs recalibrés en juillet 2024, en vigueur en janvier 2026), test des valeurs aberrantes (ΔEVE &gt; 15 % du Tier 1), gestion du risque de modèle SR 11-7 · Données : taux du Trésor FRED (1 mois à 30 ans, 2026-12-29), taux du Trésor de fin de mois (2000–2026) · Livrables : Python <code>irrbb.py</code>, Excel à formules de 9 feuilles</div>
 
@@ -617,8 +617,8 @@ N_hedge = (-0.12 * TIER1 - dEVE['hausse parallèle']) / swap_dEVE_per_unit['haus
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798892610"></script>
-<script defer src="/assets/js/dl-return.js?v=1798892610"></script>
+<script defer src="/assets/js/main.js?v=1798893218"></script>
+<script defer src="/assets/js/dl-return.js?v=1798893218"></script>
 
 
 

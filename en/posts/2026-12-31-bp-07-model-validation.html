@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798892610">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798892610">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798893218">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798893218">
 
 </head>
 <body class=" has-deck">
@@ -110,7 +110,7 @@
       <h2>Key points</h2>
       <ul><li><strong>Problem:</strong> An independent model validation team must validate the weekly report’s AI equity-risk-premium forecast (official V0; challengers V1, V4 and S4), focusing on outcomes analysis among the three elements of SR 11-7 (conceptual soundness, ongoing monitoring, outcomes analysis), and decide whether it may be used as a Black–Litterman view.</li><li><strong>Solution:</strong> Compute R²_OS against the historical mean on 312 real-time out-of-sample forecasts (2000-01 to 2025-12), and Diebold–Mariano and Clark–West t statistics with a Newey–West (lag 11) long-run variance because the 12-month returns overlap. Check small-sample distortion with the HLN correction and a variance-reduced Monte Carlo, and diagnose ‘how the model is wrong’ with the encompassing weight λ and Mincer–Zarnowitz.</li><li><strong>Result:</strong> V0 R²_OS −40.4%, DM t −2.26 (finite-sample two-sided p 0.047), CW p 0.84, MZ slope −0.40 (Wald p &lt; 0.001). V4 −9.8% (CW p 0.38), S4 −1.5%. The optimal combination weight on V4 from the encompassing test is 0.14, far below the weekly report’s shrinkage κ = 0.5. All four models are red on the overall KPI signal.</li><li><strong>Takeaway:</strong> With overlapping returns a naive t is inflated threefold, and even the HAC t has fat finite-sample tails, so p-values should be read as roughly double. Whether a model is ‘usable’ is judged by a traffic light that covers bias, slope and stability as well as accuracy, and the decision (use restriction) is documented: this is what supervisors expect.</li></ul>
     </div></header><div class="prose">
-  <p><strong>In one line.</strong> Model validation asks independently ‘is this model really better than a simple alternative, and if not, how far may it be used?’. This case validates the AI equity-risk-premium forecast that GAFRC publishes every week using the outcomes-analysis procedure of supervisory guidance, and works through to the conclusion (a use restriction) by hand.</p>
+  <p><strong>In one line.</strong> Model validation asks independently ‘is this model really better than a simple alternative, and if not, how far may it be used?’. This case validates the AI equity-risk-premium forecast that GAFRC publishes every week using the outcomes-analysis procedure of supervisory guidance, and works through to the conclusion (a use restriction) analytically.</p>
 
 <div class="callout"><b>Case overview</b>Models: the Ridge + GBM ensemble forecast of 12-month S&amp;P 500 excess returns in the GAFRC weekly report (V0 official, V1 CAPE gap, V4 combined, S4 shrunk) · Supervisory standards: Fed/OCC SR 11-7 (2011) model risk management guidance, UK PRA SS1/23 (effective 17 May 2024) model risk management principles, OCC Comptroller's Handbook “Model Risk Management” (2021) · Data: real-time out-of-sample forecasts from the GAFRC weekly report of 2026-12-25 (2000-01 to 2025-12, 312 months; Shiller S&amp;P 500, FRED rates and credit spread, CBOE VIX) · Outputs: Python <code>validation.py</code>, 8-sheet live-formula Excel</div>
 
@@ -675,8 +675,8 @@ lam = (e0 @ (e0 - e1)) / ((e0 - e1) @ (e0 - e1))     # encompassing: optimal com
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798892610"></script>
-<script defer src="/assets/js/dl-return.js?v=1798892610"></script>
+<script defer src="/assets/js/main.js?v=1798893218"></script>
+<script defer src="/assets/js/dl-return.js?v=1798893218"></script>
 
 
 

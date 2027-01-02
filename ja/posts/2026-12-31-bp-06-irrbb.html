@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798892610">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798892610">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798893218">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798893218">
 
 </head>
 <body class=" has-deck">
@@ -110,7 +110,7 @@
       <h2>要点</h2>
       <ul><li><strong>課題：</strong> 銀行のALM部門が監督基準（SRP31）の6つの標準金利ショックで銀行勘定の経済価値（EVE）と純金利収益（NII）の感応度を測り、アウトライヤー基準（最大ΔEVE &gt; Tier 1の15%）の結果に応じてヘッジ案を取締役会に示す。</li><li><strong>解法：</strong> 国債利回りをブートストラップしてゼロカーブを作り、すべてのキャッシュフロー（要求払預金はコア・非コアに分割、住宅ローンは期限前返済を反映）を19バケットに割り当てる。USDショック（パラレル200、短期300、長期225bp；2024年再較正）を適用してΔEVE = Σ CF·(DFショック − DF基準)を計算し、スワップ1ドル当たりΔEVEからヘッジ想定元本を閉じた式で解く。</li><li><strong>結果：</strong> ΔEVE パラレル上昇 −2,001万（−21.1%）、スティープナー −1,713万（−18.0%）、パラレル低下 +2,584万。損失の主因は住宅ローン（−1,996万）と国債・固定貸出で、要求払・貯蓄預金のコア部分（+2,190万）が一部相殺する。ヘッジ後の最大損失は −1,257万（スティープナー、−13.2%）。1年EVE-at-Risk 99%は1,909万ドル。</li><li><strong>示唆：</strong> NIIでは「金利中立」に見える銀行もEVEではアウトライヤーになり得る。監督当局が両指標を併せて求める理由である。払い固定スワップはEVE損失を減らし金利上昇時のNIIを増やすが、金利低下時のNIIを減らすため、両指標のバランスで規模を決める必要がある。</li></ul>
     </div></header><div class="prose">
-  <p><strong>一行要約。</strong> 銀行勘定の金利リスク（IRRBB）は「今ある資産・負債の価値が金利ショックでどれだけ変わるか（EVE）」と「今後1年の金利収益がどれだけ変わるか（NII）」の2つのレンズで見ます。本事例はバーゼルの標準ショックを実際の国債カーブと仮想の銀行帳簿に適用し、2つのレンズがなぜ異なる答えを出すかを示し、監督上のアウトライヤー基準を満たすヘッジを手計算で解きます。</p>
+  <p><strong>一行要約。</strong> 銀行勘定の金利リスク（IRRBB）は「今ある資産・負債の価値が金利ショックでどれだけ変わるか（EVE）」と「今後1年の金利収益がどれだけ変わるか（NII）」の2つのレンズで見ます。本事例はバーゼルの標準ショックを実際の国債カーブと仮想の銀行帳簿に適用し、2つのレンズがなぜ異なる答えを出すかを示し、監督上のアウトライヤー基準を満たすヘッジを解析的に解きます。</p>
 
 <div class="callout"><b>事例概要</b>対象モデル：標準ショックに基づくEVE・NII感応度、キャッシュフローのバケット割当（リプライシング・ギャップ）、主成分に基づくEVE-at-Risk ・ 規制基準：バーゼル枠組みSRP31（銀行勘定の金利リスク、2024年7月ショック再較正・2026年1月施行）、アウトライヤー基準（ΔEVE &gt; Tier 1の15%）、モデルリスク管理SR 11-7 ・ データ：FRED国債利回り（1か月〜30年、2026-12-29）、月末国債利回り（2000〜2026年） ・ 成果物：Python <code>irrbb.py</code>、セル数式入りExcel 9シート</div>
 
@@ -617,8 +617,8 @@ N_hedge = (-0.12 * TIER1 - dEVE['パラレル上昇']) / swap_dEVE_per_unit['パ
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798892610"></script>
-<script defer src="/assets/js/dl-return.js?v=1798892610"></script>
+<script defer src="/assets/js/main.js?v=1798893218"></script>
+<script defer src="/assets/js/dl-return.js?v=1798893218"></script>
 
 
 

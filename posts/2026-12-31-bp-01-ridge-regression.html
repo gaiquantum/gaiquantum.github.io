@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798892610">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798892610">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798893218">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798893218">
 
 </head>
 <body class=" has-deck">
@@ -90,9 +90,9 @@
 
 
 <main id="main">
-<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__sum">We work through ridge regression, one of the AI forecasting models in chapter 1 of the monthly, as a practical case. With 25 year-end observations (2000–2024) we forecast the S&P 500's next-12-month excess return from the CAPE yield gap and the credit spread, compute the closed form β=(Z′Z+λI)⁻¹Z′y by hand as a 2×2 matrix, and choose λ with the leave-one-out formula that gives exact cross-validation errors from a single fit (λ=5, out-of-sample R² 16.9%).</p><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
-</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__sum">月報第1章のAI予測モデルのうちリッジ回帰を実務例題として解きました。2000〜2024年の年末データ25個でS&P 500の今後12か月の超過リターンをCAPE利回りギャップと信用スプレッドで予測し、解析解 β=(Z′Z+λI)⁻¹Z′y を2×2行列で手計算しました。罰則λは1回の推定で正確な交差検証誤差が得られるLOOCVの解析式で選びました（λ=5、サンプル外R² 16.9%）。</p><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
-</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__sum">Nous traitons la régression ridge, l’un des modèles de prévision IA du chapitre 1 du bulletin, comme cas pratique. Avec 25 observations de fin d’année (2000–2024), nous prévoyons le rendement excédentaire à 12 mois du S&P 500 à partir de l’écart de rendement CAPE et du spread de crédit, calculons à la main la forme fermée β=(Z′Z+λI)⁻¹Z′y en 2×2, et choisissons λ par la formule leave-one-out qui donne l’erreur de validation croisée exacte en une seule estimation (λ=5, R² hors échantillon 16,9 %).</p><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
+<div class="container mt-wrap" data-lang="en" hidden><aside class="mt-banner" lang="en"><p class="mt-banner__sum">We work through ridge regression, one of the AI forecasting models in chapter 1 of the monthly, as a practical case. With 25 year-end observations (2000–2024) we forecast the S&P 500's next-12-month excess return from the CAPE yield gap and the credit spread, compute the closed form β=(Z′Z+λI)⁻¹Z′y analytically as a 2×2 matrix, and choose λ with the leave-one-out formula that gives exact cross-validation errors from a single fit (λ=5, out-of-sample R² 16.9%).</p><p class="mt-banner__note">🌐 The full text below is the Korean original. To read it in English, use your browser's translate feature (Chrome: right-click → Translate to English; Safari: aA → Translate).</p>
+</aside></div><div class="container mt-wrap" data-lang="ja" hidden><aside class="mt-banner" lang="ja"><p class="mt-banner__sum">月報第1章のAI予測モデルのうちリッジ回帰を実務例題として解きました。2000〜2024年の年末データ25個でS&P 500の今後12か月の超過リターンをCAPE利回りギャップと信用スプレッドで予測し、解析解 β=(Z′Z+λI)⁻¹Z′y を2×2行列で解析的に計算しました。罰則λは1回の推定で正確な交差検証誤差が得られるLOOCVの解析式で選びました（λ=5、サンプル外R² 16.9%）。</p><p class="mt-banner__note">🌐 以下の本文は韓国語の原文です。日本語で読むには、ブラウザの翻訳機能をご利用ください（Chrome：右クリック →「日本語に翻訳」、Safari：ぁあ →「翻訳」）。</p>
+</aside></div><div class="container mt-wrap" data-lang="fr" hidden><aside class="mt-banner" lang="fr"><p class="mt-banner__sum">Nous traitons la régression ridge, l’un des modèles de prévision IA du chapitre 1 du bulletin, comme cas pratique. Avec 25 observations de fin d’année (2000–2024), nous prévoyons le rendement excédentaire à 12 mois du S&P 500 à partir de l’écart de rendement CAPE et du spread de crédit, calculons analytiquement la forme fermée β=(Z′Z+λI)⁻¹Z′y en 2×2, et choisissons λ par la formule leave-one-out qui donne l’erreur de validation croisée exacte en une seule estimation (λ=5, R² hors échantillon 16,9 %).</p><p class="mt-banner__note">🌐 Le texte ci-dessous est l’original coréen. Pour le lire en français, utilisez la traduction de votre navigateur (Chrome : clic droit → Traduire en français ; Safari : aA → Traduire).</p>
 </aside></div><script type="application/json" id="post-i18n">{"ko":{"prefix":"","title":"글로벌 베스트 프랙티스 사례 분석 ① 릿지 회귀 — 밸류에이션과 신용스프레드로 주식위험프리미엄을 예측하고 벌점 λ를 닫힌 식으로 고르기","back":"베스트 프랙티스 목록","nav":["센터장 인사말","연혁 및 조직","주요 연구분야","분석방법론","패키지 & 시스템","게시판","주간 리포팅","베스트 프랙티스","자료실","음악·영상"]},"en":{"prefix":"/en","title":"Global Best Practice Case Analysis ① Ridge regression — forecasting the equity risk premium from valuation and credit spreads, and choosing the penalty λ in closed form","back":"Best Practice list","nav":["Director's Greeting","History & Organization","Research Areas","Methodology","Packages & Systems","Board","Weekly Reports","Best Practice","Library","Media"]},"ja":{"prefix":"/ja","title":"グローバル・ベストプラクティス事例分析 ① リッジ回帰 — バリュエーションと信用スプレッドで株式リスクプレミアムを予測し、罰則λを閉じた式で選ぶ","back":"ベストプラクティス 一覧","nav":["センター長挨拶","沿革・組織","主要研究分野","分析方法論","パッケージ＆システム","掲示板","週間レポート","ベストプラクティス","資料室","音楽・動画"]},"fr":{"prefix":"/fr","title":"Analyse de cas de bonnes pratiques mondiales ① Régression ridge — prévoir la prime de risque actions par la valorisation et le spread de crédit, et choisir la pénalité λ en forme fermée","back":"Bonnes pratiques liste","nav":["Mot du directeur","Histoire & organisation","Domaines de recherche","Méthodologie","Outils & systèmes","Actualités","Rapports hebdo","Bonnes pratiques","Documents","Médias"]}}</script>
 
 <article class="container post post--report post--practice">
@@ -110,7 +110,7 @@
       <h2>핵심 요약</h2>
       <ul><li><strong>과제:</strong> 연기금 자산배분 위원회가 ‘내년 미국 주식이 국채보다 얼마나 더 벌까’를 숫자로 요구한다. 관측치는 연말 기준 25개뿐이고 두 예측변수의 상관은 0.59다.</li><li><strong>해법:</strong> 표준화한 두 변수로 릿지 해석해 β=(Z′Z+λI)⁻¹Z′(y−ȳ)를 2×2 역행렬로 계산한다. λ는 hᵢᵢ(햇 행렬 대각)를 쓰는 LOOCV 해석식으로 고른다. 25번 다시 적합할 필요가 없다.</li><li><strong>결과:</strong> λ=5에서 LOOCV 오차 270.4로 OLS(277.2)와 과거 평균(325.3)보다 작다. β = (7.73, −1.17), 2026년 말 예측 −6.2%(부호 제약 시 −6.3%).</li><li><strong>시사점:</strong> 벌점은 두 변수가 엇갈리는 방향(고유값 10.3)을 가장 많이 줄인다. 그 방향에 신용스프레드의 ‘틀린 부호’가 숨어 있으며, λ≈15에서 부호가 바뀐다.</li></ul>
     </div></header><div class="prose">
-  <p><strong>한 줄 요약.</strong> 관측치(Observations)가 적고 예측변수(Predictor)끼리 상관된 실무 예측에서 릿지 회귀(Ridge Regression)는 ‘정답에 가까운 기본기’입니다. 이 사례는 월보 1장 AI 예측 모형의 첫 구성요소인 릿지 회귀를 실제 미국 자료로 처음부터 끝까지 손으로 풀고, 같은 계산을 엑셀 셀 수식과 파이썬으로 재현합니다.</p>
+  <p><strong>한 줄 요약.</strong> 관측치(Observations)가 적고 예측변수(Predictor)끼리 상관된 실무 예측에서 릿지 회귀(Ridge Regression)는 ‘정답에 가까운 기본기’입니다. 이 사례는 월보 1장 AI 예측 모형의 첫 구성요소인 릿지 회귀를 실제 미국 자료로 처음부터 끝까지 분석적으로 풀고, 같은 계산을 엑셀 셀 수식과 파이썬으로 재현합니다.</p>
 
 <div class="callout"><b>사례 개요</b>대상 모형: 릿지 회귀(Hoerl &amp; Kennard 1970) · 활용 업무: 주식위험프리미엄(ERP) 예측과 자산배분 전망 · 자료: Shiller S&amp;P 500·CAPE, FRED BAA10Y·DGS10, 2000~2024년 연말 25개 · 산출물: 파이썬 `bp_models.py`, 엑셀 시트 <code>1_릿지</code>, <code>1b_λ격자</code></div>
 
@@ -481,8 +481,8 @@ def ridge_loocv(Z, y, lam):
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798892610"></script>
-<script defer src="/assets/js/dl-return.js?v=1798892610"></script>
+<script defer src="/assets/js/main.js?v=1798893218"></script>
+<script defer src="/assets/js/dl-return.js?v=1798893218"></script>
 
 
 

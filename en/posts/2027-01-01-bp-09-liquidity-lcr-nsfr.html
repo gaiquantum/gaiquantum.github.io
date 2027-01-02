@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Noto+Serif+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=1798892610">
-<link rel="stylesheet" href="/assets/css/intro.css?v=1798892610">
+<link rel="stylesheet" href="/assets/css/style.css?v=1798893218">
+<link rel="stylesheet" href="/assets/css/intro.css?v=1798893218">
 
 </head>
 <body class=" has-deck">
@@ -110,7 +110,7 @@
       <h2>Key points</h2>
       <ul><li><strong>Problem:</strong> the bank’s Treasury computes the Basel LCR and NSFR for supervisory reporting, uses an internal liquidity stress test (ILAAP) to compare ‘the probability of running out of liquidity within 30 days’ with the risk appetite (0.1%), and, if it falls short, proposes remedies to the board.</li><li><strong>Solution:</strong> work through HQLA haircuts and the 15% and 40% cap adjustments, outflow rates and the 75% inflow cap cell by cell (LCR), and multiply by ASF and RSF factors (NSFR). Model runs with a one-factor Vasicek model (calm run rate p and correlation ρ by category) and the top 20 corporate depositors as individual Bernoulli draws; use importance sampling that shifts the common factor’s mean to z*, with the large-pool approximation (exact probability 1 − Φ(z*)) as a control variate.</li><li><strong>Result:</strong> HQLA $1.87bn, net cash outflows $1.775bn → LCR 105.4%. ASF $6.645bn, RSF $6.040bn → NSFR 110.0%. Large-pool z* = 3.093 (shortfall probability 0.099%); with lumpy depositors 0.127% ± 0.0007pp (1/138 of the plain-MC variance). Remedies: +$73.6m of L1 (LCR 109.5%) or $762m of the top 5 moved to term deposits (LCR 127.2%, 0.026%).</li><li><strong>Takeaway:</strong> the LCR uses ‘average’ outflow rates by category and cannot see depositor concentration. In March 2023 total deposits at small US banks fell only 4.1% in four weeks, yet individual banks with concentrated uninsured deposits lost a quarter of their deposits in a day. Alongside compliance with the ratios, an internal stress test that reflects concentration and rate sensitivity is needed.</li></ul>
     </div></header><div class="prose">
-  <p><strong>In one line.</strong> The liquidity coverage ratio (LCR) asks whether the high-quality liquid assets (HQLA) a bank can sell for cash exceed its net outflows over 30 days of severe stress; the net stable funding ratio (NSFR) asks whether assets that stay for more than a year are funded by money that stays for more than a year. This case works both ratios by hand, then measures with a Monte Carlo the depositor concentration and rate risk that the ratios miss.</p>
+  <p><strong>In one line.</strong> The liquidity coverage ratio (LCR) asks whether the high-quality liquid assets (HQLA) a bank can sell for cash exceed its net outflows over 30 days of severe stress; the net stable funding ratio (NSFR) asks whether assets that stay for more than a year are funded by money that stays for more than a year. This case works out both ratios analytically, then measures with a Monte Carlo the depositor concentration and rate risk that the ratios miss.</p>
 
 <div class="callout"><b>Case overview</b>Models: Basel LCR and NSFR, one-factor Vasicek deposit-run model, Monte Carlo with lumpy depositors · Regulatory standards: Basel III LCR (BCBS 2013, Basel Framework LCR30 and LCR40), NSFR (BCBS 2014, NSF), Principles for Sound Liquidity Risk Management (BCBS 2008), internal liquidity adequacy assessment (ILAAP) · Data: FRED H.8 weekly deposits (all, small and large domestically chartered commercial banks, 2000-01 to 2026-12-23), FRED 10-year Treasury (DGS10) · Outputs: Python <code>liquidity.py</code>, 7-sheet live-formula Excel</div>
 
@@ -707,8 +707,8 @@ p_hat = Y.mean() - beta * (X.mean() - norm.sf(zstar))
 
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798892610"></script>
-<script defer src="/assets/js/dl-return.js?v=1798892610"></script>
+<script defer src="/assets/js/main.js?v=1798893218"></script>
+<script defer src="/assets/js/dl-return.js?v=1798893218"></script>
 
 
 
